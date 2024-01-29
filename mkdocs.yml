@@ -1,5 +1,5 @@
 # Project information
-site_name: Manual de Ensaiador da Tuna Universitária do Minho
+site_name: TUM - Manual de Ensaiador
 site_url: https://manual-ensaiador.tum.pt/
 site_author: Tuna Universitária do Minho
 site_description: >-
@@ -16,6 +16,7 @@ edit_uri: edit/main/docs/
 theme:
   language: pt
   name: material
+  logo: assets/images/logo.svg
   features:
     - content.action.edit
     - navigation.top
@@ -52,7 +53,7 @@ extra:
       link: https://www.instagram.com/tunauniversitariadominho/
 
 extra_css:
-  - stylesheets/extra.css
+  - assets/stylesheets/extra.css
 
 # Plugins & Extensions
 plugins:
@@ -86,7 +87,9 @@ nav:
       - Aquecimento vocal: ensaios/aquecimentos.md
   - Actuações:
       - actuacoes/index.md
-      - Festivais: actuacoes/festivais/index.md
+      - Festivais:
+          - actuacoes/festivais/index.md
+          - 2024: actuacoes/festivais/2024/index.md
       - FITU Bracara Avgvsta:
           - actuacoes/index.md
           - XXXIII FITU Bracara Avgvsta: actuacoes/fitu/33.md
