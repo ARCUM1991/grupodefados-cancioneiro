@@ -16,7 +16,7 @@ edit_uri: edit/main/docs/
 theme:
   language: pt
   name: material
-  logo: assets/images/logo.svg
+  logo: _assets/images/logo.svg
   features:
     - content.action.edit
     - navigation.top
@@ -53,7 +53,7 @@ extra:
       link: https://www.instagram.com/tunauniversitariadominho/
 
 extra_css:
-  - assets/stylesheets/extra.css
+  - _assets/stylesheets/extra.css
 
 # Plugins & Extensions
 plugins:
