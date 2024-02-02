@@ -60,11 +60,14 @@ plugins:
   - search
 
 markdown_extensions:
-  - toc:
-      permalink: 
+  - admonition
   - attr_list
   - def_list
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
   - tables
+  - toc:
+      permalink: 
 
 # Content Validation
 validation:
@@ -80,6 +83,7 @@ validation:
 # Documentation tree
 nav:
   - Home: index.md
+  - Equipa: equipa.md
   - Músicas:
       - musicas/index.md
   - Ensaios:
