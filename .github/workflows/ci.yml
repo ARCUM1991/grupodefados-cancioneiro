@@ -17,4 +17,4 @@ jobs:
           script: |
             cd /var/www/tum-manual-ensaiador
             git pull
-            mkdocs build
+            mkdocs build --strict
