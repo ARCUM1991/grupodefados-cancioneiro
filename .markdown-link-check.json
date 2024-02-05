@@ -5,6 +5,9 @@
         },
         {
             "pattern": "^.*manual-ensaiador.tum.pt"
+        },
+        {
+            "pattern": "^.*github.com/ARCUM1991"
         }
     ]
 }

@@ -1,7 +1,7 @@
 :root {
-  --md-primary-fg-color: #732425;
+  --md-primary-fg-color: #b73436;
   --md-primary-fg-color--light: #905657;
-  --md-primary-fg-color--dark: #732425;
+  --md-primary-fg-color--dark: #b73436;
 }
 
 /* Override logo size */
@@ -13,4 +13,13 @@
 .mermaid {
   display: flex;
   justify-content: center;
+}
+
+/* Add underline to links in the content */
+.md-content {
+  p, li {
+    a {
+      text-decoration: underline;
+    }
+  }
 }
