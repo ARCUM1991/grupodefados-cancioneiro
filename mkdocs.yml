@@ -116,5 +116,4 @@ nav:
       - Musicas: labs/musicas/index.md
   - Ensaiadores:
       - ensaiadores/index.md
-      - Gago (201X-201X): ensaiadores/gago.md
-      - Farruko (202X-202X): ensaiadores/farruko.md
+  - Contactos: contactos.md

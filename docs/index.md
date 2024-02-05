@@ -9,6 +9,8 @@ Este manual representa a base de conhecimento do legado acumulado pelos diversos
 
 Foi criado por iniciativa do Gago e do Loreal com o objectivo de preservar e perpetuar sustentavelmente o conhecimento neste domínio.
 
+Vê [aqui](como-contribuir.md) como podes contribuir.
+
 ## Links úteis
 
 - [GitHub Discussions do Manual](https://github.com/ARCUM1991/tum-manual-ensaiador/discussions)
