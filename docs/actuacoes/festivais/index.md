@@ -5,4 +5,5 @@ Nesta secção podem encontrar todos os festivais que participámos no passado, 
 #### [XXIII TUIST - Festival de Tunas "Cidade de Lisboa" (2024)](./2024/xxxiii-tuist.md)
 #### [XXX Tágides - Festival Internacional de Tunas Universitárias (2024)](./2024/xxx-tagides.md)
 
-## 2023
+## Anos anteriores
+- [2023](./2023/index.md)
