@@ -5,7 +5,7 @@
 </figure>
 
 
-Este manual representa a base de conhecimento do legado acumulado pelos diversos ensaiadores da Tuna ao longo do tempo, servindo como ferramenta essencial para garantir a continuidade e excelência na condução dos ensaios no grupo. 
+Este manual representa a base de conhecimento do legado acumulado pelos diversos ensaiadores da Tuna ao longo do tempo, servindo como ferramenta essencial para garantir a continuidade e excelência na condução dos ensaios no grupo.
 
 Foi criado por iniciativa do Gago e do Loreal com o objectivo de preservar e perpetuar sustentavelmente o conhecimento neste domínio.
 

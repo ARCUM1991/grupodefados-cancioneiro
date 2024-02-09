@@ -2,26 +2,28 @@
 
 ## Ensaiador
 
+Aqui estão listados os vários contribuidores para o Manual.
+
 - Farruko
 
 ## Responsáveis de naipes
 
 **Instrumentos**
 
-- Acordeões: ????
-- Bandolins: ????
-- Braguesas: ????
-- Estandartes: ????
-- Guitarras: ????
-- Pandeireitas: ????
+- Acordeões: #TODO
+- Bandolins: #TODO
+- Braguesas: #TODO
+- Estandartes: #TODO
+- Guitarras: #TODO
+- Pandeireitas: #TODO
 
 **Vozes**
 
-- Baixos: ????
-- Médios baixos: ????
-- Médios altos: ????
-- Altos: ????
+- Baixos: #TODO
+- Médios baixos: #TODO
+- Médios altos: #TODO
+- Altos: #TODO
 
 **Caloiros**
 
-- Ensaiador: ????
+- Ensaiador: #TODO
