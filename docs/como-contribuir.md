@@ -10,7 +10,7 @@ O Manual é composto por 3 componentes:
 
 - [o manual *per si*](https://manual-ensaiador.tum.pt/): onde está reunido todo o legado de conhecimento para perpetuar. O código fonte encontra-se no [repositório do Manual](https://github.com/ARCUM1991/tum-manual-ensaiador). Cada página é escrita em [Markdown](https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
 - [GitHub Issues](https://github.com/ARCUM1991/tum-manual-ensaiador/issues): local onde se reportam problemas/acções para melhorar o Manual.
-- [GitHub Discussions](https://github.com/ARCUM1991/tum-manual-ensaiador/discussions): fórum onde se discutem assuntos relacionados com a componente musical Tunae. 
+- [GitHub Discussions](https://github.com/ARCUM1991/tum-manual-ensaiador/discussions): fórum onde se discutem assuntos relacionados com a componente musical Tunae.
 
 
 ## Fluxo para reportar uma dúvida/ideia
@@ -20,13 +20,13 @@ O Manual é composto por 3 componentes:
 ```mermaid
 
 flowchart
-A(Tenho uma dúvida/ideia) --> B{É relacionada 
+A(Tenho uma dúvida/ideia) --> B{É relacionada
                                     com o Manual?}
 B --> |Sim|C["`Vai aos **Issues**`"]
 B --> |Não|D["`Vai às **Discussions**`"]
 C --> E[Pesquisa se já foi reportado]
 D --> E
-E --> F{Encontraste 
+E --> F{Encontraste
             algo relacionado?}
 F --> |Sim|G[Adiciona o teu comentário
                 no item encontrado]
@@ -41,9 +41,9 @@ Respostas a questões frequentes.
 
 ### Como proponho uma alteração ao Manual?
 
-**Caso tenhas encontrado algo de errado no Manual e sabes como corrigir** 
+**Caso tenhas encontrado algo de errado no Manual e sabes como corrigir**
 
-Em cada página do Manual encontras o símbolo de edição que te reencaminha para a página do GitHub para edição do ficheiro que contém o conteúdo dessa página. Uma vez aí, faz as alterações que achas necessárias e crias a proposta de alteração (comummente conhecido como *Pull Request* ou PR). Depois, esta proposta será revista obrigatoriamente por um dos [Administradores do Manual](./equipa.md). Apenas quando aprovada por este a alteração terá efeito. 
+Em cada página do Manual encontras o símbolo de edição que te reencaminha para a página do GitHub para edição do ficheiro que contém o conteúdo dessa página. Uma vez aí, faz as alterações que achas necessárias e crias a proposta de alteração (comummente conhecido como *Pull Request* ou PR). Depois, esta proposta será revista obrigatoriamente por um dos [Administradores do Manual](./equipa.md). Apenas quando aprovada por este a alteração terá efeito.
 
 Podes encontrar mais informação na documentação do GitHub sobre [editar ficheiros](https://docs.github.com/pt/repositories/working-with-files/managing-files/editing-files#editing-files-in-your-repository) e [rever alterações proposta em pull requests] (https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request).
 
@@ -63,9 +63,39 @@ Documentação do GitHub [AQUI](https://docs.github.com/pt/discussions/quickstar
 
 O Markdown é uma linguagem fácil de ler e de gravar para formatar texto sem formatação. Podes encontrar informações sobre a syntax [AQUI](https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
 
+### Como posso criar cifras para as músicas usando markdown?
+
+Para criar as cifras para as músicas usamos a biblioteca [markdown-it-chords](https://github.com/dnotes/markdown-it-chords). Podes encontrar embaixo como fazer um caso simples, para casos mais complexos consulta a documentação no link da biblioteca.
+
+<details>
+<summary>Ver exemplo</summary>
+```html
+<div class="chords">
+    São a [A]nossa inspira[D]ção
+
+    As rapa[C]ri[B7]gas [Em]
+
+    Que nos enchem de pai[A]xão
+
+    O cora[D]ção
+</div>
+```
+
+HTML:
+<div class="chords">
+São a [A]nossa inspira[D]ção
+
+As rapa[C]ri[B7]gas [Em]
+
+Que nos enchem de pai[A]xão
+
+O cora[D]ção
+</div>
+</details>
+
 
 ### Como posso *tag*ar alguém?
 
-Em qualquer componente do Manual é possível *tag*ar um tuno através do do seu GitHub ID. Na página [Equipa](./equipa.md) podes encontrar os GitHub IDs para cada tuno que tem acesso ao repositório do Manual. 
+Em qualquer componente do Manual é possível *tag*ar um tuno através do do seu GitHub ID. Na página [Equipa](./equipa.md) podes encontrar os GitHub IDs para cada tuno que tem acesso ao repositório do Manual.
 
 [Exemplo onde o Gago *tag*ou o Loreal](https://github.com/ARCUM1991/tum-manual-ensaiador/discussions/41#discussion-6151968).

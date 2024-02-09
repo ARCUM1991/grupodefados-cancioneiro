@@ -2,6 +2,9 @@
   --md-primary-fg-color: #b73436;
   --md-primary-fg-color--light: #905657;
   --md-primary-fg-color--dark: #b73436;
+
+  /* markdown-it-chords */
+  --chord-diagram-font-size: 1px;
 }
 
 /* Override logo size */
@@ -17,9 +20,68 @@
 
 /* Add underline to links in the content */
 .md-content {
-  p, li {
+  p,
+  li {
     a {
       text-decoration: underline;
     }
   }
+}
+
+/* markdown-it-chords */
+.chord {
+  display: inline-block;
+  position: relative;
+  user-select: none;
+  height: 3.2em;
+  font-weight: 600;
+  font-size: 100%;
+  color: var(--md-primary-fg-color);
+}
+
+.chord.diagram {
+  height: calc(1.5em + (3.5 * var(--chord-diagram-font-size)));
+}
+
+.chord .inner {
+  position: absolute;
+  display: block;
+  left: 0;
+  bottom: 1.3em;
+}
+
+.chord i {
+  font-style: normal;
+  display: inline-block;
+}
+
+.chord i.diagram {
+  font: var(--chord-diagram-font-size) Courier;
+  line-height: 0.5em;
+  position: absolute;
+  bottom: 0;
+  display: none;
+}
+
+.chord .inner:hover i.diagram,
+.chord.diagram i.diagram,
+.chord i.diagram.show {
+  display: inline-block;
+}
+
+.chord:not(.diagram) .inner:hover i.diagram {
+  background: white;
+  z-index: 5;
+}
+
+.chords p {
+  margin: 0;
+}
+
+.chords {
+  padding: 10px;
+  background-color: var(--md-code-bg-color);
+  border-radius: 4px;
+  font-family: "Roboto Mono", "Courier New", "Courier", monospace;
+  font-size: 15px;
 }

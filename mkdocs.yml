@@ -55,6 +55,12 @@ extra:
 extra_css:
   - _assets/stylesheets/extra.css
 
+extra_javascript:
+  - https://code.jquery.com/jquery-3.7.1.min.js
+  - https://cdnjs.cloudflare.com/ajax/libs/markdown-it/11.0.0/markdown-it.min.js
+  - _assets/javascripts/markdown-it-chords.js
+  - _assets/javascripts/extra.js
+
 # Plugins & Extensions
 plugins:
   - search
