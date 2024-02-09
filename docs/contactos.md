@@ -12,6 +12,7 @@
 
 - Bitoques      [@Putzord](https://github.com/Putzord)
 - Begnini       [@banagna](https://github.com/banagna)
+- Canário       [@joaofnunes](https://github.com/joaofnunes)
 - Capela        [@jfsgomes](https://github.com/jfsgomes)
 - Ceguinho      [@BlindTS](https://github.com/BlindTS)
 - Farruko       [@FST-Tunes](https://github.com/FST-Tunes)
