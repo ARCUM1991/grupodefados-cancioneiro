@@ -2,7 +2,7 @@
 
 > [!WARNING]
 > Página em actualização. Conteúdo nao é final.
-> TODO: [@FST-Tunes](https://www.github.com/FST-Tunes)
+> #TODO: [@FST-Tunes](https://www.github.com/FST-Tunes)
 
 - Tuna organizadora: [TUIST - Tuna Universitária do Instituto Superior Técnico](https://www.facebook.com/TUIST)
 - Cidade: Lisboa

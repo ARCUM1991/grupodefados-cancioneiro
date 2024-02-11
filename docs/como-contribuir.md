@@ -4,6 +4,8 @@ O Manual está alocado num repositório do GitHub, usando as ferramentas que o G
 
 Aconselhamos-te a que instales a [aplicação mobile do GitHub](https://github.com/mobile) de modo a estares sempre a par dos desenvolvimentos do Manual.
 
+Ao longo da documentação podem encontrar notas `#TODO`, que correspondem a informação imcompleta ou que tem de ser validada. Uma forma de contribuir é pesquisar no Manual pela referência `#TODO` e, caso possuam o conhecimento da informação em falta, propôr alterações no conteúdo do Manual com essa informação em falta/por validar.
+
 ## Infraestrutura do Manual
 
 O Manual é composto por 3 componentes:

@@ -14,6 +14,7 @@ Mais informações contactar o gestor em admin@arcum.pt.
 1. Criar um virtual environment para o projecto: `python3 -m venv .venv`.
 2. Activar o virtual environment: `source .venv/bin/activate`.
 3. Instalar as dependências do projecto: `pip install -r requirements.txt`
+4. Instalar os pre-commit hooks do repositório: `pre-commit install`
 
 **Desenvolvimento**
 

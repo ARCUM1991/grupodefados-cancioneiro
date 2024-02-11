@@ -5,7 +5,7 @@ Autores:
 - Música:   Amora
 - Letra:    Pélvis (estrofes) / Kaga nisso (refrão)
 
-- Estreia: TODO (acho que foi um festival qualquer, está na Drive). Solista: Amora #TODO: verificar!
+- Estreia: #TODO (acho que foi um festival qualquer, está na Drive). Solista: Amora #TODO: verificar!
 
 ## Notas Pélvis
 

@@ -2,7 +2,7 @@
 
 > [!WARNING]
 > Página em actualização. Conteúdo nao é final.
-> TODO: [@FST-Tunes](https://www.github.com/FST-Tunes)
+> #TODO: [@FST-Tunes](https://www.github.com/FST-Tunes)
 
 - Tuna organizadora: [anTUNiA - Tuna de Ciências e Tecnologia da Universidade Nova de Lisboa
 ](https://www.facebook.com/anTUNiA)
