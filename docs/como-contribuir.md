@@ -2,7 +2,9 @@
 
 O Manual está alocado num repositório do GitHub, usando as ferramentas que o GitHub disponibiliza para promover o seu desenvolvimento. Para contribuir para o Manual **é obrigatório** ter uma [conta no GitHub](https://github.com/join) e ser adicionado à equipa [@tum-ensaiadores](https://github.com/orgs/ARCUM1991/teams/tum-ensaiadores) na organização [ARCUM1991](https://github.com/ARCUM1991) no GitHub.
 
-Aconselhamos-te a que instales a [aplicação mobile do GitHub](https://github.com/mobile) de modo a estares sempre a par dos desenvolvimentos do Manual.
+Para estares a par de todos os desenvolvimentos no repositório do Manual, faz `Watch` para `All Activity` no repositório (na página principal do repositório, pesquisa por `Watch` e encontrarás o botão, ao lado do botão `Fork`. Clica na seta para baixo e clica em `All Activity`).
+
+ Aconselhamos-te também a instalares a [aplicação mobile do GitHub](https://github.com/mobile) de modo a receberes notificações dos desenvolvimentos do Manual.
 
 Ao longo da documentação podem encontrar notas `#TODO`, que correspondem a informação imcompleta ou que tem de ser validada. Uma forma de contribuir é pesquisar no Manual pela referência `#TODO` e, caso possuam o conhecimento da informação em falta, propôr alterações no conteúdo do Manual com essa informação em falta/por validar.
 
@@ -71,15 +73,18 @@ Para criar as cifras para as músicas usamos a biblioteca [markdown-it-chords](h
 
 <details>
 <summary>Ver exemplo</summary>
+
+<b>Atenção:</b> A cifra não pode estar indentada dentro da <b>div</b>, caso contrário não renderiza correctamente.
+
 ```html
 <div class="chords">
-    São a [A]nossa inspira[D]ção
+São a [A]nossa inspira[D]ção
 
-    As rapa[C]ri[B7]gas [Em]
+As rapa[C]ri[B7]gas [Em]
 
-    Que nos enchem de pai[A]xão
+Que nos enchem de pai[A]xão
 
-    O cora[D]ção
+O cora[D]ção
 </div>
 ```
 
