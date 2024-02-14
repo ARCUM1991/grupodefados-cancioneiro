@@ -7,22 +7,22 @@
 - Tuna organizadora: [TUIST - Tuna Universitária do Instituto Superior Técnico](https://www.facebook.com/TUIST)
 - Cidade: Lisboa
 - Datas: 1 a 3 de Março de 2024
+- Ensaiador: Farruko e Benigni
 
 
 ## Prémios
 
 ## Espectáculo
-### [02/03/2024] Sábado: Noite de Festival
+### [XX/03/2024] Noite de Festival
 - Local: Aula Magna da Reitoria da Universidade de Lisboa
 
 #### Apresentação
 
 #### Repertório
-- Alborada Minhota
+- Festa dos Vencidos
 - Sonho
 - Ai Coração
-- Bacchanalia
-- Adeus é Sempre Adeus
+- Partizan
+- Adeus
 
-## Retrospectiva
-### Ensaiador: Farruko
+## Retrospectiva do Ensaiador

@@ -4,26 +4,20 @@
 > Página em actualização. Conteúdo nao é final.
 > #TODO: [@FST-Tunes](https://www.github.com/FST-Tunes)
 
+!!! info
+    Edição Especial 30 Anos da anTUNiA - Tuna de Ciências e Tecnologia da Universidade Nova de Lisboa
+
 - Tuna organizadora: [anTUNiA - Tuna de Ciências e Tecnologia da Universidade Nova de Lisboa
 ](https://www.facebook.com/anTUNiA)
 - Cidade: Almada
 - Datas: 8 a 10 de Março de 2024
+- Ensaiador: Farruko e Benigni
 
 ## Prémios
 
 ## Espectáculo
 
-### [08/03/2024] Sexta-feira: Noite de Serenatas
-- Local: Paços do Concelho, Almada
-
-#### Apresentação
-
-#### Repertório
-- A Fonte e o Teu Nome
-- Fim
-- Silencio
-
-### [09/03/2024] Sábado: Noite de Festival
+### [XX/03/2024] Noite de Festival
 - Local: Academia Almadense
 
 #### Apresentação
@@ -31,9 +25,9 @@
 #### Repertório
 - Alborada Minhota
 - Sonho
-- Ai Coração
-- Bacchanalia
-- Adeus é Sempre Adeus
+- Tanto Mar
+- Ai coração
+- Partizan
+- Adeus (com intro "Nem às Paredes Confesso")
 
-## Retrospectiva
-### Ensaiador: Farruko
+## Retrospectiva do Ensaiador

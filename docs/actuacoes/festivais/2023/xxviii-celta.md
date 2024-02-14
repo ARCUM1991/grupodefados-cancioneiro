@@ -8,6 +8,7 @@
 - Cidade: Braga
 - Datas: 8 e 9 de Dezembro de 2023
 - Stream: [Dia 8 (YouTube)](https://www.youtube.com/watch?v=kd_MA3Lzh9E) |  [Dia 9 (YouTube)](https://www.youtube.com/watch?v=H1vud0v0rKc)
+- Ensaiador: Farruko
 
 ## Espectáculo
 
