@@ -17,4 +17,6 @@ jobs:
           script: |
             cd /var/www/tum-manual-ensaiador
             git pull
+            source .venv/bin/activate
+            pip install -r requirements.txt
             mkdocs build --strict

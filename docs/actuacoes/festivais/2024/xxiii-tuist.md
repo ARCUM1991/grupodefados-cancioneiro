@@ -1,8 +1,11 @@
 # XXIII TUIST - Festival de Tunas "Cidade de Lisboa" (2024)
 
-> [!WARNING]
-> Página em actualização. Conteúdo nao é final.
-> #TODO: [@FST-Tunes](https://www.github.com/FST-Tunes)
+!!! warning
+    Página em actualização. Conteúdo nao é final. #TODO: [@FST-Tunes](https://www.github.com/FST-Tunes)
+
+<figure markdown class="cartaz">
+![Icon]({{ image_poster_dir }}xxiii-tuist.jpg){width=500}
+</figure>
 
 - Tuna organizadora: [TUIST - Tuna Universitária do Instituto Superior Técnico](https://www.facebook.com/TUIST)
 - Cidade: Lisboa

@@ -1,7 +1,7 @@
 # Contactos
 
 !!! warning
-    Todos devem pertencer à equipa [@tum-ensaiadores](https://github.com/orgs/ARCUM1991/teams/tum-ensaiadores) pois só assim terão acesso ao [repositório do Manual](https://github.com/ARCUM1991/tum-manual-ensaiador). Para adicionar um novo elemento, falar com os [Administradores](.#administradores).
+    Todos devem pertencer à equipa [@tum-ensaiadores](https://github.com/orgs/ARCUM1991/teams/tum-ensaiadores) pois só assim terão acesso ao [repositório do Manual](https://github.com/ARCUM1991/tum-manual-ensaiador). Para adicionar um novo elemento, falar com os [Administradores](#administradores).
 
 ## Administradores
 

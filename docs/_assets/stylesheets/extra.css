@@ -109,6 +109,7 @@
 /* Add padding to the bottom of the page */
 figure.cartaz img {
   display: inline;
+  box-shadow: 0px 2px 3px 3px #e6e6e6;
 }
 
 /* Color twemoji */

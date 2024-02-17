@@ -64,6 +64,7 @@ extra_javascript:
 # Plugins & Extensions
 plugins:
   - search
+  - macros
 
 markdown_extensions:
   - admonition
@@ -74,6 +75,7 @@ markdown_extensions:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.details
+  - pymdownx.magiclink
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -88,10 +90,10 @@ validation:
   nav:
     omitted_files: info
     not_found: warn
-    absolute_links: info
+    absolute_links: ignore
   links:
     not_found: warn
-    absolute_links: info
+    absolute_links: ignore
     unrecognized_links: info
 
 # Documentation tree

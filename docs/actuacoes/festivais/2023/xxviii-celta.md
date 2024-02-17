@@ -1,7 +1,7 @@
 # XXVIII Celta - Certame Lusitano de Tunas Académicas (2023)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/xxviii-celta.jpg){width=70%}
+![Icon]({{ image_poster_dir }}xxviii-celta.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [Azeituna - Tuna de Ciências da Universidade do Minho](https://www.facebook.com/azeituna)
