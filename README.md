@@ -3,7 +3,102 @@ Repositório para o Manual do Ensaiador
 
 ## Build e Deployment
 O Manual do Ensaiador está disponibilizado em [manual-ensaiador.tum.pt](manual-ensaiador.tum.pt). Cada <em>push</em> feito para o branch `main` despoletará uma <em>gh-action</em>, que fará build da documentação e a disponibilizará no servidor de produção.
-O servidor é um droplet no [Digital Ocean](https://cloud.digitalocean.com/) com uma instalação de **nginx** que serve este site estático em `/var/www/tum-manual-ensaiador`, atrás de uma autentição básica de HTTP.
+O servidor é um droplet no [Digital Ocean](https://cloud.digitalocean.com/) com uma instalação de **nginx** que serve este site estático em `/var/www/tum-manual-ensaiador`.
+A autenticação usa `oauth2-proxy` que corre num docker container. Seguem abaixo as configurações actuais:
+
+<details>
+<summary>Configurações</summary>
+
+#### Docker
+
+```
+docker run -d -it --network="host" \
+  -v /root/oauth2-proxy:/etc/oauth2-proxy/ \
+  bitnami/oauth2-proxy:latest \
+  --config /etc/oauth2-proxy/oauth2-proxy.cfg
+```
+
+#### /etc/nginx/sites-enabled/manual-ensaiador.tum.pt
+
+```
+# Server block for serving static files on localhost
+# This is intended to be used as the target for oauth2-proxy's authenticated requests
+server {
+    listen 127.0.0.1:8080; # Listen only on localhost
+    server_name localhost;
+
+    root /var/www/tum-manual-ensaiador/site;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+
+# Redirect HTTP to HTTPS
+server {
+    listen 80;
+    server_name manual-ensaiador.tum.pt;
+    return 301 https://$host$request_uri;
+}
+
+# Main server block for handling HTTPS and proxying to oauth2-proxy
+server {
+    listen 443 ssl http2;
+    server_name manual-ensaiador.tum.pt;
+
+    # SSL Configuration
+    ssl_certificate /etc/letsencrypt/live/manual-ensaiador.tum.pt/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/manual-ensaiador.tum.pt/privkey.pem;
+
+    # Proxy all requests to oauth2-proxy
+    location / {
+        proxy_pass http://127.0.0.1:4180;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Uri $request_uri;
+        proxy_set_header X-Auth-Request-Redirect $request_uri;
+    }
+}
+```
+
+#### /root/oauth2-proxy/oauth2-proxy.config
+
+```
+# Email domains to allow authentication for
+email_domains = ["*"]
+
+# OAuth2 Provider
+provider = "github"
+
+# OAuth2 Client ID and Secret from GitHub
+client_id = "{{GITHUB CLIENT ID}}"
+client_secret = "{{GITHUB CLIENT SECRET}}"
+
+# Cookie settings
+cookie_secret = "{{ COOKIE SECRET }}"
+cookie_secure = true
+cookie_domains = ".manual-ensaiador.tum.pt"
+
+# GitHub Org to restrict authentication to (optional)
+github_org = "ARCUM1991"
+
+# Callback URL
+redirect_url = "https://manual-ensaiador.tum.pt/oauth2/callback"
+
+# Listen on all interfaces
+http_address = "0.0.0.0:4180"
+
+# Reverse Proxy
+reverse_proxy = true
+
+upstreams = ["http://127.0.0.1:8080"]
+```
+</details>
+
 
 Mais informações contactar o gestor em admin@arcum.pt.
 
