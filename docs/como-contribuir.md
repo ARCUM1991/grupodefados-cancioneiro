@@ -78,6 +78,7 @@ Para criar as cifras para as músicas usamos a biblioteca [markdown-it-chords](h
 
 ```html
 <div class="chords">
+
 São a [A]nossa inspira[D]ção
 
 As rapa[C]ri[B7]gas [Em]
@@ -85,11 +86,23 @@ As rapa[C]ri[B7]gas [Em]
 Que nos enchem de pai[A]xão
 
 O cora[D]ção
+
+</div>
+
+<div class="diagrams">
+Diagrama de acordes:
+
+
+A[x,0,2,2,2,0] D[x,x,0,2,3,2]  C[x,3,2,0,1,0]
+
+B7[x,2,1,2,0,2] Em[0,2,2,0,0,0]
+
 </div>
 ```
 
 HTML:
 <div class="chords">
+
 São a [A]nossa inspira[D]ção
 
 As rapa[C]ri[B7]gas [Em]
@@ -97,6 +110,17 @@ As rapa[C]ri[B7]gas [Em]
 Que nos enchem de pai[A]xão
 
 O cora[D]ção
+
+</div>
+
+<div class="diagrams">
+Diagrama de acordes:
+
+
+A[x,0,2,2,2,0] D[x,x,0,2,3,2]  C[x,3,2,0,1,0]
+
+B7[x,2,1,2,0,2] Em[0,2,2,0,0,0]
+
 </div>
 </details>
 

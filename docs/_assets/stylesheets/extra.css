@@ -4,7 +4,7 @@
   --md-primary-fg-color--dark: #b73436;
 
   /* markdown-it-chords */
-  --chord-diagram-font-size: 1px;
+  --chord-diagram-font-size: 13px;
 }
 
 /* Override logo size */
@@ -33,15 +33,12 @@
   display: inline-block;
   position: relative;
   user-select: none;
-  height: 3.2em;
+  height: 4.2em;
   font-weight: 600;
   font-size: 100%;
   color: var(--md-primary-fg-color);
 }
 
-.chord.diagram {
-  height: calc(1.5em + (3.5 * var(--chord-diagram-font-size)));
-}
 
 .chord .inner {
   position: absolute;
@@ -71,6 +68,7 @@
 
 .chord:not(.diagram) .inner:hover i.diagram {
   background: white;
+  padding: 10px;
   z-index: 5;
 }
 
@@ -78,12 +76,21 @@
   margin: 0;
 }
 
-.chords {
+.chords, .diagrams {
   padding: 10px;
   background-color: var(--md-code-bg-color);
   border-radius: 4px;
   font-family: "Roboto Mono", "Courier New", "Courier", monospace;
   font-size: 15px;
+}
+
+.diagrams {
+  color: var(--md-primary-fg-color);
+  font-weight: 600;
+
+  .chord {
+    width: 100px;
+  }
 }
 
 /* Video embedding wrapper */
