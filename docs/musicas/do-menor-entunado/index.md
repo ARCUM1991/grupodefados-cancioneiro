@@ -1,5 +1,7 @@
 # Dó Menor Entunado
 
+- [Cifra](./cifra.md)
+
 Autores:
 
 - Música:   Gago

@@ -78,7 +78,6 @@ Para criar as cifras para as músicas usamos a biblioteca [markdown-it-chords](h
 
 ```html
 <div class="chords">
-
 São a [A]nossa inspira[D]ção
 
 As rapa[C]ri[B7]gas [Em]
