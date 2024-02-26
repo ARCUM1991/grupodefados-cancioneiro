@@ -1,11 +1,13 @@
 # Sonho
 
-Autores:
+## Informações
 
+- Tonalidade:   Em
+- Tempo:        160bpm
 - Música:       [O Meu Amor Mariñeiro, de Fuxan os Ventos](https://open.spotify.com/track/6HXOFn2QGKiwT0N3PgadtW?si=aefcb99127254569)
 - Letra:        Gago
 - Arranjo Tuna: Gago
-
+- [Cifra](./cifra.md)
 
 ## Notas do autor
 
