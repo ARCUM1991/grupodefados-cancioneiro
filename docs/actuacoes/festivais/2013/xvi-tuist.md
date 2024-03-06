@@ -32,7 +32,8 @@
 
 
 ## Prémios
-Nenhum prémio
+
+- **Nenhum prémio arrecadado.**
 
 ## Notas
 Passagem a Tuno: Emocionado
