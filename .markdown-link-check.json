@@ -4,6 +4,9 @@
             "pattern": "^#"
         },
         {
+            "pattern": "^{{"
+        },
+        {
             "pattern": "^.*manual-ensaiador.tum.pt"
         },
         {

@@ -123,3 +123,10 @@ figure.cartaz img {
 .twemoji.icon {
   color: var(--md-primary-fg-color);
 }
+
+.twemoji.icon.small svg {
+  height: 12px;
+  display: inline-flex;
+  align-self: center;
+
+}

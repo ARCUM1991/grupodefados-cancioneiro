@@ -1,4 +1,4 @@
-# Sonho
+# Sonho - Cifra
 
 <div class="chords">
 
