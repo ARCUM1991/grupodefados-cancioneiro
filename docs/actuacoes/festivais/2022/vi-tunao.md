@@ -11,7 +11,7 @@
 
 ## Espectáculo
 
-### [19/11/2022] Noite de Espetáculo (Sábado)
+### [19/11/2022] Noite de Espectáculo (Sábado)
 
 - Local: Altice Fórum Braga
 

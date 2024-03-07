@@ -21,7 +21,7 @@
 2. En Mi Viejo San Juan
 3. Tunalmente Molhado
 
-### [03/06/2023] Noite de Espetáculo (Sábado)
+### [03/06/2023] Noite de Espectáculo (Sábado)
 
 - Local: Teatro Municipal Sá de Miranda
 

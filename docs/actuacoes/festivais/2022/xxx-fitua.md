@@ -11,7 +11,7 @@
 
 ## Espectáculo
 
-### [6/05/2022] Noite de Espetáculo (Sábado)
+### [6/05/2022] Noite de Espectáculo (Sábado)
 
 - Local: Centro de Congressos de Aveiro
 

@@ -1,7 +1,7 @@
 # XVIII Tágides - Festival Internacional de Tunas Universitárias (2010)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}xviii-tagides.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2010/xviii-tagides.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [anTUNiA - Tuna de Ciências e Tecnologia da Universidade Nova de Lisboa ](https://www.facebook.com/anTUNiA)

@@ -25,7 +25,7 @@
 
 - :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=x_GDJz2cEO8){:target="\_blank"} | Um Cantinho e Nós Dois
 
-### [21/10/2023] Noite de Espetáculo (Sábado)
+### [21/10/2023] Noite de Espectáculo (Sábado)
 
 - Local: Theatro Circo
 

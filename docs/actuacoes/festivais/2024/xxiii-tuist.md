@@ -4,7 +4,7 @@
     Página em actualização. Conteúdo nao é final. #TODO: [@FST-Tunes](https://www.github.com/FST-Tunes)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}xxiii-tuist.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2024/xxiii-tuist.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [TUIST - Tuna Universitária do Instituto Superior Técnico](https://www.facebook.com/TUIST)

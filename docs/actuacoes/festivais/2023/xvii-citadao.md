@@ -30,7 +30,7 @@
 1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/tLt6CmXEUnY?t=45){:target="\_blank"} | En Mi Viejo San Juan
 2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/tLt6CmXEUnY?t=375){:target="\_blank"} | Tunalmente Molhado
 
-### [06/05/2023] Noite de Espetáculo (Sábado)
+### [06/05/2023] Noite de Espectáculo (Sábado)
 
 - Local: Aula Magna do Instituto Politécnico de Viseu
 

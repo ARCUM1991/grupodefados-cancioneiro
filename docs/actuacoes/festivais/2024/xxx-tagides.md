@@ -1,8 +1,8 @@
 # XXX Tágides - Festival Internacional de Tunas Universitárias (2024)
 
-> [!WARNING]
-> Página em actualização. Conteúdo nao é final.
-> #TODO: [@FST-Tunes](https://www.github.com/FST-Tunes)
+<figure markdown class="cartaz">
+![Icon]({{ image_poster_dir }}/2024/xxx-tagides.jpg){width=500}
+</figure>
 
 !!! info
     Edição Especial 30 Anos da anTUNiA - Tuna de Ciências e Tecnologia da Universidade Nova de Lisboa
@@ -11,23 +11,30 @@
 ](https://www.facebook.com/anTUNiA)
 - Cidade: Almada
 - Datas: 8 a 10 de Março de 2024
+- Stream:
 - Ensaiador: Farruko e Benigni
-
-## Prémios
 
 ## Espectáculo
 
-### [XX/03/2024] Noite de Festival
-- Local: Academia Almadense
+### [09/03/2024] Noite de Espectáculo
+- Local: Academia Almadense, Almada
 
-#### Apresentação
+#### Vídeo da Actuação
 
-#### Repertório
+<div class="video-wrapper">
+  <iframe width="1280" height="720" src="https://www.youtube.com/embed/XXXXXXXX?si=45KC7WKoeizrL_uG" frameborder="0" allowfullscreen></iframe>
+</div>
+
+#### Alinhamento da Actuação
 - Alborada Minhota
 - Sonho
 - Tanto Mar
-- Ai coração
+- Ai Coração
 - Partizan
-- Adeus (com intro "Nem às Paredes Confesso")
+- Adeus É Sempre Adeus
 
 ## Retrospectiva do Ensaiador
+
+## Notas
+
+## Fotografia e multimédia

@@ -26,7 +26,7 @@
 1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/gIFmN_mNOWQ){:target="\_blank"} | Gerês Tónico
 2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/gIFmN_mNOWQ?t=385){:target="\_blank"} | En Mi Viejo San Juan
 
-### [25/03/2023] Noite de Espetáculo (Sábado)
+### [25/03/2023] Noite de Espectáculo (Sábado)
 
 - Local: Teatro Académico Gil Vicente
 

@@ -15,7 +15,7 @@
 
 - Local: Praça dos Leões
 
-### [24/04/2022] Noite de Espetáculo (Sábado)
+### [24/04/2022] Noite de Espectáculo (Sábado)
 
 - Local: Super Bock Arena
 
