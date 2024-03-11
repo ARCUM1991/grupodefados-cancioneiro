@@ -27,13 +27,11 @@
 4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/92PlLgM7haI?t=750){:target="\_blank"} | Partizan
 5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/92PlLgM7haI?t=1174){:target="\_blank"} | Adeus É Sempre Adeus
 
-## Retrospectiva do Ensaiador
-
 ## Prémios
-- Melhor Bandeira
-- Melhor Instrumental
-- Tuna + Tuna
-- Melhor Tuna
+- **Melhor Bandeira**
+- **Melhor Instrumental**
+- **Tuna + Tuna**
+- **Melhor Tuna**
 
 ## Retrospectiva do Ensaiador
 

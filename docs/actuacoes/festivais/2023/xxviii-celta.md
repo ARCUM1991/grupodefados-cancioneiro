@@ -28,12 +28,12 @@
 - :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=635s){:target="\_blank"} | Apresentação dos Caloiros da Tuna Universitária do Minho
 
 
-1.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=962s){:target="\_blank"} | Alborada Minhota
-2.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=1071s){:target="\_blank"} | Sonho
-3.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=1277s){:target="\_blank"} | Silencio
-4.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=1577s){:target="\_blank"} | Funiculí Funiculá
-5.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=1809s){:target="\_blank"} | Partizan
-6.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=2198s){:target="\_blank"} | Terras de Portugal
+1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=962s){:target="\_blank"} | Alborada Minhota
+2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=1071s){:target="\_blank"} | Sonho
+3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=1277s){:target="\_blank"} | Silencio
+4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=1577s){:target="\_blank"} | Funiculí Funiculá
+5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=1809s){:target="\_blank"} | Partizan
+6. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=2198s){:target="\_blank"} | Terras de Portugal
 
 ## Prémios
 

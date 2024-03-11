@@ -23,8 +23,8 @@
 6. Adeus É Sempre Adeus
 
 ## Prémios
-- Melhor Pandeireta
-- Melhor Instrumental
+- **Melhor Pandeireta**
+- **Melhor Instrumental**
 
 ## Notas
 <!-- [UMDicas - Tuna Universitária do Minho em Almada](https://www.dicas.sas.uminho.pt/noticias/cultura/2010/03/tuna-universitaria-do-minho-em-almada) -->

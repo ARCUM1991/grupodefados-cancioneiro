@@ -24,11 +24,11 @@
 </div>
 
 #### Alinhamento da Actuação
-1.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=yHPc3HUGMgY&t=0s){:target="_blank"} | Alborada Minhota
-2.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=yHPc3HUGMgY&t=194s){:target="_blank"} | Sonho
-3.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=yHPc3HUGMgY&t=605s){:target="_blank"} | Partizan
-4.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=yHPc3HUGMgY&t=1085s){:target="_blank"} | Essência
-5.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=yHPc3HUGMgY&t=1312s){:target="_blank"} | Adeus é Sempre Adeus
+1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=yHPc3HUGMgY&t=0s){:target="_blank"} | Alborada Minhota
+2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=yHPc3HUGMgY&t=194s){:target="_blank"} | Sonho
+3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=yHPc3HUGMgY&t=605s){:target="_blank"} | Partizan
+4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=yHPc3HUGMgY&t=1085s){:target="_blank"} | Essência
+5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=yHPc3HUGMgY&t=1312s){:target="_blank"} | Adeus é Sempre Adeus
 
 
 ## Prémios
