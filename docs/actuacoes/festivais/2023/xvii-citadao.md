@@ -25,7 +25,6 @@
 
 - :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/tLt6CmXEUnY){:target="\_blank"} | Apresentação para entrada da Tuna Universitária do Minho
 
-<!-- -->
 
 1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/tLt6CmXEUnY?t=45){:target="\_blank"} | En Mi Viejo San Juan
 2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/tLt6CmXEUnY?t=375){:target="\_blank"} | Tunalmente Molhado

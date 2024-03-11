@@ -21,7 +21,7 @@
   <iframe width="1280" height="720" src="https://www.youtube.com/embed/x_GDJz2cEO8?si=m4iA4QgnniNeO3OX" frameborder="0" allowfullscreen></iframe>
 </div>
 
-#### Repertório da Actuação
+#### Alinhamento da Actuação
 
 - :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=x_GDJz2cEO8){:target="\_blank"} | Um Cantinho e Nós Dois
 

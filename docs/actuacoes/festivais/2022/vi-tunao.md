@@ -25,7 +25,6 @@
 
 - :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/YQjO0Ef2MGA){:target="\_blank"} | Apresentação para entrada da Tuna Universitária do Minho
 
-<!-- -->
 
 1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/YQjO0Ef2MGA?t=30){:target="\_blank"} | Terras de Portugal
 2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/YQjO0Ef2MGA?t=295){:target="\_blank"} | Tanto Mar

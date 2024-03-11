@@ -27,7 +27,6 @@
 - :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=0s){:target="\_blank"} | Apresentação para entrada da Tuna Universitária do Minho
 - :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=635s){:target="\_blank"} | Apresentação dos Caloiros da Tuna Universitária do Minho
 
-<!-- -->
 
 1.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=962s){:target="\_blank"} | Alborada Minhota
 2.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=mDvmscX8QVc&t=1071s){:target="\_blank"} | Sonho

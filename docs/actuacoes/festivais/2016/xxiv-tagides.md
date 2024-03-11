@@ -21,14 +21,14 @@
 </div>
 
 
-#### Repertório da Actuação
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=0s){:target="_blank"} | Odessa Bulgarish
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=216s){:target="_blank"} | Festa dos Vencidos
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=461s){:target="_blank"} | Sonho
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=710s){:target="_blank"} | Con Te Partiro
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1025s){:target="_blank"} | Essência
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1338s){:target="_blank"} | Partizan
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1751s){:target="_blank"} | Boémia
+#### Alinhamento da Actuação
+1.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=0s){:target="_blank"} | Odessa Bulgarish
+2.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=216s){:target="_blank"} | Festa dos Vencidos
+3.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=461s){:target="_blank"} | Sonho
+4.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=710s){:target="_blank"} | Con Te Partiro
+5.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1025s){:target="_blank"} | Essência
+6.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1338s){:target="_blank"} | Partizan
+7.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1751s){:target="_blank"} | Boémia
 
 
 ## Prémios

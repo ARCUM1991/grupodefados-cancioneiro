@@ -12,6 +12,7 @@ Nesta secção podem encontrar todos os festivais que participámos no passado, 
 
 - [2023](./2023/index.md)
 - [2022](./2022/index.md)
+- [2021](./2021/index.md)
 - [2019](./2019/index.md)
 - [2016](./2016/index.md)
 - [2013](./2013/index.md)

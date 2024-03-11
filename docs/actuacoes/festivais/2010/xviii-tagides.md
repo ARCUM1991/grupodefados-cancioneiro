@@ -14,17 +14,17 @@
 ### [13/03/2010] Noite de Festival (Sábado)
 - Local: Academia Almadense
 
-#### Repertório da Actuação
-- O Tejo Corre no Tejo
-- Chico Fininho
-- Boémia
-- Partizan
-- O Abraço Acontece
-- Adeus É Sempre Adeus
+#### Alinhamento da Actuação
+1. O Tejo Corre no Tejo
+2. Chico Fininho
+3. Boémia
+4. Partizan
+5. O Abraço Acontece
+6. Adeus É Sempre Adeus
 
 ## Prémios
 - Melhor Pandeireta
 - Melhor Instrumental
 
 ## Notas
-[UMDicas - Tuna Universitária do Minho em Almada](https://www.dicas.sas.uminho.pt/noticias/cultura/2010/03/tuna-universitaria-do-minho-em-almada)
+<!-- [UMDicas - Tuna Universitária do Minho em Almada](https://www.dicas.sas.uminho.pt/noticias/cultura/2010/03/tuna-universitaria-do-minho-em-almada) -->

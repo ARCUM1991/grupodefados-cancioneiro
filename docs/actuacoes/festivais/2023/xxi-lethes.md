@@ -35,7 +35,6 @@
 
 - :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/2VhS2BMfT5g){:target="\_blank"} | Apresentação para entrada da Tuna Universitária do Minho
 
-<!-- -->
 
 1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/2VhS2BMfT5g?t=142){:target="\_blank"} | Delírio do Gerês
 2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/2VhS2BMfT5g?t=310){:target="\_blank"} | Sonho

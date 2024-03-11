@@ -26,12 +26,12 @@
 </div>
 
 #### Alinhamento da Actuação
-- Alborada Minhota
-- Sonho
-- Tanto Mar
-- Ai Coração
-- Partizan
-- Adeus É Sempre Adeus
+1. Alborada Minhota
+2. Sonho
+3. Tanto Mar
+4. Ai Coração
+5. Partizan
+6. Adeus É Sempre Adeus
 
 ## Retrospectiva do Ensaiador
 

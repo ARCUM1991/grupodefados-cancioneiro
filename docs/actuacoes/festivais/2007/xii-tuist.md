@@ -16,13 +16,13 @@
   <iframe width="1280" height="720" src="https://youtube.com/embed/PqJW9FZyqBk" frameborder="0" allowfullscreen></iframe>
 </div>
 
-#### Repertório da Actuação
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=670s){:target="_blank"} | Feira de Caruaru
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=842s){:target="_blank"} | Luar Danado
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=1155s){:target="_blank"} | Tunalmente Molhado
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=1496s){:target="_blank"} | Boémia
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=1820s){:target="_blank"} | Trilhos Ciganos
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=2084s){:target="_blank"} | Adeus É Sempre Adeus
+#### Alinhamento da Actuação
+1.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=670s){:target="_blank"} | Feira de Caruaru
+2.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=842s){:target="_blank"} | Luar Danado
+3.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=1155s){:target="_blank"} | Tunalmente Molhado
+4.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=1496s){:target="_blank"} | Boémia
+5.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=1820s){:target="_blank"} | Trilhos Ciganos
+6.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=2084s){:target="_blank"} | Adeus É Sempre Adeus
 
 ## Prémios
 - Melhor Estandarte

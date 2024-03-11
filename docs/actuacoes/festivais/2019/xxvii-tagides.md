@@ -20,12 +20,12 @@
 </div>
 
 
-#### Repertório da Actuação
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=0s){:target="_blank"} | Acordai
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=216s){:target="_blank"} | Nem às Paredes Confesso + Adeus É Sempre Adeus
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=461s){:target="_blank"} | A Flor e o Espinho
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=1187s){:target="_blank"} | Bacchanalia
--  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=1570s){:target="_blank"} | Sonho
+#### Alinhamento da Actuação
+1.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=0s){:target="_blank"} | Acordai
+2.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=216s){:target="_blank"} | Nem às Paredes Confesso + Adeus É Sempre Adeus
+3.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=461s){:target="_blank"} | A Flor e o Espinho
+4.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=1187s){:target="_blank"} | Bacchanalia
+5.  :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=1570s){:target="_blank"} | Sonho
 
 
 ## Prémios
