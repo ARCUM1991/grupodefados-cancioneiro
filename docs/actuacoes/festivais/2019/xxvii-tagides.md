@@ -12,9 +12,11 @@
 ## Espectáculo
 
 ### [16/03/2019] Noite de Festival (Sábado)
+
 - Local: Academia Almadense
 
 #### Vídeo da Actuação
+
 <div class="video-wrapper">
   <iframe width="1280" height="720" src="https://www.youtube.com/embed/xe0O8gnN9-c" frameborder="0" allowfullscreen></iframe>
 </div>
@@ -26,7 +28,6 @@
 3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=461s){:target="_blank"} | A Flor e o Espinho
 4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=1187s){:target="_blank"} | Bacchanalia
 5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=xe0O8gnN9-c&t=1570s){:target="_blank"} | Sonho
-
 
 ## Prémios
 - **Melhor Pasacalles**
