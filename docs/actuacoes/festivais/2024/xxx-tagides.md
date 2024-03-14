@@ -36,6 +36,55 @@
 
 ## Retrospectiva do Ensaiador
 
+
+??? Farruko
+    **Alborada**
+
+    - Começa bué desafinada, mas depois vai ao sítio
+    - Quem está a dar o tempo tem ser mais preciso
+    - Respirações têm de ser sincronizadas
+    - Bombo e timbalão não entram ao mesmo tempo
+
+    **Sonho**
+
+    - O piano logo no primeiro instrumental devia ser mais súbito
+    - Cajón varia um bocado no tempo
+    - As carpas no final (caloiro nem chega aos pés) perdem tempo
+
+    **Tanto mar**
+
+    - Entrada desafinada e desequilibrada a nível de vozes
+
+    **Ai coração**
+
+    - Já não perdeu tanto tempo nos acordes iniciais (trompete ajudou), mesmo assim tem de estar mais sincronizado
+    - Passagem para a segunda estrofe melhorou muito
+    - "Brigado" do solista
+
+    **Partizan**
+
+    - Entrada do contra é fixe
+    - 44:45 não sei que barulho é aquele mas é horrível
+    - Tem de haver uma maior diferenciação de planos onde entra a bateria (às vezes bandolins são mais importantes, outras vezes violinos...)
+    - 45:21 fica demasiado lento antes do soli dos bandolins, a transição não fica tão bem
+    - Trompete amplificado fica muito mais equilibrado
+    - 46:58 acelera bué
+    - Trompete tem de estuda melhor solo, sq mudar a primeira parte
+    - Trompete a dar a nota final é um exagero enorme
+    - Saltinho super dessincronizado
+
+    **Adeus**
+
+    - Faltam dinâmicas
+
+    **Geral**
+
+    - Primeira apresentação foi ligeiramente demasiado grande
+    - Apresentação já foi preparada, mas devia ser mais ensaiada para sair mais fluida
+    - Saída de palco tem de se melhorar
+
+- [Thread no GitHub Dicussions](https://github.com/ARCUM1991/tum-manual-ensaiador/discussions/95){:target="_blank"}
+
 ## Notas
 
 ## Fotografia e multimédia

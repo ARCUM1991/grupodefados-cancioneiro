@@ -11,6 +11,17 @@
 - Ensaiador: Farruko e Benigni
 
 ## Espectáculo
+
+### [05/03/2024] Noite de Serenatas (Sexta-Feira)
+- Local: Praça dos Leões, Porto
+
+#### Alinhamento da Actuação
+
+1. Gerês Tónico (Serenata às Raparigas de Braga)
+2. A Flor e o Espinho
+3. Fim
+
+
 ### [06/04/2024] Noite de Espectáculo (Sábado)
 - Local: Casa da Música, Porto
 
@@ -21,6 +32,13 @@
 </div>
 
 #### Alinhamento da Actuação
+1. Amor a Portugal
+2. Festa dos Vencidos
+3. Sonho
+4. Partizan
+5. Essência
+6. Adeus
+
 
 ## Prémios
 

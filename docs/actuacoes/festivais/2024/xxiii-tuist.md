@@ -37,26 +37,30 @@
 
 ??? Farruko
 
-    ### Festa dos Vencidos:
+    **Festa dos Vencidos**
+
 
     - 1ª coro de O's: entrada não em bloco e entram em glissando até encontrar a nota
     - 2º coro de O's: Respiração não está sincronizada
     - Final não está sincronizado
 
-    ### Sonho:
+    **Sonho**
+
     - Entrada da pandeireta super rápida
     - Crescendo no final da primeira estrofe: Vozes crescem mas o timbre fica feio
     - Vozes equilibradas durante a 2ª estrofe, mas no fim acontece a mesma coisa no crescendo
     - Piano súbito no intrumental seguinte podia ser mais acentuado
     - Desafinação na última nota
 
-    ### Ai coração:
+    **Ai coração**
+
     - Preencher o lugar do Benigni mal ele saia
     - Quando passa para a parte rápida ("Sinto-me tonto...") a tuna dessincroniza-se sempre. Há que estar visualmente atento à percussão.
     - Algumas desafinações do solista
     - Dessincronização na parte do Piazzola (Sobretudo trompete)
 
-    ### Partizan:
+    **Partizan**
+
     - Entrada demasiado rápida
     - Logo no inicio, acompanhamentos estão demasiado forte. Faltam planos de dinâmicas.
     - Trinados do calcetas exagerados
@@ -65,12 +69,14 @@
     - 35:48 faltam dinâmicas
     - 36:11 dessincronização
 
-    ### Adeus é sempre adeus:
+    **Adeus é sempre adeus**
+
     - Pandeiretas têm de saber melhor onde tem de estar
     - Dinâmicas de vozes estão melhor
     - Última nota parece que começa ligeiramente desafinada, mas depois vai ao sítio.
 
-    ### Geral:
+    **Geral**
+
     - Existem alguns erros individuais
     - Ouvem-se pouco os baixos
     - Apresentações têm de ser mais fluidas, sobretudo do Atrasado
@@ -79,26 +85,26 @@
 
 ??? Benigni
 
-    ### Festa dos Vencidos:
+    **Festa dos Vencidos**
 
     - Início das vozes tem que ser a tempo
     - Final (5 tempos)
 
-    ### Sonho:
+    **Sonho**
 
     - Entrada mais lenta (pandeireta)
     - Não se ouve altos e baixos
     - Coordenação da percussão
     - Fazer dinâmicas de voz
 
-    ### Ai coração:
+    **Ai coração**
 
     - Zicanço antes a ouvir-se
     - Coordenação no intrumental (Piazzola)
     - Solista não bebe antes de cantar!
 
 
-    ### Partizan:
+    **Partizan**
 
     - Acordeão a mandar pregos
     - Ouve-se muito os ovinhos no início
@@ -106,11 +112,11 @@
     - Acordeão
     - Merdices desnecessárias
 
-    ### Adeus:
+    **Adeus**
 
     - Voz de altos (cuidado)
 
-- [GitHub Dicussions Thread](https://github.com/ARCUM1991/tum-manual-ensaiador/discussions/85){:target="_blank"}
+- [Thread no GitHub Dicussions](https://github.com/ARCUM1991/tum-manual-ensaiador/discussions/85){:target="_blank"}
 
 ## Notas
 
