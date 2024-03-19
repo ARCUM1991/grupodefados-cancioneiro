@@ -13,25 +13,27 @@
 ## Espectáculo
 
 ### [12/03/2016] Noite de Festival (Sábado)
+
 - Local: Academia Almadense
 
 #### Vídeo da Actuação
+
 <div class="video-wrapper">
   <iframe width="1280" height="720" src="https://www.youtube.com/embed/r_d0EGAcj8g" frameborder="0" allowfullscreen></iframe>
 </div>
 
-
 #### Alinhamento da Actuação
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=0s){:target="_blank"} | Odessa Bulgarish
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=216s){:target="_blank"} | Festa dos Vencidos
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=461s){:target="_blank"} | Sonho
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=710s){:target="_blank"} | Con Te Partiro
-5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1025s){:target="_blank"} | Essência
-6. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1338s){:target="_blank"} | Partizan
-7. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1751s){:target="_blank"} | Boémia
 
+1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=0s){:target="\_blank"} | Odessa Bulgarish
+2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=216s){:target="\_blank"} | Festa dos Vencidos
+3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=461s){:target="\_blank"} | Sonho
+4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=710s){:target="\_blank"} | Con Te Partirò
+5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1025s){:target="\_blank"} | Essência
+6. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1338s){:target="\_blank"} | Partizan
+7. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1751s){:target="\_blank"} | Boémia
 
 ## Prémios
+
 - **Melhor Estandarte**
 - **Melhor Instrumental**
 - **Tuna Mais Tuna**
