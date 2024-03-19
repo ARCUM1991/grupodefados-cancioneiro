@@ -30,8 +30,6 @@
 4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/PqBxirerBMI?t=891){:target="\_blank"} | Partizan
 5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/PqBxirerBMI?t=1335){:target="\_blank"} | Boémia
 
----
-
 ## Prémios
 
 - **Melhor Instrumental**

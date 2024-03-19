@@ -30,8 +30,6 @@
 5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/jcA9L5CeWQU?t=921){:target="\_blank"} | Bacchanalia
 6. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/jcA9L5CeWQU?t=1275){:target="\_blank"} | Adeus é Sempre Adeus
 
----
-
 ## Prémios
 
 - **Participação Extra-Concurso**
