@@ -10,8 +10,10 @@
 
 ## Colaboradores
 
-- Bitoques      [@Putzord](https://github.com/Putzord)
+- Amora         [@Blages](https://github.com/Blages)
 - Begnini       [@banagna](https://github.com/banagna)
+- Bitoques      [@Putzord](https://github.com/Putzord)
+- Bufas         [@mossad112](https://github.com/mossad112)
 - Canário       [@joaofnunes](https://github.com/joaofnunes)
 - Capela        [@jfsgomes](https://github.com/jfsgomes)
 - Ceguinho      [@BlindTS](https://github.com/BlindTS)
