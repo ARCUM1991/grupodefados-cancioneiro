@@ -30,5 +30,6 @@ Nesta secção podem encontrar todos os festivais que participámos no passado, 
 - [2014](./2014/index.md)
 - [2013](./2013/index.md)
 - [2012](./2012/index.md)
+- [2011](./2011/index.md)
 - [2010](./2010/index.md)
 - [2007](./2007/index.md)
