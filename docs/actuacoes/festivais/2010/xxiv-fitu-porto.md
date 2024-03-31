@@ -29,3 +29,4 @@
 - **Prémio do Público**
 
 ## Notas
+- Estreia em festival do instrumental Partizan

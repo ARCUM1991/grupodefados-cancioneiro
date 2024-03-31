@@ -3,7 +3,7 @@
 - Tuna organizadora: [Tuna de Ciencias de Alicante](https://tunadecienciasalicante.wordpress.com/)
 - Cidade: Alicante
 - Datas: 1 a 3 de Abril de 2011
-- Ensaiador:
+- Ensaiador: Tom Sawyer
 
 ## Espectáculo
 
