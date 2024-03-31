@@ -1,7 +1,7 @@
 # XVI Ciclone - Festival Internacional de Tunas Cidade de Angra do Heroísmo (2024)
 
 <figure markdown class="cartaz">
-<!-- ![Icon]({{ image_poster_dir }}/2024/{ #TODO }){width=500} -->
+![Icon]({{ image_poster_dir }}/2024/xvi-ciclone.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [TUSA - Tuna Universitas Scientiarum Agrariarum](https://www.facebook.com/tusaacores)
@@ -11,6 +11,16 @@
 - Ensaiador: Farruko e Benigni
 
 ## Espectáculo
+
+### [19/04/2024] Noite de Serenatas (Sexta-Feira)
+- Local: #TODO
+
+#### Alinhamento da Actuação
+
+1. Gerês Tónico (Serenata às Raparigas de Braga)
+2. A Flor e o Espinho
+3. Fim
+
 ### [20/04/2024] Noite de Espectáculo (Sábado)
 - Local: Teatro Agrense, Angra do Heroísmo
 
@@ -21,6 +31,11 @@
 </div>
 
 #### Alinhamento da Actuação
+1. Festa dos Vencidos
+2. Sonho
+3. Ai Coração
+4. Partizan
+5. Adeus É Sempre Adeus
 
 ## Prémios
 

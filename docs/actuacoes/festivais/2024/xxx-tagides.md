@@ -83,6 +83,40 @@
     - Apresentação já foi preparada, mas devia ser mais ensaiada para sair mais fluida
     - Saída de palco tem de se melhorar
 
+
+??? Benigni
+    ***Alborada***
+
+    - Entrada desafinada e não foi a tempo;
+    - Inconsistencia nos tempos da música;
+    - Principal desafinação nos médios altos;
+    - Percussão no final descoordenada;
+    - Falta controlar melhor as respirações.
+
+    ***Sonho***
+
+    - Entrada das vozes muito forte;
+    - Crescendo das vozes parece muito forte;
+    - Vozes dos bandolins nas estrofes são redundantes, podemos fazer algo mais simples tipo pergunta e resposta com os violinos;
+    - Desafinação dos altos;
+    - Cajon tem um ritmo muito simples;
+    - Melhorar as coreografias de bandeira e pandeiretas.
+
+    ***Partizan***
+
+    - Brincadeiras iniciais têm que fazer sentido e não destoarem;
+    - Guitarras têm de tocar todas iguais;
+    - Trompetes desafinaram em algumas partes;
+    - Bateria muito inconsistente no tempo (acelera e atrasa várias vezes);
+    - Muita coisa a acontecer desnecessária na percussão;
+    - Não se nota dinâmicas na música.
+
+    ***Adeus***
+
+    - Não houve dinâmica nas vozes;
+    - Pouca presença do cajon.
+
+
 - [Thread no GitHub Dicussions](https://github.com/ARCUM1991/tum-manual-ensaiador/discussions/95){:target="_blank"}
 
 ## Notas
