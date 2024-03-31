@@ -1,4 +1,4 @@
-# XVI Celta – Certame Internacional de Tunas Académicas (2008)
+# XVI Celta – Certame Internacional de Tunas Académicas (2009)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2009/xvi-celta.jpg){width=500}
