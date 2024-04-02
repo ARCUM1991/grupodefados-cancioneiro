@@ -37,3 +37,4 @@ Nesta secção podem encontrar todos os festivais que participámos no passado, 
 - [2007](./2007/index.md)
 - [2006](./2006/index.md)
 - [2005](./2005/index.md)
+- [2004](./2004/index.md)
