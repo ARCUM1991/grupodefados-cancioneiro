@@ -45,4 +45,5 @@ Nesta secção podem encontrar todos os festivais que participámos no passado, 
 - [1999](./1999/index.md)
 - [1998](./1998/index.md)
 - [1997](./1997/index.md)
+- [1991](./1991/index.md)
 - [1990](./1990/index.md)
