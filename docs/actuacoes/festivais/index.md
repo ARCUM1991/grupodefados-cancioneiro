@@ -14,7 +14,9 @@ Nesta secção podem encontrar todos os festivais que participámos no passado, 
 
 #### [XVI FITUCB - Festival de Tunas Universitárias de Castelo Branco (2024)](./2024/xvi-fitubc.md)
 
-#### [XXIII Lethes - Festival de Tunas "Cidade de Viana do Castelo" (2024)](./2024/xxii-lethes.md)
+#### [XXII Lethes - Festival de Tunas "Cidade de Viana do Castelo" (2024)](./2024/xxii-lethes.md)
+
+#### [XI Padrecos (2024)](./2024/xi-padrecos.md)
 
 ## Anos anteriores
 
