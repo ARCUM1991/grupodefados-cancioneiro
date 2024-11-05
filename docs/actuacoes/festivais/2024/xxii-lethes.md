@@ -17,6 +17,9 @@
 - Local: Sé Catedral de Viana do Castelo, Viana do Castelo
 
 #### Alinhamento da Actuação
+1. Fim
+2. Tunalmente Molhado
+3. Gerês Tónico
 
 ### [01/06/2024] Noite de Espectáculo (Sábado)
 
@@ -25,23 +28,22 @@
 #### Vídeo da Actuação
 
 <div class="video-wrapper">
-  <iframe width="1280" height="720" src="https://www.youtube.com/embed/nIgvZlvAt2M" frameborder="0" allowfullscreen></iframe>
+  <iframe width="1280" height="720" src="https://www.youtube.com/embed/L9PRgLSnqxY" frameborder="0" allowfullscreen></iframe>
 </div>
 
 #### Alinhamento da Actuação
-
-1. Festa dos Vencidos
-2. Terras de Portugal
-3. A Flor e o Espinho
-4. Partizan
-5. Adeus É Sempre Adeus
+* :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/L9PRgLSnqxY?t=8){:target="\_blank"} | Homenagem ao Vegeta e Ervilha
+<!-- -->
+1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/L9PRgLSnqxY?t=81){:target="\_blank"} | Festa dos Vencidos
+2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/L9PRgLSnqxY?t=292){:target="\_blank"} | Terras de Portugal
+3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/L9PRgLSnqxY?t=525){:target="\_blank"} | A Flor e o Espinho
+4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/L9PRgLSnqxY?t=918){:target="\_blank"} | Partizan
+5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/L9PRgLSnqxY?t=1338){:target="\_blank"} | Adeus É Sempre Adeus
 
 ## Prémios
 
-- **Tuna Mais Tuna**
+- **Tuna Mais Tuna** - Grande Prémio XXII Lethes
 
-## Retrospectiva do Ensaiador
 
 ## Notas
-
-## Fotografia e multimédia
+Esta edição do Lethes foi uma homenagem aos hinoportunos **Vegeta** e **Ervilha**, que faleceram prematuramente nesse ano. Em sua memória, a Hinoportuna decidiu ter um prémio único que representava aquilo que acreditavam ser a forma deles serem e estar em tuna. Por esse motivo o **Grande Prémio XXII Lethes - Tuna Mais Tuna** foi dado ao vencedor do festival como prémio único com o intuito de englobar os outros prémios e dar menos enfâse ao cariz competitivo do festival.

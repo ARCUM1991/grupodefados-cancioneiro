@@ -12,21 +12,9 @@
 
 ## Espectáculo
 
-### [04/10/2024] Noite de Festa (Sexta-Feira)
-
-- Local: Universidade Católica (Porto)
-
 ### [05/10/2024] Noite de Espectáculo (Sábado)
 
 - Local: Seminário de Vilar, Porto
-
-#### Vídeo da Actuação
-
-<!-- <div class="video-wrapper">
-  <iframe width="1280" height="720" src="https://www.youtube.com/embed/XXXXXX" frameborder="0" allowfullscreen></iframe>
-</div> -->
-
-N/A
 
 #### Alinhamento da Actuação
 
@@ -43,9 +31,3 @@ N/A
 - **Melhor Desempenho Instrumental**
 - **Melhor Desempenho Vocal**
 - **Melhor Tuna**
-
-## Retrospectiva do Ensaiador
-
-## Notas
-
-## Fotografia e multimédia

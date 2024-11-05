@@ -12,7 +12,7 @@ Nesta secção podem encontrar todos os festivais que participámos no passado, 
 
 #### [XVI Ciclone - Festival Internacional de Tunas Cidade de Angra do Heroísmo (2024)](./2024/xvi-ciclone.md)
 
-#### [XVI FITUCB - Festival de Tunas Universitárias de Castelo Branco (2024)](./2024/xvi-fitubc.md)
+#### [XVI FITUCB - Festival de Tunas Universitárias de Castelo Branco (2024)](./2024/xvi-fitucb.md)
 
 #### [XXII Lethes - Festival de Tunas "Cidade de Viana do Castelo" (2024)](./2024/xxii-lethes.md)
 

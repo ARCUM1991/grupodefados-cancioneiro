@@ -27,19 +27,18 @@
 
 #### Vídeo da Actuação
 
-- #TODO
 <div class="video-wrapper">
-  <iframe width="1280" height="720" src="https://www.youtube.com/embed/XXXXXX" frameborder="0" allowfullscreen></iframe>
+  <iframe width="1280" height="720" src="https://www.youtube.com/embed/CPwZ0xdF_CE" frameborder="0" allowfullscreen></iframe>
 </div>
 
 #### Alinhamento da Actuação
 
-1. Festa dos Vencidos
-2. Sonho
-3. Tunalmente Molhado
-4. Ai Coração
-5. Partizan
-6. Adeus É Sempre Adeus
+1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/CPwZ0xdF_CE?t=8){:target="\_blank"} | Festa dos Vencidos
+2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/CPwZ0xdF_CE?t=218){:target="\_blank"} | Sonho
+3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/CPwZ0xdF_CE?t=468){:target="\_blank"} | Tunalmente Molhado
+4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/CPwZ0xdF_CE?t=780){:target="\_blank"} | Ai Coração
+5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/CPwZ0xdF_CE?t=1076){:target="\_blank"} | Partizan
+6. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/CPwZ0xdF_CE?t=1495){:target="\_blank"} | Adeus É Sempre Adeus
 
 ## Prémios
 
