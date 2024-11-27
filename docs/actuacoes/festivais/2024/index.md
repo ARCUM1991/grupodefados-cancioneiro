@@ -7,3 +7,4 @@
 #### [XVI FITUCB - Festival de Tunas Universitárias de Castelo Branco (2024)](./xvi-fitucb.md)
 #### [XXII Lethes - Festival de Tunas "Cidade de Viana do Castelo" (2024)](./xxii-lethes.md)
 #### [XI Padrecos (2024)](./xi-padrecos.md)
+#### [XXVI - Festa Ibérica](./xxvi-festa-iberica.md)

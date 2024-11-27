@@ -18,6 +18,8 @@ Nesta secção podem encontrar todos os festivais que participámos no passado, 
 
 #### [XI Padrecos (2024)](./2024/xi-padrecos.md)
 
+#### [XXVI Festa Ibérica (2024)](./2024/xxvi-festa-iberica.md)
+
 ## Anos anteriores
 
 - [2023](./2023/index.md)
