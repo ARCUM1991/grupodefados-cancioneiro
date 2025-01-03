@@ -39,7 +39,6 @@
   color: var(--md-primary-fg-color);
 }
 
-
 .chord .inner {
   position: absolute;
   display: block;
@@ -76,12 +75,19 @@
   margin: 0;
 }
 
-.chords, .diagrams {
+.chords,
+.diagrams {
   padding: 10px;
   background-color: var(--md-code-bg-color);
   border-radius: 4px;
   font-family: "Roboto Mono", "Courier New", "Courier", monospace;
   font-size: 15px;
+}
+
+.chords {
+  mark[data-md-highlight] {
+    word-break: normal;
+  }
 }
 
 .diagrams {
@@ -128,5 +134,4 @@ figure.cartaz img {
   height: 12px;
   display: inline-flex;
   align-self: center;
-
 }
