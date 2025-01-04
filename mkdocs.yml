@@ -65,8 +65,6 @@ extra_javascript:
 plugins:
   - search:
       lang: pt
-      min_search_length: 3
-      suggestions: true
   - macros
 
 markdown_extensions:

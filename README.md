@@ -1,26 +1,42 @@
 # tum-manual-ensaiador
 Repositório para o Manual do Ensaiador
 
+## Local development
+
+### Setup do projecto
+
+1. Criar um virtual environment para o projecto: `python3 -m venv .venv`.
+2. Activar o virtual environment: `source .venv/bin/activate`.
+3. Instalar as dependências do projecto: `pip install -r requirements.txt`
+4. Instalar os pre-commit hooks do repositório: `pre-commit install`
+
+### Desenvolvimento
+
+Servir o site: `mkdocs serve`.
+
 ## Build e Deployment
 O Manual do Ensaiador está disponibilizado em [manual-ensaiador.tum.pt](manual-ensaiador.tum.pt). Cada <em>push</em> feito para o branch `main` despoletará uma <em>gh-action</em>, que fará build da documentação e a disponibilizará no servidor de produção.
 O servidor é um droplet no [Digital Ocean](https://cloud.digitalocean.com/) com uma instalação de **nginx** que serve este site estático em `/var/www/tum-manual-ensaiador`.
 A autenticação usa `oauth2-proxy` que corre num docker container. Seguem abaixo as configurações actuais:
 
+### Configurações de autenticação
+
 <details>
-<summary>Configurações</summary>
+<summary>Docker</summary>
 
-#### Docker
-
-```
+```bash
 docker run -d -it --network="host" \
   -v /root/oauth2-proxy:/etc/oauth2-proxy/ \
   bitnami/oauth2-proxy:latest \
   --config /etc/oauth2-proxy/oauth2-proxy.cfg
 ```
 
-#### /etc/nginx/sites-enabled/manual-ensaiador.tum.pt
+</details>
 
-```
+<details>
+<summary>nginx (/etc/nginx/sites-enabled/manual-ensaiador.tum.pt)</summary>
+
+```nginx
 # Server block for serving static files on localhost
 # This is intended to be used as the target for oauth2-proxy's authenticated requests
 server {
@@ -65,9 +81,40 @@ server {
 }
 ```
 
-#### /root/oauth2-proxy/oauth2-proxy.config
+</details>
 
+<details>
+<summary>oauth2-proxy para Google (/root/oauth2-proxy/oauth2-proxy.config)</summary>
+
+```bash
+# Email domains to allow authentication for
+provider = "google"
+client_id = "{{GOOGLE CLIENT ID}}"
+client_secret = "{{GITHUB CLIENT SECRET}}"
+authenticated_emails_file = "/etc/oauth2-proxy/allowed_emails.txt"
+
+# Cookie settings
+cookie_secret = "{{COOKIE SECRET}}"
+cookie_secure = true
+cookie_domains = ".manual-ensaiador.tum.pt"
+
+# Callback URL
+redirect_url = "https://manual-ensaiador.tum.pt/oauth2/callback"
+
+# Listen on all interfaces
+http_address = "0.0.0.0:4180"
+
+# Reverse Proxy
+reverse_proxy = true
+upstreams = ["http://127.0.0.1:8080"]
 ```
+
+</details>
+
+<details>
+<summary>oauth2-proxy para Github (/root/oauth2-proxy/oauth2-proxy.config)</summary>
+
+```bash
 # Email domains to allow authentication for
 email_domains = ["*"]
 
@@ -97,20 +144,8 @@ reverse_proxy = true
 
 upstreams = ["http://127.0.0.1:8080"]
 ```
-</details>
 
+</details>
+<hr/>
 
 Mais informações contactar o gestor em admin@arcum.pt.
-
-## Local development
-
-**Setup do projecto**
-
-1. Criar um virtual environment para o projecto: `python3 -m venv .venv`.
-2. Activar o virtual environment: `source .venv/bin/activate`.
-3. Instalar as dependências do projecto: `pip install -r requirements.txt`
-4. Instalar os pre-commit hooks do repositório: `pre-commit install`
-
-**Desenvolvimento**
-
-Servir o site: `mkdocs serve`.
