@@ -1,7 +1,7 @@
 # XVII Cidade Berço - Festival de Tunas Académicas (2023)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2023/xvii-cidade-berco.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2023/xvii-cidade-berco.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [Afonsina - Tuna de Engenharia da Universidade do Minho](https://www.facebook.com/tunaafonsina)

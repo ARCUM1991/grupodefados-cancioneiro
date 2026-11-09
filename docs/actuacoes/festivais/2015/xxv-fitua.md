@@ -1,7 +1,7 @@
 # XXV FITUA - Festival Internacional de Tunas da Universidade de Aveiro (2015)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2015/xxv-fitua.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2015/xxv-fitua.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [TUA - Tuna Universitária de Aveiro](https://www.facebook.com/tua.aveiro)

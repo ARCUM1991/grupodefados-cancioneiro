@@ -1,7 +1,7 @@
 # XIII Oppidana - Festival de Tunas Cidade da Guarda (2014)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2014/xiii-oppidana.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2014/xiii-oppidana.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [Copituna d'Oppidana - Tuna Académica da Guarda](https://www.facebook.com/copituna.TAG)

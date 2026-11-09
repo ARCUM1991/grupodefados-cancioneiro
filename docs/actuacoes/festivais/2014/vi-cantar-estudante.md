@@ -1,7 +1,7 @@
 # VI Cantar de Estudante - Festival de Tunas da TMUC (2014)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2014/vi-cantar-estudante.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2014/vi-cantar-estudante.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [TMUC - Tuna de Medicina da Universidade de Coimbra](https://www.facebook.com/TMUC1994)

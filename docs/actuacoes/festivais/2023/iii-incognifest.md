@@ -1,7 +1,7 @@
 # III Incognifest - Festival de Tunas de Vila Nova de Famalicão (2023)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2023/iii-incognifest.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2023/iii-incognifest.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [Incognituna - Tuna Académica Masculina da Escola Superior de Saúde do Vale do Ave](https://www.facebook.com/Incognituna)

@@ -1,7 +1,7 @@
 # I Festival Internacional Virtual de Tunas "La Tuna Sigue" (2020)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2020/i-la-tuna-sigue.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2020/i-la-tuna-sigue.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [TFUS - Tuna Femenina de la Universidad de La Sabana](https://www.facebook.com/tunafemenina.unisabana)

@@ -1,7 +1,7 @@
 # II Noites de Ronda (2014)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2014/ii-noites-ronda.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2014/ii-noites-ronda.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [TMP - Tuna de Medicina do Porto](https://www.facebook.com/TunaMedicinaPorto)

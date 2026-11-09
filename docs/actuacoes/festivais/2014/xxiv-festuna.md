@@ -1,7 +1,7 @@
 # XXIV Festuna - Festival Internacional de Tunas de Coimbra (2014)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2014/xxiv-festuna.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2014/xxiv-festuna.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [EUC - Estudantina Universitária de Coimbra](https://www.facebook.com/estudantinacoimbra)

@@ -1,7 +1,7 @@
 # XXI LETHES - Festival de Tunas de Viana do Castelo (2023)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2023/xxi-lethes.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2023/xxi-lethes.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [Hinoportuna - Tuna Académica do Instituto Politécnico de Viana do Castelo](https://www.facebook.com/hinoportunaipvc)

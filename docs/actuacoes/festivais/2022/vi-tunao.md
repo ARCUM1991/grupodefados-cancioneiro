@@ -1,7 +1,7 @@
 # VI Tunão - Festival de Tunas Femininas (2022)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2022/vi-tunao.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2022/vi-tunao.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [Tun'ao Minho - Tuna Académica Feminina da Universidade do Minho](https://www.facebook.com/TunaoMinho)

@@ -1,7 +1,7 @@
 # XII Celta - Certame Internacional de Tunas Académicas (2005)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2005/xii-celta.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2005/xii-celta.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [Azeituna - Tuna de Ciências da Universidade do Minho](https://www.facebook.com/azeituna)

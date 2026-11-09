@@ -1,7 +1,7 @@
 # XI Cidade Berço - Festival de Tunas Académicas (2015)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2015/xi-cidade-berco.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2015/xi-cidade-berco.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [Afonsina - Tuna de Engenharia da Universidade do Minho](https://www.facebook.com/tunaafonsina)

@@ -1,7 +1,7 @@
 # VII Tunão - Festival de Tunas Femininas (2023)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2023/vii-tunao.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2023/vii-tunao.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [Tun'ao Minho - Tuna Académica Feminina da Universidade do Minho](https://www.facebook.com/TunaoMinho)

@@ -1,7 +1,7 @@
 # XV Cidade Berço - Festival de Tunas Académicas (2020)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2020/xv-cidade-berco.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2020/xv-cidade-berco.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [Afonsina - Tuna de Engenharia da Universidade do Minho](https://www.facebook.com/tunaafonsina)

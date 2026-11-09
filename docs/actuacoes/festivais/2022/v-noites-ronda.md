@@ -1,7 +1,7 @@
 # V Noites de Ronda (2022)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2022/v-noites-ronda.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2022/v-noites-ronda.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [TMP - Tuna de Medicina do Porto](https://www.facebook.com/TunaMedicinaPorto)

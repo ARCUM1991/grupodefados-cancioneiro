@@ -1,7 +1,7 @@
 # XVII CITADÃO - Certame Internacional de Tunas Académicas do Dão (2023)
 
 <figure markdown class="cartaz">
-![Icon](/_assets/images/posters/2023/xvii-citadao.jpg){width=500}
+![Icon]({{ image_poster_dir }}/2023/xvii-citadao.jpg){width=500}
 </figure>
 
 - Tuna organizadora: [Tunadão 1998 - Tuna do Instituto Politécnico de Viseu](https://www.facebook.com/tunadao1998)
