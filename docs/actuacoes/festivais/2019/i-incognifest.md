@@ -16,9 +16,10 @@
 
 ## Prémios
 
-- **Melhor Porta-Estandarte**
-- **Tuna Mais Tuna**
+- **Melhor Bandeira**
+- **Melhor Original**
 - **Melhor Tuna**
+- **Tuna Mais Tuna**
 
 
 

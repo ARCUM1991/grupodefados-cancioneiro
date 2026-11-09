@@ -37,9 +37,9 @@
 
 ## Prémios
 
-- **Melhor Estandarte**
-- **Melhor Instrumental**
 - **Melhor Serenata**
+- **Melhor Porta-Estandarte**
+- **Melhor Instrumental**
 - **Melhor Original**
 - **Melhor Tuna**
 

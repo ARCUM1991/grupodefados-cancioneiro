@@ -12,7 +12,7 @@
 
 ## Espectáculo
 
-### [12/03/2016] Noite de Festival (Sábado)
+### [15/04/2016] Noite de Festival (Sexta-feira)
 
 - Local: Centro Cultural e de Congressos de Aveiro
 

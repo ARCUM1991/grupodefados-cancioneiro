@@ -36,8 +36,8 @@
 
 ## Prémios
 
-- **Melhor Serenata**
-- **Melhor Pasacalles**
 - **Melhor Pandeireta**
+- **Melhor Pasacalles**
+- **Melhor Serenata**
 
 ## Notas

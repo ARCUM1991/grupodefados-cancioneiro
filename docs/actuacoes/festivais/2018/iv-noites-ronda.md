@@ -36,7 +36,7 @@
 ## Prémios
 
 - **Melhor Serenata**
-- **Melhor Porta-Estandarte**
+- **Melhor Bandeira**
 
 ## Retrospectiva do Ensaiador
 

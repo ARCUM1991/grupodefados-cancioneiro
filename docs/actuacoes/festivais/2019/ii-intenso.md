@@ -31,6 +31,6 @@
 
 ## Prémios
 
-- **Tuna Mais Tuna**
+- **"Tuna de Elite" - Tuna Mais Tuna**
 
 ## Notas

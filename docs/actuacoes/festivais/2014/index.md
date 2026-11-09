@@ -10,6 +10,8 @@
 
 #### [XXIV Festuna - Festival Internacional de Tunas de Coimbra (2014)](./xxiv-festuna.md)
 
+#### [II FIHT - Festival Internacional de Hinoportuna (2014)](./ii-fiht.md)
+
 #### [VI Cantar de Estudante - Festival de Tunas da TMUC (2014)](./vi-cantar-estudante.md)
 
 #### [XXI Celta - Certame Lusitano de Tunas Académicas (2014)](./xxi-celta.md)
