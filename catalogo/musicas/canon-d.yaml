@@ -1,5 +1,8 @@
 slug: canon-d
 titulo: Canon D
 estado: por-classificar
-drive:
-- Pautas/Canon D
+ficheiros:
+- tipo: partitura
+  titulo: Canon+em+Re+Maior+Pachelbel
+  caminho: musicas/canon-d/partitura/canon-em-re-maior-pachelbel.pdf
+  origem: Pautas/Canon D/Canon+em+Re+Maior+Pachelbel.pdf

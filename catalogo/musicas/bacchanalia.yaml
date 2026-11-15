@@ -1,8 +1,155 @@
 slug: bacchanalia
 titulo: Bacchanalia
 estado: por-classificar
-drive:
-- GUIAS/Acordeão/Bacchanalia
-- GUIAS/Bandolim/Bacchanalia
-- GUIAS/Guitarras/Bacchanalia
-- Partituras/Bacchanalia
+ficheiros:
+- tipo: guia
+  instrumento: acordeao
+  titulo: Acordeão
+  caminho: musicas/bacchanalia/guias/acordeao/bacchanalia-acordeao.pdf
+  origem: GUIAS/Acordeão/Bacchanalia/bacchanalia - Acordeão.pdf
+- tipo: guia
+  instrumento: bandolim
+  titulo: audiomidibacchannaliabandolim 1 treino
+  caminho: musicas/bacchanalia/guias/bandolim/audiomidibacchannaliabandolim-1-treino.mp3
+  origem: GUIAS/Bandolim/Bacchanalia/audiomidibacchannaliabandolim 1 treino.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: audiomidibacchannaliabandolim 1
+  caminho: musicas/bacchanalia/guias/bandolim/audiomidibacchannaliabandolim-1.mp3
+  origem: GUIAS/Bandolim/Bacchanalia/audiomidibacchannaliabandolim 1.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: audiomidibacchannaliabandolim 2 treino
+  caminho: musicas/bacchanalia/guias/bandolim/audiomidibacchannaliabandolim-2-treino.mp3
+  origem: GUIAS/Bandolim/Bacchanalia/audiomidibacchannaliabandolim 2 treino.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: audiomidibacchannaliabandolim 2
+  caminho: musicas/bacchanalia/guias/bandolim/audiomidibacchannaliabandolim-2.mp3
+  origem: GUIAS/Bandolim/Bacchanalia/audiomidibacchannaliabandolim 2.mp3
+- tipo: tablatura
+  instrumento: bandolim
+  titulo: bandolim 2 tab
+  caminho: musicas/bacchanalia/tablaturas/bandolim/bacchanalia-bandolim-2-tab.pdf
+  origem: GUIAS/Bandolim/Bacchanalia/bacchanalia - bandolim 2 tab.pdf
+- tipo: tablatura
+  instrumento: bandolim
+  titulo: bachanalia bandolim 1 tab
+  caminho: musicas/bacchanalia/tablaturas/bandolim/bachanalia-bandolim-1-tab.pdf
+  origem: GUIAS/Bandolim/Bacchanalia/bachanalia bandolim 1 tab.pdf
+- tipo: guia
+  instrumento: guitarras
+  titulo: Bacchanalia
+  caminho: musicas/bacchanalia/guias/guitarras/bacchanalia.mp4
+  origem: GUIAS/Guitarras/Bacchanalia/Bacchanalia.mp4
+- tipo: partitura
+  titulo: Bacchanalia guia acompanhamento
+  caminho: musicas/bacchanalia/partitura/bacchanalia-guia-acompanhamento.pdf
+  origem: Partituras/Bacchanalia/Cordas/Bacchanalia guia acompanhamento.pdf
+- tipo: partitura
+  titulo: Baixo Acustico
+  caminho: musicas/bacchanalia/partitura/baixo-acustico.pdf
+  origem: Partituras/Bacchanalia/Cordas/Baixo Acustico.pdf
+- tipo: partitura
+  titulo: Bandolim1
+  caminho: musicas/bacchanalia/partitura/bandolim1.pdf
+  origem: Partituras/Bacchanalia/Cordas/Bandolim1.pdf
+- tipo: partitura
+  titulo: Bandolim1Notas
+  caminho: musicas/bacchanalia/partitura/bandolim1notas.pdf
+  origem: Partituras/Bacchanalia/Cordas/Bandolim1Notas.pdf
+- tipo: partitura
+  titulo: Bandolim2
+  caminho: musicas/bacchanalia/partitura/bandolim2.pdf
+  origem: Partituras/Bacchanalia/Cordas/Bandolim2.pdf
+- tipo: partitura
+  titulo: Bandolim2Notas
+  caminho: musicas/bacchanalia/partitura/bandolim2notas.pdf
+  origem: Partituras/Bacchanalia/Cordas/Bandolim2Notas.pdf
+- tipo: guia
+  instrumento: cavaquinho
+  titulo: Cavaquinho
+  caminho: musicas/bacchanalia/guias/cavaquinho/cavaquinho.pdf
+  origem: Partituras/Bacchanalia/Cordas/Cavaquinho.pdf
+- tipo: guia
+  instrumento: contra-baixo
+  titulo: Contra
+  caminho: musicas/bacchanalia/guias/contra-baixo/contra.pdf
+  origem: Partituras/Bacchanalia/Cordas/Contra.pdf
+- tipo: partitura
+  titulo: Guitarra1
+  caminho: musicas/bacchanalia/partitura/guitarra1.pdf
+  origem: Partituras/Bacchanalia/Cordas/Guitarra1.pdf
+- tipo: partitura
+  titulo: Guitarra2
+  caminho: musicas/bacchanalia/partitura/guitarra2.pdf
+  origem: Partituras/Bacchanalia/Cordas/Guitarra2.pdf
+- tipo: guia
+  instrumento: violino
+  titulo: Violino
+  caminho: musicas/bacchanalia/guias/violino/violino.pdf
+  origem: Partituras/Bacchanalia/Cordas/Violino.pdf
+- tipo: partitura
+  titulo: Bombo
+  caminho: musicas/bacchanalia/partitura/bombo.pdf
+  origem: Partituras/Bacchanalia/Percussão/Bombo.pdf
+- tipo: partitura
+  titulo: Caixa:Tarola
+  caminho: musicas/bacchanalia/partitura/caixa-tarola.pdf
+  origem: Partituras/Bacchanalia/Percussão/Caixa:Tarola.pdf
+- tipo: partitura
+  titulo: Pratos
+  caminho: musicas/bacchanalia/partitura/pratos.pdf
+  origem: Partituras/Bacchanalia/Percussão/Pratos.pdf
+- tipo: partitura
+  titulo: Timpanos
+  caminho: musicas/bacchanalia/partitura/timpanos.pdf
+  origem: Partituras/Bacchanalia/Percussão/Timpanos.pdf
+- tipo: partitura
+  titulo: Triangulo
+  caminho: musicas/bacchanalia/partitura/triangulo.pdf
+  origem: Partituras/Bacchanalia/Percussão/Triangulo.pdf
+- tipo: guia
+  instrumento: acordeao
+  titulo: Acordeão
+  caminho: musicas/bacchanalia/guias/acordeao/acordeao.pdf
+  origem: Partituras/Bacchanalia/Sopros/Acordeão.pdf
+- tipo: guia
+  instrumento: clarinete
+  titulo: Clarinete
+  caminho: musicas/bacchanalia/guias/clarinete/clarinete.pdf
+  origem: Partituras/Bacchanalia/Sopros/Clarinete.pdf
+- tipo: partitura
+  titulo: Eufonio
+  caminho: musicas/bacchanalia/partitura/eufonio.pdf
+  origem: Partituras/Bacchanalia/Sopros/Eufonio.pdf
+- tipo: guia
+  instrumento: flauta
+  titulo: Flauta
+  caminho: musicas/bacchanalia/guias/flauta/flauta.pdf
+  origem: Partituras/Bacchanalia/Sopros/Flauta.pdf
+- tipo: guia
+  instrumento: trombone
+  titulo: Trombone
+  caminho: musicas/bacchanalia/guias/trombone/trombone.pdf
+  origem: Partituras/Bacchanalia/Sopros/Trombone.pdf
+- tipo: partitura
+  titulo: Trompete1
+  caminho: musicas/bacchanalia/partitura/trompete1.pdf
+  origem: Partituras/Bacchanalia/Sopros/Trompete1.pdf
+- tipo: partitura
+  titulo: Trompete2
+  caminho: musicas/bacchanalia/partitura/trompete2.pdf
+  origem: Partituras/Bacchanalia/Sopros/Trompete2.pdf
+- tipo: partitura
+  titulo: Tenor Saxophone
+  caminho: musicas/bacchanalia/partitura/bacchanalia-tenor-saxophone.pdf
+  origem: Partituras/Bacchanalia/Sopros/bacchanalia - Tenor Saxophone.pdf
+- tipo: partitura
+  titulo: 'bacchanalia - '
+  caminho: musicas/bacchanalia/partitura/bacchanalia.pdf
+  origem: Partituras/Bacchanalia/bacchanalia - .pdf
+- tipo: partitura
+  titulo: bachannalia
+  caminho: musicas/bacchanalia/partitura/bachannalia.xml
+  origem: Partituras/Bacchanalia/bachannalia.xml

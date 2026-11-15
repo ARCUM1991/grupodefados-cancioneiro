@@ -1,5 +1,10 @@
 slug: chico-fininho
 titulo: Chico Fininho
 estado: por-classificar
-drive:
-- GUIAS/Vozes/Chico Fininho
+ficheiros:
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: '[Baixos]Chico Fininho'
+  caminho: musicas/chico-fininho/guias/vozes/baixos-chico-fininho.m4a
+  origem: GUIAS/Vozes/Chico Fininho/[Baixos]Chico Fininho.m4a

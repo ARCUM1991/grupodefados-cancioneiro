@@ -3,11 +3,60 @@ titulo: A Flor e o Espinho
 estado: por-classificar
 nomes_alternativos:
 - Flor e o Espinho
-drive:
-- GUIAS/Acordeão/A Flor e o Espinho
-- GUIAS/Bandolim/A Flor e o Espinho
-- GUIAS/Braguesa/A Flor e o Espinho
-- GUIAS/Contra-baixo/Flor e o Espinho
-- GUIAS/Guitarras/Flor e o Espinho
-- GUIAS/Vozes/Flor e o Espinho
-- Partituras/A Flor e o Espinho
+ficheiros:
+- tipo: guia
+  instrumento: acordeao
+  titulo: Flor e o Espinho - Acordeao
+  caminho: musicas/a-flor-e-o-espinho/guias/acordeao/flor-e-o-espinho-acordeao.mp4
+  origem: GUIAS/Acordeão/A Flor e o Espinho/Flor e o Espinho - Acordeao.mp4
+- tipo: guia
+  instrumento: bandolim
+  titulo: Flor e o Espinho - Bandolim
+  caminho: musicas/a-flor-e-o-espinho/guias/bandolim/flor-e-o-espinho-bandolim.mp4
+  origem: GUIAS/Bandolim/A Flor e o Espinho/Flor e o Espinho - Bandolim.mp4
+- tipo: guia
+  instrumento: braguesa
+  titulo: Flor e o Espinho - Braguesa
+  caminho: musicas/a-flor-e-o-espinho/guias/braguesa/flor-e-o-espinho-braguesa.mp4
+  origem: GUIAS/Braguesa/A Flor e o Espinho/Flor e o Espinho - Braguesa.mp4
+- tipo: guia
+  instrumento: contra-baixo
+  titulo: 2 refrão + Instrumental + Final
+  caminho: musicas/a-flor-e-o-espinho/guias/contra-baixo/2-refrao-instrumental-final.mp4
+  origem: GUIAS/Contra-baixo/Flor e o Espinho/2 refrão + Instrumental + Final.mp4
+- tipo: guia
+  instrumento: contra-baixo
+  titulo: Intro + 1 refrão + Instrumental
+  caminho: musicas/a-flor-e-o-espinho/guias/contra-baixo/intro-1-refrao-instrumental.mp4
+  origem: GUIAS/Contra-baixo/Flor e o Espinho/Intro + 1 refrão + Instrumental.mp4
+- tipo: guia
+  instrumento: guitarras
+  titulo: VID-20261026-WA0013
+  caminho: musicas/a-flor-e-o-espinho/guias/guitarras/vid-20261026-wa0013.mp4
+  origem: GUIAS/Guitarras/Flor e o Espinho/VID-20261026-WA0013.mp4
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: '[BAIXOS] Flor e o Espinho'
+  caminho: musicas/a-flor-e-o-espinho/guias/vozes/baixos-flor-e-o-espinho.m4a
+  origem: GUIAS/Vozes/Flor e o Espinho/[BAIXOS] Flor e o Espinho.m4a
+- tipo: guia
+  instrumento: vozes
+  voz: medio-alto
+  titulo: '[MÉDIOS ALTOS] A for e o espinho'
+  caminho: musicas/a-flor-e-o-espinho/guias/vozes/medios-altos-a-for-e-o-espinho.m4a
+  origem: GUIAS/Vozes/Flor e o Espinho/[MÉDIOS ALTOS] A for e o espinho.m4a
+- tipo: guia
+  instrumento: vozes
+  voz: medio-baixo
+  titulo: '[MÉDIOS BAIXOS] Flor e o Espinho'
+  caminho: musicas/a-flor-e-o-espinho/guias/vozes/medios-baixos-flor-e-o-espinho.m4a
+  origem: GUIAS/Vozes/Flor e o Espinho/[MÉDIOS BAIXOS] Flor e o Espinho.m4a
+- tipo: partitura
+  titulo: A Flor e o Espinho
+  caminho: musicas/a-flor-e-o-espinho/partitura/a-flor-e-o-espinho.mscz
+  origem: Partituras/A Flor e o Espinho/A_Flor_e_o_Espinho.mscz
+- tipo: partitura
+  titulo: Flor e o espinho coro
+  caminho: musicas/a-flor-e-o-espinho/partitura/flor-e-o-espinho-coro.mscz
+  origem: Partituras/A Flor e o Espinho/Flor_e_o_espinho_coro.mscz

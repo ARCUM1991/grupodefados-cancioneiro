@@ -1,18 +1,293 @@
 slug: amor-a-portugal
 titulo: Amor a Portugal
 estado: por-classificar
-drive:
-- GUIAS/Acordeão/Amor a Portugal
-- GUIAS/Amor a Portugal
-- GUIAS/Bandolim/Amor a Portugal
-- GUIAS/Braguesa/Amor a Portugal
-- GUIAS/Clarinete/Amor a Portugal
-- GUIAS/Contra-baixo/Amor a Portugal
-- GUIAS/Euphonium/Amor a Portugal
-- GUIAS/Flauta/Amor a Portugal
-- GUIAS/Guitarras/Amor a Portugal
-- GUIAS/Trombone/Amor a Portugal
-- GUIAS/Trompete/Amor a Portugal
-- GUIAS/Violino/Amor a Portugal
-- GUIAS/Vozes/Amor a Portugal
-- Partituras/Amor a Portugal
+ficheiros:
+- tipo: guia
+  instrumento: acordeao
+  titulo: Amor a Portugal acordeão
+  caminho: musicas/amor-a-portugal/guias/acordeao/amor-a-portugal-acordeao.mp3
+  origem: GUIAS/Acordeão/Amor a Portugal/Amor a Portugal acordeão.mp3
+- tipo: guia
+  instrumento: acordeao
+  titulo: acordeao com cifras
+  caminho: musicas/amor-a-portugal/guias/acordeao/amor-a-portugal-acordeao-com-cifras.pdf
+  origem: GUIAS/Acordeão/Amor a Portugal/amor a portugal - acordeao com cifras.pdf
+- tipo: partitura
+  titulo: Full Score
+  caminho: musicas/amor-a-portugal/partitura/amor-a-portugal-full-score.pdf
+  origem: GUIAS/Amor a Portugal/Amor a Portugal - Full Score.pdf
+- tipo: audio
+  titulo: Amor a Portugal
+  caminho: musicas/amor-a-portugal/audio/amor-a-portugal.mp3
+  origem: GUIAS/Amor a Portugal/Amor a Portugal.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: Amor a Portugal Bandolim 1 part.
+  caminho: musicas/amor-a-portugal/guias/bandolim/amor-a-portugal-bandolim-1-part.pdf
+  origem: GUIAS/Bandolim/Amor a Portugal/Amor a Portugal Bandolim 1 part..pdf
+- tipo: tablatura
+  instrumento: bandolim
+  titulo: Amor a Portugal Bandolim 1 tab.
+  caminho: musicas/amor-a-portugal/tablaturas/bandolim/amor-a-portugal-bandolim-1-tab.pdf
+  origem: GUIAS/Bandolim/Amor a Portugal/Amor a Portugal Bandolim 1 tab..pdf
+- tipo: guia
+  instrumento: bandolim
+  titulo: Amor a Portugal Bandolim 2 part.
+  caminho: musicas/amor-a-portugal/guias/bandolim/amor-a-portugal-bandolim-2-part.pdf
+  origem: GUIAS/Bandolim/Amor a Portugal/Amor a Portugal Bandolim 2 part..pdf
+- tipo: tablatura
+  instrumento: bandolim
+  titulo: Amor a Portugal Bandolim 2 tab.
+  caminho: musicas/amor-a-portugal/tablaturas/bandolim/amor-a-portugal-bandolim-2-tab.pdf
+  origem: GUIAS/Bandolim/Amor a Portugal/Amor a Portugal Bandolim 2 tab..pdf
+- tipo: guia
+  instrumento: bandolim
+  titulo: Amor a Portugal bandolim 1
+  caminho: musicas/amor-a-portugal/guias/bandolim/amor-a-portugal-bandolim-1.mp3
+  origem: GUIAS/Bandolim/Amor a Portugal/Amor a Portugal bandolim 1.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: Amor a Portugal bandolim 2
+  caminho: musicas/amor-a-portugal/guias/bandolim/amor-a-portugal-bandolim-2.mp3
+  origem: GUIAS/Bandolim/Amor a Portugal/Amor a Portugal bandolim 2.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: Amora a Portugal
+  caminho: musicas/amor-a-portugal/guias/bandolim/amora-a-portugal.pdf
+  origem: GUIAS/Bandolim/Amor a Portugal/Amora a Portugal.pdf
+- tipo: guia
+  instrumento: clarinete
+  titulo: Clarinete em Sib
+  caminho: musicas/amor-a-portugal/guias/clarinete/amor-a-portugal-clarinete-em-sib.pdf
+  origem: GUIAS/Clarinete/Amor a Portugal/Amor a Portugal - Clarinete em Sib.pdf
+- tipo: guia
+  instrumento: clarinete
+  titulo: Amor a Portugal clarinete
+  caminho: musicas/amor-a-portugal/guias/clarinete/amor-a-portugal-clarinete.mp3
+  origem: GUIAS/Clarinete/Amor a Portugal/Amor a Portugal clarinete.mp3
+- tipo: guia
+  instrumento: contra-baixo
+  titulo: Contrabaixo
+  caminho: musicas/amor-a-portugal/guias/contra-baixo/amor-a-portugal-contrabaixo.pdf
+  origem: GUIAS/Contra-baixo/Amor a Portugal/Amor a Portugal - Contrabaixo.pdf
+- tipo: guia
+  instrumento: contra-baixo
+  titulo: Amor a Portugal contra
+  caminho: musicas/amor-a-portugal/guias/contra-baixo/amor-a-portugal-contra.mp3
+  origem: GUIAS/Contra-baixo/Amor a Portugal/Amor a Portugal contra.mp3
+- tipo: guia
+  instrumento: euphonium
+  titulo: Eufônio
+  caminho: musicas/amor-a-portugal/guias/euphonium/amor-a-portugal-eufonio.pdf
+  origem: GUIAS/Euphonium/Amor a Portugal/Amor a Portugal - Eufônio.pdf
+- tipo: guia
+  instrumento: euphonium
+  titulo: Amor a Portugal bombardino
+  caminho: musicas/amor-a-portugal/guias/euphonium/amor-a-portugal-bombardino.mp3
+  origem: GUIAS/Euphonium/Amor a Portugal/Amor a Portugal bombardino.mp3
+- tipo: guia
+  instrumento: flauta
+  titulo: Flauta
+  caminho: musicas/amor-a-portugal/guias/flauta/amor-a-portugal-flauta.pdf
+  origem: GUIAS/Flauta/Amor a Portugal/Amor a Portugal - Flauta.pdf
+- tipo: guia
+  instrumento: flauta
+  titulo: Amor a Portugal flauta partitura
+  caminho: musicas/amor-a-portugal/guias/flauta/amor-a-portugal-flauta-partitura.mp3
+  origem: GUIAS/Flauta/Amor a Portugal/Amor a Portugal flauta partitura.mp3
+- tipo: guia
+  instrumento: guitarras
+  titulo: GuitarraBraguesa cifras
+  caminho: musicas/amor-a-portugal/guias/guitarras/amor-a-portugal-guitarrabraguesa-cifras.pdf
+  origem: GUIAS/Guitarras/Amor a Portugal/Amor a Portugal - GuitarraBraguesa cifras.pdf
+- tipo: guia
+  instrumento: guitarras
+  titulo: Amor a Portugal guitarra cavaquinho e braguesa
+  caminho: musicas/amor-a-portugal/guias/guitarras/amor-a-portugal-guitarra-cavaquinho-e-braguesa.mp3
+  origem: GUIAS/Guitarras/Amor a Portugal/Amor a Portugal guitarra cavaquinho e braguesa.mp3
+- tipo: guia
+  instrumento: guitarras
+  titulo: D-C
+  caminho: musicas/amor-a-portugal/guias/guitarras/d-c.png
+  origem: GUIAS/Guitarras/Amor a Portugal/D-C.PNG
+- tipo: guia
+  instrumento: guitarras
+  titulo: F#m6
+  caminho: musicas/amor-a-portugal/guias/guitarras/f-m6.png
+  origem: GUIAS/Guitarras/Amor a Portugal/F#m6.PNG
+- tipo: guia
+  instrumento: guitarras
+  titulo: F#º-C
+  caminho: musicas/amor-a-portugal/guias/guitarras/f-o-c.png
+  origem: GUIAS/Guitarras/Amor a Portugal/F#º-C.PNG
+- tipo: guia
+  instrumento: guitarras
+  titulo: Final
+  caminho: musicas/amor-a-portugal/guias/guitarras/final.mov
+  origem: GUIAS/Guitarras/Amor a Portugal/Final.mov
+- tipo: guia
+  instrumento: guitarras
+  titulo: Geral
+  caminho: musicas/amor-a-portugal/guias/guitarras/geral.mov
+  origem: GUIAS/Guitarras/Amor a Portugal/Geral.mov
+- tipo: guia
+  instrumento: guitarras
+  titulo: Gº
+  caminho: musicas/amor-a-portugal/guias/guitarras/go.png
+  origem: GUIAS/Guitarras/Amor a Portugal/Gº.PNG
+- tipo: guia
+  instrumento: guitarras
+  titulo: Gº6(sem3ª)
+  caminho: musicas/amor-a-portugal/guias/guitarras/go6-sem3a.png
+  origem: GUIAS/Guitarras/Amor a Portugal/Gº6(sem3ª).PNG
+- tipo: guia
+  instrumento: guitarras
+  titulo: Início
+  caminho: musicas/amor-a-portugal/guias/guitarras/inicio.mov
+  origem: GUIAS/Guitarras/Amor a Portugal/Início.mov
+- tipo: guia
+  instrumento: trombone
+  titulo: Trombone
+  caminho: musicas/amor-a-portugal/guias/trombone/amor-a-portugal-trombone.pdf
+  origem: GUIAS/Trombone/Amor a Portugal/Amor a Portugal - Trombone.pdf
+- tipo: guia
+  instrumento: trombone
+  titulo: Amor a Portugal trombone
+  caminho: musicas/amor-a-portugal/guias/trombone/amor-a-portugal-trombone.mp3
+  origem: GUIAS/Trombone/Amor a Portugal/Amor a Portugal trombone.mp3
+- tipo: guia
+  instrumento: trompete
+  titulo: Trompete em Sib
+  caminho: musicas/amor-a-portugal/guias/trompete/amor-a-portugal-trompete-em-sib.pdf
+  origem: GUIAS/Trompete/Amor a Portugal/Amor a Portugal - Trompete em Sib.pdf
+- tipo: guia
+  instrumento: trompete
+  titulo: Amor a Portugal trompete
+  caminho: musicas/amor-a-portugal/guias/trompete/amor-a-portugal-trompete.mp3
+  origem: GUIAS/Trompete/Amor a Portugal/Amor a Portugal trompete.mp3
+- tipo: guia
+  instrumento: violino
+  titulo: Violino 1
+  caminho: musicas/amor-a-portugal/guias/violino/amor-a-portugal-violino-1.pdf
+  origem: GUIAS/Violino/Amor a Portugal/Amor a Portugal - Violino 1.pdf
+- tipo: guia
+  instrumento: violino
+  titulo: Amor a Portugal violino
+  caminho: musicas/amor-a-portugal/guias/violino/amor-a-portugal-violino.mp3
+  origem: GUIAS/Violino/Amor a Portugal/Amor a Portugal violino.mp3
+- tipo: guia
+  instrumento: vozes
+  titulo: Tenor solo
+  caminho: musicas/amor-a-portugal/guias/vozes/amor-a-portugal-tenor-solo.pdf
+  origem: GUIAS/Vozes/Amor a Portugal/Amor a Portugal - Tenor solo.pdf
+- tipo: guia
+  instrumento: vozes
+  titulo: Amor a Portugal solista
+  caminho: musicas/amor-a-portugal/guias/vozes/amor-a-portugal-solista.mp3
+  origem: GUIAS/Vozes/Amor a Portugal/Amor a Portugal solista.mp3
+- tipo: guia
+  instrumento: acordeao
+  titulo: Acordeão
+  caminho: musicas/amor-a-portugal/guias/acordeao/amor-a-portugal-acordeao.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Acordeão.pdf
+- tipo: guia
+  instrumento: acordeao
+  titulo: Acordeão
+  caminho: musicas/amor-a-portugal/guias/acordeao/amor-a-portugal-acordeao-2.mp3
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Acordeão.mp3
+- tipo: tablatura
+  instrumento: bandolim
+  titulo: Bandolim 1 Tab
+  caminho: musicas/amor-a-portugal/tablaturas/bandolim/amor-a-portugal-bandolim-1-tab-2.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Bandolim 1 Tab.pdf
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandolim 1
+  caminho: musicas/amor-a-portugal/guias/bandolim/amor-a-portugal-bandolim-1-2.mp3
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Bandolim 1.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandolim 1
+  caminho: musicas/amor-a-portugal/guias/bandolim/amor-a-portugal-bandolim-1.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Bandolim 1.pdf
+- tipo: tablatura
+  instrumento: bandolim
+  titulo: Bandolim 2 Tab
+  caminho: musicas/amor-a-portugal/tablaturas/bandolim/amor-a-portugal-bandolim-2-tab-2.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Bandolim 2 Tab.pdf
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandolim 2
+  caminho: musicas/amor-a-portugal/guias/bandolim/amor-a-portugal-bandolim-2-2.mp3
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Bandolim 2.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandolim 2
+  caminho: musicas/amor-a-portugal/guias/bandolim/amor-a-portugal-bandolim-2.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Bandolim 2.pdf
+- tipo: guia
+  instrumento: contra-baixo
+  titulo: Contra
+  caminho: musicas/amor-a-portugal/guias/contra-baixo/amor-a-portugal-contra-2.mp3
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Contra.mp3
+- tipo: guia
+  instrumento: contra-baixo
+  titulo: Contrabaixo
+  caminho: musicas/amor-a-portugal/guias/contra-baixo/amor-a-portugal-contrabaixo-2.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Contrabaixo.pdf
+- tipo: partitura
+  titulo: Full Score
+  caminho: musicas/amor-a-portugal/partitura/amor-a-portugal-full-score-2.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Full Score.pdf
+- tipo: guia
+  instrumento: guitarras
+  titulo: Guitarra e outros instrumentos de acompanhamento
+  caminho: musicas/amor-a-portugal/guias/guitarras/amor-a-portugal-guitarra-e-outros-instrumentos-de-acompanhamento.mp3
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Guitarra e outros instrumentos de acompanhamento.mp3
+- tipo: guia
+  instrumento: guitarras
+  titulo: Guitarra-1
+  caminho: musicas/amor-a-portugal/guias/guitarras/amor-a-portugal-guitarra-1.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Guitarra-1.pdf
+- tipo: guia
+  instrumento: saxofone
+  titulo: Sax Tenor 1
+  caminho: musicas/amor-a-portugal/guias/saxofone/amor-a-portugal-sax-tenor-1.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Sax Tenor 1.pdf
+- tipo: guia
+  instrumento: saxofone
+  titulo: Sax Tenor 2
+  caminho: musicas/amor-a-portugal/guias/saxofone/amor-a-portugal-sax-tenor-2.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Sax Tenor 2.pdf
+- tipo: partitura
+  titulo: Solista
+  caminho: musicas/amor-a-portugal/partitura/amor-a-portugal-solista.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Solista.pdf
+- tipo: guia
+  instrumento: trombone
+  titulo: Trombone
+  caminho: musicas/amor-a-portugal/guias/trombone/amor-a-portugal-trombone-2.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Trombone.pdf
+- tipo: guia
+  instrumento: trompete
+  titulo: Trompete 1
+  caminho: musicas/amor-a-portugal/guias/trompete/amor-a-portugal-trompete-1.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Trompete 1.pdf
+- tipo: guia
+  instrumento: trompete
+  titulo: Trompete 2
+  caminho: musicas/amor-a-portugal/guias/trompete/amor-a-portugal-trompete-2.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Trompete 2.pdf
+- tipo: audio
+  titulo: Tuna
+  caminho: musicas/amor-a-portugal/audio/amor-a-portugal-tuna.mp3
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Tuna.mp3
+- tipo: guia
+  instrumento: violino
+  titulo: Violino
+  caminho: musicas/amor-a-portugal/guias/violino/amor-a-portugal-violino.pdf
+  origem: Partituras/Amor a Portugal/Amor a Portugal - Violino.pdf
+- tipo: partitura
+  titulo: O Amor a Portugal - Letra(cifras)
+  caminho: musicas/amor-a-portugal/partitura/o-amor-a-portugal-letra-cifras.pdf
+  origem: Partituras/Amor a Portugal/O Amor a Portugal - Letra(cifras).pdf

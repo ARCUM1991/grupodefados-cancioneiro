@@ -5,8 +5,25 @@ nomes_alternativos:
 - A Fonte e o Teu Nome
 - A Fonte e o teu Nome
 - Fonte
-drive:
-- GUIAS/Bandolim/A Fonte e O Teu Nome
-- GUIAS/Braguesa/A Fonte e o Teu Nome
-- GUIAS/Guitarras/A Fonte e o teu Nome
-- GUIAS/Vozes/Fonte
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: 1ªvoz
+  caminho: musicas/a-fonte-e-o-teu-nome/guias/bandolim/a-fonte-e-o-teu-nome-1avoz.avi
+  origem: GUIAS/Bandolim/A Fonte e O Teu Nome/A Fonte e O Teu Nome - 1ªvoz.avi
+- tipo: guia
+  instrumento: braguesa
+  titulo: A Fonte e o Teu Nome
+  caminho: musicas/a-fonte-e-o-teu-nome/guias/braguesa/a-fonte-e-o-teu-nome.mp4
+  origem: GUIAS/Braguesa/A Fonte e o Teu Nome/A Fonte e o Teu Nome.mp4
+- tipo: guia
+  instrumento: guitarras
+  titulo: A Fonte e o teu Nome
+  caminho: musicas/a-fonte-e-o-teu-nome/guias/guitarras/a-fonte-e-o-teu-nome.mp4
+  origem: GUIAS/Guitarras/A Fonte e o teu Nome/A Fonte e o teu Nome.mp4
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: '[Baixos]A Fonte'
+  caminho: musicas/a-fonte-e-o-teu-nome/guias/vozes/baixos-a-fonte.m4a
+  origem: GUIAS/Vozes/Fonte/[Baixos]A Fonte.m4a

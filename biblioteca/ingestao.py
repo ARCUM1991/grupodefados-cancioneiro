@@ -18,8 +18,12 @@ from .armazenamento import JaExiste
 from .catalogo import Catalogo, Ficheiro, Musica
 from .nomes import nome_blob, separar_extensao, slugificar
 
-EXT_AUDIO = {"mp3", "m4a", "wav", "ogg", "oga", "flac"}
-EXT_PARTITURA = {"pdf", "png", "jpg", "jpeg", "mscz", "mscx", "musicxml", "mxl", "sib"}
+EXT_AUDIO = {"mp3", "m4a", "aac", "wav", "ogg", "oga", "flac"}
+EXT_PARTITURA = {
+    "pdf", "png", "jpg", "jpeg", "mscz", "mscx", "musicxml", "mxl", "xml", "sib", "mid", "midi",
+}  # fmt: skip
+# Ficheiros de sistema que aparecem em pastas partilhadas e não são material.
+IGNORAR_NOMES = {".ds_store", "thumbs.db", "desktop.ini"}
 EXT_TABLATURA = {"gp", "gp3", "gp4", "gp5", "gpx", "tg", "ptb"}
 
 # Palavras no nome de um ficheiro que identificam o instrumento (por slug do nome).
@@ -30,6 +34,7 @@ _ALIASES = {
     "guitarras": "guitarras",
     "viola": "guitarras",
     "contrabaixo": "contra-baixo",
+    "contra": "contra-baixo",
     "pandeireta": "pandeiretas",
     "estandarte": "estandartes",
     "voz": "vozes",
@@ -87,6 +92,39 @@ def _instrumento_no_nome(nome: str, cat: Catalogo) -> Optional[str]:
     return None
 
 
+# Assinaturas no início do ficheiro, para ficheiros da Drive sem extensão no nome.
+def extensao_por_conteudo(caminho: Path) -> str:
+    """'mp4', 'mov', 'm4a', 'mp3', 'pdf', … ou '' se não se reconhecer."""
+    with caminho.open("rb") as f:
+        cab = f.read(64)
+    if cab.startswith(b"%PDF"):
+        return "pdf"
+    if cab.startswith(b"ID3") or cab[:2] in (b"\xff\xfb", b"\xff\xf3", b"\xff\xf2"):
+        return "mp3"
+    if cab[:2] in (b"\xff\xf1", b"\xff\xf9"):
+        return "aac"
+    if cab.startswith(b"\x89PNG"):
+        return "png"
+    if cab.startswith(b"\xff\xd8\xff"):
+        return "jpg"
+    if cab.startswith(b"OggS"):
+        return "ogg"
+    if cab.startswith(b"RIFF") and cab[8:12] == b"WAVE":
+        return "wav"
+    if cab.startswith(b"RIFF") and cab[8:12] == b"AVI ":
+        return "avi"
+    if cab[4:8] == b"ftyp":
+        marca = cab[8:12]
+        if marca == b"qt  ":
+            return "mov"
+        if marca in (b"M4A ", b"M4B "):
+            return "m4a"
+        if marca.startswith(b"3g"):
+            return "3gp"
+        return "mp4"
+    return ""
+
+
 def _voz(nome: str) -> Optional[str]:
     # singular: "[Baixos]Sonho" e "medios_baixos" contam como "baixo" e "medio-baixo"
     singular = "-".join(t[:-1] if t.endswith("s") else t for t in _tokens(nome))
@@ -132,7 +170,7 @@ def classificar(origem_drive: str, cat: Catalogo) -> tuple[str, Optional[str], O
     if instrumento is None:
         instrumento = _instrumento_no_nome(base, cat)
 
-    if em_tablaturas:
+    if em_tablaturas or {"tab", "tablatura", "tablaturas"} & set(_tokens(base)):
         return "tablatura", instrumento, None
     if instrumento:
         voz = _voz(base) if instrumento == "vozes" else None
@@ -177,8 +215,18 @@ def propor(slug: str, ficheiros: list[tuple[Path, str]], cat: Catalogo) -> list[
     propostas = []
 
     for local, origem in sorted(ficheiros, key=lambda par: par[1]):
-        tipo, instrumento, voz = classificar(origem, cat)
         nome = origem.split("/")[-1]
+        if not separar_extensao(nome)[1]:
+            # A Drive guarda alguns ficheiros sem extensão no nome.
+            ext = extensao_por_conteudo(local)
+            if ext:
+                nome = f"{nome}.{ext}"
+                origem_tipo = f"{origem}.{ext}"
+            else:
+                origem_tipo = origem
+        else:
+            origem_tipo = origem
+        tipo, instrumento, voz = classificar(origem_tipo, cat)
         base, _ = separar_extensao(nome)
         p = Proposta(
             origem=local,
@@ -189,7 +237,9 @@ def propor(slug: str, ficheiros: list[tuple[Path, str]], cat: Catalogo) -> list[
             titulo=_titulo(base, slug),
             caminho="",
         )
-        if origem in ja_ingeridos:
+        if nome.lower() in IGNORAR_NOMES or nome.startswith("."):
+            p.ignorar = "ficheiro de sistema"
+        elif origem in ja_ingeridos:
             p.ignorar = "já está no catálogo"
         else:
             marca = _hash(local)
@@ -229,6 +279,7 @@ def aplicar(
     raiz_catalogo: Path,
     raiz_docs: Path,
     titulo: Optional[str] = None,
+    pastas: Optional[list[str]] = None,
 ) -> Musica:
     """Carrega os ficheiros e actualiza o catálogo e a página. Devolve a música."""
     if not _catalogo.slug_valido(slug):
@@ -277,10 +328,16 @@ def aplicar(
         # gravar a cada ficheiro: se a carga falhar a meio, o catálogo fica certo
         _catalogo.guardar_musica(raiz_catalogo, musica)
 
-    origens = [f.origem for f in musica.ficheiros if f.origem]
-    musica.drive = [
-        d for d in musica.drive if not any(o.startswith(d.rstrip("/") + "/") for o in origens)
-    ]
+    if pastas is not None:
+        # Pastas percorridas nesta ingestão: ficam tratadas mesmo que não tenham
+        # trazido nada de novo (vazias, ou só com repetidos).
+        tratadas = {p.rstrip("/") for p in pastas}
+        musica.drive = [d for d in musica.drive if d.rstrip("/") not in tratadas]
+    else:
+        origens = [f.origem for f in musica.ficheiros if f.origem]
+        musica.drive = [
+            d for d in musica.drive if not any(o.startswith(d.rstrip("/") + "/") for o in origens)
+        ]
     _catalogo.guardar_musica(raiz_catalogo, musica)
 
     pagina = raiz_docs / musica.pagina

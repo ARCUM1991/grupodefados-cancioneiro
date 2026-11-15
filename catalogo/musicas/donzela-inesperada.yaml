@@ -3,10 +3,75 @@ titulo: Donzela Inesperada
 estado: por-classificar
 nomes_alternativos:
 - Donzela
-drive:
-- GUIAS/Acordeão/Donzela
-- GUIAS/Contra-baixo/Donzela Inesperada
-- GUIAS/Guitarras/Donzela Inesperada
-- GUIAS/Violino/Donzela Inesperada
-- GUIAS/Vozes/Donzela Inesperada
-- Partituras/Donzela Inesperada
+ficheiros:
+- tipo: guia
+  instrumento: acordeao
+  titulo: 20210513 224852
+  caminho: musicas/donzela-inesperada/guias/acordeao/20210513-224852.mp4
+  origem: GUIAS/Acordeão/Donzela/20210513_224852.mp4
+- tipo: guia
+  instrumento: contra-baixo
+  titulo: Donzela Inesperada
+  caminho: musicas/donzela-inesperada/guias/contra-baixo/donzela-inesperada.mp4
+  origem: GUIAS/Contra-baixo/Donzela Inesperada/Donzela_Inesperada.mp4
+- tipo: guia
+  instrumento: guitarras
+  titulo: Donzela Inesperada
+  caminho: musicas/donzela-inesperada/guias/guitarras/donzela-inesperada.mp4
+  origem: GUIAS/Guitarras/Donzela Inesperada/Donzela Inesperada.mp4
+- tipo: guia
+  instrumento: violino
+  titulo: '1'
+  caminho: musicas/donzela-inesperada/guias/violino/1.jpg
+  origem: GUIAS/Violino/Donzela Inesperada/1.jpg
+- tipo: guia
+  instrumento: violino
+  titulo: '2'
+  caminho: musicas/donzela-inesperada/guias/violino/2.jpg
+  origem: GUIAS/Violino/Donzela Inesperada/2.jpg
+- tipo: guia
+  instrumento: violino
+  titulo: '3'
+  caminho: musicas/donzela-inesperada/guias/violino/3.jpg
+  origem: GUIAS/Violino/Donzela Inesperada/3.jpg
+- tipo: guia
+  instrumento: violino
+  titulo: '4'
+  caminho: musicas/donzela-inesperada/guias/violino/4.jpg
+  origem: GUIAS/Violino/Donzela Inesperada/4.jpg
+- tipo: guia
+  instrumento: violino
+  titulo: '5'
+  caminho: musicas/donzela-inesperada/guias/violino/5.jpg
+  origem: GUIAS/Violino/Donzela Inesperada/5.jpg
+- tipo: guia
+  instrumento: violino
+  titulo: '6'
+  caminho: musicas/donzela-inesperada/guias/violino/6.jpg
+  origem: GUIAS/Violino/Donzela Inesperada/6.jpg
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: Baixos
+  caminho: musicas/donzela-inesperada/guias/vozes/donzela-inesperada-baixos.mp3
+  origem: GUIAS/Vozes/Donzela Inesperada/Donzela Inesperada - Baixos .mp3
+- tipo: guia
+  instrumento: vozes
+  voz: medio-alto
+  titulo: Médios Altos
+  caminho: musicas/donzela-inesperada/guias/vozes/donzela-inesperada-medios-altos.mp3
+  origem: GUIAS/Vozes/Donzela Inesperada/Donzela Inesperada - Médios Altos .mp3
+- tipo: guia
+  instrumento: vozes
+  voz: medio-baixo
+  titulo: Médios Baixos
+  caminho: musicas/donzela-inesperada/guias/vozes/donzela-inesperada-medios-baixos.mp3
+  origem: GUIAS/Vozes/Donzela Inesperada/Donzela Inesperada - Médios Baixos .mp3
+- tipo: partitura
+  titulo: Donzela Inesperada
+  caminho: musicas/donzela-inesperada/partitura/donzela-inesperada.mscz
+  origem: Partituras/Donzela Inesperada/Donzela_Inesperada.mscz
+- tipo: partitura
+  titulo: Donzela Inesperada
+  caminho: musicas/donzela-inesperada/partitura/donzela-inesperada.pdf
+  origem: Partituras/Donzela Inesperada/Donzela_Inesperada.pdf

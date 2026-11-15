@@ -152,6 +152,12 @@ def cmd_ingerir(args) -> int:
         a_carregar = [p for p in propostas if not p.ignorar]
         if not a_carregar:
             print("Nada de novo para carregar.")
+            if caminhos and musica:
+                # pastas vazias ou só com repetidos: dar como tratadas
+                antes = len(musica.drive)
+                ingestao.aplicar([], slug, cat, None, RAIZ_CATALOGO, RAIZ_DOCS, pastas=caminhos)
+                if len(musica.drive) != antes:
+                    print(f"{antes - len(musica.drive)} pastas dadas como tratadas.")
             return 0
 
         armazem = armazenamento.de_config(cat.config)
@@ -161,8 +167,9 @@ def cmd_ingerir(args) -> int:
                 print("Cancelado. Nada foi alterado.")
                 return 1
         m = ingestao.aplicar(
-            propostas, slug, cat, armazem, RAIZ_CATALOGO, RAIZ_DOCS, titulo=args.titulo
-        )
+            propostas, slug, cat, armazem, RAIZ_CATALOGO, RAIZ_DOCS,
+            titulo=args.titulo, pastas=caminhos,
+        )  # fmt: skip
     print(
         f"Feito: {len(a_carregar)} ficheiros carregados. "
         f"Reveja catalogo/musicas/{slug}.yaml e docs/{m.pagina}, e abra um PR."

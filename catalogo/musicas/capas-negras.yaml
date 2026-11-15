@@ -1,5 +1,8 @@
 slug: capas-negras
 titulo: Capas Negras
 estado: por-classificar
-drive:
-- Pautas/Capas Negras
+ficheiros:
+- tipo: partitura
+  titulo: CapasNegrasAcordiao
+  caminho: musicas/capas-negras/partitura/capasnegrasacordiao.pdf
+  origem: Pautas/Capas Negras/CapasNegrasAcordiao.pdf

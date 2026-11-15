@@ -1,5 +1,90 @@
 slug: a-formiga-no-carreiro
 titulo: A Formiga no Carreiro
 estado: por-classificar
-drive:
-- Partituras/A Formiga no Carreiro
+ficheiros:
+- tipo: partitura
+  titulo: Flautas
+  caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro-flautas.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Flautas.pdf
+- tipo: guia
+  instrumento: bandolim
+  titulo: Guitar - 2024-04-08 1954 - Bandolim
+  caminho: musicas/a-formiga-no-carreiro/guias/bandolim/a-formiga-no-carreiro-guitar-2024-04-08-1954-bandolim.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Guitar - 2024-04-08 1954 - Bandolim.pdf
+- tipo: partitura
+  titulo: Guitar
+  caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro-guitar.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Guitar.pdf
+- tipo: partitura
+  titulo: Harp
+  caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro-harp.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Harp.pdf
+- tipo: partitura
+  titulo: Horn in F
+  caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro-horn-in-f.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Horn in F.pdf
+- tipo: partitura
+  titulo: Piano 1
+  caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro-piano-1.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Piano 1 .pdf
+- tipo: partitura
+  titulo: Piano 2
+  caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro-piano-2.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Piano 2 .pdf
+- tipo: partitura
+  titulo: Snare Drum
+  caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro-snare-drum.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Snare Drum.pdf
+- tipo: partitura
+  titulo: Trumpet in Bb
+  caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro-trumpet-in-bb.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Trumpet in Bb.pdf
+- tipo: partitura
+  titulo: Tuba em C
+  caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro-tuba-em-c.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Tuba em C.pdf
+- tipo: guia
+  instrumento: guitarras
+  titulo: Viola
+  caminho: musicas/a-formiga-no-carreiro/guias/guitarras/a-formiga-no-carreiro-viola.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Viola.pdf
+- tipo: guia
+  instrumento: violino
+  titulo: Violino I
+  caminho: musicas/a-formiga-no-carreiro/guias/violino/a-formiga-no-carreiro-violino-i.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Violino I .pdf
+- tipo: guia
+  instrumento: violino
+  titulo: Violino II
+  caminho: musicas/a-formiga-no-carreiro/guias/violino/a-formiga-no-carreiro-violino-ii.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Violino II.pdf
+- tipo: partitura
+  titulo: Violoncelo
+  caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro-violoncelo.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Violoncelo.pdf
+- tipo: guia
+  instrumento: vozes
+  titulo: Voz 1
+  caminho: musicas/a-formiga-no-carreiro/guias/vozes/a-formiga-no-carreiro-voz-1.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Voz 1.pdf
+- tipo: guia
+  instrumento: vozes
+  titulo: Voz 2
+  caminho: musicas/a-formiga-no-carreiro/guias/vozes/a-formiga-no-carreiro-voz-2.pdf
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Voz 2.pdf
+- tipo: outro
+  titulo: A formiga no carreiro.musicxml
+  caminho: musicas/a-formiga-no-carreiro/outros/a-formiga-no-carreiro-musicxml
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro.musicxml
+- tipo: partitura
+  titulo: A formiga no carreiro
+  caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro.sib
+  origem: Partituras/A Formiga no Carreiro/A formiga no carreiro.sib
+- tipo: partitura
+  titulo: A-formiga-no-carreiro-Tutti
+  caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro-tutti.pdf
+  origem: Partituras/A Formiga no Carreiro/A-formiga-no-carreiro-Tutti.pdf
+- tipo: partitura
+  titulo: '[Cifra] A formiga no carreiro'
+  caminho: musicas/a-formiga-no-carreiro/partitura/cifra-a-formiga-no-carreiro.pdf
+  origem: Partituras/A Formiga no Carreiro/[Cifra] A formiga no carreiro.pdf

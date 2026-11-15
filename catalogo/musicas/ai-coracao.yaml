@@ -1,8 +1,64 @@
 slug: ai-coracao
 titulo: Ai Coração
 estado: por-classificar
-drive:
-- GUIAS/Bandolim/Ai Coração
-- GUIAS/Guitarras/Ai Coração
-- GUIAS/Percussão/Ai Coração
-- GUIAS/Vozes/Ai Coração
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: meucoraçao - voz 1
+  caminho: musicas/ai-coracao/guias/bandolim/meucoracao-voz-1.m4a
+  origem: GUIAS/Bandolim/Ai Coração/meucoraçao - voz 1.m4a
+- tipo: guia
+  instrumento: bandolim
+  titulo: meucoraçao - voz 2
+  caminho: musicas/ai-coracao/guias/bandolim/meucoracao-voz-2.m4a
+  origem: GUIAS/Bandolim/Ai Coração/meucoraçao - voz 2.m4a
+- tipo: guia
+  instrumento: bandolim
+  titulo: meucoraçao-estrutura
+  caminho: musicas/ai-coracao/guias/bandolim/meucoracao-estrutura.m4a
+  origem: GUIAS/Bandolim/Ai Coração/meucoraçao-estrutura.m4a
+- tipo: guia
+  instrumento: guitarras
+  titulo: Ai Coração
+  caminho: musicas/ai-coracao/guias/guitarras/ai-coracao.mp4
+  origem: GUIAS/Guitarras/Ai Coração/Ai Coração
+- tipo: guia
+  instrumento: percussao
+  titulo: Ai Coração
+  caminho: musicas/ai-coracao/guias/percussao/ai-coracao.mp4
+  origem: GUIAS/Percussão/Ai Coração/Ai Coração.mp4
+- tipo: guia
+  instrumento: percussao
+  titulo: Lista Ai Coração
+  caminho: musicas/ai-coracao/guias/percussao/lista-ai-coracao.jpg
+  origem: GUIAS/Percussão/Ai Coração/Lista Ai Coração.jpg
+- tipo: guia
+  instrumento: vozes
+  titulo: B
+  caminho: musicas/ai-coracao/guias/vozes/ai-coracao-b.aac
+  origem: GUIAS/Vozes/Ai Coração/ai coração - B.aac
+- tipo: guia
+  instrumento: vozes
+  titulo: MA
+  caminho: musicas/ai-coracao/guias/vozes/ai-coracao-ma.aac
+  origem: GUIAS/Vozes/Ai Coração/ai coração - MA.aac
+- tipo: guia
+  instrumento: vozes
+  titulo: MB
+  caminho: musicas/ai-coracao/guias/vozes/ai-coracao-mb.aac
+  origem: GUIAS/Vozes/Ai Coração/ai coração - MB.aac
+- tipo: guia
+  instrumento: vozes
+  titulo: diz me se és meu - B
+  caminho: musicas/ai-coracao/guias/vozes/diz-me-se-es-meu-b.aac
+  origem: GUIAS/Vozes/Ai Coração/diz me se és meu - B.aac
+- tipo: guia
+  instrumento: vozes
+  titulo: diz me se és meu - MA
+  caminho: musicas/ai-coracao/guias/vozes/diz-me-se-es-meu-ma.aac
+  origem: GUIAS/Vozes/Ai Coração/diz me se és meu - MA.aac
+- tipo: guia
+  instrumento: vozes
+  titulo: diz me se és meu - MB
+  caminho: musicas/ai-coracao/guias/vozes/diz-me-se-es-meu-mb.aac
+  origem: GUIAS/Vozes/Ai Coração/diz me se és meu - MB.aac

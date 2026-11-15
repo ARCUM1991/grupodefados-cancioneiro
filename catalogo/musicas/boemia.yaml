@@ -1,9 +1,49 @@
 slug: boemia
 titulo: Boémia
 estado: por-classificar
-drive:
-- GUIAS/Bandolim/Boémia
-- GUIAS/Guitarras/Boémia
-- GUIAS/Pandeiretas/Boémia
-- GUIAS/Vozes/Boémia
-- Partituras/Boémia
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: 1ªvoz
+  caminho: musicas/boemia/guias/bandolim/boemia-1avoz.avi
+  origem: GUIAS/Bandolim/Boémia/Boémia - 1ªvoz.avi
+- tipo: guia
+  instrumento: guitarras
+  titulo: Boémia
+  caminho: musicas/boemia/guias/guitarras/boemia.mp4
+  origem: GUIAS/Guitarras/Boémia/Boémia.mp4
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: Final
+  caminho: musicas/boemia/guias/pandeiretas/final.mp4
+  origem: GUIAS/Pandeiretas/Boémia/Final
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: Inicio
+  caminho: musicas/boemia/guias/pandeiretas/inicio.mp4
+  origem: GUIAS/Pandeiretas/Boémia/Inicio
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: Segunda parte
+  caminho: musicas/boemia/guias/pandeiretas/segunda-parte.mp4
+  origem: GUIAS/Pandeiretas/Boémia/Segunda parte
+- tipo: guia
+  instrumento: vozes
+  voz: alto
+  titulo: Boémia Altos
+  caminho: musicas/boemia/guias/vozes/boemia-altos.m4a
+  origem: GUIAS/Vozes/Boémia/Boémia Altos.m4a
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: '[Baixos]Boémia'
+  caminho: musicas/boemia/guias/vozes/baixos-boemia.m4a
+  origem: GUIAS/Vozes/Boémia/[Baixos]Boémia.m4a
+- tipo: partitura
+  titulo: Boémia
+  caminho: musicas/boemia/partitura/boemia.mscz
+  origem: Partituras/Boémia/Boémia.mscz
+- tipo: partitura
+  titulo: Boémia
+  caminho: musicas/boemia/partitura/boemia.pdf
+  origem: Partituras/Boémia/Boémia.pdf

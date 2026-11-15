@@ -115,6 +115,12 @@ def test_de_config(tmp_path):
         ("GUIAS/Bandolim/Tablaturas/Fim/fim.gp5", ("tablatura", "bandolim", None)),
         ("Pautas/Desejo/desejo.mscz", ("partitura", None, None)),
         ("Pautas/Desejo/notas.docx", ("outro", None, None)),
+        ("Partituras/Amor a Portugal/Amor a Portugal - Bandolim 1 Tab.pdf", ("tablatura", "bandolim", None)),
+        ("Partituras/Una/Una-Furtiva-Lagrima-bandolim-1-tab..pdf", ("tablatura", "bandolim", None)),
+        ("Partituras/Amor a Portugal/Amor a Portugal - Contra.mp3", ("guia", "contra-baixo", None)),
+        ("Partituras/Porque/Porque.mid", ("partitura", None, None)),
+        ("Partituras/Bacchanalia/bachannalia.xml", ("partitura", None, None)),
+        ("GUIAS/Vozes/X/x.aac", ("guia", "vozes", None)),
     ],
 )
 def test_classificar(origem, esperado):
@@ -300,3 +306,44 @@ def test_construir_junta_variantes_e_respeita_existentes():
     # idempotente: correr outra vez não altera nada
     todos = {**existentes, **alteradas}
     assert inventario.construir(caminhos, todos, {"bandolim": "Bandolim", "vozes": "Vozes"}, {"do-menor": "do-menor-entunado"}) == []
+
+
+def test_extensao_por_conteudo(tmp_path: Path):
+    casos = {
+        "pdf": b"%PDF-1.4 ...",
+        "mp3": b"ID3\x04\x00" + b"\x00" * 20,
+        "mov": b"\x00\x00\x00\x14ftypqt  \x00\x00",
+        "m4a": b"\x00\x00\x00\x20ftypM4A \x00\x00",
+        "mp4": b"\x00\x00\x00\x20ftypisom\x00\x00",
+        "3gp": b"\x00\x00\x00\x18ftyp3gp4\x00\x00",
+        "wav": b"RIFF\x00\x00\x00\x00WAVEfmt ",
+        "": b"texto qualquer",
+    }
+    for esperado, conteudo in casos.items():
+        f = tmp_path / f"f{esperado}"
+        f.write_bytes(conteudo)
+        assert ingestao.extensao_por_conteudo(f) == esperado
+
+
+def test_propor_sem_extensao_e_ficheiros_de_sistema(tmp_path: Path):
+    pares = _ficheiros(
+        tmp_path,
+        {
+            "GUIAS/Bandolim/Essência/Final": b"\x00\x00\x00\x14ftypqt  \x00\x00",
+            "GUIAS/Bandolim/Essência/.DS_Store": b"lixo",
+        },
+    )
+    ps = {p.origem_drive.split("/")[-1]: p for p in ingestao.propor("essencia", pares, _cat())}
+    assert ps["Final"].caminho == "musicas/essencia/guias/bandolim/final.mov"
+    assert (ps["Final"].tipo, ps["Final"].instrumento) == ("guia", "bandolim")
+    assert ps["Final"].origem_drive == "GUIAS/Bandolim/Essência/Final"  # a origem real não muda
+    assert ps[".DS_Store"].ignorar == "ficheiro de sistema"
+
+
+def test_aplicar_da_pastas_percorridas_como_tratadas(tmp_path: Path):
+    cat = _cat()
+    m = ingestao.aplicar(
+        [], "essencia", cat, None, tmp_path / "c", tmp_path / "d",
+        pastas=["GUIAS/Vozes/Essência"],
+    )  # fmt: skip
+    assert m.drive == ["Partituras/Essência", "GUIAS/Bandolim/Essência"]

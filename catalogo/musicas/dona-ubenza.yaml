@@ -1,5 +1,39 @@
 slug: dona-ubenza
 titulo: Doña Ubenza
 estado: por-classificar
-drive:
-- GUIAS/Bandolim/Doña Ubenza
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: Dona-Ubenza-bandolim 2
+  caminho: musicas/dona-ubenza/guias/bandolim/dona-ubenza-bandolim-2.mp3
+  origem: GUIAS/Bandolim/Doña Ubenza/Dona-Ubenza-bandolim 2.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: Dona-Ubenza-bandolim-1
+  caminho: musicas/dona-ubenza/guias/bandolim/dona-ubenza-bandolim-1.mp3
+  origem: GUIAS/Bandolim/Doña Ubenza/Dona-Ubenza-bandolim-1.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: bandolim 1 part.
+  caminho: musicas/dona-ubenza/guias/bandolim/dona-ubenza-bandolim-1-part.pdf
+  origem: GUIAS/Bandolim/Doña Ubenza/Doña Ubenza - bandolim 1 part..pdf
+- tipo: tablatura
+  instrumento: bandolim
+  titulo: bandolim 1 tab.
+  caminho: musicas/dona-ubenza/tablaturas/bandolim/dona-ubenza-bandolim-1-tab.pdf
+  origem: GUIAS/Bandolim/Doña Ubenza/Doña Ubenza - bandolim 1 tab..pdf
+- tipo: guia
+  instrumento: bandolim
+  titulo: bandolim 2 part.
+  caminho: musicas/dona-ubenza/guias/bandolim/dona-ubenza-bandolim-2-part.pdf
+  origem: GUIAS/Bandolim/Doña Ubenza/Doña Ubenza - bandolim 2 part..pdf
+- tipo: tablatura
+  instrumento: bandolim
+  titulo: bandolim 2 tab.
+  caminho: musicas/dona-ubenza/tablaturas/bandolim/dona-ubenza-bandolim-2-tab.pdf
+  origem: GUIAS/Bandolim/Doña Ubenza/Doña Ubenza - bandolim 2 tab..pdf
+- tipo: guia
+  instrumento: bandolim
+  titulo: Doña Ubenza
+  caminho: musicas/dona-ubenza/guias/bandolim/dona-ubenza.xml
+  origem: GUIAS/Bandolim/Doña Ubenza/Doña Ubenza.xml

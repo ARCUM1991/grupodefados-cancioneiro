@@ -29,7 +29,7 @@ FICHA_NOME = {
     "estreia": "Estreia",
 }
 EXT_PDF = {"pdf"}
-EXT_AUDIO = {"mp3", "m4a", "wav", "ogg", "oga", "flac"}
+EXT_AUDIO = {"mp3", "m4a", "aac", "wav", "ogg", "oga", "flac"}
 EXT_IMAGEM = {"png", "jpg", "jpeg", "gif", "webp"}
 # Só os formatos que os browsers tocam; .avi e afins ficam só para descarregar.
 EXT_VIDEO = {"mp4", "m4v", "mov", "webm"}

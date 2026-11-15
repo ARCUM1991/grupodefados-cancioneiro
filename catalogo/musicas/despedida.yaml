@@ -1,7 +1,20 @@
 slug: despedida
 titulo: Despedida
 estado: por-classificar
-drive:
-- GUIAS/Bandolim/Despedida
-- GUIAS/Contra-baixo/Despedida
-- GUIAS/Vozes/Despedida
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: Despedida
+  caminho: musicas/despedida/guias/bandolim/despedida.mp4
+  origem: GUIAS/Bandolim/Despedida/Despedida.mp4
+- tipo: guia
+  instrumento: contra-baixo
+  titulo: Despedida
+  caminho: musicas/despedida/guias/contra-baixo/despedida.mp4
+  origem: GUIAS/Contra-baixo/Despedida/Despedida.mp4
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: '[Baixos]Despedida'
+  caminho: musicas/despedida/guias/vozes/baixos-despedida.m4a
+  origem: GUIAS/Vozes/Despedida/[Baixos]Despedida.m4a

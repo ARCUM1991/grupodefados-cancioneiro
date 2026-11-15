@@ -7,10 +7,115 @@ nomes_alternativos:
 ficha:
   musica: Gago
   letra: Gago
-drive:
-- GUIAS/Acordeão/Dó Menor Entunado
-- GUIAS/Bandolim/Dó Menor
-- GUIAS/Bandolim/Dó Menor Entunado
-- GUIAS/Guitarras/Dó Menor Entunado
-- GUIAS/Vozes/Dó menor Entunado
-- Partituras/Dó menor Entunado
+ficheiros:
+- tipo: guia
+  instrumento: acordeao
+  titulo: Acordeão
+  caminho: musicas/do-menor-entunado/guias/acordeao/do-menor-entunado-acordeao.aac
+  origem: GUIAS/Acordeão/Dó Menor Entunado/Dó Menor Entunado - Acordeão.aac
+- tipo: guia
+  instrumento: bandolim
+  titulo: final bandolim 1
+  caminho: musicas/do-menor-entunado/guias/bandolim/final-bandolim-1.mp3
+  origem: GUIAS/Bandolim/Dó Menor Entunado/final bandolim 1.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: final bandolim 2
+  caminho: musicas/do-menor-entunado/guias/bandolim/final-bandolim-2.mp3
+  origem: GUIAS/Bandolim/Dó Menor Entunado/final bandolim 2.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: intro bandolim
+  caminho: musicas/do-menor-entunado/guias/bandolim/intro-bandolim.mp3
+  origem: GUIAS/Bandolim/Dó Menor Entunado/intro bandolim.mp3
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandola 1ºInstrumental
+  caminho: musicas/do-menor-entunado/guias/bandolim/bandola-1oinstrumental.mp4
+  origem: GUIAS/Bandolim/Dó Menor/Bandola_1ºInstrumental.mp4
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandola Fim
+  caminho: musicas/do-menor-entunado/guias/bandolim/bandola-fim.mp4
+  origem: GUIAS/Bandolim/Dó Menor/Bandola_Fim.mp4
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandola Intro
+  caminho: musicas/do-menor-entunado/guias/bandolim/bandola-intro.mp4
+  origem: GUIAS/Bandolim/Dó Menor/Bandola_Intro.mp4
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandola Refrão
+  caminho: musicas/do-menor-entunado/guias/bandolim/bandola-refrao.mp4
+  origem: GUIAS/Bandolim/Dó Menor/Bandola_Refrão.mp4
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandolim1 1ºinstrumental
+  caminho: musicas/do-menor-entunado/guias/bandolim/bandolim1-1oinstrumental.mp4
+  origem: GUIAS/Bandolim/Dó Menor/Bandolim1_1ºinstrumental.mp4
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandolim1 Fim
+  caminho: musicas/do-menor-entunado/guias/bandolim/bandolim1-fim.mp4
+  origem: GUIAS/Bandolim/Dó Menor/Bandolim1_Fim.mp4
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandolim1 Intro
+  caminho: musicas/do-menor-entunado/guias/bandolim/bandolim1-intro.mp4
+  origem: GUIAS/Bandolim/Dó Menor/Bandolim1_Intro.mp4
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandolim1 Refrão
+  caminho: musicas/do-menor-entunado/guias/bandolim/bandolim1-refrao.mp4
+  origem: GUIAS/Bandolim/Dó Menor/Bandolim1_Refrão.mp4
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandolim2 Intro
+  caminho: musicas/do-menor-entunado/guias/bandolim/bandolim2-intro.mp4
+  origem: GUIAS/Bandolim/Dó Menor/Bandolim2_Intro.mp4
+- tipo: guia
+  instrumento: bandolim
+  titulo: Record-011
+  caminho: musicas/do-menor-entunado/guias/bandolim/record-011.aac
+  origem: GUIAS/Bandolim/Dó Menor/Record-011.aac
+- tipo: guia
+  instrumento: guitarras
+  titulo: Dó Menor Entunado
+  caminho: musicas/do-menor-entunado/guias/guitarras/do-menor-entunado.mp3
+  origem: GUIAS/Guitarras/Dó Menor Entunado/Dó Menor Entunado
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: voz baixos
+  caminho: musicas/do-menor-entunado/guias/vozes/voz-baixos.mp3
+  origem: GUIAS/Vozes/Dó menor Entunado/voz baixos.mp3
+- tipo: guia
+  instrumento: vozes
+  voz: medio-alto
+  titulo: voz médios altos e altos
+  caminho: musicas/do-menor-entunado/guias/vozes/voz-medios-altos-e-altos.mp3
+  origem: GUIAS/Vozes/Dó menor Entunado/voz médios altos e altos.mp3
+- tipo: guia
+  instrumento: vozes
+  voz: medio-baixo
+  titulo: voz médios baixos
+  caminho: musicas/do-menor-entunado/guias/vozes/voz-medios-baixos.mp3
+  origem: GUIAS/Vozes/Dó menor Entunado/voz médios baixos.mp3
+- tipo: guia
+  instrumento: vozes
+  titulo: voz principal
+  caminho: musicas/do-menor-entunado/guias/vozes/voz-principal.mp3
+  origem: GUIAS/Vozes/Dó menor Entunado/voz principal.mp3
+- tipo: guia
+  instrumento: vozes
+  titulo: vozes juntas
+  caminho: musicas/do-menor-entunado/guias/vozes/vozes-juntas.mp3
+  origem: GUIAS/Vozes/Dó menor Entunado/vozes juntas.mp3
+- tipo: partitura
+  titulo: Dó menor Entunado
+  caminho: musicas/do-menor-entunado/partitura/do-menor-entunado.mscz
+  origem: Partituras/Dó menor Entunado/Dó_menor_Entunado.mscz
+- tipo: partitura
+  titulo: Dó menor Entunado
+  caminho: musicas/do-menor-entunado/partitura/do-menor-entunado.pdf
+  origem: Partituras/Dó menor Entunado/Dó_menor_Entunado.pdf

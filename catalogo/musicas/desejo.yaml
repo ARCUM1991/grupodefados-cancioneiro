@@ -1,6 +1,26 @@
 slug: desejo
 titulo: Desejo
 estado: por-classificar
-drive:
-- GUIAS/Bandolim/Desejo
-- Pautas/Desejo
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: Desejo
+  caminho: musicas/desejo/guias/bandolim/desejo.mp4
+  origem: GUIAS/Bandolim/Desejo/Desejo.mp4
+- tipo: partitura
+  titulo: DESEJO Double Bass
+  caminho: musicas/desejo/partitura/desejo-double-bass.pdf
+  origem: Pautas/Desejo/DESEJO Double Bass.pdf
+- tipo: guia
+  instrumento: guitarras
+  titulo: DESEJO Viola 1, Viola 2, Viola 3
+  caminho: musicas/desejo/guias/guitarras/desejo-viola-1-viola-2-viola-3.pdf
+  origem: Pautas/Desejo/DESEJO Viola 1, Viola 2, Viola 3.pdf
+- tipo: partitura
+  titulo: DESEJO Violin 1, Violin 2, Violin 3
+  caminho: musicas/desejo/partitura/desejo-violin-1-violin-2-violin-3.pdf
+  origem: Pautas/Desejo/DESEJO Violin 1, Violin 2, Violin 3.pdf
+- tipo: partitura
+  titulo: DESEJO Violoncello 1, Violoncello 2
+  caminho: musicas/desejo/partitura/desejo-violoncello-1-violoncello-2.pdf
+  origem: Pautas/Desejo/DESEJO Violoncello 1, Violoncello 2.pdf

@@ -1,5 +1,9 @@
 slug: capuchinho
 titulo: Capuchinho
 estado: por-classificar
-drive:
-- GUIAS/Guitarras/Capuchinho
+ficheiros:
+- tipo: guia
+  instrumento: guitarras
+  titulo: Capuchinho
+  caminho: musicas/capuchinho/guias/guitarras/capuchinho.mp4
+  origem: GUIAS/Guitarras/Capuchinho/Capuchinho.mp4
