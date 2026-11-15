@@ -1,14 +1,9 @@
 # Músicas
 
-- [Alborada Minhota](./alborada-minhota/index.md)
-- [Colhido pela Flor](./colhido-pela-flor/index.md)
-- [Desejo](./desejo/index.md)
-- [Dó Menor Entunado](./do-menor-entunado/index.md)
-- [Essência](./essencia/index.md)
-- [Fim](./fim/index.md)
-- [O Abraço Acontece](./o-abraco-acontece/index.md)
-- [O Tejo Corre No Tejo](./o-tejo-corre-no-tejo/index.md)
-- [Partizan](./partizan/index.md)
-- [Pequena Dor](./pequena-dor/index.md)
-- [Sonho](./sonho/index.md)
-- [Trilhos Ciganos](./trilhos-ciganos/index.md)
+Todas as músicas do catálogo. As que têm página abrem a ficha, o material
+(partituras, guias, áudios), a letra e as notas.
+
+{{ indice_musicas() }}
+
+Ver também o [estado da biblioteca](./estado.md): o que já está no manual e o
+que ainda só existe na Drive.

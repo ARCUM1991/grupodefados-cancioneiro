@@ -1,0 +1,302 @@
+"""Geração do conteúdo das páginas a partir do catálogo.
+
+Cada função devolve Markdown com blocos de HTML embutidos, para ser
+devolvido por uma macro do MkDocs. Todo o texto vindo do catálogo é
+escapado.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from html import escape
+
+from .catalogo import CAMPOS_FICHA, Catalogo, Ficheiro, Musica
+from .nomes import slugificar
+from .urls import url_ficheiro, url_pagina
+
+ESTADO_NOME = {
+    "repertorio": "Em repertório",
+    "arquivo": "Arquivo",
+    "labs": "Labs",
+    "por-classificar": "Por classificar",
+}
+FICHA_NOME = {
+    "tonalidade": "Tonalidade",
+    "tempo": "Tempo",
+    "musica": "Música",
+    "letra": "Letra",
+    "arranjo": "Arranjo",
+    "estreia": "Estreia",
+}
+EXT_PDF = {"pdf"}
+EXT_AUDIO = {"mp3", "m4a", "wav", "ogg", "oga", "flac"}
+EXT_IMAGEM = {"png", "jpg", "jpeg", "gif", "webp"}
+# Só os formatos que os browsers tocam; .avi e afins ficam só para descarregar.
+EXT_VIDEO = {"mp4", "m4v", "mov", "webm"}
+
+
+@dataclass
+class Contexto:
+    """O que as funções precisam de saber sobre o site."""
+
+    raiz_site: str = ""
+    paginas: set[str] = field(default_factory=set)  # caminhos .md que existem
+
+
+def _aviso(titulo: str, texto: str = "") -> str:
+    corpo = f"\n    {texto}" if texto else ""
+    return f'\n!!! warning "{titulo}"{corpo}\n'
+
+
+def _estado(m: Musica) -> str:
+    nome = ESTADO_NOME.get(m.estado, m.estado)
+    return f'<span class="estado estado--{escape(m.estado)}">{escape(nome)}</span>'
+
+
+def _item(cat: Catalogo, f: Ficheiro) -> str:
+    url = escape(url_ficheiro(cat.config, f.caminho), quote=True)
+    titulo = escape(f.titulo)
+    ext = f.extensao
+    descarregar = (
+        f'<a class="ficheiro__descarregar" href="{url}" download '
+        f'title="Descarregar {titulo}">Descarregar{" " + ext.upper() if ext else ""}</a>'
+    )
+    if ext in EXT_PDF:
+        return (
+            f'<details class="ficheiro ficheiro--pdf"><summary>{titulo}</summary>'
+            f'<div class="leitor-pdf" data-src="{url}" data-titulo="{titulo}"></div>'
+            f"<p>{descarregar}</p></details>"
+        )
+    if ext in EXT_AUDIO:
+        return (
+            f'<figure class="ficheiro ficheiro--audio"><figcaption>{titulo}</figcaption>'
+            f'<audio controls preload="none" controlslist="noremoteplayback" src="{url}"></audio>'
+            f"{descarregar}</figure>"
+        )
+    if ext in EXT_VIDEO:
+        return (
+            f'<details class="ficheiro ficheiro--video"><summary>{titulo}</summary>'
+            f'<video controls preload="none" playsinline src="{url}"></video>'
+            f"<p>{descarregar}</p></details>"
+        )
+    if ext in EXT_IMAGEM:
+        return (
+            f'<details class="ficheiro ficheiro--imagem"><summary>{titulo}</summary>'
+            f'<p><img loading="lazy" src="{url}" alt="{titulo}"></p>'
+            f"<p>{descarregar}</p></details>"
+        )
+    return f'<p class="ficheiro ficheiro--outro">{titulo} — {descarregar}</p>'
+
+
+def _itens(cat: Catalogo, ficheiros: list[Ficheiro]) -> str:
+    return "\n".join(_item(cat, f) for f in ficheiros)
+
+
+def _por_instrumento(cat: Catalogo, ficheiros: list[Ficheiro]) -> list[tuple[str, list[Ficheiro]]]:
+    """Agrupa pela ordem de instrumentos.yaml; desconhecidos e sem instrumento no fim."""
+    grupos: dict[str, list[Ficheiro]] = {}
+    for f in ficheiros:
+        grupos.setdefault(f.instrumento or "", []).append(f)
+    ordem = [s for s in cat.instrumentos if s in grupos]
+    ordem += sorted(s for s in grupos if s and s not in cat.instrumentos)
+    if "" in grupos:
+        ordem.append("")
+    return [(s, grupos[s]) for s in ordem]
+
+
+def _musica(cat: Catalogo, slug: str | None) -> Musica | str:
+    if not slug:
+        return _aviso(
+            "Página sem música associada",
+            "Esta macro só funciona em páginas de música, ou com o slug indicado.",
+        )
+    m = cat.musicas.get(slug)
+    if m is None:
+        return _aviso(
+            "Música em falta no catálogo",
+            f"Não existe `catalogo/musicas/{escape(slug)}.yaml`.",
+        )
+    return m
+
+
+# ---------------------------------------------------------------- por música
+
+
+def ficha(cat: Catalogo, slug: str | None) -> str:
+    m = _musica(cat, slug)
+    if isinstance(m, str):
+        return m
+    linhas = [f"<tr><th>Estado</th><td>{_estado(m)}</td></tr>"]
+    for campo in CAMPOS_FICHA:
+        if campo in m.ficha:
+            # o valor é Markdown de uma linha (pode ter links); vai numa célula md
+            linhas.append(
+                f'<tr><th>{FICHA_NOME[campo]}</th><td markdown="span">{m.ficha[campo]}</td></tr>'
+            )
+    return '\n<table class="ficha" markdown="1">\n' + "\n".join(linhas) + "\n</table>\n"
+
+
+def material(cat: Catalogo, slug: str | None) -> str:
+    m = _musica(cat, slug)
+    if isinstance(m, str):
+        return m
+    partes: list[str] = []
+
+    def seccao(titulo: str, html: str) -> None:
+        partes.append(f"\n### {titulo}\n\n{html}\n")
+
+    por_tipo: dict[str, list[Ficheiro]] = {}
+    for f in m.ficheiros:
+        por_tipo.setdefault(f.tipo, []).append(f)
+
+    if por_tipo.get("partitura"):
+        seccao("Partitura", _itens(cat, por_tipo["partitura"]))
+    if por_tipo.get("audio"):
+        seccao("Áudio", _itens(cat, por_tipo["audio"]))
+    if por_tipo.get("guia"):
+        blocos = []
+        for instr, fs in _por_instrumento(cat, por_tipo["guia"]):
+            nome = cat.instrumentos.get(instr, instr or "Outros")
+            blocos.append(
+                f'<section class="guias-instrumento"><h4 id="guias-{escape(instr)}">'
+                f"{escape(nome)}</h4>\n{_itens(cat, fs)}\n</section>"
+            )
+        seccao("Guias", "\n".join(blocos))
+    if por_tipo.get("tablatura"):
+        seccao("Tablaturas", _itens(cat, por_tipo["tablatura"]))
+    if por_tipo.get("outro"):
+        seccao("Outros ficheiros", _itens(cat, por_tipo["outro"]))
+
+    if not m.ficheiros:
+        partes.append('\n!!! info "Ainda sem material no manual"\n')
+    if m.drive:
+        itens = "\n".join(f"    - `{d}`" for d in m.drive)
+        partes.append(
+            '\n??? note "Material ainda só na Drive"\n'
+            "    Estas pastas da Drive ainda não foram ingeridas para o manual:\n\n"
+            f"{itens}\n"
+        )
+    return "\n## Material\n" + "".join(partes)
+
+
+# ------------------------------------------------------------------- vistas
+
+
+def _link_musica(m: Musica, ctx: Contexto) -> str:
+    if m.pagina in ctx.paginas:
+        return f'<a href="{escape(url_pagina(ctx.raiz_site, m.pagina), quote=True)}">{escape(m.titulo)}</a>'
+    return escape(m.titulo)
+
+
+def _ordenadas(cat: Catalogo) -> list[Musica]:
+    return sorted(cat.musicas.values(), key=lambda m: slugificar(m.titulo))
+
+
+def _instrumentos_na_drive(cat: Catalogo, m: Musica) -> set[str]:
+    """Instrumentos com guias desta música ainda por ingerir (GUIAS/<Instr>/...)."""
+    encontrados = set()
+    for d in m.drive:
+        partes = d.split("/")
+        if len(partes) >= 2 and partes[0].upper() == "GUIAS":
+            slug = slugificar(partes[1])
+            if slug in cat.instrumentos:
+                encontrados.add(slug)
+    return encontrados
+
+
+def indice_musicas(cat: Catalogo, ctx: Contexto) -> str:
+    sim, nao = "✓", "—"
+    linhas = []
+    for m in _ordenadas(cat):
+        tipos = {f.tipo for f in m.ficheiros}
+        guias = {f.instrumento for f in m.ficheiros if f.tipo == "guia"}
+        linhas.append(
+            "<tr>"
+            f"<td>{_link_musica(m, ctx)}</td>"
+            f"<td>{_estado(m)}</td>"
+            f"<td>{sim if 'partitura' in tipos else nao}</td>"
+            f"<td>{len(guias) or nao}</td>"
+            f"<td>{sim if 'audio' in tipos else nao}</td>"
+            f"<td>{len(m.drive) or nao}</td>"
+            "</tr>"
+        )
+    return (
+        '\n<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="indice-musicas">\n<thead><tr><th>Música</th><th>Estado</th>'
+        '<th>Partitura</th><th title="Instrumentos com guia no manual">Guias</th><th>Áudio</th>'
+        '<th title="Pastas da Drive ainda por ingerir">Por ingerir</th></tr></thead>\n<tbody>\n'
+        + "\n".join(linhas)
+        + "\n</tbody>\n</table></div></div>\n"
+    )
+
+
+def por_instrumento(cat: Catalogo, ctx: Contexto) -> str:
+    blocos = []
+    musicas = _ordenadas(cat)
+    for slug, nome in cat.instrumentos.items():
+        no_manual = [
+            m for m in musicas if any(f.tipo == "guia" and f.instrumento == slug for f in m.ficheiros)
+        ]
+        so_drive = [
+            m for m in musicas if m not in no_manual and slug in _instrumentos_na_drive(cat, m)
+        ]
+        em_falta = [m for m in musicas if m not in no_manual and m not in so_drive]
+
+        def lista(ms: list[Musica]) -> str:
+            return ", ".join(_link_musica(m, ctx) for m in ms) or "—"
+
+        blocos.append(
+            f'<details class="instrumento"><summary>{escape(nome)} '
+            f'<span class="contagem">{len(no_manual)} no manual · {len(so_drive)} só na Drive</span>'
+            "</summary>"
+            f"<p><strong>Com guia no manual:</strong> {lista(no_manual)}</p>"
+            f"<p><strong>Com guia só na Drive:</strong> {lista(so_drive)}</p>"
+            f"<p><strong>Sem guia:</strong> {lista(em_falta)}</p>"
+            "</details>"
+        )
+    return "\n" + "\n".join(blocos) + "\n"
+
+
+def estado_biblioteca(cat: Catalogo, ctx: Contexto) -> str:
+    musicas = _ordenadas(cat)
+    com_material = [m for m in musicas if m.ficheiros]
+    pendentes = [m for m in musicas if m.drive]
+    total_ficheiros = sum(len(m.ficheiros) for m in musicas) + sum(
+        len(c.ficheiros) for c in cat.colecoes.values()
+    )
+    resumo = (
+        f"\n- **{len(musicas)}** músicas no catálogo\n"
+        f"- **{len(com_material)}** com material no manual "
+        f"({total_ficheiros} ficheiros)\n"
+        f"- **{len(pendentes)}** com pastas da Drive ainda por ingerir\n"
+    )
+    if not pendentes:
+        return resumo
+    linhas = []
+    for m in pendentes:
+        pastas = "<br>".join(f"<code>{escape(d)}</code>" for d in m.drive)
+        linhas.append(
+            f"<tr><td>{_link_musica(m, ctx)}</td><td>{len(m.ficheiros)}</td><td>{pastas}</td></tr>"
+        )
+    return (
+        resumo
+        + '\n## Por ingerir\n\n<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="estado-biblioteca">\n<thead><tr><th>Música</th>'
+        "<th>Ficheiros no manual</th><th>Pastas na Drive</th></tr></thead>\n<tbody>\n"
+        + "\n".join(linhas)
+        + "\n</tbody>\n</table></div></div>\n"
+    )
+
+
+def colecao(cat: Catalogo, slug: str) -> str:
+    c = cat.colecoes.get(slug)
+    if c is None:
+        return _aviso("Colecção em falta no catálogo", f"`{escape(slug)}` não existe em `catalogo/colecoes.yaml`.")
+    if not c.ficheiros:
+        return '\n!!! info "Ainda sem material no manual"\n'
+    grupos = _por_instrumento(cat, c.ficheiros)
+    if len(grupos) == 1 and grupos[0][0] == "":
+        return "\n" + _itens(cat, c.ficheiros) + "\n"
+    blocos = []
+    for instr, fs in grupos:
+        nome = cat.instrumentos.get(instr, instr or "Geral")
+        blocos.append(f"\n### {nome}\n\n{_itens(cat, fs)}\n")
+    return "".join(blocos)

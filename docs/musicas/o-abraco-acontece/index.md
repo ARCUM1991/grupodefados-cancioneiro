@@ -1,10 +1,8 @@
 # O Abraço Acontece
 
-Autores:
+{{ ficha() }}
 
-- Música:       Happy Together, dos The Turtles
-- Letra:        Pélvis
-- Arranjo Tuna: Amora
+{{ material() }}
 
 ## Notas Tom Sawyer
 

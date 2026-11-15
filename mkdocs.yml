@@ -60,6 +60,7 @@ extra_javascript:
   - https://cdnjs.cloudflare.com/ajax/libs/markdown-it/11.0.0/markdown-it.min.js
   - _assets/javascripts/markdown-it-chords.js
   - _assets/javascripts/extra.js
+  - _assets/javascripts/leitor.js
 
 # Plugins & Extensions
 plugins:
@@ -104,6 +105,8 @@ nav:
   - Equipa: equipa.md
   - Músicas:
       - musicas/index.md
+      - Estado da biblioteca: musicas/estado.md
+      - Cancioneiros: cancioneiros/index.md
   - Ensaios:
       - ensaios/index.md
       - Aquecimento vocal: ensaios/aquecimentos.md

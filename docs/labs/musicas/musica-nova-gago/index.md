@@ -1,8 +1,8 @@
 # TODO: nome
 
-Autores:
-- Música: Gago
-- Letra: Gago
+{{ ficha() }}
+
+{{ material() }}
 
 ## Letra
 

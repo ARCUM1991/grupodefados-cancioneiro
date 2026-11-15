@@ -1,0 +1,10 @@
+# Único sítio onde vive o endereço do armazenamento.
+# Pode ser substituído pela variável de ambiente BIBLIOTECA_BASE_URL.
+# Criado por tools/azure/aprovisionar.sh (grupo rg-tum-manual, westeurope).
+base_url: https://tummanual.blob.core.windows.net/material
+armazenamento:
+  tipo: azure
+  conta: tummanual
+  contentor: material
+# Pasta "TUM - Material" na Drive (só leitura), de onde se ingere.
+drive_raiz: https://drive.google.com/drive/folders/0B6ulTvMwvd1xVno3eXFpeWgtQjA?resourcekey=0-lci792QGITfvj4xokv3rXQ

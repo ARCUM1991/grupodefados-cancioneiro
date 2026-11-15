@@ -1,9 +1,10 @@
 # Essência
 
-Autores:
+{{ ficha() }}
 
-- Música:   Amora
-- Letra:    Pélvis (estrofes) / Kaga nisso (refrão)
+{{ material() }}
+
+## Notas
 
 - Estreia: #TODO (acho que foi um festival qualquer, está na Drive). Solista: Amora #TODO: verificar!
 
@@ -20,9 +21,9 @@ Autores:
 Versos originais, escritos pelo Amora (o refão já existia, escrito pelo Kaga):
 
 ```
-Fado corridinho 
-Como curte o Zé Povinho Sigamentos 
-Conta a história de uma tuna em breves momentos 
+Fado corridinho
+Como curte o Zé Povinho Sigamentos
+Conta a história de uma tuna em breves momentos
 Da escravatura até à sua exerção
 Sempre acompanhada de um bom Cristinão
 

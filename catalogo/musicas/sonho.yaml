@@ -1,0 +1,50 @@
+slug: sonho
+titulo: Sonho
+estado: por-classificar
+nomes_alternativos:
+- O Sonho
+ficha:
+  tonalidade: Em
+  tempo: 160bpm
+  musica: '[O Meu Amor Mariñeiro, de Fuxan os Ventos](https://open.spotify.com/track/6HXOFn2QGKiwT0N3PgadtW?si=aefcb99127254569)'
+  letra: Gago
+  arranjo: Gago
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: 1ªvoz
+  caminho: musicas/sonho/guias/bandolim/sonho-1avoz.avi
+  origem: GUIAS/Bandolim/Sonho/Sonho - 1ªvoz.avi
+- tipo: guia
+  instrumento: guitarras
+  titulo: Sonho
+  caminho: musicas/sonho/guias/guitarras/sonho.mp4
+  origem: GUIAS/Guitarras/Sonho/Sonho.mp4
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: 1ª Parte
+  caminho: musicas/sonho/guias/pandeiretas/1a-parte.mov
+  origem: GUIAS/Pandeiretas/Sonho/1ª Parte.mov
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: 2ª Parte
+  caminho: musicas/sonho/guias/pandeiretas/2a-parte.mov
+  origem: GUIAS/Pandeiretas/Sonho/2ª Parte.mov
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: Final
+  caminho: musicas/sonho/guias/pandeiretas/final.mov
+  origem: GUIAS/Pandeiretas/Sonho/Final.mov
+- tipo: guia
+  instrumento: percussao
+  titulo: O Sonho
+  caminho: musicas/sonho/guias/percussao/o-sonho.mp4
+  origem: GUIAS/Percussão/Sonho/O Sonho.mp4
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: Baixos
+  caminho: musicas/sonho/guias/vozes/baixos-sonho.m4a
+  origem: GUIAS/Vozes/Sonho/[Baixos]Sonho.m4a
+drive:
+- Pautas/O Sonho

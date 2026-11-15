@@ -11,6 +11,9 @@
         },
         {
             "pattern": "^.*github.com/ARCUM1991"
+        },
+        {
+            "pattern": "^https://github.com/join"
         }
     ]
 }

@@ -1,11 +1,12 @@
 # Dó Menor Entunado
 
+{{ ficha() }}
+
+{{ material() }}
+
+## Recursos
+
 - [Cifra](./cifra.md)
-
-Autores:
-
-- Música:   Gago
-- Letra:    Gago
 
 ## Notas do autor
 

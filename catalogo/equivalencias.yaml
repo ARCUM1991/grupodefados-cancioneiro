@@ -1,0 +1,8 @@
+# Nomes diferentes da mesma música nas pastas da Drive.
+# chave (slug sem artigo inicial) -> slug da música no catálogo.
+# Usado por `python -m biblioteca inventario`. REVER: são suposições.
+do-menor: do-menor-entunado
+donzela: donzela-inesperada
+fonte: a-fonte-e-o-teu-nome
+tunalmente: tunalmente-molhado
+mi-vejo-san-juan: en-mi-viejo-san-juan

@@ -1,0 +1,9 @@
+# Material que não pertence a uma música.
+cancioneiros:
+  titulo: Cancioneiros
+  descricao: Letras e cifras do repertório, em formato de livro.
+  ficheiros: []
+teoria:
+  titulo: Material teórico
+  descricao: Material didáctico por instrumento.
+  ficheiros: []

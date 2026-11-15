@@ -14,6 +14,25 @@ Repositório para o Manual do Ensaiador
 
 Servir o site: `mkdocs serve`.
 
+Correr os testes: `pip install -r requirements-dev.txt && pytest`.
+
+### Biblioteca de material
+
+As partituras, guias, áudios e vídeos vivem num Azure Blob Storage público; o
+repositório guarda só o catálogo (`catalogo/`), que diz que ficheiros cada
+música tem. O pacote `biblioteca/` lê o catálogo, gera as páginas (macros em
+`main.py`) e traz a linha de comandos `python -m biblioteca`
+(`validar`, `inventario`, `ingerir`, `verificar`, `enviar`). O uso está descrito
+em [Como contribuir](docs/como-contribuir.md).
+
+- O endereço do armazenamento aparece só em `catalogo/config.yaml`.
+- Criar o armazenamento: `az login` e depois
+  `tools/azure/aprovisionar.sh <subscrição> <grupo> <conta> <região>`.
+- Ver o site com ficheiros de uma pasta local, sem Azure: ingerir com
+  `BIBLIOTECA_ARMAZENAMENTO_LOCAL=.biblioteca-local`, servir essa pasta por HTTP
+  e construir com `BIBLIOTECA_BASE_URL` a apontar para ela.
+- Desenho e plano: `specs/`.
+
 ## Build e Deployment
 O Manual do Ensaiador está disponibilizado em [manual-ensaiador.tum.pt](manual-ensaiador.tum.pt). Cada <em>push</em> feito para o branch `main` despoletará uma <em>gh-action</em>, que fará build da documentação e a disponibilizará no servidor de produção.
 O servidor é um droplet no [Digital Ocean](https://cloud.digitalocean.com/) com uma instalação de **nginx** que serve este site estático em `/var/www/tum-manual-ensaiador`.

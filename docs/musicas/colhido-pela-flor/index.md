@@ -1,9 +1,8 @@
 # Colhido pela Flor
 
-Autores:
+{{ ficha() }}
 
-- Música:   Pélvis
-- Letra:    Pélvis
+{{ material() }}
 
 Ano: 2001
 

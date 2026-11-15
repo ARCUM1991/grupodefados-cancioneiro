@@ -1,0 +1,70 @@
+slug: essencia
+titulo: Essência
+estado: por-classificar
+ficha:
+  musica: Amora
+  letra: Pélvis (estrofes) / Kaga nisso (refrão)
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: 1ªvoz
+  caminho: musicas/essencia/guias/bandolim/essencia-1avoz.avi
+  origem: GUIAS/Bandolim/Essência/Essência - 1ªvoz.avi
+- tipo: guia
+  instrumento: bandolim
+  titulo: 2ªvoz
+  caminho: musicas/essencia/guias/bandolim/essencia-2avoz.avi
+  origem: GUIAS/Bandolim/Essência/Essência - 2ªvoz.avi
+- tipo: guia
+  instrumento: bandolim
+  titulo: AcordesRitmo
+  caminho: musicas/essencia/guias/bandolim/essencia-acordesritmo.avi
+  origem: GUIAS/Bandolim/Essência/Essência - AcordesRitmo.avi
+- tipo: guia
+  instrumento: braguesa
+  titulo: Essência
+  caminho: musicas/essencia/guias/braguesa/essencia.mp4
+  origem: GUIAS/Braguesa/Essência/Essência.mp4
+- tipo: guia
+  instrumento: cavaquinho
+  titulo: IMG 0026
+  caminho: musicas/essencia/guias/cavaquinho/img-0026.mov
+  origem: GUIAS/Cavaquinho/Essência/IMG_0026.MOV
+- tipo: guia
+  instrumento: guitarras
+  titulo: Essência
+  caminho: musicas/essencia/guias/guitarras/essencia.mp4
+  origem: GUIAS/Guitarras/Essência/Essência.mp4
+- tipo: partitura
+  titulo: Full Score-1
+  caminho: musicas/essencia/partitura/essenciasung-full-score-1.pdf
+  origem: Partituras/Essência/Essenciasung - Full Score-1.pdf
+- tipo: guia
+  instrumento: saxofone
+  titulo: Sax Tenor 1
+  caminho: musicas/essencia/guias/saxofone/essenciasung-sax-tenor-1.pdf
+  origem: Partituras/Essência/Essenciasung - Sax Tenor 1.pdf
+- tipo: guia
+  instrumento: saxofone
+  titulo: Sax Tenor 2
+  caminho: musicas/essencia/guias/saxofone/essenciasung-sax-tenor-2.pdf
+  origem: Partituras/Essência/Essenciasung - Sax Tenor 2.pdf
+- tipo: guia
+  instrumento: trombone
+  titulo: Trombone
+  caminho: musicas/essencia/guias/trombone/essenciasung-trombone.pdf
+  origem: Partituras/Essência/Essenciasung - Trombone.pdf
+- tipo: guia
+  instrumento: trompete
+  titulo: Trompete 1
+  caminho: musicas/essencia/guias/trompete/essenciasung-trompete-1.pdf
+  origem: Partituras/Essência/Essenciasung - Trompete 1.pdf
+- tipo: guia
+  instrumento: trompete
+  titulo: Trompete 2
+  caminho: musicas/essencia/guias/trompete/essenciasung-trompete-2.pdf
+  origem: Partituras/Essência/Essenciasung - Trompete 2.pdf
+- tipo: audio
+  titulo: Essenciasung
+  caminho: musicas/essencia/audio/essenciasung.mp3
+  origem: Partituras/Essência/Essenciasung.mp3

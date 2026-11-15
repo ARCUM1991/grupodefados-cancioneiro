@@ -1,6 +1,18 @@
+import re
+import sys
+from pathlib import Path
 from urllib.parse import urlparse
 
 import yaml
+
+# O mkdocs não põe a raiz do repo no caminho de importação; sem isto o
+# `import biblioteca` falha e o plugin de macros ignora este módulo em silêncio.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from biblioteca import catalogo as _catalogo  # noqa: E402
+from biblioteca import render as _render  # noqa: E402
+
+_PAGINA_MUSICA = re.compile(r"^(?:labs/)?musicas/([^/]+)/")
 
 
 def define_env(env):
@@ -22,3 +34,50 @@ def define_env(env):
 
     # Make the data available as variables in the MkDocs environment
     env.variables.update(data)
+
+    # ------------------------------------------------ biblioteca de material
+    # O catálogo (catalogo/) é a fonte de verdade sobre músicas e ficheiros.
+    # É lido e validado uma vez por build; nunca se acede à rede.
+    cat = _catalogo.carregar("catalogo")
+    erros = _catalogo.validar(cat)
+    if erros:
+        raise RuntimeError(
+            "Catálogo inválido:\n" + "\n".join(f"  - {e}" for e in erros)
+        )
+
+    docs = Path(env.conf["docs_dir"])
+    ctx = _render.Contexto(
+        raiz_site=base_path,
+        paginas={p.relative_to(docs).as_posix() for p in docs.rglob("*.md")},
+    )
+
+    def _slug_da_pagina():
+        pagina = getattr(env, "page", None)
+        if pagina is None:
+            return None
+        m = _PAGINA_MUSICA.match(pagina.file.src_uri)
+        return m.group(1) if m else None
+
+    @env.macro
+    def ficha(slug=None):
+        return _render.ficha(cat, slug or _slug_da_pagina())
+
+    @env.macro
+    def material(slug=None):
+        return _render.material(cat, slug or _slug_da_pagina())
+
+    @env.macro
+    def indice_musicas():
+        return _render.indice_musicas(cat, ctx)
+
+    @env.macro
+    def por_instrumento():
+        return _render.por_instrumento(cat, ctx)
+
+    @env.macro
+    def estado_biblioteca():
+        return _render.estado_biblioteca(cat, ctx)
+
+    @env.macro
+    def colecao(slug):
+        return _render.colecao(cat, slug)

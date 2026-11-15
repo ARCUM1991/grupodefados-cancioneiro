@@ -1,11 +1,10 @@
 # Fim
 
-Autores:
+{{ ficha() }}
 
-- Música: Amora
-- Letra: Pélvis
+{{ material() }}
 
-# Notas Tom Sawyer
+## Notas Tom Sawyer
 
 - Tem ideia que a música foi primeiramente introduzida no Grupo de Poesia
 - A Tuna começou a ensaiá-la quando o Tom assumiu o cargo de Ensaiador

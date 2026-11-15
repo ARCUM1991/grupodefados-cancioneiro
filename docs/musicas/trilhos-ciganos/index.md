@@ -1,6 +1,9 @@
 # Trilhos Ciganos
 
-Autores:
+{{ ficha() }}
 
-- Música:           Road Of The Gypsies, dos Loyko
-- Arranjo Tuna:     Clíster #TODO: verificar
+{{ material() }}
+
+## Notas
+
+- Arranjo Tuna: Clíster #TODO: verificar

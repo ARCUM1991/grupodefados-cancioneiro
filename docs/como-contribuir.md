@@ -129,3 +129,54 @@ B7[x,2,1,2,0,2] Em[0,2,2,0,0,0]
 Em qualquer componente do Manual é possível *tag*ar um tuno através do do seu GitHub ID. Na página [Equipa](./equipa.md) podes encontrar os GitHub IDs para cada tuno que tem acesso ao repositório do Manual.
 
 [Exemplo onde o Gago *tag*ou o Loreal](https://github.com/ARCUM1991/tum-manual-ensaiador/discussions/41#discussion-6151968).
+
+### Como é que o material de uma música chega ao Manual?
+
+As partituras, guias, áudios e vídeos não estão no repositório: estão num armazenamento próprio (Azure) e o Manual mostra-os na página de cada música. O que diz que ficheiros cada música tem é o **catálogo**, na pasta `catalogo/` do repositório, com um ficheiro por música (`catalogo/musicas/<música>.yaml`).
+
+Cada página de música começa sempre da mesma maneira:
+
+{% raw %}
+```markdown
+# Nome da Música
+
+{{ ficha() }}
+
+{{ material() }}
+
+## Letra
+
+## Notas
+```
+{% endraw %}
+
+- `ficha()` mostra o estado, a tonalidade, o tempo, os autores e a estreia, tal como estão no catálogo.
+- `material()` mostra a partitura, os áudios e as guias por instrumento, com leitor na própria página.
+- A letra, as notas e as histórias escrevem-se por baixo, à mão. A cifra fica num ficheiro `cifra.md` ao lado.
+
+Para corrigir um título, a voz de uma guia ou o estado de uma música (`repertorio`, `arquivo`, `labs`, `por-classificar`), edita-se o ficheiro da música no catálogo e propõe-se a alteração, como em qualquer outra página.
+
+### Como ingiro o material de uma música?
+
+A ingestão traz os ficheiros da Drive para o armazenamento e regista-os no catálogo. Faz-se no computador de quem tem acesso de escrita ao armazenamento (sessão iniciada com `az login`), a partir da raiz do repositório:
+
+```bash
+python -m biblioteca ingerir essencia
+```
+
+Sem mais argumentos, ingere todas as pastas da Drive listadas em `drive:` no catálogo dessa música. Também se pode indicar só algumas (`python -m biblioteca ingerir essencia "Partituras/Essência"`), ou uma pasta do disco (`--local PASTA --como "GUIAS/Bandolim/Essência"`).
+
+O comando mostra primeiro uma **proposta** (para cada ficheiro: tipo, instrumento, título e destino) e só carrega depois de confirmares. Ficheiros com conteúdo repetido são ignorados, e um ficheiro já carregado nunca é substituído: uma versão nova entra com nome novo.
+
+No fim ficam alterações em `catalogo/musicas/<música>.yaml` (e a página, se ainda não existia). Revê os títulos, acerta o que for preciso e abre um *Pull Request*.
+
+Outros comandos:
+
+| Comando | Para quê |
+|---|---|
+| `python -m biblioteca validar` | Confirma que o catálogo está bem formado (corre também no CI). |
+| `python -m biblioteca inventario` | Procura na Drive músicas e pastas novas; com `--escrever`, acrescenta-as ao catálogo. |
+| `python -m biblioteca verificar` | Compara o catálogo com o armazenamento, nos dois sentidos. |
+| `python -m biblioteca enviar PASTA` | Envia de uma pasta local o que o catálogo refere e ainda falta no armazenamento. |
+
+Para experimentar sem tocar no Azure, define `BIBLIOTECA_ARMAZENAMENTO_LOCAL=.biblioteca-local` antes de ingerir: os ficheiros vão para essa pasta (ignorada pelo git).

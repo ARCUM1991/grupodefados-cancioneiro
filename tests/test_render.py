@@ -1,0 +1,133 @@
+from biblioteca import render
+from biblioteca.catalogo import Catalogo, Colecao, Ficheiro, Musica
+from biblioteca.render import Contexto
+from biblioteca.urls import url_ficheiro, url_pagina
+
+CFG = {"base_url": "https://exemplo.test/material/"}
+
+
+def _cat() -> Catalogo:
+    cat = Catalogo(
+        config=dict(CFG),
+        instrumentos={"vozes": "Vozes", "bandolim": "Bandolim", "trompete": "Trompete"},
+    )
+    cat.musicas["essencia"] = Musica(
+        slug="essencia",
+        titulo="Essência",
+        estado="repertorio",
+        ficha={"tonalidade": "Am", "letra": "Pélvis"},
+        ficheiros=[
+            Ficheiro("guia", "Trompete 1", "musicas/essencia/guias/trompete/t1.pdf", "trompete"),
+            Ficheiro("guia", "Bandolim", "musicas/essencia/guias/bandolim/b.pdf", "bandolim"),
+            Ficheiro("guia", "Baixo", "musicas/essencia/guias/vozes/baixo.mp3", "vozes", "baixo"),
+            Ficheiro("partitura", "Geral", "musicas/essencia/partitura/geral.pdf"),
+            Ficheiro("audio", "Referência", "musicas/essencia/audio/ref.mp3"),
+            Ficheiro("outro", "MuseScore", "musicas/essencia/partitura/geral.mscz"),
+        ],
+        drive=["GUIAS/Braguesa/Essência"],
+    )
+    cat.musicas["sonho"] = Musica(slug="sonho", titulo="Sonho", drive=["GUIAS/Bandolim/Sonho"])
+    cat.musicas["fim"] = Musica(slug="fim", titulo="<Fim>")
+    return cat
+
+
+def test_url_ficheiro_e_variavel_de_ambiente(monkeypatch):
+    assert url_ficheiro(CFG, "musicas/a/b c.pdf") == "https://exemplo.test/material/musicas/a/b%20c.pdf"
+    monkeypatch.setenv("BIBLIOTECA_BASE_URL", "http://localhost:9000")
+    assert url_ficheiro(CFG, "x/y.pdf") == "http://localhost:9000/x/y.pdf"
+
+
+def test_url_pagina():
+    assert url_pagina("", "musicas/essencia/index.md") == "/musicas/essencia/"
+    assert url_pagina("/sub", "musicas/sonho/cifra.md") == "/sub/musicas/sonho/cifra/"
+
+
+def test_material_leitores_por_extensao():
+    html = render.material(_cat(), "essencia")
+    assert 'class="leitor-pdf" data-src="https://exemplo.test/material/musicas/essencia/partitura/geral.pdf"' in html
+    assert '<audio controls preload="none"' in html and "audio/ref.mp3" in html
+    # extensão desconhecida: só descarregar, sem leitor
+    linha = next(l for l in html.splitlines() if "geral.mscz" in l)
+    assert "leitor-pdf" not in linha and "<audio" not in linha and "download" in linha
+    assert "Descarregar MSCZ" in linha
+
+
+def test_material_agrupa_guias_pela_ordem_do_vocabulario():
+    html = render.material(_cat(), "essencia")
+    assert html.index('id="guias-vozes"') < html.index('id="guias-bandolim"') < html.index('id="guias-trompete"')
+    assert html.index("### Partitura") < html.index("### Áudio") < html.index("### Guias")
+    assert "GUIAS/Braguesa/Essência" in html
+
+
+def test_material_sem_ficheiros_e_slug_inexistente():
+    html = render.material(_cat(), "sonho")
+    assert "Ainda sem material no manual" in html and "GUIAS/Bandolim/Sonho" in html
+    assert "Música em falta no catálogo" in render.material(_cat(), "nao-existe")
+    assert "Página sem música associada" in render.material(_cat(), None)
+    assert "Música em falta no catálogo" in render.ficha(_cat(), "nao-existe")
+
+
+def test_texto_do_catalogo_e_escapado():
+    cat = _cat()
+    cat.musicas["fim"].ficheiros.append(
+        Ficheiro("partitura", '<script>x</script> "a"', "musicas/fim/partitura/p.pdf")
+    )
+    html = render.material(cat, "fim")
+    assert "<script>" not in html and "&lt;script&gt;" in html
+    ctx = Contexto(raiz_site="", paginas={"musicas/fim/index.md"})
+    assert "&lt;Fim&gt;" in render.indice_musicas(cat, ctx)
+
+
+def test_ficha():
+    html = render.ficha(_cat(), "essencia")
+    assert "Em repertório" in html and "Tonalidade" in html and "Pélvis" in html
+    assert "Arranjo" not in html
+
+
+def test_indice_so_liga_paginas_que_existem():
+    ctx = Contexto(raiz_site="/sub", paginas={"musicas/essencia/index.md"})
+    html = render.indice_musicas(_cat(), ctx)
+    assert '<a href="/sub/musicas/essencia/">Essência</a>' in html
+    assert "<td>Sonho</td>" in html
+    assert html.index("Essência") < html.index("Sonho")
+
+
+def test_por_instrumento():
+    html = render.por_instrumento(_cat(), Contexto())
+    bandolim = next(l for l in html.splitlines() if "Bandolim" in l and "<summary>" in l)
+    assert "1 no manual · 1 só na Drive" in bandolim
+    assert "Com guia no manual:</strong> Essência" in bandolim
+    assert "Com guia só na Drive:</strong> Sonho" in bandolim
+
+
+def test_estado_biblioteca():
+    html = render.estado_biblioteca(_cat(), Contexto())
+    assert "**3** músicas" in html and "**1** com material" in html and "**2** com pastas" in html
+    assert "<code>GUIAS/Bandolim/Sonho</code>" in html
+
+
+def test_colecao():
+    cat = _cat()
+    assert "Colecção em falta" in render.colecao(cat, "x")
+    cat.colecoes["cancioneiros"] = Colecao("cancioneiros", "Cancioneiros")
+    assert "Ainda sem material" in render.colecao(cat, "cancioneiros")
+    cat.colecoes["cancioneiros"].ficheiros.append(
+        Ficheiro("outro", "Cancioneiro", "cancioneiros/actual.pdf")
+    )
+    assert "leitor-pdf" in render.colecao(cat, "cancioneiros")
+    cat.colecoes["teoria"] = Colecao(
+        "teoria", "Teoria", ficheiros=[Ficheiro("outro", "Escalas", "teoria/bandolim/escalas.pdf", "bandolim")]
+    )
+    assert "### Bandolim" in render.colecao(cat, "teoria")
+
+
+def test_video_tocavel_e_nao_tocavel():
+    cat = _cat()
+    cat.musicas["fim"].ficheiros += [
+        Ficheiro("guia", "Guia", "musicas/fim/guias/bandolim/guia.mp4", "bandolim"),
+        Ficheiro("guia", "Antigo", "musicas/fim/guias/bandolim/antigo.avi", "bandolim"),
+    ]
+    html = render.material(cat, "fim")
+    assert '<video controls preload="none" playsinline src="https://exemplo.test/material/musicas/fim/guias/bandolim/guia.mp4"' in html
+    linha = next(l for l in html.splitlines() if "antigo.avi" in l)
+    assert "<video" not in linha and "Descarregar AVI" in linha

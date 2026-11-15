@@ -1,12 +1,8 @@
 # O Tejo Corre no Tejo
 
-Autores:
+{{ ficha() }}
 
-- Música:       Gaiteiros de Lisboa
-- Letra:        Alexandre O'Neill
-- Arranjo Tuna: Amora
-
-Estreia: Tágides 2010
+{{ material() }}
 
 ## Notas Tom Sawyer
 
