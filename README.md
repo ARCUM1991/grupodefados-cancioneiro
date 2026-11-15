@@ -34,11 +34,10 @@ em [Como contribuir](docs/como-contribuir.md).
 - Desenho e plano: `specs/`.
 
 ## Build e Deployment
-O Manual do Ensaiador está disponibilizado em [manual-ensaiador.tum.pt](manual-ensaiador.tum.pt). Cada <em>push</em> feito para o branch `main` despoletará uma <em>gh-action</em>, que fará build da documentação e a disponibilizará no servidor de produção.
-O servidor é um droplet no [Digital Ocean](https://cloud.digitalocean.com/) com uma instalação de **nginx** que serve este site estático em `/var/www/tum-manual-ensaiador`.
-A autenticação usa `oauth2-proxy` que corre num docker container. Seguem abaixo as configurações actuais:
+O Manual do Ensaiador está publicado no GitHub Pages em [arcum1991.github.io/tum-manual-ensaiador](https://arcum1991.github.io/tum-manual-ensaiador/). Cada <em>push</em> para o branch `main` corre o workflow `.github/workflows/pages.yml`, que executa os testes, valida o catálogo, faz `mkdocs build --strict` e publica o resultado.
 
-### Configurações de autenticação
+### Antigo servidor (descontinuado)
+O site era servido por um droplet no [Digital Ocean](https://cloud.digitalocean.com/) com **nginx** e autenticação via `oauth2-proxy`. O droplet já não existe; as configurações ficam abaixo apenas como referência.
 
 <details>
 <summary>Docker</summary>

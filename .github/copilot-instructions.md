@@ -56,8 +56,8 @@ mkdocs serve  # Local dev server
 
 ### Deployment
 
-- **Production**: https://manual-ensaiador.tum.pt/ (authenticated via oauth2-proxy with allowed_emails.txt)
-- **CI/CD**: Push to `main` triggers `.github/workflows/ci.yml` → SSH to DigitalOcean droplet → `git pull` + `mkdocs build --strict`
+- **Production**: https://arcum1991.github.io/tum-manual-ensaiador/ (GitHub Pages, public)
+- **CI/CD**: Push to `main` triggers `.github/workflows/pages.yml` → `pytest` + `python -m biblioteca validar` + `mkdocs build --strict` → deploy to GitHub Pages
 - Build must pass `--strict` mode (no warnings/broken links)
 
 ## Project-Specific Conventions
