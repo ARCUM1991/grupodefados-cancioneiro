@@ -3,6 +3,97 @@ titulo: Venham mais cinco
 estado: por-classificar
 nomes_alternativos:
 - Venham Mais Cinco
-drive:
-- GUIAS/Guitarras/Venham Mais Cinco
-- Partituras/Venham mais cinco
+ficheiros:
+- tipo: guia
+  instrumento: guitarras
+  titulo: Venham mais cinco
+  caminho: musicas/venham-mais-cinco/guias/guitarras/venham-mais-cinco.mp4
+  origem: GUIAS/Guitarras/Venham Mais Cinco/Venham_mais_cinco.mp4
+- tipo: partitura
+  titulo: Alto Solo
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-alto-solo.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Alto Solo.pdf
+- tipo: partitura
+  titulo: Baritone Solo
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-baritone-solo.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Baritone Solo.pdf
+- tipo: partitura
+  titulo: Bongo Bell
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-bongo-bell.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Bongo Bell.pdf
+- tipo: partitura
+  titulo: Flautas
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-flautas.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Flautas.pdf
+- tipo: partitura
+  titulo: Guitar - 2024-04-02 1852 - Guitar
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-guitar-2024-04-02-1852-guitar.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Guitar - 2024-04-02 1852 - Guitar.pdf
+- tipo: partitura
+  titulo: Guitar
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-guitar.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Guitar.pdf
+- tipo: partitura
+  titulo: Harp
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-harp.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Harp.pdf
+- tipo: partitura
+  titulo: Horn in F
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-horn-in-f.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Horn in F.pdf
+- tipo: partitura
+  titulo: Piano
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-piano.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Piano.pdf
+- tipo: partitura
+  titulo: Soprano Solo
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-soprano-solo.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Soprano Solo.pdf
+- tipo: partitura
+  titulo: Trumpet in Bb
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-trumpet-in-bb.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Trumpet in Bb.pdf
+- tipo: partitura
+  titulo: Tuba in C
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-tuba-in-c.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Tuba in C.pdf
+- tipo: guia
+  instrumento: guitarras
+  titulo: Viola
+  caminho: musicas/venham-mais-cinco/guias/guitarras/venham-mais-cinco-tut-viola.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Viola.pdf
+- tipo: guia
+  instrumento: violino
+  titulo: Violino I
+  caminho: musicas/venham-mais-cinco/guias/violino/venham-mais-cinco-tut-violino-i.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Violino I.pdf
+- tipo: guia
+  instrumento: violino
+  titulo: Violino II
+  caminho: musicas/venham-mais-cinco/guias/violino/venham-mais-cinco-tut-violino-ii.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Violino II.pdf
+- tipo: guia
+  instrumento: violoncelo
+  titulo: Violoncelo
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut-violoncelo.pdf
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut - Violoncelo.pdf
+- tipo: audio
+  titulo: Venham mais cinco tut
+  caminho: musicas/venham-mais-cinco/audio/venham-mais-cinco-tut.mp3
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut.mp3
+- tipo: partitura
+  titulo: Venham mais cinco tut
+  caminho: musicas/venham-mais-cinco/outros/venham-mais-cinco-tut.musicxml
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut.musicxml
+- tipo: partitura
+  titulo: Venham mais cinco tut
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tut.sib
+  origem: Partituras/Venham mais cinco/Venham mais cinco_tut.sib
+- tipo: partitura
+  titulo: Venham-mais-cinco-Tutti
+  caminho: musicas/venham-mais-cinco/partitura/venham-mais-cinco-tutti.pdf
+  origem: Partituras/Venham mais cinco/Venham-mais-cinco-Tutti.pdf
+- tipo: partitura
+  titulo: '[Cifra] Venham mais cinco'
+  caminho: musicas/venham-mais-cinco/partitura/cifra-venham-mais-cinco.pdf
+  origem: Partituras/Venham mais cinco/[Cifra] Venham mais cinco .pdf

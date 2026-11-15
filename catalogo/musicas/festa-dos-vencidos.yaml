@@ -1,8 +1,83 @@
 slug: festa-dos-vencidos
 titulo: Festa dos Vencidos
 estado: por-classificar
-drive:
-- GUIAS/Bandolim/Festa dos Vencidos
-- GUIAS/Guitarras/Festa dos Vencidos
-- GUIAS/Percussão/Festa dos Vencidos
-- GUIAS/Vozes/Festa dos Vencidos
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: Vídeo 1
+  caminho: musicas/festa-dos-vencidos/guias/bandolim/img-8456.mov
+  origem: GUIAS/Bandolim/Festa dos Vencidos/IMG_8456.MOV
+- tipo: guia
+  instrumento: bandolim
+  titulo: Vídeo 2
+  caminho: musicas/festa-dos-vencidos/guias/bandolim/img-8457.mov
+  origem: GUIAS/Bandolim/Festa dos Vencidos/IMG_8457.MOV
+- tipo: guia
+  instrumento: bandolim
+  titulo: Vídeo 3
+  caminho: musicas/festa-dos-vencidos/guias/bandolim/img-8459.mov
+  origem: GUIAS/Bandolim/Festa dos Vencidos/IMG_8459.MOV
+- tipo: guia
+  instrumento: guitarras
+  titulo: Festa dos Vencidos
+  caminho: musicas/festa-dos-vencidos/guias/guitarras/festa-dos-vencidos.mov
+  origem: GUIAS/Guitarras/Festa dos Vencidos/Festa dos Vencidos
+- tipo: guia
+  instrumento: percussao
+  titulo: Timbalao
+  caminho: musicas/festa-dos-vencidos/guias/percussao/timbalao.mov
+  origem: GUIAS/Percussão/Festa dos Vencidos/Timbalao.MOV
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: Baixos 1
+  caminho: musicas/festa-dos-vencidos/guias/vozes/1.mov
+  origem: GUIAS/Vozes/Festa dos Vencidos/Baixos/1.MOV
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: Baixos 2
+  caminho: musicas/festa-dos-vencidos/guias/vozes/2.mov
+  origem: GUIAS/Vozes/Festa dos Vencidos/Baixos/2.MOV
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: Baixos 3
+  caminho: musicas/festa-dos-vencidos/guias/vozes/3.mov
+  origem: GUIAS/Vozes/Festa dos Vencidos/Baixos/3.MOV
+- tipo: guia
+  instrumento: vozes
+  voz: medio-alto
+  titulo: Médios altos 1
+  caminho: musicas/festa-dos-vencidos/guias/vozes/1-2.mov
+  origem: GUIAS/Vozes/Festa dos Vencidos/Médios Altos/1.MOV
+- tipo: guia
+  instrumento: vozes
+  voz: medio-alto
+  titulo: Médios altos 2
+  caminho: musicas/festa-dos-vencidos/guias/vozes/2-2.mov
+  origem: GUIAS/Vozes/Festa dos Vencidos/Médios Altos/2.MOV
+- tipo: guia
+  instrumento: vozes
+  voz: medio-alto
+  titulo: Médios altos 3
+  caminho: musicas/festa-dos-vencidos/guias/vozes/3-2.mov
+  origem: GUIAS/Vozes/Festa dos Vencidos/Médios Altos/3.MOV
+- tipo: guia
+  instrumento: vozes
+  voz: medio-baixo
+  titulo: Médios baixos 1
+  caminho: musicas/festa-dos-vencidos/guias/vozes/1-3.mov
+  origem: GUIAS/Vozes/Festa dos Vencidos/Médios Baixos/1.MOV
+- tipo: guia
+  instrumento: vozes
+  voz: medio-baixo
+  titulo: Médios baixos 2
+  caminho: musicas/festa-dos-vencidos/guias/vozes/2-3.mov
+  origem: GUIAS/Vozes/Festa dos Vencidos/Médios Baixos/2.MOV
+- tipo: guia
+  instrumento: vozes
+  voz: medio-baixo
+  titulo: Médios baixos 3
+  caminho: musicas/festa-dos-vencidos/guias/vozes/3-3.mov
+  origem: GUIAS/Vozes/Festa dos Vencidos/Médios Baixos/3.MOV

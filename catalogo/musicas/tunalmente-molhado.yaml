@@ -3,10 +3,55 @@ titulo: Tunalmente Molhado
 estado: por-classificar
 nomes_alternativos:
 - Tunalmente
-drive:
-- GUIAS/Acordeão/Tunalmente Molhado
-- GUIAS/Bandolim/Tunalmente Molhado
-- GUIAS/Braguesa/Tunalmente Molhado
-- GUIAS/Contra-baixo/Tunalmente
-- GUIAS/Vozes/Tunalmente Molhado
-- Partituras/Tunalmente Molhado
+ficheiros:
+- tipo: guia
+  instrumento: acordeao
+  titulo: 770b452e-7be2-4b1a-8a93-1c46572fc959
+  caminho: musicas/tunalmente-molhado/guias/acordeao/770b452e-7be2-4b1a-8a93-1c46572fc959.mp4
+  origem: GUIAS/Acordeão/Tunalmente Molhado/770b452e-7be2-4b1a-8a93-1c46572fc959.mp4
+- tipo: guia
+  instrumento: bandolim
+  titulo: 1ªvoz
+  caminho: musicas/tunalmente-molhado/guias/bandolim/tunalmente-1avoz.avi
+  origem: GUIAS/Bandolim/Tunalmente Molhado/Tunalmente - 1ªvoz.avi
+- tipo: guia
+  instrumento: bandolim
+  titulo: 2ªvoz
+  caminho: musicas/tunalmente-molhado/guias/bandolim/tunalmente-2avoz.avi
+  origem: GUIAS/Bandolim/Tunalmente Molhado/Tunalmente - 2ªvoz.avi
+- tipo: guia
+  instrumento: braguesa
+  titulo: Tunalmente Molhado
+  caminho: musicas/tunalmente-molhado/guias/braguesa/tunalmente-molhado.mp4
+  origem: GUIAS/Braguesa/Tunalmente Molhado/Tunalmente Molhado.mp4
+- tipo: guia
+  instrumento: contra-baixo
+  titulo: Vídeo
+  caminho: musicas/tunalmente-molhado/guias/contra-baixo/vid-20251022-wa0012.mp4
+  origem: GUIAS/Contra-baixo/Tunalmente/VID-20251022-WA0012.mp4
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: Baixos
+  caminho: musicas/tunalmente-molhado/guias/vozes/baixos.m4a
+  origem: GUIAS/Vozes/Tunalmente Molhado/Baixos.m4a
+- tipo: guia
+  instrumento: vozes
+  voz: medio-alto
+  titulo: Médios Altos
+  caminho: musicas/tunalmente-molhado/guias/vozes/medios-altos.m4a
+  origem: GUIAS/Vozes/Tunalmente Molhado/Médios Altos.m4a
+- tipo: guia
+  instrumento: vozes
+  voz: medio-baixo
+  titulo: Médios Baixos
+  caminho: musicas/tunalmente-molhado/guias/vozes/medios-baixos.m4a
+  origem: GUIAS/Vozes/Tunalmente Molhado/Médios Baixos.m4a
+- tipo: partitura
+  titulo: Tunalmente Molhado
+  caminho: musicas/tunalmente-molhado/partitura/tunalmente-molhado.mscz
+  origem: Partituras/Tunalmente Molhado/Tunalmente_Molhado.mscz
+- tipo: partitura
+  titulo: Tunalmente Molhado
+  caminho: musicas/tunalmente-molhado/partitura/tunalmente-molhado.pdf
+  origem: Partituras/Tunalmente Molhado/Tunalmente_Molhado.pdf

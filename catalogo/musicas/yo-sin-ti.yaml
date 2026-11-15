@@ -1,5 +1,9 @@
 slug: yo-sin-ti
 titulo: Yo Sin Ti
 estado: por-classificar
-drive:
-- GUIAS/Guitarras/Yo Sin Ti
+ficheiros:
+- tipo: guia
+  instrumento: guitarras
+  titulo: Yo Sin Ti
+  caminho: musicas/yo-sin-ti/guias/guitarras/yo-sin-ti.mp4
+  origem: GUIAS/Guitarras/Yo Sin Ti/Yo Sin Ti.mp4

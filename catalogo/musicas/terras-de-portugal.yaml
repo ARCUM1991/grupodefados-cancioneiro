@@ -1,8 +1,50 @@
 slug: terras-de-portugal
 titulo: Terras de Portugal
 estado: por-classificar
-drive:
-- GUIAS/Bandolim/Terras de Portugal
-- GUIAS/Pandeiretas/Terras de Portugal
-- GUIAS/Vozes/Terras de Portugal
-- Partituras/Terras de Portugal
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: 1ªvoz
+  caminho: musicas/terras-de-portugal/guias/bandolim/terras-de-portugal-1avoz.avi
+  origem: GUIAS/Bandolim/Terras de Portugal/Terras de Portugal - 1ªvoz.avi
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: Final
+  caminho: musicas/terras-de-portugal/guias/pandeiretas/final.mp4
+  origem: GUIAS/Pandeiretas/Terras de Portugal/Final
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: Primeiro refrão
+  caminho: musicas/terras-de-portugal/guias/pandeiretas/primeiro-refrao.mp4
+  origem: GUIAS/Pandeiretas/Terras de Portugal/Primeiro refrão
+- tipo: guia
+  instrumento: vozes
+  voz: alto
+  titulo: Terras Altos
+  caminho: musicas/terras-de-portugal/guias/vozes/terras-altos.m4a
+  origem: GUIAS/Vozes/Terras de Portugal/Terras Altos.m4a
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: '[Baixos]Terras de Portugal'
+  caminho: musicas/terras-de-portugal/guias/vozes/baixos-terras-de-portugal.m4a
+  origem: GUIAS/Vozes/Terras de Portugal/[Baixos]Terras de Portugal.m4a
+- tipo: guia
+  instrumento: vozes
+  voz: alto
+  titulo: voz altos - terras de portugal
+  caminho: musicas/terras-de-portugal/guias/vozes/voz-altos-terras-de-portugal.3gp
+  origem: GUIAS/Vozes/Terras de Portugal/voz altos - terras de portugal.3gp
+- tipo: guia
+  instrumento: vozes
+  titulo: voz médios - terras de portugal
+  caminho: musicas/terras-de-portugal/guias/vozes/voz-medios-terras-de-portugal.3gp
+  origem: GUIAS/Vozes/Terras de Portugal/voz médios - terras de portugal.3gp
+- tipo: partitura
+  titulo: Terras de Portugal
+  caminho: musicas/terras-de-portugal/partitura/terras-de-portugal.mscz
+  origem: Partituras/Terras de Portugal/Terras_de_Portugal.mscz
+- tipo: partitura
+  titulo: Terras de Portugal
+  caminho: musicas/terras-de-portugal/partitura/terras-de-portugal.pdf
+  origem: Partituras/Terras de Portugal/Terras_de_Portugal.pdf

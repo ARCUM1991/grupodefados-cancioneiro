@@ -1,5 +1,34 @@
 slug: tank
 titulo: Tank!
 estado: por-classificar
-drive:
-- GUIAS/Pandeiretas/Tank!
+ficheiros:
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: tank 1 dir
+  caminho: musicas/tank/guias/pandeiretas/tank-1-dir.mov
+  origem: GUIAS/Pandeiretas/Tank!/tank 1 dir.mov
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: tank 1 esq
+  caminho: musicas/tank/guias/pandeiretas/tank-1-esq.mov
+  origem: GUIAS/Pandeiretas/Tank!/tank 1 esq.mov
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: tank 2 dir
+  caminho: musicas/tank/guias/pandeiretas/tank-2-dir.mov
+  origem: GUIAS/Pandeiretas/Tank!/tank 2 dir.mov
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: tank 2 esq
+  caminho: musicas/tank/guias/pandeiretas/tank-2-esq.mov
+  origem: GUIAS/Pandeiretas/Tank!/tank 2 esq.mov
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: tank cengro
+  caminho: musicas/tank/guias/pandeiretas/tank-cengro.mov
+  origem: GUIAS/Pandeiretas/Tank!/tank cengro.mov
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: tank rascunho
+  caminho: musicas/tank/guias/pandeiretas/tank-rascunho.mp4
+  origem: GUIAS/Pandeiretas/Tank!/tank rascunho.mp4

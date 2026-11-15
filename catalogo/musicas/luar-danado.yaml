@@ -1,5 +1,9 @@
 slug: luar-danado
 titulo: Luar Danado
 estado: por-classificar
-drive:
-- GUIAS/Bandolim/Luar Danado
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: luar
+  caminho: musicas/luar-danado/guias/bandolim/luar.m4v
+  origem: GUIAS/Bandolim/Luar Danado/luar.m4v

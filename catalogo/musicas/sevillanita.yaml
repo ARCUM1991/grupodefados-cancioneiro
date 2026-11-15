@@ -1,5 +1,8 @@
 slug: sevillanita
 titulo: Sevillanita
 estado: por-classificar
-drive:
-- Partituras/Sevillanita
+ficheiros:
+- tipo: partitura
+  titulo: Sevillanita
+  caminho: musicas/sevillanita/partitura/sevillanita.mscz
+  origem: Partituras/Sevillanita/Sevillanita.mscz

@@ -46,7 +46,8 @@ ficheiros:
   titulo: Bacchanalia guia acompanhamento
   caminho: musicas/bacchanalia/partitura/bacchanalia-guia-acompanhamento.pdf
   origem: Partituras/Bacchanalia/Cordas/Bacchanalia guia acompanhamento.pdf
-- tipo: partitura
+- tipo: guia
+  instrumento: contra-baixo
   titulo: Baixo Acustico
   caminho: musicas/bacchanalia/partitura/baixo-acustico.pdf
   origem: Partituras/Bacchanalia/Cordas/Baixo Acustico.pdf

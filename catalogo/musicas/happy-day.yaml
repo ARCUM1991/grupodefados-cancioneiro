@@ -1,5 +1,8 @@
 slug: happy-day
 titulo: Happy Day
 estado: por-classificar
-drive:
-- Pautas/Happy Day
+ficheiros:
+- tipo: partitura
+  titulo: Ceguinho Happy day
+  caminho: musicas/happy-day/partitura/ceguinho-happy-day.pdf
+  origem: Pautas/Happy Day/Ceguinho Happy day.pdf

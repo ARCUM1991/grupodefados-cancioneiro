@@ -27,7 +27,7 @@ _CAMPOS_MUSICA = {
     "slug", "titulo", "estado", "nomes_alternativos", "pagina", "ficha", "ficheiros", "drive",
 }  # fmt: skip
 _SEGMENTO = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-_FICHEIRO = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]{1,5})?$")
+_FICHEIRO = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]{1,8})?$")
 _SLUG = _SEGMENTO
 
 

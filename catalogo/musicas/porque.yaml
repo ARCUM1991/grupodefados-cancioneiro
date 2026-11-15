@@ -1,6 +1,64 @@
 slug: porque
 titulo: Porque
 estado: por-classificar
-drive:
-- GUIAS/Bandolim/Porque
-- Partituras/Porque
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: Porque-Bandolim 1
+  caminho: musicas/porque/guias/bandolim/porque-bandolim-1.musicxml
+  origem: GUIAS/Bandolim/Porque/Porque-Bandolim_1.musicxml
+- tipo: guia
+  instrumento: bandolim
+  titulo: Porque-Bandolim 1
+  caminho: musicas/porque/guias/bandolim/porque-bandolim-1.pdf
+  origem: GUIAS/Bandolim/Porque/Porque-Bandolim_1.pdf
+- tipo: guia
+  instrumento: bandolim
+  titulo: Porque-Bandolim 2
+  caminho: musicas/porque/guias/bandolim/porque-bandolim-2.musicxml
+  origem: GUIAS/Bandolim/Porque/Porque-Bandolim_2.musicxml
+- tipo: guia
+  instrumento: bandolim
+  titulo: Porque-Bandolim 2
+  caminho: musicas/porque/guias/bandolim/porque-bandolim-2.pdf
+  origem: GUIAS/Bandolim/Porque/Porque-Bandolim_2.pdf
+- tipo: guia
+  instrumento: acordeao
+  titulo: Porque-Acordeão
+  caminho: musicas/porque/guias/acordeao/porque-acordeao.pdf
+  origem: Partituras/Porque/Porque-Acordeão.pdf
+- tipo: guia
+  instrumento: bandolim
+  titulo: Porque-Bandolim 1
+  caminho: musicas/porque/guias/bandolim/porque-bandolim-1.mid
+  origem: Partituras/Porque/Porque-Bandolim_1.mid
+- tipo: guia
+  instrumento: bandolim
+  titulo: Porque-Bandolim 2
+  caminho: musicas/porque/guias/bandolim/porque-bandolim-2.mid
+  origem: Partituras/Porque/Porque-Bandolim_2.mid
+- tipo: guia
+  instrumento: violino
+  titulo: Porque-Violino
+  caminho: musicas/porque/guias/violino/porque-violino.pdf
+  origem: Partituras/Porque/Porque-Violino.pdf
+- tipo: partitura
+  titulo: Porque
+  caminho: musicas/porque/partitura/porque.mid
+  origem: Partituras/Porque/Porque.mid
+- tipo: partitura
+  titulo: Porque
+  caminho: musicas/porque/partitura/porque.mscz
+  origem: Partituras/Porque/Porque.mscz
+- tipo: partitura
+  titulo: Porque
+  caminho: musicas/porque/outros/porque.musicxml
+  origem: Partituras/Porque/Porque.musicxml
+- tipo: partitura
+  titulo: Porque
+  caminho: musicas/porque/partitura/porque.pdf
+  origem: Partituras/Porque/Porque.pdf
+- tipo: partitura
+  titulo: '[Cifra] Porque'
+  caminho: musicas/porque/partitura/cifra-porque.pdf
+  origem: Partituras/Porque/[Cifra] Porque.pdf

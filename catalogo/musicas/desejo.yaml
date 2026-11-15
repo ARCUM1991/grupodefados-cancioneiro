@@ -20,7 +20,8 @@ ficheiros:
   titulo: DESEJO Violin 1, Violin 2, Violin 3
   caminho: musicas/desejo/partitura/desejo-violin-1-violin-2-violin-3.pdf
   origem: Pautas/Desejo/DESEJO Violin 1, Violin 2, Violin 3.pdf
-- tipo: partitura
+- tipo: guia
+  instrumento: violoncelo
   titulo: DESEJO Violoncello 1, Violoncello 2
   caminho: musicas/desejo/partitura/desejo-violoncello-1-violoncello-2.pdf
   origem: Pautas/Desejo/DESEJO Violoncello 1, Violoncello 2.pdf

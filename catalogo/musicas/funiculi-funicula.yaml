@@ -1,5 +1,10 @@
 slug: funiculi-funicula
 titulo: Funiculi Funicula
 estado: por-classificar
-drive:
-- GUIAS/Vozes/Funiculi Funicula
+ficheiros:
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: baixos funiculi
+  caminho: musicas/funiculi-funicula/guias/vozes/baixos-funiculi.mp3
+  origem: GUIAS/Vozes/Funiculi Funicula/baixos funiculi.mp3

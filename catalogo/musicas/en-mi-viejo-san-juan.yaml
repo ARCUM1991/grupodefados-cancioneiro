@@ -3,6 +3,18 @@ titulo: En mi viejo San Juan
 estado: por-classificar
 nomes_alternativos:
 - Mi Vejo San Juan
-drive:
-- GUIAS/Guitarras/Mi Vejo San Juan
-- Pautas/En mi viejo San Juan
+ficheiros:
+- tipo: guia
+  instrumento: guitarras
+  titulo: San Juan
+  caminho: musicas/en-mi-viejo-san-juan/guias/guitarras/san-juan.mp4
+  origem: GUIAS/Guitarras/Mi Vejo San Juan/San Juan.mp4
+- tipo: partitura
+  titulo: En mi viejo San Juan-Acordiao
+  caminho: musicas/en-mi-viejo-san-juan/partitura/en-mi-viejo-san-juan-acordiao.pdf
+  origem: Pautas/En mi viejo San Juan/En mi viejo San Juan-Acordiao.pdf
+- tipo: guia
+  instrumento: vozes
+  titulo: En mi viejo San Juan-Vozes
+  caminho: musicas/en-mi-viejo-san-juan/guias/vozes/en-mi-viejo-san-juan-vozes.pdf
+  origem: Pautas/En mi viejo San Juan/En mi viejo San Juan-Vozes.pdf

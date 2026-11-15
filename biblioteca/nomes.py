@@ -17,7 +17,7 @@ def slugificar(texto: str) -> str:
 
 def separar_extensao(nome: str) -> tuple[str, str]:
     """'Full Score.PDF' -> ('Full Score', 'pdf'). Sem extensão -> (nome, '')."""
-    m = re.match(r"^(.*)\.([A-Za-z0-9]{1,5})$", nome)
+    m = re.match(r"^(.*)\.([A-Za-z0-9]{1,8})$", nome)
     if not m:
         return nome, ""
     return m.group(1), m.group(2).lower()

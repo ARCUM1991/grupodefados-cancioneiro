@@ -1,5 +1,9 @@
 slug: rapsodia
 titulo: Rapsódia
 estado: por-classificar
-drive:
-- GUIAS/Bandolim/Rapsódia
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: Rapsódia
+  caminho: musicas/rapsodia/guias/bandolim/rapsodia.mp4
+  origem: GUIAS/Bandolim/Rapsódia/Rapsódia.mp4

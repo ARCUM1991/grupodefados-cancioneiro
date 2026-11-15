@@ -1,5 +1,10 @@
 slug: hoy-estoy-aqui
 titulo: Hoy Estoy Aqui
 estado: por-classificar
-drive:
-- GUIAS/Vozes/Hoy Estoy Aqui
+ficheiros:
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: '[Baixos]Hoy Estoy Aqui'
+  caminho: musicas/hoy-estoy-aqui/guias/vozes/baixos-hoy-estoy-aqui.m4a
+  origem: GUIAS/Vozes/Hoy Estoy Aqui/[Baixos]Hoy Estoy Aqui.m4a

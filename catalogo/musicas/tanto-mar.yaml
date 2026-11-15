@@ -1,8 +1,27 @@
 slug: tanto-mar
 titulo: Tanto Mar
 estado: por-classificar
-drive:
-- GUIAS/Guitarras/Tanto Mar
-- GUIAS/Pandeiretas/Tanto Mar
-- GUIAS/Vozes/Tanto Mar
-- Partituras/Tanto Mar
+ficheiros:
+- tipo: guia
+  instrumento: guitarras
+  titulo: ritmo
+  caminho: musicas/tanto-mar/guias/guitarras/ritmo.mp4
+  origem: GUIAS/Guitarras/Tanto Mar/ritmo.mp4
+- tipo: guia
+  instrumento: pandeiretas
+  titulo: Vídeo
+  caminho: musicas/tanto-mar/guias/pandeiretas/vid-20211119-wa0005.mp4
+  origem: GUIAS/Pandeiretas/Tanto Mar/VID-20211119-WA0005.mp4
+- tipo: guia
+  instrumento: vozes
+  titulo: Tanto mar intro B
+  caminho: musicas/tanto-mar/guias/vozes/tanto-mar-intro-b.m4a
+  origem: GUIAS/Vozes/Tanto Mar/Tanto mar intro B.m4a
+- tipo: partitura
+  titulo: Tanto Mar
+  caminho: musicas/tanto-mar/partitura/tanto-mar.mscz
+  origem: Partituras/Tanto Mar/Tanto_Mar.mscz
+- tipo: partitura
+  titulo: Tanto Mar
+  caminho: musicas/tanto-mar/partitura/tanto-mar.pdf
+  origem: Partituras/Tanto Mar/Tanto_Mar.pdf

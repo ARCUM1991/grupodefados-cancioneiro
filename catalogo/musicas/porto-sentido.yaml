@@ -1,7 +1,23 @@
 slug: porto-sentido
 titulo: Porto Sentido
 estado: por-classificar
-drive:
-- GUIAS/Bandolim/Porto Sentido
-- GUIAS/Vozes/Porto Sentido
-- Partituras/Porto Sentido
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: Bandolim 1ª voz
+  caminho: musicas/porto-sentido/guias/bandolim/porto-sentido-bandolim-1a-voz.mp4
+  origem: GUIAS/Bandolim/Porto Sentido/Porto Sentido - Bandolim 1ª voz.mp4
+- tipo: guia
+  instrumento: vozes
+  voz: medio-baixo
+  titulo: Médio-baixo
+  caminho: musicas/porto-sentido/guias/vozes/porto-sentido-medio-baixo.m4a
+  origem: GUIAS/Vozes/Porto Sentido/Porto Sentido - Médio-baixo.m4a
+- tipo: partitura
+  titulo: Porto Sentido
+  caminho: musicas/porto-sentido/partitura/porto-sentido.mscz
+  origem: Partituras/Porto Sentido/Porto_Sentido.mscz
+- tipo: partitura
+  titulo: Porto Sentido
+  caminho: musicas/porto-sentido/partitura/porto-sentido.pdf
+  origem: Partituras/Porto Sentido/Porto_Sentido.pdf

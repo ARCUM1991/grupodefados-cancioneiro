@@ -34,31 +34,37 @@ ficheiros:
   origem: GUIAS/Percussão/Ai Coração/Lista Ai Coração.jpg
 - tipo: guia
   instrumento: vozes
-  titulo: B
+  voz: baixo
+  titulo: Baixos
   caminho: musicas/ai-coracao/guias/vozes/ai-coracao-b.aac
   origem: GUIAS/Vozes/Ai Coração/ai coração - B.aac
 - tipo: guia
   instrumento: vozes
-  titulo: MA
+  voz: medio-alto
+  titulo: Médios altos
   caminho: musicas/ai-coracao/guias/vozes/ai-coracao-ma.aac
   origem: GUIAS/Vozes/Ai Coração/ai coração - MA.aac
 - tipo: guia
   instrumento: vozes
-  titulo: MB
+  voz: medio-baixo
+  titulo: Médios baixos
   caminho: musicas/ai-coracao/guias/vozes/ai-coracao-mb.aac
   origem: GUIAS/Vozes/Ai Coração/ai coração - MB.aac
 - tipo: guia
   instrumento: vozes
+  voz: baixo
   titulo: diz me se és meu - B
   caminho: musicas/ai-coracao/guias/vozes/diz-me-se-es-meu-b.aac
   origem: GUIAS/Vozes/Ai Coração/diz me se és meu - B.aac
 - tipo: guia
   instrumento: vozes
+  voz: medio-alto
   titulo: diz me se és meu - MA
   caminho: musicas/ai-coracao/guias/vozes/diz-me-se-es-meu-ma.aac
   origem: GUIAS/Vozes/Ai Coração/diz me se és meu - MA.aac
 - tipo: guia
   instrumento: vozes
+  voz: medio-baixo
   titulo: diz me se és meu - MB
   caminho: musicas/ai-coracao/guias/vozes/diz-me-se-es-meu-mb.aac
   origem: GUIAS/Vozes/Ai Coração/diz me se és meu - MB.aac

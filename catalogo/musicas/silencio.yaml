@@ -1,5 +1,10 @@
 slug: silencio
 titulo: Silencio
 estado: por-classificar
-drive:
-- GUIAS/Vozes/Silencio
+ficheiros:
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: '[Baixos]Silêncio'
+  caminho: musicas/silencio/guias/vozes/baixos-silencio.m4a
+  origem: GUIAS/Vozes/Silencio/[Baixos]Silêncio.m4a

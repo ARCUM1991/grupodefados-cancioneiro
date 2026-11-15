@@ -1,5 +1,9 @@
 slug: risos-de-estudante
 titulo: Risos de Estudante
 estado: por-classificar
-drive:
-- GUIAS/Bandolim/Risos de Estudante
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: 1ªvoz
+  caminho: musicas/risos-de-estudante/guias/bandolim/risos-de-estudante-1avoz.avi
+  origem: GUIAS/Bandolim/Risos de Estudante/Risos de Estudante - 1ªvoz.avi

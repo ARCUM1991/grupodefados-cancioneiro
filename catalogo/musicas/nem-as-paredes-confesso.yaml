@@ -3,8 +3,56 @@ titulo: Nem às paredes confesso
 estado: por-classificar
 nomes_alternativos:
 - Nem às Paredes Confesso
-drive:
-- GUIAS/Bandolim/Nem às paredes confesso
-- GUIAS/Braguesa/Nem às paredes confesso
-- GUIAS/Guitarras/Nem às Paredes Confesso
-- GUIAS/Vozes/Nem às Paredes Confesso
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: Vídeo 1
+  caminho: musicas/nem-as-paredes-confesso/guias/bandolim/img-8558.mov
+  origem: GUIAS/Bandolim/Nem às paredes confesso/IMG_8558.mov
+- tipo: guia
+  instrumento: bandolim
+  titulo: Vídeo 2
+  caminho: musicas/nem-as-paredes-confesso/guias/bandolim/img-8559.mov
+  origem: GUIAS/Bandolim/Nem às paredes confesso/IMG_8559.MOV
+- tipo: guia
+  instrumento: braguesa
+  titulo: Vídeo
+  caminho: musicas/nem-as-paredes-confesso/guias/braguesa/img-8571.mov
+  origem: GUIAS/Braguesa/Nem às paredes confesso/IMG_8571.mov
+- tipo: guia
+  instrumento: guitarras
+  titulo: nem-as-paredes-confesso-1
+  caminho: musicas/nem-as-paredes-confesso/guias/guitarras/nem-as-paredes-confesso-1.mov
+  origem: GUIAS/Guitarras/Nem às Paredes Confesso/nem-as-paredes-confesso-1.mov
+- tipo: guia
+  instrumento: guitarras
+  titulo: nem-as-paredes-confesso-2
+  caminho: musicas/nem-as-paredes-confesso/guias/guitarras/nem-as-paredes-confesso-2.mov
+  origem: GUIAS/Guitarras/Nem às Paredes Confesso/nem-as-paredes-confesso-2.mov
+- tipo: guia
+  instrumento: guitarras
+  titulo: nem-as-paredes-confesso-3
+  caminho: musicas/nem-as-paredes-confesso/guias/guitarras/nem-as-paredes-confesso-3.mov
+  origem: GUIAS/Guitarras/Nem às Paredes Confesso/nem-as-paredes-confesso-3.MOV
+- tipo: guia
+  instrumento: vozes
+  voz: alto
+  titulo: Alto
+  caminho: musicas/nem-as-paredes-confesso/guias/vozes/alto.aac
+  origem: GUIAS/Vozes/Nem às Paredes Confesso/Alto.aac
+- tipo: guia
+  instrumento: vozes
+  voz: baixo
+  titulo: Baixo
+  caminho: musicas/nem-as-paredes-confesso/guias/vozes/baixo.aac
+  origem: GUIAS/Vozes/Nem às Paredes Confesso/Baixo.aac
+- tipo: guia
+  instrumento: vozes
+  titulo: MédioAlto
+  caminho: musicas/nem-as-paredes-confesso/guias/vozes/medioalto.aac
+  origem: GUIAS/Vozes/Nem às Paredes Confesso/MédioAlto.aac
+- tipo: guia
+  instrumento: vozes
+  titulo: MédioBaixo
+  caminho: musicas/nem-as-paredes-confesso/guias/vozes/mediobaixo.aac
+  origem: GUIAS/Vozes/Nem às Paredes Confesso/MédioBaixo.aac

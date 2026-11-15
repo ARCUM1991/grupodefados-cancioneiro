@@ -4,7 +4,19 @@ estado: por-classificar
 ficha:
   musica: Amora
   letra: Pélvis
-drive:
-- GUIAS/Bandolim/Fim
-- GUIAS/Braguesa/Fim
-- GUIAS/Guitarras/Fim
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: Fim
+  caminho: musicas/fim/guias/bandolim/fim.mp4
+  origem: GUIAS/Bandolim/Fim/Fim.mp4
+- tipo: guia
+  instrumento: braguesa
+  titulo: Fim
+  caminho: musicas/fim/guias/braguesa/fim.mp4
+  origem: GUIAS/Braguesa/Fim/Fim.mp4
+- tipo: guia
+  instrumento: guitarras
+  titulo: Fim
+  caminho: musicas/fim/guias/guitarras/fim.mp4
+  origem: GUIAS/Guitarras/Fim/Fim.mp4

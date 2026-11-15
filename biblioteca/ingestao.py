@@ -39,7 +39,22 @@ _ALIASES = {
     "estandarte": "estandartes",
     "voz": "vozes",
     "acordeon": "acordeao",
+    "violoncelo": "violoncelo",
+    "violoncello": "violoncelo",
+    "cello": "violoncelo",
 }
+# Expressões de várias palavras (por slug) que identificam um instrumento.
+_ALIASES_COMPOSTOS = {"baixo-acustico": "contra-baixo"}
+# Abreviaturas de vozes usadas sozinhas no nome ("ai coração - MB").
+_VOZES_ABREV = {"b": "baixo", "mb": "medio-baixo", "ma": "medio-alto", "a": "alto"}
+VOZ_NOME = {
+    "baixo": "Baixos",
+    "medio-baixo": "Médios baixos",
+    "medio-alto": "Médios altos",
+    "alto": "Altos",
+}
+# Nomes que a câmara do telemóvel dá aos ficheiros: não dizem nada a quem lê.
+_NOME_CAMARA = re.compile(r"^(img|vid|mov|dsc|pxl|wa)[\s_-]*\d", re.I)
 # As vozes compostas primeiro, para "médio baixo" não ser lido como "baixo".
 _VOZES = (
     ("medio-baixo", "medio-baixo"),
@@ -89,6 +104,9 @@ def _instrumento_no_nome(nome: str, cat: Catalogo) -> Optional[str]:
     for palavra, instr in _ALIASES.items():
         if palavra in tokens and instr in cat.instrumentos:
             return instr
+    for expressao, instr in _ALIASES_COMPOSTOS.items():
+        if expressao in slug and instr in cat.instrumentos:
+            return instr
     return None
 
 
@@ -126,8 +144,13 @@ def extensao_por_conteudo(caminho: Path) -> str:
 
 
 def _voz(nome: str) -> Optional[str]:
+    tokens = _tokens(nome)
+    # abreviatura sozinha ("MB") ou depois de um travessão ("ai coração - B")
+    m = re.search(r"(?:^|[-–]\s*)(b|mb|ma|a)\s*$", nome.strip(), re.I)
+    if m:
+        return _VOZES_ABREV[m.group(1).lower()]
     # singular: "[Baixos]Sonho" e "medios_baixos" contam como "baixo" e "medio-baixo"
-    singular = "-".join(t[:-1] if t.endswith("s") else t for t in _tokens(nome))
+    singular = "-".join(t[:-1] if t.endswith("s") else t for t in tokens)
     slug = f"-{singular}-"
     for padrao, voz in _VOZES:
         if f"-{padrao}-" in slug:
@@ -146,6 +169,61 @@ def _titulo(base: str, slug_musica: str) -> str:
                 return direita.strip() or base
     limpo = re.sub(r"[_]+", " ", base).strip()
     return limpo or base
+
+
+def _subpastas(origem: str) -> list[str]:
+    """Pastas entre a pasta da música e o ficheiro."""
+    partes = origem.split("/")
+    inicio = 3 if slugificar(partes[0]) == "guias" and len(partes) > 3 else 2
+    return partes[inicio:-1]
+
+
+def titulo_generico(titulo: str) -> bool:
+    t = titulo.strip()
+    return bool(_NOME_CAMARA.match(t)) or t.isdigit() or slugificar(t) in _VOZES_ABREV
+
+
+def afinar_titulos(itens: list) -> None:
+    """Dá títulos legíveis a ficheiros com nomes de câmara ou só números.
+
+    Cada item tem ``titulo``, ``instrumento``, ``voz`` e a origem na Drive em
+    ``origem`` (ficheiro do catálogo) ou ``origem_drive`` (proposta).
+    """
+    def origem(i):
+        return getattr(i, "origem_drive", None) or getattr(i, "origem", None) or ""
+
+    def ext(i):
+        o = origem(i).split("/")[-1]
+        e = separar_extensao(o)[1]
+        if not e and getattr(i, "caminho", ""):
+            e = separar_extensao(i.caminho.split("/")[-1])[1]
+        return e
+
+    grupos: dict[tuple, list] = {}
+    for i in itens:
+        if not titulo_generico(i.titulo):
+            continue
+        subpastas = _subpastas(origem(i))
+        if i.voz:
+            rotulo = VOZ_NOME[i.voz]
+        elif subpastas:
+            rotulo = subpastas[-1]
+        elif ext(i) in {"jpg", "jpeg", "png", "gif", "webp"}:
+            rotulo = "Página"
+        elif ext(i) in EXT_AUDIO:
+            rotulo = "Áudio"
+        else:
+            rotulo = "Vídeo"
+        grupos.setdefault((i.instrumento, rotulo), []).append(i)
+
+    for (_, rotulo), membros in grupos.items():
+        membros.sort(key=origem)
+        if len(membros) == 1 and not membros[0].titulo.strip().isdigit():
+            membros[0].titulo = rotulo
+            continue
+        for n, i in enumerate(membros, 1):
+            numero = i.titulo.strip() if i.titulo.strip().isdigit() else str(n)
+            i.titulo = f"{rotulo} {numero}"
 
 
 def _hash(caminho: Path) -> str:
@@ -173,7 +251,12 @@ def classificar(origem_drive: str, cat: Catalogo) -> tuple[str, Optional[str], O
     if em_tablaturas or {"tab", "tablatura", "tablaturas"} & set(_tokens(base)):
         return "tablatura", instrumento, None
     if instrumento:
-        voz = _voz(base) if instrumento == "vozes" else None
+        voz = None
+        if instrumento == "vozes":
+            # o nome do ficheiro, ou uma subpasta ("Festa dos Vencidos/Baixos/1.MOV")
+            voz = _voz(base) or next(
+                (v for v in (_voz(p) for p in reversed(partes[3:-1])) if v), None
+            )
         return "guia", instrumento, voz
     if ext in EXT_AUDIO:
         return "audio", None, None
@@ -251,6 +334,7 @@ def propor(slug: str, ficheiros: list[tuple[Path, str]], cat: Catalogo) -> list[
             p.caminho = _desambiguar(_caminho(slug, tipo, instrumento, nome), ocupados)
             ocupados.add(p.caminho)
         propostas.append(p)
+    afinar_titulos([p for p in propostas if not p.ignorar])
     return propostas
 
 

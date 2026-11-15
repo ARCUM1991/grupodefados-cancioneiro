@@ -7,6 +7,7 @@ from biblioteca import armazenamento, catalogo, ingestao, inventario
 from biblioteca.catalogo import Catalogo, Ficheiro, Musica
 
 INSTRUMENTOS = {
+    "violoncelo": "Violoncelo",
     "vozes": "Vozes",
     "bandolim": "Bandolim",
     "contra-baixo": "Contra-baixo",
@@ -121,6 +122,12 @@ def test_de_config(tmp_path):
         ("Partituras/Porque/Porque.mid", ("partitura", None, None)),
         ("Partituras/Bacchanalia/bachannalia.xml", ("partitura", None, None)),
         ("GUIAS/Vozes/X/x.aac", ("guia", "vozes", None)),
+        ("GUIAS/Vozes/Ai Coração/ai coração - MB.aac", ("guia", "vozes", "medio-baixo")),
+        ("GUIAS/Vozes/Ai Coração/ai coração - B.aac", ("guia", "vozes", "baixo")),
+        ("GUIAS/Vozes/Festa dos Vencidos/Médios Altos/2.MOV", ("guia", "vozes", "medio-alto")),
+        ("Partituras/Desejo/DESEJO Violoncello 1, Violoncello 2.pdf", ("guia", "violoncelo", None)),
+        ("Partituras/Bacchanalia/Cordas/Baixo Acustico.pdf", ("guia", "contra-baixo", None)),
+        ("Partituras/Porque/Porque.musicxml", ("partitura", None, None)),
     ],
 )
 def test_classificar(origem, esperado):
@@ -347,3 +354,28 @@ def test_aplicar_da_pastas_percorridas_como_tratadas(tmp_path: Path):
         pastas=["GUIAS/Vozes/Essência"],
     )  # fmt: skip
     assert m.drive == ["Partituras/Essência", "GUIAS/Bandolim/Essência"]
+
+
+def test_nome_blob_com_extensao_longa():
+    from biblioteca.nomes import nome_blob
+    assert nome_blob("Porque-Bandolim_1.musicxml") == "porque-bandolim-1.musicxml"
+
+
+def test_afinar_titulos():
+    from types import SimpleNamespace as F
+    itens = [
+        F(titulo="IMG 8456", instrumento="bandolim", voz=None, origem="GUIAS/Bandolim/Festa/IMG_8456.MOV"),
+        F(titulo="IMG 8457", instrumento="bandolim", voz=None, origem="GUIAS/Bandolim/Festa/IMG_8457.MOV"),
+        F(titulo="IMG 0026", instrumento="cavaquinho", voz=None, origem="GUIAS/Cavaquinho/Essência/IMG_0026.MOV"),
+        F(titulo="2", instrumento="vozes", voz="baixo", origem="GUIAS/Vozes/Festa/Baixos/2.MOV"),
+        F(titulo="1", instrumento="vozes", voz="baixo", origem="GUIAS/Vozes/Festa/Baixos/1.MOV"),
+        F(titulo="MB", instrumento="vozes", voz="medio-baixo", origem="GUIAS/Vozes/Ai/ai - MB.aac"),
+        F(titulo="3", instrumento="violino", voz=None, origem="GUIAS/Violino/Donzela/3.jpg"),
+        F(titulo="Trompete 1", instrumento="trompete", voz=None, origem="Partituras/X/X - Trompete 1.pdf"),
+        F(titulo="Gº", instrumento="guitarras", voz=None, origem="GUIAS/Guitarras/X/Gº.PNG"),
+    ]
+    ingestao.afinar_titulos(itens)
+    assert [i.titulo for i in itens] == [
+        "Vídeo 1", "Vídeo 2", "Vídeo", "Baixos 2", "Baixos 1", "Médios baixos",
+        "Página 3", "Trompete 1", "Gº",
+    ]

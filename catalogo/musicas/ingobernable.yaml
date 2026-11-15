@@ -1,5 +1,8 @@
 slug: ingobernable
 titulo: Ingobernable
 estado: por-classificar
-drive:
-- Partituras/Ingobernable
+ficheiros:
+- tipo: partitura
+  titulo: Ingobernable
+  caminho: musicas/ingobernable/partitura/ingobernable.mscz
+  origem: Partituras/Ingobernable/Ingobernable.mscz

@@ -4,6 +4,14 @@ estado: por-classificar
 ficha:
   musica: Road Of The Gypsies, dos Loyko
   arranjo: Clíster (por verificar)
-drive:
-- GUIAS/Bandolim/Trilhos Ciganos
-- GUIAS/Guitarras/Trilhos Ciganos
+ficheiros:
+- tipo: guia
+  instrumento: bandolim
+  titulo: trilhos (2a voz)
+  caminho: musicas/trilhos-ciganos/guias/bandolim/trilhos-2a-voz.m4v
+  origem: GUIAS/Bandolim/Trilhos Ciganos/trilhos (2a voz).m4v
+- tipo: guia
+  instrumento: guitarras
+  titulo: Trilhos Ciganos
+  caminho: musicas/trilhos-ciganos/guias/guitarras/trilhos-ciganos.mp4
+  origem: GUIAS/Guitarras/Trilhos Ciganos/Trilhos Ciganos.mp4

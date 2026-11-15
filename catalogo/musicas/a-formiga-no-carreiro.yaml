@@ -58,7 +58,8 @@ ficheiros:
   titulo: Violino II
   caminho: musicas/a-formiga-no-carreiro/guias/violino/a-formiga-no-carreiro-violino-ii.pdf
   origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Violino II.pdf
-- tipo: partitura
+- tipo: guia
+  instrumento: violoncelo
   titulo: Violoncelo
   caminho: musicas/a-formiga-no-carreiro/partitura/a-formiga-no-carreiro-violoncelo.pdf
   origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Violoncelo.pdf
@@ -72,9 +73,9 @@ ficheiros:
   titulo: Voz 2
   caminho: musicas/a-formiga-no-carreiro/guias/vozes/a-formiga-no-carreiro-voz-2.pdf
   origem: Partituras/A Formiga no Carreiro/A formiga no carreiro - Voz 2.pdf
-- tipo: outro
-  titulo: A formiga no carreiro.musicxml
-  caminho: musicas/a-formiga-no-carreiro/outros/a-formiga-no-carreiro-musicxml
+- tipo: partitura
+  titulo: A formiga no carreiro
+  caminho: musicas/a-formiga-no-carreiro/outros/a-formiga-no-carreiro.musicxml
   origem: Partituras/A Formiga no Carreiro/A formiga no carreiro.musicxml
 - tipo: partitura
   titulo: A formiga no carreiro
