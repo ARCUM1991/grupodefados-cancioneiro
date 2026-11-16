@@ -1,4 +1,5 @@
 # Funiculi Funicula - Cifra
+<!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
 <div class="chords">
 

@@ -138,6 +138,19 @@ Escreve os acordes na grafia que a página reconhece: `Cmaj7` (e não `C7M` ou `
 
 As cifras que vieram do Cancioneiro da Tuna têm a letra completa só nas músicas da Tuna e nas que já estão em domínio público. Nas outras ficam só os acordes, linha a linha, porque o site é público e a letra tem direitos de autor. Se souberes que uma música é da Tuna, acrescenta a letra.
 
+### Como actualizo as cifras a partir do Cancioneiro?
+
+As cifras de quase todas as músicas vêm do Cancioneiro da Tuna (Google Docs). Quando o Cancioneiro mudar, corre na raiz do repositório:
+
+```bash
+python -m biblioteca.cancioneiro --ver   # mostra o que mudaria, sem escrever nada
+python -m biblioteca.cancioneiro         # descarrega o Cancioneiro e reescreve as cifras
+```
+
+- As músicas com letra da Tuna ou em domínio público ficam com a letra completa; as outras, só com os acordes. A lista está em `catalogo/cancioneiro.yaml`: para passar uma música a letra completa, acrescenta-a a `letra_completa`.
+- Cada cifra gerada começa com uma linha `<!-- Gerada a partir do Cancioneiro … -->`. **Se corrigires uma cifra à mão, apaga essa linha**: a partir daí o comando deixa-a como está.
+- O comando avisa das músicas que estão no Cancioneiro mas ainda não têm página no manual, e das que não têm acordes.
+
 ### Como ponho um vídeo do YouTube numa página?
 
 Em vez de colar o código de incorporação do YouTube, usa:
