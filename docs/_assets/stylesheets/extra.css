@@ -1223,3 +1223,12 @@ html.leitor-pdf-aberto {
 [dir] .md-typeset ul.programa > li {
   margin-left: 0;
 }
+
+/* A cifra chega como texto ("[Gm]Sigo…") e é desenhada no browser. Com
+   JavaScript, fica invisível até estar pronta, para não aparecer em bruto e
+   depois saltar (no desktop passa ainda a duas colunas). Sem JavaScript,
+   vê-se o texto como está. */
+.tem-js .md-typeset .chords:not(.cifra-pronta),
+.tem-js .md-typeset .diagrams:not(.cifra-pronta) {
+  visibility: hidden;
+}

@@ -36,6 +36,8 @@ document$.subscribe(() => {
             element.dataset.fonte = element.innerHTML;
             element.innerHTML = md.render(element.dataset.fonte);
             if (element.classList.contains("chords")) barraDaCifra(element, md);
+            // Até aqui a cifra estava escondida (ver extra.css): aparece já desenhada.
+            element.classList.add("cifra-pronta");
         });
     }, 0); // Wait for the page to load
 });
