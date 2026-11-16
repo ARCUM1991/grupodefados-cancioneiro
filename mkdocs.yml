@@ -69,8 +69,11 @@ extra:
       link: https://www.instagram.com/tunauniversitariadominho/
 
 extra_css:
-  # Alegreya: títulos e letras de canções (o plugin privacy aloja-a no site)
-  - https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&display=swap
+  # Alegreya: títulos e letras de canções (o plugin privacy aloja-a no site).
+  # display=optional: se a letra não chegar logo, a página fica com a de reserva
+  # e não troca a meio (trocar fazia o título saltar); da próxima vez já está
+  # em cache e aparece desde o início.
+  - https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&display=optional
   - _assets/stylesheets/extra.css
 
 extra_javascript:
