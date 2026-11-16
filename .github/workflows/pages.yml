@@ -20,6 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # histórico completo: a data de "última actualização" de cada página vem do git
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:

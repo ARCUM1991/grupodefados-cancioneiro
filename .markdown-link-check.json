@@ -15,5 +15,10 @@
         {
             "pattern": "^https://github.com/join"
         }
+    ],
+    "aliveStatusCodes": [
+        200,
+        206,
+        429
     ]
 }

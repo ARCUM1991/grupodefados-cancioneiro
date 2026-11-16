@@ -10,6 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from html import escape
 
+import markdown as _markdown
+
 from .catalogo import CAMPOS_FICHA, Catalogo, Ficheiro, Musica
 from .nomes import slugificar
 from .urls import url_ficheiro, url_pagina
@@ -61,9 +63,10 @@ def _item(cat: Catalogo, f: Ficheiro) -> str:
         f'<a class="ficheiro__descarregar" href="{url}" download '
         f'title="Descarregar {titulo}">Descarregar{" " + ext.upper() if ext else ""}</a>'
     )
+    etiqueta = f'<span class="ficheiro__formato">{escape(ext.upper())}</span>' if ext else ""
     if ext in EXT_PDF:
         return (
-            f'<details class="ficheiro ficheiro--pdf"><summary>{titulo}</summary>'
+            f'<details class="ficheiro ficheiro--pdf"><summary>{titulo}{etiqueta}</summary>'
             f'<div class="leitor-pdf" data-src="{url}" data-titulo="{titulo}"></div>'
             f"<p>{descarregar}</p></details>"
         )
@@ -75,17 +78,17 @@ def _item(cat: Catalogo, f: Ficheiro) -> str:
         )
     if ext in EXT_VIDEO:
         return (
-            f'<details class="ficheiro ficheiro--video"><summary>{titulo}</summary>'
+            f'<details class="ficheiro ficheiro--video"><summary>{titulo}{etiqueta}</summary>'
             f'<video controls preload="none" playsinline src="{url}"></video>'
             f"<p>{descarregar}</p></details>"
         )
     if ext in EXT_IMAGEM:
         return (
-            f'<details class="ficheiro ficheiro--imagem"><summary>{titulo}</summary>'
+            f'<details class="ficheiro ficheiro--imagem"><summary>{titulo}{etiqueta}</summary>'
             f'<p><img loading="lazy" src="{url}" alt="{titulo}"></p>'
             f"<p>{descarregar}</p></details>"
         )
-    return f'<p class="ficheiro ficheiro--outro">{titulo} — {descarregar}</p>'
+    return f'<p class="ficheiro ficheiro--outro"><span>{titulo}</span> {descarregar}</p>'
 
 
 def _itens(cat: Catalogo, ficheiros: list[Ficheiro]) -> str:
@@ -129,11 +132,13 @@ def ficha(cat: Catalogo, slug: str | None) -> str:
     linhas = [f"<tr><th>Estado</th><td>{_estado(m)}</td></tr>"]
     for campo in CAMPOS_FICHA:
         if campo in m.ficha:
-            # o valor é Markdown de uma linha (pode ter links); vai numa célula md
-            linhas.append(
-                f'<tr><th>{FICHA_NOME[campo]}</th><td markdown="span">{m.ficha[campo]}</td></tr>'
-            )
-    return '\n<table class="ficha" markdown="1">\n' + "\n".join(linhas) + "\n</table>\n"
+            # o valor é Markdown de uma linha (pode ter links): converte-se aqui,
+            # porque o Markdown dentro de uma tabela HTML não é processado pelo site
+            valor = _markdown.markdown(str(m.ficha[campo])).strip()
+            if valor.startswith("<p>") and valor.endswith("</p>") and valor.count("<p>") == 1:
+                valor = valor[3:-4]
+            linhas.append(f"<tr><th>{FICHA_NOME[campo]}</th><td>{valor}</td></tr>")
+    return '\n<table class="ficha">\n' + "\n".join(linhas) + "\n</table>\n"
 
 
 def material(cat: Catalogo, slug: str | None) -> str:
@@ -158,10 +163,24 @@ def material(cat: Catalogo, slug: str | None) -> str:
         for instr, fs in _por_instrumento(cat, por_tipo["guia"]):
             nome = cat.instrumentos.get(instr, instr or "Outros")
             blocos.append(
-                f'<section class="guias-instrumento"><h4 id="guias-{escape(instr)}">'
+                f'<section class="guias-instrumento" data-instrumento="{escape(instr)}">'
+                f'<h4 id="guias-{escape(instr)}">'
                 f"{escape(nome)}</h4>\n{_itens(cat, fs)}\n</section>"
             )
-        seccao("Guias", "\n".join(blocos))
+        grupos = _por_instrumento(cat, por_tipo["guia"])
+        escolha = ""
+        if len(grupos) > 1:
+            botoes = '<button type="button" data-instrumento="" aria-pressed="true">Todos</button>'
+            botoes += "".join(
+                f'<button type="button" data-instrumento="{escape(i)}" aria-pressed="false">'
+                f"{escape(cat.instrumentos.get(i, i or 'Outros'))}</button>"
+                for i, _ in grupos
+            )
+            escolha = (
+                '<div class="escolha-instrumento" role="group" '
+                f'aria-label="Mostrar as guias de">{botoes}</div>\n'
+            )
+        seccao("Guias", escolha + "\n".join(blocos))
     if por_tipo.get("tablatura"):
         seccao("Tablaturas", _itens(cat, por_tipo["tablatura"]))
     if por_tipo.get("outro"):
@@ -207,23 +226,49 @@ def _instrumentos_na_drive(cat: Catalogo, m: Musica) -> set[str]:
 def indice_musicas(cat: Catalogo, ctx: Contexto) -> str:
     sim, nao = "✓", "—"
     linhas = []
-    for m in _ordenadas(cat):
+    musicas = _ordenadas(cat)
+    # a coluna "Por ingerir" só existe enquanto houver pastas da Drive pendentes
+    pendentes = any(m.drive for m in musicas)
+    for m in musicas:
         tipos = {f.tipo for f in m.ficheiros}
         guias = {f.instrumento for f in m.ficheiros if f.tipo == "guia"}
+        # texto de procura sem acentos: o título e os nomes alternativos
+        procura = " ".join(slugificar(n).replace("-", " ") for n in [m.titulo, *m.nomes_alternativos])
         linhas.append(
-            "<tr>"
+            f'<tr data-procura="{escape(procura, quote=True)}" data-estado="{escape(m.estado)}">'
             f"<td>{_link_musica(m, ctx)}</td>"
             f"<td>{_estado(m)}</td>"
             f"<td>{sim if 'partitura' in tipos else nao}</td>"
             f"<td>{len(guias) or nao}</td>"
             f"<td>{sim if 'audio' in tipos else nao}</td>"
-            f"<td>{len(m.drive) or nao}</td>"
-            "</tr>"
+            + (f"<td>{len(m.drive) or nao}</td>" if pendentes else "")
+            + "</tr>"
         )
+    estados = [e for e in ESTADO_NOME if any(m.estado == e for m in musicas)]
+    botoes = ""
+    if len(estados) > 1:
+        botoes = '<div class="filtro-musicas__estados" role="group" aria-label="Estado">'
+        botoes += '<button type="button" data-estado="" aria-pressed="true">Todas</button>'
+        botoes += "".join(
+            f'<button type="button" data-estado="{e}" aria-pressed="false">{ESTADO_NOME[e]}</button>'
+            for e in estados
+        )
+        botoes += "</div>"
+    filtro = (
+        '<div class="filtro-musicas">'
+        '<input type="search" class="filtro-musicas__texto" placeholder="Procurar uma música" '
+        'aria-label="Procurar uma música" autocomplete="off">'
+        f"{botoes}"
+        '<p class="filtro-musicas__vazio" hidden>Nenhuma música com esse nome. '
+        "Experimenta outra palavra ou apaga o filtro.</p>"
+        "</div>"
+    )
     return (
-        '\n<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="indice-musicas">\n<thead><tr><th>Música</th><th>Estado</th>'
+        f"\n{filtro}\n"
+        '<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="indice-musicas">\n<thead><tr><th>Música</th><th>Estado</th>'
         '<th>Partitura</th><th title="Instrumentos com guia no manual">Guias</th><th>Áudio</th>'
-        '<th title="Pastas da Drive ainda por ingerir">Por ingerir</th></tr></thead>\n<tbody>\n'
+        + ('<th title="Pastas da Drive ainda por ingerir">Por ingerir</th>' if pendentes else "")
+        + "</tr></thead>\n<tbody>\n"
         + "\n".join(linhas)
         + "\n</tbody>\n</table></div></div>\n"
     )
@@ -246,7 +291,7 @@ def por_instrumento(cat: Catalogo, ctx: Contexto) -> str:
 
         blocos.append(
             f'<details class="instrumento"><summary>{escape(nome)} '
-            f'<span class="contagem">{len(no_manual)} no manual · {len(so_drive)} só na Drive</span>'
+            f'<span class="contagem">{len(no_manual)} no manual, {len(so_drive)} só na Drive</span>'
             "</summary>"
             f"<p><strong>Com guia no manual:</strong> {lista(no_manual)}</p>"
             f"<p><strong>Com guia só na Drive:</strong> {lista(so_drive)}</p>"

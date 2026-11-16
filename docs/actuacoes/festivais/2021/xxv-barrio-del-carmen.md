@@ -4,7 +4,7 @@
 ![Icon]({{ image_poster_dir }}/2021/xxv-barrio-del-carmen.jpg){width=500}
 </figure>
 
-- Tuna organizadora: [Tuna Universitaria del Distrito de Murcia](https://tunadistritomurcia.com/index.php?seccion=historia)
+- Tuna organizadora: [Tuna Universitaria del Distrito de Murcia](https://tunadistritomurcia.com/)
 - Cidade: Murcia, Espanha
 - Datas: 10 de Julho de 2021
 - Stream: [Dia 10 (Youtube)](https://www.youtube.com/watch?v=bsbUi-O8_WI&ab_channel=CertunasMurcia)
@@ -19,7 +19,7 @@
 #### Vídeo da Actuação
 
 <div class="video-wrapper">
-  <iframe width="1280" height="720" src="https://www.youtube.com/embed/t3y3EIFI5IE?si=CMJGbn9v7mR5Qm4V" frameborder="0" allowfullscreen></iframe>
+  <iframe title="Vídeo no YouTube" loading="lazy" width="1280" height="720" src="https://www.youtube.com/embed/t3y3EIFI5IE?si=CMJGbn9v7mR5Qm4V" frameborder="0" allowfullscreen></iframe>
 </div>
 
 #### Alinhamento da Actuação

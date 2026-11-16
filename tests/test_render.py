@@ -57,6 +57,10 @@ def test_material_agrupa_guias_pela_ordem_do_vocabulario():
     assert html.index('id="guias-vozes"') < html.index('id="guias-bandolim"') < html.index('id="guias-trompete"')
     assert html.index("### Partitura") < html.index("### Áudio") < html.index("### Guias")
     assert "GUIAS/Braguesa/Essência" in html
+    # escolha de instrumento: "Todos" e um botão por instrumento, na mesma ordem
+    escolha = html[html.index('class="escolha-instrumento"'):html.index("</div>", html.index('class="escolha-instrumento"'))]
+    assert escolha.index(">Todos<") < escolha.index(">Vozes<") < escolha.index(">Bandolim<") < escolha.index(">Trompete<")
+    assert '<section class="guias-instrumento" data-instrumento="bandolim">' in html
 
 
 def test_material_sem_ficheiros_e_slug_inexistente():
@@ -82,6 +86,9 @@ def test_ficha():
     html = render.ficha(_cat(), "essencia")
     assert "Em repertório" in html and "Tonalidade" in html and "Pélvis" in html
     assert "Arranjo" not in html
+    cat = _cat()
+    cat.musicas["essencia"].ficha["musica"] = "[Original](https://exemplo.test/x), de Alguém"
+    assert '<td><a href="https://exemplo.test/x">Original</a>, de Alguém</td>' in render.ficha(cat, "essencia")
 
 
 def test_indice_so_liga_paginas_que_existem():
@@ -89,13 +96,21 @@ def test_indice_so_liga_paginas_que_existem():
     html = render.indice_musicas(_cat(), ctx)
     assert '<a href="/sub/musicas/essencia/">Essência</a>' in html
     assert "<td>Sonho</td>" in html
+    assert 'data-procura="essencia"' in html and 'class="filtro-musicas__texto"' in html
+    # dois estados presentes (repertorio e por-classificar): há botões de estado
+    assert 'data-estado="repertorio" aria-pressed="false">Em repertório</button>' in html
     assert html.index("Essência") < html.index("Sonho")
+    assert "Por ingerir" in html  # há pastas pendentes
+    cat = _cat()
+    for m in cat.musicas.values():
+        m.drive = []
+    assert "Por ingerir" not in render.indice_musicas(cat, ctx)
 
 
 def test_por_instrumento():
     html = render.por_instrumento(_cat(), Contexto())
     bandolim = next(l for l in html.splitlines() if "Bandolim" in l and "<summary>" in l)
-    assert "1 no manual · 1 só na Drive" in bandolim
+    assert "1 no manual, 1 só na Drive" in bandolim
     assert "Com guia no manual:</strong> Essência" in bandolim
     assert "Com guia só na Drive:</strong> Sonho" in bandolim
 

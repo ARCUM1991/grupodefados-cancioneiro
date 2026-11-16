@@ -1,6 +1,6 @@
 # Sonho
 
-<iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4bzPvkliZotdRX8Du8H7kb?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<iframe title="Ouvir no Spotify" style="border-radius:12px" src="https://open.spotify.com/embed/track/4bzPvkliZotdRX8Du8H7kb?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 
 
 {{ ficha() }}

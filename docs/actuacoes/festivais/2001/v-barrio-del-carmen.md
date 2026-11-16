@@ -4,7 +4,7 @@
 ![Icon]({{ image_poster_dir }}/2001/v-barrio-del-carmen.jpg){width=500}
 </figure>
 
-- Tuna organizadora: [Tuna Universitaria del Distrito de Murcia](https://tunadistritomurcia.com/index.php?seccion=historia)
+- Tuna organizadora: [Tuna Universitaria del Distrito de Murcia](https://tunadistritomurcia.com/)
 - Cidade: Murcia, Espanha
 - Datas: 13 e 14 de Abril 2001
 - Ensaiador: #TODO

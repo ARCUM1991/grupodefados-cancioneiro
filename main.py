@@ -55,7 +55,10 @@ def define_env(env):
         pagina = getattr(env, "page", None)
         if pagina is None:
             return None
-        m = _PAGINA_MUSICA.match(pagina.file.src_uri)
+        # MkDocs expõe o caminho em page.file.src_uri; o Zensical em page.path.
+        ficheiro = getattr(pagina, "file", None)
+        caminho = getattr(ficheiro, "src_uri", None) or getattr(pagina, "path", None) or ""
+        m = _PAGINA_MUSICA.match(caminho)
         return m.group(1) if m else None
 
     @env.macro

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{# Permite "adicionar ao ecrã principal" no telemóvel, como uma aplicação,
+   e pinta a barra do browser com o preto da capa. #}
+{% block extrahead %}
+  <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
+  <meta name="theme-color" content="#17171a">
+  <link rel="apple-touch-icon" href="{{ '_assets/images/icone-192.png' | url }}">
+  <meta name="apple-mobile-web-app-title" content="Ensaiador">
+{% endblock %}

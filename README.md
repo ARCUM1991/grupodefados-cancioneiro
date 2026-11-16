@@ -33,6 +33,29 @@ em [Como contribuir](docs/como-contribuir.md).
   e construir com `BIBLIOTECA_BASE_URL` a apontar para ela.
 - Desenho e plano: `specs/`.
 
+### Plugins e versões
+
+As versões estão fixadas em `requirements.txt`, para o site não mudar sozinho a
+cada deploy. Para actualizar: subir as versões, `pip install -r requirements.txt`,
+`mkdocs build --strict` e rever o site.
+
+Plugins em uso, além do `search` e do `macros`:
+
+- **`privacy`** (Material): aloja no próprio site as fontes e os scripts
+  externos, em vez de os carregar de servidores de terceiros. Descarrega-os no
+  build (precisa de rede) e guarda-os em `.cache/`. O material no Azure fica de
+  fora (`assets_exclude`).
+- **`glightbox`**: abre as imagens em ecrã inteiro, com zoom.
+- **`git-revision-date-localized`**: data de última actualização em cada página;
+  por isso a CI faz checkout com o histórico completo (`fetch-depth: 0`).
+
+**Fim de vida do Material for MkDocs (5 de Maio de 2027).** O sucessor é o
+[Zensical](https://zensical.org/), da mesma equipa, que lê o mesmo `mkdocs.yml`.
+Em Novembro de 2026 (Zensical 0.1.1) o manual já constrói com `zensical build`,
+incluindo as macros da biblioteca, o leitor de PDF e as cifras; muda o aspecto
+do tema e os plugins acima ainda não foram testados lá. Migrar quando o Zensical
+estiver estável e antes do fim de vida do Material.
+
 ## Build e Deployment
 O Manual do Ensaiador está publicado no GitHub Pages em [arcum1991.github.io/tum-manual-ensaiador](https://arcum1991.github.io/tum-manual-ensaiador/). Cada <em>push</em> para o branch `main` corre o workflow `.github/workflows/pages.yml`, que executa os testes, valida o catálogo, faz `mkdocs build --strict` e publica o resultado.
 

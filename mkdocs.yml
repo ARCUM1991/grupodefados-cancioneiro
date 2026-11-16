@@ -16,31 +16,47 @@ edit_uri: edit/main/docs/
 theme:
   language: pt
   name: material
+  custom_dir: overrides # manifesto e cor do browser (overrides/main.html)
+  favicon: _assets/images/icone-192.png
   logo: _assets/images/logo-white.svg
+  font:
+    text: Alegreya Sans
+    code: JetBrains Mono
   features:
     - content.action.edit
     - navigation.top
     - navigation.indexes
     - navigation.sections
+    - navigation.tabs # secções principais no topo, em ecrãs largos
+    - navigation.tabs.sticky
     - navigation.tracking
     - navigation.instant
+    - navigation.instant.progress # barra de progresso em ligações lentas
+    - navigation.path # caminho até à página, no topo
+    - navigation.footer # anterior / seguinte no fim da página
+    - toc.follow # o índice da página acompanha a leitura
     - content.tabs.link
     - content.code.copy
+    - content.action.view # ver o ficheiro fonte da página
     - search.suggest
     - search.highlight
+    - search.share # partilhar uma pesquisa por link
   palette:
-    - scheme: default
+    # Segue o tema do sistema; o botão alterna entre claro e escuro.
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
       primary: custom
-      accent: indigo
+      accent: custom
       toggle:
-        icon: material/toggle-switch-off-outline
-        name: Dark Mode
-    - scheme: slate
+        icon: material/weather-night
+        name: Mudar para o modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
       primary: custom
-      accent: indigo
+      accent: custom
       toggle:
-        icon: material/toggle-switch
-        name: Light
+        icon: material/weather-sunny
+        name: Mudar para o modo claro
 
 # Additional configuration
 extra:
@@ -53,20 +69,45 @@ extra:
       link: https://www.instagram.com/tunauniversitariadominho/
 
 extra_css:
+  # Alegreya: títulos e letras de canções (o plugin privacy aloja-a no site)
+  - https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&display=swap
   - _assets/stylesheets/extra.css
 
 extra_javascript:
-  - https://code.jquery.com/jquery-3.7.1.min.js
   - https://cdnjs.cloudflare.com/ajax/libs/markdown-it/11.0.0/markdown-it.min.js
   - _assets/javascripts/markdown-it-chords.js
   - _assets/javascripts/extra.js
   - _assets/javascripts/leitor.js
+  - _assets/javascripts/biblioteca.js
 
 # Plugins & Extensions
 plugins:
   - search:
       lang: pt
   - macros
+  # Aloja no próprio site as fontes e os scripts externos (markdown-it), em vez
+  # de os carregar de servidores de terceiros a cada visita. Descarrega-os no
+  # build (precisa de rede) e guarda-os em .cache/.
+  - privacy:
+      assets_exclude:
+        # o material de ensaio vive no Azure e deve continuar a vir de lá
+        - tummanual.blob.core.windows.net/*
+  # Abre as imagens (cartazes, páginas de partitura) em ecrã inteiro, com zoom.
+  - glightbox:
+      touchNavigation: true
+      loop: false
+      effect: zoom
+      zoomable: true
+      draggable: true
+  # "Última actualização" no fim de cada página, a partir do histórico do git.
+  - git-revision-date-localized:
+      type: date
+      locale: pt
+      fallback_to_build_date: true
+      exclude:
+        - musicas/index.md
+        - musicas/estado.md
+        - instrumentos/index.md
 
 markdown_extensions:
   - admonition
@@ -100,7 +141,7 @@ validation:
 
 # Documentation tree
 nav:
-  - Home: index.md
+  - Início: index.md
   - Como contribuir: como-contribuir.md
   - Equipa: equipa.md
   - Músicas:

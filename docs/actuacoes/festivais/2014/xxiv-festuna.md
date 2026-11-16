@@ -19,7 +19,7 @@
 #### Vídeo da Actuação
 
 <div class="video-wrapper">
-  <iframe width="1280" height="720" src="https://www.youtube.com/embed/UVx2oZY3LJA?si=iAh6o4CGdy6haFC1" frameborder="0" allowfullscreen></iframe>
+  <iframe title="Vídeo no YouTube" loading="lazy" width="1280" height="720" src="https://www.youtube.com/embed/UVx2oZY3LJA?si=iAh6o4CGdy6haFC1" frameborder="0" allowfullscreen></iframe>
 </div>
 
 #### Alinhamento da Actuação
