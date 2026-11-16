@@ -1,0 +1,38 @@
+# Rendilheira - Cifra
+
+!!! info "Só acordes"
+    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
+
+<div class="chords">
+
+INSTRUMENTAL
+
+[G] [D7] [G] [C] [G] [D7] [G]
+
+<br>
+
+[D7]
+
+[G]
+
+[D7]
+
+[C] [G]
+
+[D] [G]
+
+[D7]
+
+[G]
+
+[D7]
+
+[G]
+
+[D7]
+
+[C] [G]
+
+REFRÃO
+
+</div>
