@@ -1,6 +1,6 @@
 # Alborada Minhota
 
-<iframe title="Ouvir no Spotify" style="border-radius:12px" src="https://open.spotify.com/embed/track/2ZIJDjiJ5BRdV6BF3WfNur?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<div class="spotify" data-tipo="track" data-id="2ZIJDjiJ5BRdV6BF3WfNur"><a href="https://open.spotify.com/track/2ZIJDjiJ5BRdV6BF3WfNur">Ouvir no Spotify</a></div>
 
 
 {{ ficha() }}

@@ -180,6 +180,52 @@
     el.prepend(botao);
   }
 
+  // ------------------------------------------------------------ Spotify
+  // O leitor do Spotify pesa meio megabyte de JavaScript e muda de tamanho
+  // enquanto carrega. A página mostra um cartão com a mesma altura e só troca
+  // pelo leitor quando alguém carrega em ouvir.
+  const ICONE_SPOTIFY =
+    '<svg class="spotify__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.5 17.3a.75.75 0 0 1-1 .25c-2.85-1.74-6.45-2.14-10.68-1.17a.75.75 0 1 1-.33-1.46c4.63-1.06 8.6-.6 11.77 1.34.36.22.47.69.25 1.04Zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.27-2-8.24-2.59-12.1-1.42a.94.94 0 1 1-.54-1.8c4.4-1.33 9.88-.68 13.62 1.62.44.27.58.85.31 1.29Zm.13-3.4C15.18 8.3 8.7 8.08 4.95 9.22a1.13 1.13 0 1 1-.66-2.16c4.3-1.3 11.46-1.05 15.98 1.63a1.13 1.13 0 0 1-1.17 1.94Z"/></svg>';
+  const ICONE_OUVIR =
+    '<svg class="spotify__play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M9.5 7.5v9l7-4.5z"/></svg>';
+
+  function leitorSpotify(el) {
+    const id = el.dataset.id;
+    const tipo = el.dataset.tipo || "track";
+    if (!/^[A-Za-z0-9]{10,}$/.test(id) || !/^(track|album|playlist)$/.test(tipo)) return;
+    const titulo = (document.querySelector(".md-content h1")?.textContent || "").replace("¶", "").trim();
+
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "spotify__capa";
+    botao.setAttribute("aria-label", `Ouvir no Spotify${titulo ? ": " + titulo : ""}`);
+    botao.innerHTML =
+      ICONE_SPOTIFY +
+      `<span class="spotify__texto"><span class="spotify__titulo"></span><span class="spotify__sub">Ouvir no Spotify</span></span>` +
+      ICONE_OUVIR;
+    botao.querySelector(".spotify__titulo").textContent = titulo || "Spotify";
+
+    const ligacao = el.querySelector("a");
+    if (ligacao) {
+      ligacao.className = "spotify__ligacao";
+      ligacao.textContent = "Abrir no Spotify";
+      ligacao.target = "_blank";
+      ligacao.rel = "noopener";
+    }
+
+    botao.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://open.spotify.com/embed/${tipo}/${id}?utm_source=generator&autoplay=1`;
+      iframe.title = `Spotify${titulo ? ": " + titulo : ""}`;
+      iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+      botao.replaceWith(iframe);
+      if (ligacao) ligacao.remove();
+      el.classList.add("spotify--a-tocar");
+      iframe.focus();
+    });
+    el.prepend(botao);
+  }
+
   // --------------------------------------------- guias de áudio e vídeo
   // Para aprender uma guia: abrandar e repetir. A afinação mantém-se.
   const VELOCIDADES = [0.5, 0.75, 1];
@@ -244,6 +290,10 @@
     document.querySelectorAll(".video-youtube:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
       videoYoutube(el);
+    });
+    document.querySelectorAll(".spotify:not([data-ligado])").forEach((el) => {
+      el.dataset.ligado = "1";
+      leitorSpotify(el);
     });
     document.querySelectorAll(".md-content audio:not([data-ligado]), .md-content video:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";

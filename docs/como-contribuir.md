@@ -144,6 +144,16 @@ Em vez de colar o código de incorporação do YouTube, usa:
 
 O identificador é a parte depois de `watch?v=` no endereço do vídeo. A página mostra a imagem do vídeo e só carrega o leitor do YouTube quando alguém carrega em reproduzir. Depois corre `tools/capas_youtube.sh`, que guarda a imagem do vídeo no próprio site.
 
+### Como ponho uma música do Spotify numa página?
+
+Em vez de colar o código de incorporação do Spotify, usa:
+
+```html
+<div class="spotify" data-tipo="track" data-id="IDENTIFICADOR"><a href="https://open.spotify.com/track/IDENTIFICADOR">Ouvir no Spotify</a></div>
+```
+
+O identificador é a parte depois de `track/` no endereço da música (para um álbum ou uma lista, usa `album` ou `playlist` em `data-tipo` e no endereço). A página mostra um cartão com o nome da música e só carrega o leitor do Spotify quando alguém carrega em ouvir.
+
 ### Como acrescento um cartaz de festival?
 
 Põe o cartaz em `docs/_assets/images/posters/<ano>/` e corre `tools/miniaturas_cartazes.sh` (macOS) para criar a miniatura usada na grelha dos festivais. Sem miniatura, a grelha usa o cartaz original, que é mais pesado.

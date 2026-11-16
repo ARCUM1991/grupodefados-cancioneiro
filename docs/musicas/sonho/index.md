@@ -1,6 +1,6 @@
 # Sonho
 
-<iframe title="Ouvir no Spotify" style="border-radius:12px" src="https://open.spotify.com/embed/track/4bzPvkliZotdRX8Du8H7kb?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<div class="spotify" data-tipo="track" data-id="4bzPvkliZotdRX8Du8H7kb"><a href="https://open.spotify.com/track/4bzPvkliZotdRX8Du8H7kb">Ouvir no Spotify</a></div>
 
 
 {{ ficha() }}

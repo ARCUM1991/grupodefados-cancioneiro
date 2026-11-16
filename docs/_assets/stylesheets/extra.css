@@ -481,6 +481,92 @@
   word-break: normal;
 }
 
+/* Spotify: um cartão com a altura do leitor (152px) até alguém carregar em
+   ouvir. A altura é fixa antes e depois do JavaScript, para a página não saltar. */
+.md-typeset .spotify {
+  position: relative;
+  height: 152px;
+  margin: 1rem 0 1.4rem;
+  border-radius: 12px;
+  background: #1f1f22;
+  overflow: hidden;
+}
+.md-typeset .spotify__capa,
+.md-typeset .spotify iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.md-typeset .spotify__capa {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.2rem 1.4rem;
+  background: linear-gradient(135deg, #2a2a2e, #17171a);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.md-typeset .spotify__logo {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  fill: #1ed760;
+}
+.md-typeset .spotify__texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.md-typeset .spotify__titulo {
+  overflow: hidden;
+  font-family: var(--tum-serifa);
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.md-typeset .spotify__sub {
+  color: #b3b3b3;
+  font-size: 0.8rem;
+}
+.md-typeset .spotify__play {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  transition: transform 0.2s ease;
+}
+.md-typeset .spotify__play circle {
+  fill: #fff;
+}
+.md-typeset .spotify__play path {
+  fill: #17171a;
+}
+.md-typeset .spotify__capa:hover .spotify__play,
+.md-typeset .spotify__capa:focus-visible .spotify__play {
+  transform: scale(1.06);
+}
+.md-typeset .spotify__capa:focus-visible {
+  outline: 2px solid #1ed760;
+  outline-offset: -4px;
+}
+/* A ligação fica sempre no mesmo canto, com ou sem JavaScript */
+.md-typeset .spotify > a {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 0.7rem;
+  z-index: 1;
+  color: #b3b3b3;
+  font-size: 0.75rem;
+}
+.md-typeset .spotify > a:hover,
+.md-typeset .spotify > a:focus-visible {
+  color: #fff;
+}
+
 /* Vídeos do YouTube: imagem e botão até alguém carregar em reproduzir */
 .md-typeset .video-youtube {
   position: relative;
@@ -583,12 +669,14 @@ figure.cartaz img {
   display: table;
   width: 100%;
   max-width: 34rem;
+  /* colunas de largura fixa: a tabela não muda quando a fonte acaba de carregar */
+  table-layout: fixed;
 }
 .md-typeset table.ficha th {
   padding-right: 1.6rem;
   text-align: left;
   white-space: nowrap;
-  width: 1%;
+  width: 6rem;
   border-bottom: 0;
   border-top: 1px solid var(--tum-linha);
   color: var(--md-default-fg-color--light);
