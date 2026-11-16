@@ -17,9 +17,7 @@
 
 #### Vídeo da Actuação
 
-<div class="video-wrapper">
-  <iframe title="Vídeo no YouTube" loading="lazy" width="1280" height="720" src="https://www.youtube.com/embed/x_GDJz2cEO8?si=m4iA4QgnniNeO3OX" frameborder="0" allowfullscreen></iframe>
-</div>
+<div class="video-youtube" data-id="x_GDJz2cEO8"><a href="https://www.youtube.com/watch?v=x_GDJz2cEO8">Ver o vídeo no YouTube</a></div>
 
 #### Alinhamento da Actuação
 
@@ -31,9 +29,7 @@
 
 #### Vídeo da Actuação
 
-<div class="video-wrapper">
-  <iframe title="Vídeo no YouTube" loading="lazy" width="1280" height="720" src="https://www.youtube.com/embed/gxp_DikUoOI?si=SePIdquEe9uqUR9V" frameborder="0" allowfullscreen></iframe>
-</div>
+<div class="video-youtube" data-id="gxp_DikUoOI"><a href="https://www.youtube.com/watch?v=gxp_DikUoOI">Ver o vídeo no YouTube</a></div>
 
 #### Alinhamento da Actuação
 

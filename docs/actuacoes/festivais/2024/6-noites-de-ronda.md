@@ -27,9 +27,7 @@
 
 #### Vídeo da Actuação
 
-<div class="video-wrapper">
-  <iframe title="Vídeo no YouTube" loading="lazy" width="1280" height="720" src="https://www.youtube.com/embed/JoBvE8ylH5w" frameborder="0" allowfullscreen></iframe>
-</div>
+<div class="video-youtube" data-id="JoBvE8ylH5w"><a href="https://www.youtube.com/watch?v=JoBvE8ylH5w">Ver o vídeo no YouTube</a></div>
 
 #### Alinhamento da Actuação
 1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=JoBvE8ylH5w&t=0s){:target="\_blank"} | Amor a Portugal

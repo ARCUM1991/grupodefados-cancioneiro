@@ -4,6 +4,11 @@
  *  - filtro do índice de músicas, enquanto se escreve.
  */
 (() => {
+  // Pasta das imagens dos vídeos, relativa a este ficheiro (funciona em
+  // qualquer sub-caminho em que o site esteja publicado).
+  if (!window.__capasVideos && document.currentScript) {
+    window.__capasVideos = new URL("../images/videos/", document.currentScript.src).href;
+  }
   if (window.__bibliotecaIniciada) return;
   window.__bibliotecaIniciada = true;
 
@@ -109,8 +114,141 @@
     });
   }
 
+  // ------------------------------------------------------------ YouTube
+  // A página mostra só a imagem do vídeo; o leitor do YouTube (pesado, e com
+  // rastreio) só carrega quando alguém carrega em reproduzir.
+  const ICONE_PLAY =
+    '<svg viewBox="0 0 68 48" aria-hidden="true"><path class="fundo" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.2 34 .2 34 .2s-21.2 0-26.5 1.5a8.5 8.5 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.5 8.5 0 0 0 6 6C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.5a8.5 8.5 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3"/><path d="M45 24 27 14v20"/></svg>';
+
+  function contextoDoVideo(el) {
+    // o título da secção mais próxima por cima (ex.: "Noite de Espectáculo")
+    let n = el;
+    while ((n = n.previousElementSibling || n.parentElement)) {
+      if (/^H[23]$/.test(n.tagName)) return n.textContent.replace("¶", "").trim();
+      if (n.classList && n.classList.contains("md-content__inner")) break;
+    }
+    return "";
+  }
+
+  function videoYoutube(el) {
+    const id = el.dataset.id;
+    if (!/^[\w-]{6,}$/.test(id)) return;
+    const pagina = (document.querySelector(".md-content h1")?.textContent || "").replace("¶", "").trim();
+    const seccao = contextoDoVideo(el);
+    const nome = [pagina, seccao].filter(Boolean).join(", ");
+
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "video-youtube__capa";
+    botao.setAttribute("aria-label", `Ver o vídeo${nome ? ": " + nome : ""}`);
+    const img = document.createElement("img");
+    // Imagem servida pelo próprio site (tools/capas_youtube.sh); se faltar, a do YouTube.
+    img.src = window.__capasVideos ? `${window.__capasVideos}${id}.jpg` : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    img.addEventListener(
+      "error",
+      () => {
+        if (!img.src.includes("i.ytimg.com")) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      },
+      { once: true }
+    );
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 480;
+    img.height = 360;
+    botao.append(img);
+    botao.insertAdjacentHTML("beforeend", ICONE_PLAY);
+
+    const ligacao = el.querySelector("a");
+    if (ligacao) {
+      ligacao.className = "video-youtube__ligacao";
+      ligacao.textContent = "Abrir no YouTube";
+      ligacao.target = "_blank";
+      ligacao.rel = "noopener";
+    }
+
+    botao.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+      iframe.title = `Vídeo${nome ? ": " + nome : ""}`;
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      botao.replaceWith(iframe);
+      el.classList.add("video-youtube--a-tocar");
+      iframe.focus();
+    });
+    el.prepend(botao);
+  }
+
+  // --------------------------------------------- guias de áudio e vídeo
+  // Para aprender uma guia: abrandar e repetir. A afinação mantém-se.
+  const VELOCIDADES = [0.5, 0.75, 1];
+
+  function controlosDeEstudo(media) {
+    const barra = document.createElement("div");
+    barra.className = "estudo";
+    barra.setAttribute("role", "group");
+    barra.setAttribute("aria-label", "Velocidade e repetição");
+
+    const botoes = VELOCIDADES.map((v) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = `${String(v).replace(".", ",")}×`;
+      b.setAttribute("aria-label", v === 1 ? "Velocidade normal" : `Tocar a ${String(v * 100)} por cento da velocidade`);
+      b.setAttribute("aria-pressed", String(v === 1));
+      b.addEventListener("click", () => {
+        media.playbackRate = v;
+        media.preservesPitch = true;
+        botoes.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      });
+      return b;
+    });
+    const repetir = document.createElement("button");
+    repetir.type = "button";
+    repetir.className = "estudo__repetir";
+    repetir.textContent = "Repetir";
+    repetir.setAttribute("aria-pressed", "false");
+    repetir.addEventListener("click", () => {
+      media.loop = !media.loop;
+      repetir.setAttribute("aria-pressed", String(media.loop));
+    });
+    barra.append(...botoes, repetir);
+    media.after(barra);
+  }
+
+  function prepararMedia(media) {
+    controlosDeEstudo(media);
+    // Um leitor de cada vez: ao começar um, os outros param.
+    media.addEventListener("play", () => {
+      document.querySelectorAll(".md-content audio, .md-content video").forEach((o) => {
+        if (o !== media && !o.paused) o.pause();
+      });
+    });
+    // Vídeos: ao abrir, carrega-se só o primeiro fotograma (mostra a imagem
+    // em vez de uma caixa preta, e dá a proporção certa ao leitor).
+    const detalhes = media.closest("details");
+    if (media.tagName === "VIDEO" && detalhes) {
+      const carregar = () => {
+        if (!detalhes.open || media.dataset.carregado) return;
+        media.dataset.carregado = "1";
+        media.preload = "metadata";
+        if (!media.src.includes("#t=")) media.src = media.src + "#t=0.1";
+      };
+      detalhes.addEventListener("toggle", carregar);
+      carregar();
+    }
+  }
+
   function preparar() {
     nomesAcessiveis();
+    document.querySelectorAll(".video-youtube:not([data-ligado])").forEach((el) => {
+      el.dataset.ligado = "1";
+      videoYoutube(el);
+    });
+    document.querySelectorAll(".md-content audio:not([data-ligado]), .md-content video:not([data-ligado])").forEach((el) => {
+      el.dataset.ligado = "1";
+      prepararMedia(el);
+    });
     document.querySelectorAll(".inicio__pesquisa:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
       botaoDePesquisa(el);

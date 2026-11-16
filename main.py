@@ -84,3 +84,18 @@ def define_env(env):
     @env.macro
     def colecao(slug):
         return _render.colecao(cat, slug)
+
+
+def on_post_page_macros(env):
+    """Depois das macros: as listas de festivais passam a grelha de cartazes."""
+    from biblioteca import festivais as _festivais
+
+    pagina = getattr(env, "page", None)
+    if pagina is None:
+        return
+    ficheiro = getattr(pagina, "file", None)
+    caminho = getattr(ficheiro, "src_uri", None) or getattr(pagina, "path", None) or ""
+    raiz = urlparse(env.conf.get("site_url") or "/").path.rstrip("/")
+    env.markdown = _festivais.transformar(
+        env.markdown, caminho, Path(env.conf["docs_dir"]), raiz
+    )

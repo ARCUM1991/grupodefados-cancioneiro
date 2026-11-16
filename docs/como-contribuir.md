@@ -124,6 +124,30 @@ B7[x,2,1,2,0,2] Em[0,2,2,0,0,0]
 </details>
 
 
+### Como escrevo uma cifra para ser bem lida no ensaio?
+
+Para além dos acordes entre parêntesis rectos, a página da cifra reconhece:
+
+- **Secções:** uma linha só em maiúsculas (por exemplo `INSTRUMENTAL` ou `REFRÃO`) aparece como título da secção.
+- **Refrão:** o texto entre `<strong>` e `</strong>` fica destacado com uma barra vermelha à esquerda.
+- **Tempos:** uma linha só com acordes e tracinhos (`[Gm]-- [C]-- [Dm]--`) mostra os acordes na própria linha.
+
+Quem lê pode depois transpor o tom, aumentar a letra e pôr a cifra a rolar sozinha, com o ecrã sempre ligado.
+
+### Como ponho um vídeo do YouTube numa página?
+
+Em vez de colar o código de incorporação do YouTube, usa:
+
+```html
+<div class="video-youtube" data-id="IDENTIFICADOR"><a href="https://www.youtube.com/watch?v=IDENTIFICADOR">Ver o vídeo no YouTube</a></div>
+```
+
+O identificador é a parte depois de `watch?v=` no endereço do vídeo. A página mostra a imagem do vídeo e só carrega o leitor do YouTube quando alguém carrega em reproduzir. Depois corre `tools/capas_youtube.sh`, que guarda a imagem do vídeo no próprio site.
+
+### Como acrescento um cartaz de festival?
+
+Põe o cartaz em `docs/_assets/images/posters/<ano>/` e corre `tools/miniaturas_cartazes.sh` (macOS) para criar a miniatura usada na grelha dos festivais. Sem miniatura, a grelha usa o cartaz original, que é mais pesado.
+
 ### Como posso *tag*ar alguém?
 
 Em qualquer componente do Manual é possível *tag*ar um tuno através do do seu GitHub ID. Na página [Equipa](./equipa.md) podes encontrar os GitHub IDs para cada tuno que tem acesso ao repositório do Manual.

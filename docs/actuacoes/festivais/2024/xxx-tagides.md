@@ -17,9 +17,7 @@
 
 #### Vídeo da Actuação
 
-<div class="video-wrapper">
-  <iframe title="Vídeo no YouTube" loading="lazy" width="1280" height="720" src="https://www.youtube.com/embed/uyJesSeuQms" frameborder="0" allowfullscreen></iframe>
-</div>
+<div class="video-youtube" data-id="uyJesSeuQms"><a href="https://www.youtube.com/watch?v=uyJesSeuQms">Ver o vídeo no YouTube</a></div>
 
 #### Alinhamento da Actuação
 1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=uyJesSeuQms&t=0s){:target="\_blank"} |  Alborada Minhota

@@ -12,9 +12,7 @@
 - Local: Coliseu dos Recreios
 
 #### Vídeo da Actuação
-<div class="video-wrapper">
-  <iframe title="Vídeo no YouTube" loading="lazy" width="1280" height="720" src="https://youtube.com/embed/PqJW9FZyqBk" frameborder="0" allowfullscreen></iframe>
-</div>
+<div class="video-youtube" data-id="PqJW9FZyqBk"><a href="https://www.youtube.com/watch?v=PqJW9FZyqBk">Ver o vídeo no YouTube</a></div>
 
 #### Alinhamento da Actuação
 1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=PqJW9FZyqBk&t=670s){:target="_blank"} | Feira de Caruaru

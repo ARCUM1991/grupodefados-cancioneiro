@@ -27,9 +27,7 @@
 
 #### Vídeo da Actuação
 
-<div class="video-wrapper">
-  <iframe title="Vídeo no YouTube" loading="lazy" width="1280" height="720" src="https://www.youtube.com/embed/L9PRgLSnqxY" frameborder="0" allowfullscreen></iframe>
-</div>
+<div class="video-youtube" data-id="L9PRgLSnqxY"><a href="https://www.youtube.com/watch?v=L9PRgLSnqxY">Ver o vídeo no YouTube</a></div>
 
 #### Alinhamento da Actuação
 * :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/L9PRgLSnqxY?t=8){:target="\_blank"} | Homenagem ao Vegeta e Ervilha

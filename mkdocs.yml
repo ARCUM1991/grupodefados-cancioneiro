@@ -99,6 +99,8 @@ plugins:
       effect: zoom
       zoomable: true
       draggable: true
+      skip_classes:
+        - sem-lightbox # miniaturas que já são ligações (grelha dos festivais)
   # "Última actualização" no fim de cada página, a partir do histórico do git.
   - git-revision-date-localized:
       type: date

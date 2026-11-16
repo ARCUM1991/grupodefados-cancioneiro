@@ -18,9 +18,7 @@
 
 #### Vídeo da Actuação
 
-<div class="video-wrapper">
-  <iframe title="Vídeo no YouTube" loading="lazy" width="1280" height="720" src="https://www.youtube.com/embed/PqBxirerBMI?si=C_Om-d0p2wh398n9" frameborder="0" allowfullscreen></iframe>
-</div>
+<div class="video-youtube" data-id="PqBxirerBMI"><a href="https://www.youtube.com/watch?v=PqBxirerBMI">Ver o vídeo no YouTube</a></div>
 
 #### Alinhamento da Actuação
 

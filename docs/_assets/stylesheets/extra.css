@@ -363,53 +363,182 @@
   z-index: 5;
 }
 
-.chords p {
-  margin: 0;
-}
+/* ------------------------------------------------------------- cifras
+   A letra lê-se como texto (não como código), com os acordes por cima,
+   em negrito e na cor de acção. */
 
-.chords,
-.diagrams {
-  padding: 10px;
-  background-color: var(--tum-fundo-suave);
-  border-radius: 0.6rem;
-  font-family: "JetBrains Mono", "Courier New", "Courier", monospace;
-  font-size: 15px;
+.md-typeset .chords {
+  --cifra-tamanho: 1.05rem;
+  font-family: "Alegreya Sans", system-ui, sans-serif;
+  font-size: var(--cifra-tamanho);
+  line-height: 1.45;
+  color: var(--md-default-fg-color);
+  padding: 0.2rem 0 1rem;
   overflow-x: auto;
 }
-
-.chords {
-  mark[data-md-highlight] {
-    word-break: normal;
-  }
+.md-typeset .chords p {
+  margin: 0;
+  break-inside: avoid;
 }
-
-.diagrams {
-  color: var(--md-primary-fg-color);
-  font-weight: 600;
-
-  .chord {
-    width: 100px;
-  }
+.md-typeset .chords p:empty {
+  height: 0.9em;
 }
-
-/* Video embedding wrapper */
-.video-wrapper {
-  position: relative;
+.md-typeset .chords .chord {
+  height: 2.75em;
+  font-weight: 700;
+  font-size: 100%;
+  color: var(--md-typeset-a-color);
+}
+.md-typeset .chords .chord .inner {
+  bottom: 1.35em;
+  font-size: 0.86em;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.md-typeset .chords .chord sup {
+  font-size: 0.72em;
+}
+/* Marcas de secção ("INSTRUMENTAL") */
+.md-typeset .chords .cifra-seccao {
+  margin: 1.4em 0 0.3em;
+  font-family: var(--tum-serifa);
+  font-weight: 700;
+  font-size: 0.95em;
+  letter-spacing: 0.04em;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .chords .cifra-seccao:first-child {
+  margin-top: 0;
+}
+/* Linhas só com tempos ("[Gm]-- [C]--"): os acordes vão na própria linha */
+.md-typeset .chords .cifra-tempos {
+  color: var(--md-default-fg-color--light);
+  margin: 0.15em 0;
+}
+.md-typeset .chords .cifra-tempos .chord {
+  height: auto;
+}
+.md-typeset .chords .cifra-tempos .chord .inner {
+  position: static;
+  display: inline;
+  margin: 0 0.25em 0 0.6em;
+  font-size: 0.95em;
+}
+.md-typeset .chords .cifra-tempos .chord:first-child .inner {
+  margin-left: 0;
+}
+/* Refrão: marcado na cifra com <strong> */
+.md-typeset .chords strong {
   display: block;
-  height: 0;
+  margin: 0.6em 0;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--tum-vermelho);
+  font-weight: 600;
+}
+
+/* Cifras longas em duas colunas, em ecrãs largos */
+@media screen and (min-width: 76.25em) {
+  .md-typeset .chords.cifra--longa {
+    columns: 2;
+    column-gap: 3rem;
+  }
+}
+
+/* Acordes da música, em fichas */
+.cifra-acordes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.8rem 0 1.2rem;
+}
+.cifra-acordes span {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 0.4rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--md-typeset-a-color);
+}
+
+/* Diagramas de dedilhação */
+.md-typeset .diagrams {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 0.6rem;
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 14px;
+  color: var(--md-typeset-a-color);
+  font-weight: 600;
+  overflow-x: auto;
+}
+.md-typeset .diagrams p {
+  margin: 0;
+}
+.md-typeset .diagrams .chord {
+  width: 6.5rem;
+}
+.chords mark[data-md-highlight] {
+  word-break: normal;
+}
+
+/* Vídeos do YouTube: imagem e botão até alguém carregar em reproduzir */
+.md-typeset .video-youtube {
+  position: relative;
+  margin: 1rem 0 1.4rem;
+}
+.md-typeset .video-youtube__capa,
+.md-typeset .video-youtube iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0.7rem;
+  background: #000;
+}
+.md-typeset .video-youtube__capa {
+  position: relative;
   padding: 0;
   overflow: hidden;
-  padding-bottom: 56.25%;
+  cursor: pointer;
 }
-
-.video-wrapper > iframe {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
+.md-typeset .video-youtube__capa img {
   width: 100%;
   height: 100%;
-  border: 0;
+  object-fit: cover;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0.92;
+}
+.md-typeset .video-youtube__capa svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4.2rem;
+  height: 3rem;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 8px rgb(0 0 0 / 35%));
+}
+.md-typeset .video-youtube__capa svg .fundo {
+  fill: #212121;
+  fill-opacity: 0.85;
+  transition: fill 0.2s ease, fill-opacity 0.2s ease;
+}
+.md-typeset .video-youtube__capa svg path:not(.fundo) {
+  fill: #fff;
+}
+.md-typeset .video-youtube__capa:hover img,
+.md-typeset .video-youtube__capa:focus-visible img {
+  transform: scale(1.02);
+  opacity: 1;
+}
+.md-typeset .video-youtube__capa:hover svg .fundo,
+.md-typeset .video-youtube__capa:focus-visible svg .fundo {
+  fill: var(--tum-vermelho);
+  fill-opacity: 1;
+}
+.md-typeset .video-youtube__ligacao {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
 }
 
 /* Add padding to the bottom of the page */
@@ -722,54 +851,287 @@ html.leitor-pdf-aberto {
   background: #202026;
 }
 
-/* Ferramentas da cifra: transpor e manter o ecrã ligado */
+/* Barra da cifra: presa ao fundo do ecrã, ao alcance do polegar */
 .cifra-barra {
+  position: sticky;
+  bottom: 0.8rem;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 0.6rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.2rem auto 0;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 1.6rem;
+  background: color-mix(in srgb, var(--md-default-bg-color) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 16%);
+}
+.cifra-barra__grupo {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+.cifra-barra button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem; /* 44 px: o tema usa 1rem = 20px */
+  height: 2.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--md-default-fg-color);
+  font: inherit;
+  cursor: pointer;
+}
+.cifra-barra button:hover:not(:disabled) {
+  background: var(--tum-fundo-suave);
+}
+.cifra-barra button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.cifra-barra button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+.cifra-barra__a-menor span {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.cifra-barra__a-maior span {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.cifra-barra .cifra-barra__rolar {
+  background: var(--md-default-fg-color);
+  color: var(--md-default-bg-color);
+}
+.cifra-barra .cifra-barra__rolar:hover:not(:disabled) {
+  background: var(--md-default-fg-color--light);
+}
+.cifra-barra--rolando .cifra-barra__rolar {
+  background: var(--tum-vermelho);
+  color: #fff;
+}
+.cifra-barra__valor {
+  min-width: 2.6rem;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
+.cifra-barra__tom small {
+  margin-left: 0.15em;
+  font-size: 0.65em;
+  vertical-align: super;
+}
+.cifra-barra__tom {
+  min-width: 2.6rem;
+  color: var(--md-typeset-a-color);
+  cursor: pointer;
+}
+.cifra-barra__tom--mudado {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+.cifra-barra__vel-valor {
+  min-width: 2.2rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--md-default-fg-color--light);
+}
+.cifra-barra__grupo + .cifra-barra__grupo {
+  border-left: 1px solid var(--tum-linha);
+  padding-left: 0.6rem;
+}
+/* A velocidade só aparece enquanto rola; o tom e a letra saem para dar lugar */
+.cifra-barra:not(.cifra-barra--rolando) .cifra-barra__vel,
+.cifra-barra:not(.cifra-barra--rolando) .cifra-barra__vel-valor {
+  display: none;
+}
+.cifra-barra--rolando .cifra-barra__grupo:not([aria-label="Rolar automaticamente"]) {
+  display: none;
+}
+.cifra-barra--rolando .cifra-barra__grupo + .cifra-barra__grupo {
+  border-left: 0;
+  padding-left: 0;
+}
+@media screen and (max-width: 30em) {
+  .cifra-barra {
+    gap: 0.2rem 0.4rem;
+    padding: 0.25rem 0.4rem;
+  }
+  .cifra-barra__grupo + .cifra-barra__grupo {
+    padding-left: 0.3rem;
+  }
+  .cifra-barra button {
+    width: 2.05rem;
+    height: 2.05rem;
+  }
+  .cifra-barra__grupo + .cifra-barra__grupo {
+    padding-left: 0.25rem;
+  }
+  .cifra-barra {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Leitores de vídeo das guias */
+.md-typeset details.ficheiro--video > video {
+  display: block;
+  width: calc(100% - 1.8rem); /* a caixa tem 0,9rem de margem de cada lado */
+  max-height: 72vh;
+  margin: 0.6rem 0.9rem 0;
+  border-radius: 0.5rem;
+  background: #000;
+  object-fit: contain;
+}
+
+/* Controlos de estudo: velocidade e repetição */
+.md-typeset .estudo {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  margin: 1rem 0 0.6rem;
-  position: sticky;
-  top: 3.2rem;
-  z-index: 2;
-  padding: 0.4rem 0;
-  background: var(--md-default-bg-color);
+  gap: 0.3rem;
+  margin: 0.5rem 0 0.2rem;
 }
-@media screen and (min-width: 76.25em) {
-  .cifra-barra {
-    top: 5.6rem; /* por baixo do cabeçalho e dos separadores */
-  }
+.md-typeset .ficheiro--audio .estudo {
+  flex: 1 0 100%;
+  margin: 0;
 }
-.cifra-barra button {
+.md-typeset .estudo button {
   min-width: 2.2rem;
-  min-height: 2.2rem;
-  padding: 0 0.7rem;
+  min-height: 1.9rem;
+  padding: 0.1rem 0.6rem;
   border: 1px solid var(--tum-linha);
   border-radius: 2rem;
   background: transparent;
   color: var(--md-default-fg-color);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
-.cifra-barra button:not(.cifra-barra__texto) {
-  font-size: 1.1rem;
-  padding: 0;
-}
-.cifra-barra button:hover {
-  border-color: var(--md-default-fg-color--light);
-}
-.cifra-barra button[aria-pressed="true"] {
+.md-typeset .estudo button[aria-pressed="true"] {
   background: var(--md-default-fg-color);
   border-color: var(--md-default-fg-color);
   color: var(--md-default-bg-color);
 }
-.cifra-barra__tom {
-  min-width: 6.2rem;
-  text-align: center;
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
+.md-typeset .estudo__repetir {
+  margin-left: 0.3rem;
 }
-.cifra-barra__ecra {
-  margin-left: auto;
+
+/* ------------------------------------------- festivais: grelha de cartazes */
+.md-typeset .cartazes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1.4rem 1rem;
+  margin: 1.2rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .cartazes li {
+  margin: 0;
+}
+.md-typeset .cartazes a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+.cartazes__capa {
+  display: block;
+  aspect-ratio: 360 / 508;
+  margin-bottom: 0.45rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--tum-capa);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%), 0 6px 18px rgb(0 0 0 / 10%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.md-typeset .cartazes__capa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cartazes__sem {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  padding: 0.9rem;
+  box-shadow: inset 0 -4px 0 var(--tum-vermelho);
+  color: rgb(255 255 255 / 55%);
+  font-family: var(--tum-serifa);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1;
+}
+.cartazes__nome {
+  font-family: var(--tum-serifa);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.cartazes__ano {
+  font-size: 0.75rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .cartazes a:hover .cartazes__capa,
+.md-typeset .cartazes a:focus-visible .cartazes__capa {
+  transform: translateY(-3px);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 14%), 0 12px 28px rgb(0 0 0 / 18%);
+}
+.md-typeset .cartazes a:hover .cartazes__nome {
+  color: var(--md-typeset-a-color);
+}
+@media screen and (max-width: 30em) {
+  .md-typeset .cartazes {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem 0.8rem;
+  }
+}
+
+/* Anos anteriores, como fichas */
+.md-typeset .anos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.8rem 0 1.5rem;
+}
+.md-typeset .anos a {
+  min-width: 3.6rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 2rem;
+  color: var(--md-default-fg-color);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.md-typeset .anos a:hover,
+.md-typeset .anos a:focus-visible {
+  border-color: var(--md-default-fg-color);
+}
+
+/* O tema dá às listas display e margens próprios, com mais especificidade
+   (.md-typeset ul:not([hidden]) e [dir=ltr] … li): repõe-se o que é preciso. */
+.md-typeset ul.cartazes:not([hidden]) {
+  display: grid;
+  margin-left: 0;
+}
+.md-typeset ul.programa:not([hidden]) {
+  margin-left: 0;
+}
+[dir] .md-typeset ul.cartazes > li,
+[dir] .md-typeset ul.programa > li {
+  margin-left: 0;
 }

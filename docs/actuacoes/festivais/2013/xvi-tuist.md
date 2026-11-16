@@ -19,9 +19,7 @@
 - Local: Coliseu dos Recreios
 
 #### Vídeo da Actuação
-<div class="video-wrapper">
-  <iframe title="Vídeo no YouTube" loading="lazy" width="1280" height="720" src="https://www.youtube.com/embed/yHPc3HUGMgY" frameborder="0" allowfullscreen></iframe>
-</div>
+<div class="video-youtube" data-id="yHPc3HUGMgY"><a href="https://www.youtube.com/watch?v=yHPc3HUGMgY">Ver o vídeo no YouTube</a></div>
 
 #### Alinhamento da Actuação
 1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=yHPc3HUGMgY&t=0s){:target="_blank"} | Alborada Minhota

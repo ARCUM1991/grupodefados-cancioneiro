@@ -16,9 +16,7 @@
 
 #TODO
 
-<div class="video-wrapper">
-  <iframe title="Vídeo no YouTube" loading="lazy" width="1280" height="720" src="" frameborder="0" allowfullscreen></iframe>
-</div>
+<!-- #TODO: falta o endereço do vídeo desta actuação -->
 
 #### Alinhamento da Actuação
 

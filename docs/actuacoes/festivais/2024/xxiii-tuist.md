@@ -16,9 +16,7 @@
 
 #### Vídeo da Actuação
 
-<div class="video-wrapper">
-  <iframe title="Vídeo no YouTube" loading="lazy" width="1280" height="720" src="https://www.youtube.com/embed/92PlLgM7haI" frameborder="0" allowfullscreen></iframe>
-</div>
+<div class="video-youtube" data-id="92PlLgM7haI"><a href="https://www.youtube.com/watch?v=92PlLgM7haI">Ver o vídeo no YouTube</a></div>
 
 #### Alinhamento da Actuação
 1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/92PlLgM7haI){:target="\_blank"} | Festa dos Vencidos
