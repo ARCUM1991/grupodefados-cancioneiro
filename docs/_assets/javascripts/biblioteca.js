@@ -87,7 +87,34 @@
     aplicar();
   }
 
+  // Nomes acessíveis em elementos do tema que vêm sem eles.
+  function nomesAcessiveis() {
+    const pesquisa = document.querySelector('.md-search[role="dialog"]');
+    if (pesquisa && !pesquisa.hasAttribute("aria-label")) pesquisa.setAttribute("aria-label", "Pesquisa");
+    const progresso = document.querySelector('.md-progress[role="progressbar"]');
+    if (progresso && !progresso.hasAttribute("aria-label")) {
+      progresso.setAttribute("aria-label", "A carregar a página");
+    }
+  }
+
+  // O botão "Procurar no manual" da página inicial abre a pesquisa do tema.
+  function botaoDePesquisa(botao) {
+    botao.addEventListener("click", () => {
+      const interruptor = document.querySelector('[data-md-toggle="search"]');
+      if (!interruptor) return;
+      interruptor.checked = true;
+      interruptor.dispatchEvent(new Event("change", { bubbles: true }));
+      const campo = document.querySelector(".md-search__input");
+      if (campo) campo.focus();
+    });
+  }
+
   function preparar() {
+    nomesAcessiveis();
+    document.querySelectorAll(".inicio__pesquisa:not([data-ligado])").forEach((el) => {
+      el.dataset.ligado = "1";
+      botaoDePesquisa(el);
+    });
     document.querySelectorAll(".escolha-instrumento:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
       escolhaDeInstrumento(el);

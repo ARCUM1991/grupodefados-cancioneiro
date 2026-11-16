@@ -236,8 +236,10 @@
   border-radius: 2rem;
   background: #fff;
   color: var(--tum-capa);
+  font: inherit;
   font-weight: 700;
   white-space: nowrap;
+  border: 0;
   cursor: pointer;
 }
 /* Na página inicial os botões de editar/ver fonte só estorvam a capa */

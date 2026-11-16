@@ -8,3 +8,15 @@
   <link rel="apple-touch-icon" href="{{ '_assets/images/icone-192.png' | url }}">
   <meta name="apple-mobile-web-app-title" content="Ensaiador">
 {% endblock %}
+
+{% block scripts %}
+  {#- O tema pede ao GitHub as estrelas e a última versão do repositório; como o
+      repositório não tem versões publicadas, o pedido dá sempre 404 e fica um
+      erro na consola. Com a lista já preenchida (vazia), o pedido não é feito. -#}
+  <script>
+    try {
+      __md_get("__source", sessionStorage) || __md_set("__source", [], sessionStorage);
+    } catch (e) {}
+  </script>
+  {{ super() }}
+{% endblock %}
