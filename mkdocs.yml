@@ -161,14 +161,18 @@ nav:
       - Festivais:
           - actuacoes/festivais/index.md
           - Palmarés: actuacoes/festivais/premios.md
-          - XXIII TUIST: actuacoes/festivais/2024/xxiii-tuist.md
-          - XXX Tágides: actuacoes/festivais/2024/xxx-tagides.md
-          - 6º Noites de Ronda: actuacoes/festivais/2024/6-noites-de-ronda.md
-          - XVI Ciclone: actuacoes/festivais/2024/xvi-ciclone.md
-          - XVI FITUCB: actuacoes/festivais/2024/xvi-fitucb.md
-          - XXII Lethes: actuacoes/festivais/2024/xxii-lethes.md
-          - XI Padrecos: actuacoes/festivais/2024/xi-padrecos.md
-          - XXVI Festa Iberica: actuacoes/festivais/2024/xxvi-festa-iberica.md
+          - "2026": actuacoes/festivais/2026/index.md
+          - XXX Trovas: actuacoes/festivais/2026/xxx-trovas.md
+          - XXXIV FESTUNA: actuacoes/festivais/2026/xxxiv-festuna.md
+          - XIX Barca Celi: actuacoes/festivais/2026/xix-barca-celi.md
+          - "2025": actuacoes/festivais/2025/index.md
+          - MTB 13: actuacoes/festivais/2025/xiii-mtb.md
+          - FITUA: actuacoes/festivais/2025/fitua.md
+          - XIX Cidade Berço: actuacoes/festivais/2025/xix-cidade-berco.md
+          - IX Tunão: actuacoes/festivais/2025/ix-tunao.md
+          - XXXIX FITU Cidade do Porto: actuacoes/festivais/2025/xxxix-fitu-porto.md
+          - XXIII Lethes: actuacoes/festivais/2025/xxiii-lethes.md
+          - "2024": actuacoes/festivais/2024/index.md
       - FITU Bracara Avgvsta:
           - actuacoes/index.md
           - XXXIII FITU Bracara Avgvsta: actuacoes/fitu/33.md

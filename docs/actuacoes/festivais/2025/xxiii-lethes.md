@@ -1,0 +1,17 @@
+---
+festival:
+  nome: XXIII Lethes - Festival de Tunas "Cidade de Viana do Castelo"
+  cidade: Viana do Castelo
+  organizadora: Hinoportuna
+  premios:
+  - Melhor Solista
+  - Tuna Mais Bebedoura
+  - Tuna Mais Tuna
+---
+
+# XXIII Lethes - Festival de Tunas "Cidade de Viana do Castelo" (2025)
+
+## Notas
+
+- Terceira participação seguida no Lethes; foi o último festival da época.
+- Fonte: publicação da Tuna no Facebook. Faltam as datas, o ensaiador, o alinhamento e os vídeos.

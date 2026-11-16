@@ -2,26 +2,31 @@
 
 Nesta secção podem encontrar todos os festivais que participámos no passado, bem como detalhes dos mesmos, o reportório que levamos, links para as actuações e observações relevantes bem como retrospectivas.
 
-## [2024](./2024/index.md)
+## [2026](./2026/index.md)
 
-#### [XXIII TUIST - Festival de Tunas "Cidade de Lisboa" (2024)](./2024/xxiii-tuist.md)
+#### [XXX Trovas - Festival de Tunas Femininas (2026)](./2026/xxx-trovas.md)
 
-#### [XXX Tágides - Festival Internacional de Tunas Universitárias (2024)](./2024/xxx-tagides.md)
+#### [XXXIV FESTUNA - Festival Internacional de Tunas de Coimbra (2026)](./2026/xxxiv-festuna.md)
 
-#### [6º Noites de Ronda (2024)](./2024/6-noites-de-ronda.md)
+#### [XIX Barca Celi (2026)](./2026/xix-barca-celi.md)
 
-#### [XVI Ciclone - Festival Internacional de Tunas Cidade de Angra do Heroísmo (2024)](./2024/xvi-ciclone.md)
+## [2025](./2025/index.md)
 
-#### [XVI FITUCB - Festival de Tunas Universitárias de Castelo Branco (2024)](./2024/xvi-fitucb.md)
+#### [MTB 13 - Música, Tunas e Boémia (2025)](./2025/xiii-mtb.md)
 
-#### [XXII Lethes - Festival de Tunas "Cidade de Viana do Castelo" (2024)](./2024/xxii-lethes.md)
+#### [FITUA - Festival Internacional de Tunas Universitárias de Aveiro (2025)](./2025/fitua.md)
 
-#### [XI Padrecos (2024)](./2024/xi-padrecos.md)
+#### [XIX Cidade Berço - Festival de Tunas Académicas (2025)](./2025/xix-cidade-berco.md)
 
-#### [XXVI Festa Ibérica (2024)](./2024/xxvi-festa-iberica.md)
+#### [IX Tunão (2025)](./2025/ix-tunao.md)
+
+#### [XXXIX FITU Cidade do Porto - Festival Internacional de Tunas Universitárias (2025)](./2025/xxxix-fitu-porto.md)
+
+#### [XXIII Lethes - Festival de Tunas "Cidade de Viana do Castelo" (2025)](./2025/xxiii-lethes.md)
 
 ## Anos anteriores
 
+- [2024](./2024/index.md)
 - [2023](./2023/index.md)
 - [2022](./2022/index.md)
 - [2021](./2021/index.md)
