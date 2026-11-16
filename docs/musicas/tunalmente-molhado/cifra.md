@@ -1,8 +1,5 @@
 # Tunalmente Molhado - Cifra
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -13,34 +10,38 @@ INSTRUMENTAL
 
 <br>
 
-[Dm] [Gm]
+Gos[Dm]tava de ser marinheiro, para assim pode[Gm]r ter
 
-[A7] [Dm]
+Uma amarra em cada [A7]porto, e a nenhuma perten[Dm]cer
 
-[D7] [Gm]
+Percorrer o mundo inteiro[D7], e com calma ver [Gm]o mar
 
-[C] [Bb] [A7]
+Cantar canções às [C]gaivotas, [Bb]para com elas voar[A7]...
 
-[Dm] [Bb]
+[Dm]Não sou marinheiro, sou um [Bb]Tuno
 
-[Gm] [C]
+Nunca andei no alto [Gm]mar, mas canto trovas ao luar [C]
 
-[Dm] [Gm] [Bb]
+[Dm]E a minha capa solta ao [Gm]vento, tem paixão e desale[Bb]nto
 
-[A7]
+De uma barca a naufra[A7]gar
 
 INSTRUMENTAL
 
-[Dm] [Gm]
+[Dm]Houve um porto que eu amei, a quem eu canções [Gm]compus
 
-[A7] [Dm]
+Um dia cortou ama[A7]rras, já nem lhe vejo a luz [Dm]
 
-[D7] [Gm]
+Nesse dia perdi tudo, [D7]foi mau tempo no alt[Gm]o mar
 
-[C] [Bb] [A7]
+Cortei as velas e o [C]leme, [Bb]p’rá deriva navegar[A7]...
 
 REFRÃO
 
 INSTRUMENTAL
+
+<br>
+
+________________
 
 </div>

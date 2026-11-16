@@ -1,8 +1,5 @@
 # Gerês Tónico - Cifra
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -11,27 +8,31 @@ INSTRUMENTAL
 
 <br>
 
-[Dm] [A7] [Dm]
+[Dm]Seja a sau[A7]dade bendi[Dm]ta
 
-[A7]
+E o encanto qu’ela enc[A7]erra
 
-[Dm]
+Cante-a que por [A7/Bb]cá fica
 
-[A7] [Dm]
+Chore-a quem de cá [Dm]desterra
 
-[D7] [Gm]
+Ao passar [A7]por baixo a [Dm]porta
 
-[Dm]
+[D7]Desta Augusta cid[Gm]ade
 
-[A7] [Dm]
+Deixo-lhe minh’alma [Dm]morta
+
+[A7]Meus amores de mocid[Dm]ade
 
 INSTRUMENTAL
 
-[Dm] [A7] [Dm]
+[Dm]Não trace[A7]i a minha [Dm]capa
 
-[A7]
+Pelo amor que me [A7]não deste
 
-[Dm]
+Tapei com ela no [A7/Bb]peito
+
+Os males que me [Dm]fizeste
 
 REFRÃO
 
@@ -42,5 +43,7 @@ FINAL
 [D7] [Gm] [C] [F] [Bb] [A] [A7] [Dm] [D7]
 
 [C#] [C]
+
+“Ei Tuna”         F A7 Dm Gm Dm A7 Dm C
 
 </div>
