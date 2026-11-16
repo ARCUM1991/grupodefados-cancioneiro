@@ -1,31 +1,29 @@
+---
+festival:
+  nome: PADRECOS 2010 - VII Festival de Tunas
+  organizadora: Tuna da Universidade Católica Portuguesa - Porto
+  organizadora_url: https://www.facebook.com/tucp.porto
+  cidade: Porto
+  datas: 1 e 2 de Outubro de 2010
+  ensaiador:
+  - Tom Sawyer
+  noites:
+  - nome: Noite de Festival (Sábado)
+    data: '2010-10-02'
+    local: Coliseu do Porto
+    alinhamento:
+    - musica: chico-fininho
+    - musica: boemia
+    - musica: partizan
+    - musica: o-abraco-acontece
+    - musica: adeus-e-sempre-adeus
+  premios:
+  - Melhor Pandeireta
+  - 2ª Melhor Tuna
+---
+
 # PADRECOS 2010 - VII Festival de Tunas (2010)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2010/vii-padrecos.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [Tuna da Universidade Católica Portuguesa - Porto](https://www.facebook.com/tucp.porto)
-- Cidade: Porto
-- Datas: 1 e 2 de Outubro de 2010
-- Ensaiador: Tom Sawyer
-
-## Espectáculo
-
-### [02/10/2010] Noite de Festival (Sábado)
-
-- Local: Coliseu do Porto
-
-#### Alinhamento~
-
-1. Chico Fininho
-2. Boémia
-3. Partizan
-4. O Abraço Acontece
-5. Adeus É Sempre Adeus
-
-## Prémios
-
-- **Melhor Pandeireta**
-- **2º Melhor Tuna**
-
-## Notas

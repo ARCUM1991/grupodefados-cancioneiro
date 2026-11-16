@@ -1,18 +1,16 @@
+---
+festival:
+  nome: XV FITU "Cidade do Porto"
+  organizadora: TUP - Tuna Universitária do Porto
+  organizadora_url: https://www.facebook.com/tunauniversitariaporto
+  cidade: Porto
+  datas: 2 e 3 de Novembro 2001
+  noites:
+  - nome: Noite de Festival
+    data: '2001-11-03'
+    local: Coliseu do Porto
+  premios:
+  - Melhor Tuna
+---
+
 # XV FITU "Cidade do Porto" (2001)
-
-- Tuna organizadora: [TUP - Tuna Universitária do Porto](https://www.facebook.com/tunauniversitariaporto)
-- Cidade: Porto
-- Datas: 2 e 3 de Novembro 2001
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [03/11/2001] Noite de Festival
-
-- Local: Coliseu do Porto
-
-## Prémios
-
-- **Melhor Tuna**
-
-## Notas

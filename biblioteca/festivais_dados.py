@@ -1,0 +1,397 @@
+"""Festivais: dados no topo de cada página e tudo o que se desenha a partir deles.
+
+Cada página ``docs/actuacoes/festivais/<ano>/<festival>.md`` começa com um bloco
+``festival:`` (ver ``specs/2026-11-16-festivais-dados-design.md``)::
+
+    ---
+    festival:
+      nome: XVI Ciclone - Festival Internacional de Tunas Cidade de Angra do Heroísmo
+      cidade: Angra do Heroísmo, Açores
+      datas: 18 a 21 de Abril de 2024
+      organizadora: TUSA - Tuna Universitas Scientiarum Agrariarum
+      organizadora_url: https://www.facebook.com/tusaacores
+      ensaiador: [Farruko, Benigni]
+      stream: [{titulo: Dia 20, url: https://…}]
+      participacao: extra-concurso        # ou online; omisso = em concurso
+      premios: [Melhor Porta-Estandarte]  # [] = nenhum; omisso = não se sabe
+      noites:
+        - nome: Noite de Espectáculo (Sábado)
+          data: 2024-04-20
+          local: Teatro Angrense
+          video: t_f_LmjFqFI
+          alinhamento:
+            - {musica: sonho, t: 119}             # slug do catálogo; t = segundo no vídeo
+            - {musica: [nem-as-paredes-confesso, adeus-e-sempre-adeus]}  # medley
+            - {titulo: Odessa Bulgarish, url: https://…}  # sem página
+    ---
+
+Daqui saem: a ficha, as noites e os prémios de cada festival; o palmarés; a
+tabela de todos os festivais; e, em cada música, "Onde a tocámos".
+"""
+
+from __future__ import annotations
+
+import datetime as _dt
+import re
+from dataclasses import dataclass, field
+from html import escape
+from pathlib import Path
+from typing import Callable, Optional
+
+import yaml
+
+from .nomes import slugificar
+
+PASTA = "actuacoes/festivais"
+_PAGINA = re.compile(r"^actuacoes/festivais/(\d{4})/([^/]+)\.md$")
+_FIGURA_FIM = re.compile(r"^</figure>\s*$", re.M)
+_H1 = re.compile(r"^# .*$", re.M)
+
+
+@dataclass
+class Festival:
+    ano: str
+    slug: str
+    pagina: str  # caminho relativo a docs/, ex.: actuacoes/festivais/2024/xvi-ciclone.md
+    dados: dict = field(default_factory=dict)
+
+    @property
+    def nome(self) -> str:
+        return str(self.dados.get("nome") or self.slug)
+
+    @property
+    def curto(self) -> str:
+        partes = re.split(r"\s+[-–—]\s+", self.nome)
+        curto = partes[0].strip()
+        # "XI - Padrecos": o número sozinho não chega
+        if len(partes) > 1 and re.fullmatch(r"[IVXLC]+|\d+º?", curto):
+            curto = f"{curto} {partes[1].strip()}"
+        return curto
+
+    @property
+    def noites(self) -> list[dict]:
+        return list(self.dados.get("noites") or [])
+
+    @property
+    def premios(self) -> Optional[list[str]]:
+        p = self.dados.get("premios")
+        return None if p is None else [str(x) for x in p]
+
+
+# ----------------------------------------------------------------- leitura
+
+
+def ler_dados(texto: str) -> dict:
+    """O bloco ``festival:`` do topo de uma página (vazio se não houver)."""
+    if not texto.startswith("---"):
+        return {}
+    partes = texto.split("\n---", 1)
+    if len(partes) < 2:
+        return {}
+    meta = yaml.safe_load(partes[0][3:]) or {}
+    return dict(meta.get("festival") or {})
+
+
+def carregar(docs: Path) -> list[Festival]:
+    """Todos os festivais, do mais recente para o mais antigo (ordem da pasta dentro do ano)."""
+    out = []
+    for f in sorted((docs / PASTA).glob("*/*.md")):
+        if f.name == "index.md" or not re.fullmatch(r"\d{4}", f.parent.name):
+            continue
+        dados = ler_dados(f.read_text(encoding="utf-8"))
+        pagina = f.relative_to(docs).as_posix()
+        out.append(Festival(ano=f.parent.name, slug=f.stem, pagina=pagina, dados=dados))
+    out.sort(key=lambda x: (x.ano, _primeira_data(x)), reverse=True)
+    return out
+
+
+def _primeira_data(f: Festival) -> str:
+    datas = [str(n.get("data")) for n in f.noites if n.get("data")]
+    return min(datas) if datas else ""
+
+
+def musicas_de(item: dict) -> list[str]:
+    m = item.get("musica")
+    if not m:
+        return []
+    return [str(x) for x in (m if isinstance(m, list) else [m])]
+
+
+# ------------------------------------------------------------- formatação
+
+
+def _data(valor) -> str:
+    if isinstance(valor, (_dt.date, _dt.datetime)):
+        return valor.strftime("%d/%m/%Y")
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(valor))
+    return f"{m.group(3)}/{m.group(2)}/{m.group(1)}" if m else str(valor)
+
+
+def _minutos(t: int) -> str:
+    return f"{t // 60}:{t % 60:02d}"
+
+
+def _url_video(video: str, t: Optional[int] = None) -> str:
+    return f"https://www.youtube.com/watch?v={video}" + (f"&t={t}s" if t else "")
+
+
+def _icone(url: str) -> str:
+    if "spotify" in url:
+        return ":fontawesome-brands-spotify:{ .icon }"
+    return ":fontawesome-brands-youtube:{ .icon }"
+
+
+@dataclass
+class Contexto:
+    raiz: str  # sub-caminho do site, ex.: /tum-manual-ensaiador
+    titulo_musica: Callable[[str], Optional[str]]  # slug -> título (None se não houver)
+
+    def url(self, pagina: str) -> str:
+        if pagina.endswith("index.md"):
+            destino = pagina[: -len("index.md")]
+        else:
+            destino = pagina[: -len(".md")] + "/"
+        return f"{self.raiz.rstrip('/')}/{destino}"
+
+
+def _nome_item(item: dict, ctx: Contexto) -> str:
+    partes = []
+    for s in musicas_de(item):
+        titulo = ctx.titulo_musica(s)
+        partes.append(f"[{titulo}]({ctx.url(f'musicas/{s}/index.md')})" if titulo else s)
+    nome = " + ".join(partes) or str(item.get("titulo") or "?")
+    if item.get("nota"):
+        nome += f" ({item['nota']})"
+    return nome
+
+
+def _item_md(item: dict, noite: dict, ctx: Contexto) -> str:
+    nome = _nome_item(item, ctx)
+    if item.get("url"):
+        url = str(item["url"])
+        rotulo = "Spotify" if "spotify" in url else "YouTube"
+        return f'{_icone(url)} [{rotulo}]({url}){{:target="_blank"}} | {nome}'
+    if item.get("t") is not None and noite.get("video"):
+        t = int(item["t"])
+        url = _url_video(str(noite["video"]), t)
+        return f'{_icone(url)} [{_minutos(t)}]({url}){{:target="_blank"}} | {nome}'
+    return nome
+
+
+def corpo_festival(f: Festival, ctx: Contexto) -> str:
+    """Markdown da ficha, das noites e dos prémios de um festival."""
+    d = f.dados
+    linhas = []
+
+    def linha(rotulo: str, valor: str) -> None:
+        linhas.append(f"<tr><th>{rotulo}</th><td>{valor}</td></tr>")
+
+    if d.get("datas"):
+        linha("Datas", escape(str(d["datas"])))
+    if d.get("cidade"):
+        linha("Cidade", escape(str(d["cidade"])))
+    if d.get("organizadora"):
+        org = escape(str(d["organizadora"]))
+        if d.get("organizadora_url"):
+            org = f'<a href="{escape(str(d["organizadora_url"]), quote=True)}">{org}</a>'
+        linha("Organização", org)
+    if d.get("ensaiador"):
+        linha("Ensaiador", escape(" e ".join(str(x) for x in d["ensaiador"])))
+    if d.get("stream"):
+        links = ", ".join(
+            f'<a href="{escape(str(s["url"]), quote=True)}">{escape(str(s.get("titulo") or "Ver"))}</a>'
+            for s in d["stream"]
+        )
+        linha("Transmissão", links)
+    if d.get("participacao") == "extra-concurso":
+        linha("Participação", "Extra-concurso")
+    elif d.get("participacao") == "online":
+        linha("Participação", "Online")
+    out = []
+    if linhas:
+        out.append('<table class="ficha ficha--festival">' + "".join(linhas) + "</table>")
+
+    if f.noites:
+        out.append("## Espectáculo")
+        for n in f.noites:
+            titulo = str(n.get("nome") or "Actuação")
+            if n.get("data"):
+                titulo = f"[{_data(n['data'])}] {titulo}"
+            out.append(f"### {titulo}")
+            if n.get("local"):
+                out.append(f"- Local: {n['local']}")
+            if n.get("video"):
+                v = str(n["video"])
+                out.append("#### Vídeo da Actuação")
+                out.append(
+                    f'<div class="video-youtube" data-id="{escape(v, quote=True)}">'
+                    f'<a href="{_url_video(v)}">Ver o vídeo no YouTube</a></div>'
+                )
+            if n.get("alinhamento"):
+                out.append("#### Alinhamento da Actuação")
+                out.append("\n".join(f"{i}. {_item_md(it, n, ctx)}" for i, it in enumerate(n["alinhamento"], 1)))
+            if n.get("notas"):
+                out.append(str(n["notas"]))
+
+    premios = f.premios
+    if premios is not None or d.get("participacao"):
+        out.append("## Prémios")
+        if premios:
+            out.append("\n".join(f"- **{escape(p)}**" for p in premios))
+        elif d.get("participacao") == "extra-concurso":
+            out.append("Participação extra-concurso.")
+        else:
+            out.append("Nenhum prémio.")
+    return "\n\n".join(out)
+
+
+def inserir(markdown: str, bloco: str) -> str:
+    """Põe o bloco a seguir ao cartaz (ou ao título, se não houver cartaz)."""
+    if not bloco:
+        return markdown
+    m = _FIGURA_FIM.search(markdown) or _H1.search(markdown)
+    if not m:
+        return bloco + "\n\n" + markdown
+    return markdown[: m.end()] + "\n\n" + bloco + "\n" + markdown[m.end() :]
+
+
+def pagina_festival(caminho: str) -> Optional[tuple[str, str]]:
+    m = _PAGINA.match(caminho)
+    return (m.group(1), m.group(2)) if m else None
+
+
+# --------------------------------------------------------------- palmarés
+
+
+def _premio_base(p: str) -> str:
+    return re.sub(r"\s*\(.*\)\s*$", "", p).strip()
+
+
+def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
+    """Contagem por prémio e lista por ano."""
+    contagem: dict[str, list[Festival]] = {}
+    for f in festivais:
+        for p in f.premios or []:
+            contagem.setdefault(_premio_base(p), []).append(f)
+    if not contagem:
+        return "_Ainda sem prémios registados._"
+    pos = {p: i for i, p in enumerate(ordem)}
+    chaves = sorted(contagem, key=lambda p: (pos.get(p, len(pos)), p))
+    tabela = ['<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="palmares">',
+              "<thead><tr><th>Prémio</th><th>Vezes</th><th>Anos</th></tr></thead><tbody>"]
+    for p in chaves:
+        fs = contagem[p]
+        anos = ", ".join(
+            f'<a href="{escape(ctx.url(f.pagina), quote=True)}" title="{escape(f.nome, quote=True)}">{f.ano}</a>'
+            for f in sorted(fs, key=lambda x: x.ano)
+        )
+        tabela.append(f"<tr><td>{escape(p)}</td><td>{len(fs)}</td><td>{anos}</td></tr>")
+    tabela.append("</tbody></table></div></div>")
+
+    por_ano: dict[str, list[Festival]] = {}
+    for f in festivais:
+        if f.premios:
+            por_ano.setdefault(f.ano, []).append(f)
+    anos = []
+    for ano in sorted(por_ano, reverse=True):
+        itens = "\n".join(
+            f"- [{f.curto}]({ctx.url(f.pagina)}): " + ", ".join(f.premios or [])
+            for f in por_ano[ano]
+        )
+        anos.append(f"### {ano}\n\n{itens}")
+    return "\n".join(tabela) + "\n\n## Por ano\n\n" + "\n\n".join(anos) + "\n"
+
+
+def tabela(festivais: list[Festival], ctx: Contexto) -> str:
+    """Todos os festivais, com filtro (o mesmo do índice de músicas)."""
+    linhas = []
+    for f in festivais:
+        premios = f.premios
+        if premios:
+            txt_premios = ", ".join(premios)
+        elif f.dados.get("participacao") == "extra-concurso":
+            txt_premios = "Extra-concurso"
+        elif premios == []:
+            txt_premios = "—"
+        else:
+            txt_premios = ""
+        cidade = str(f.dados.get("cidade") or "")
+        procura = " ".join(slugificar(x).replace("-", " ") for x in [f.ano, f.nome, cidade, txt_premios])
+        sub = " · ".join(x for x in [f.ano, cidade.split(",")[0].strip()] if x)
+        if premios:
+            celula = "<br>".join(escape(p) for p in premios)
+        else:
+            celula = f'<span class="indice-festivais__sem">{escape(txt_premios)}</span>'
+        linhas.append(
+            f'<tr data-procura="{escape(procura, quote=True)}">'
+            f'<td><a href="{escape(ctx.url(f.pagina), quote=True)}" title="{escape(f.nome, quote=True)}">{escape(f.curto)}</a>'
+            f'<small class="indice-festivais__onde">{escape(sub)}</small></td>'
+            f"<td>{celula}</td></tr>"
+        )
+    filtro = (
+        '<div class="filtro-musicas">'
+        '<input type="search" class="filtro-musicas__texto" placeholder="Procurar por ano, festival, cidade ou prémio" '
+        'aria-label="Procurar festivais" autocomplete="off">'
+        '<p class="filtro-musicas__vazio" hidden>Nenhum festival encontrado. '
+        "Experimenta outra palavra ou apaga o filtro.</p></div>"
+    )
+    return (
+        f"\n{filtro}\n"
+        '<div class="md-typeset__scrollwrap"><div class="md-typeset__table">'
+        '<table class="indice-musicas indice-festivais">\n'
+        "<thead><tr><th>Festival</th><th>Prémios</th></tr></thead>\n<tbody>\n"
+        + "\n".join(linhas)
+        + "\n</tbody></table></div></div>\n"
+    )
+
+
+def onde_tocamos(slug: str, festivais: list[Festival], ctx: Contexto) -> str:
+    """Lista de festivais em que a música foi tocada (vazio se nenhum)."""
+    linhas = []
+    for f in festivais:
+        for n in f.noites:
+            for it in n.get("alinhamento") or []:
+                if slug not in musicas_de(it):
+                    continue
+                noite = str(n.get("nome") or "")
+                video = ""
+                if it.get("url"):
+                    video = f' — [{"Spotify" if "spotify" in str(it["url"]) else "vídeo"}]({it["url"]}){{:target="_blank"}}'
+                elif n.get("video"):
+                    t = it.get("t")
+                    video = f' — [vídeo{" em " + _minutos(int(t)) if t else ""}]({_url_video(str(n["video"]), t)}){{:target="_blank"}}'
+                linhas.append(f"- {f.ano} · [{f.curto}]({ctx.url(f.pagina)}) · {noite}{video}")
+    if not linhas:
+        return ""
+    return "## Onde a tocámos\n\n" + "\n".join(linhas) + "\n"
+
+
+# ------------------------------------------------------------------ avisos
+
+
+def avisos(festivais: list[Festival], musicas: set[str], premios: set[str]) -> list[str]:
+    """Problemas nos dados (não param o build)."""
+    out = []
+    for f in festivais:
+        onde = f.pagina
+        if not f.dados:
+            out.append(f"{onde}: sem bloco 'festival:' no topo")
+            continue
+        if not f.dados.get("datas"):
+            out.append(f"{onde}: sem datas")
+        else:
+            anos = set(re.findall(r"\b(?:19|20)\d\d\b", str(f.dados["datas"])))
+            if anos and f.ano not in anos:
+                out.append(f"{onde}: datas '{f.dados['datas']}' não são de {f.ano}")
+        for n in f.noites:
+            d = n.get("data")
+            if d and str(d)[:4] != f.ano:
+                out.append(f"{onde}: noite '{n.get('nome')}' com data de outro ano ({d})")
+            for it in n.get("alinhamento") or []:
+                for s in musicas_de(it):
+                    if s not in musicas:
+                        out.append(f"{onde}: música '{s}' não está no catálogo")
+        for p in f.premios or []:
+            if _premio_base(p) not in premios:
+                out.append(f"{onde}: prémio '{p}' fora de catalogo/premios.yaml")
+    return out

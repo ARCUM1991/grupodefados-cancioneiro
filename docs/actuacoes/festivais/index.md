@@ -56,3 +56,9 @@ Nesta secção podem encontrar todos os festivais que participámos no passado, 
 - [1992](./1992/index.md)
 - [1991](./1991/index.md)
 - [1990](./1990/index.md)
+
+## Todos os festivais
+
+Ver também o [palmarés](./premios.md).
+
+{{ todos_os_festivais() }}

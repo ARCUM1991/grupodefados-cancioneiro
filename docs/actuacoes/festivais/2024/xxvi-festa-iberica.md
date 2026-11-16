@@ -1,50 +1,50 @@
+---
+festival:
+  nome: XXVI Festa Ibérica
+  organizadora: TransmonTuna
+  organizadora_url: https://www.facebook.com/Transmontuna
+  cidade: Vila Real
+  datas: 8 a 9 de Novembro de 2024
+  stream:
+  - titulo: Dia 9 (YouTube)
+    url: https://www.youtube.com/watch?v=x4jg_pFS96c
+  ensaiador:
+  - Bufas
+  - Benigni
+  noites:
+  - nome: Noite de Serenatas (Sexta-Feira)
+    data: '2024-11-08'
+    local: Claustros do Antigo Governo Civil, Vila Real
+    alinhamento:
+    - musica: a-fonte-e-o-teu-nome
+    - musica: en-mi-viejo-san-juan
+  - nome: Noite de Espectáculo (Sábado)
+    data: '2024-11-09'
+    local: Teatro Municipal de Vila Real, Vila Real
+    video: tBWdfMVXVqI
+    alinhamento:
+    - musica: delirio-do-geres
+      t: 0
+    - musica: sonho
+      t: 148
+    - musica: tunalmente-molhado
+      t: 374
+    - musica: partizan
+      t: 695
+    - musica: adeus-e-sempre-adeus
+      t: 1100
+  premios:
+  - Melhor Serenata
+  - Melhor Instrumental
+  - Melhor Tuna
+---
+
 # XXVI Festa Ibérica (2024)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2024/xxvi-festa-iberica.jpg){width=500}
 </figure>
 
-- Tuna organizadora: [TransmonTuna](https://www.facebook.com/Transmontuna)
-- Cidade: Vila Real
-- Datas: 8 a 9 de Novembro de 2024
-- Stream: [Dia 9 (YouTube)](https://www.youtube.com/watch?v=x4jg_pFS96c)
-- Ensaiador: Bufas e Benigni
-
-## Espectáculo
-
-### [08/11/2024] Noite de Serenatas (Sexta-Feira)
-- Local: Claustros do Antigo Governo Civil, Vila Real
-
-#### Alinhamento da Actuação
-
-1. Fonte e o teu Nome
-2. En Mi Viejo San Juan
-
-
-### [09/11/2024] Noite de Espectáculo (Sábado)
-- Local: Teatro Municipal de Vila Real, Vila Real
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="tBWdfMVXVqI"><a href="https://www.youtube.com/watch?v=tBWdfMVXVqI">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=tBWdfMVXVqI&t=0s){:target="\_blank"} | Delírio do Gerês
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=tBWdfMVXVqI&t=148s){:target="\_blank"} | Sonho
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=tBWdfMVXVqI&t=374s){:target="\_blank"} | Tunalmente Molhado
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=tBWdfMVXVqI&t=695s){:target="\_blank"} | Partizan
-5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=tBWdfMVXVqI&t=1100s){:target="\_blank"} | Adeus É Sempre Adeus
-
-
-## Prémios
-- **Melhor Serenata**
-- **Melhor Instrumental**
-- **Melhor Tuna**
-
-## Retrospectiva do Ensaiador
-
 ## Notas
 
 Passagens a tuno: Chocalheiro, Caxemira e Bitinha
-
-## Fotografia e multimédia

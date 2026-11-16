@@ -1,42 +1,40 @@
+---
+festival:
+  nome: XII FITUCB - Festival Internacional de Tunas Universitárias de Castelo Branco
+  organizadora: EACB - Estudantina Académica de Castelo Branco
+  organizadora_url: https://www.facebook.com/estudantinacb
+  cidade: Castelo Branco
+  datas: 9 e 10 de Novembro de 2018
+  stream:
+  - titulo: Dia 10 (Facebook) - Parte 1
+    url: https://www.facebook.com/beirabaixatv/videos/249137722422541
+  - titulo: Dia 10 (Facebook) - Parte 2
+    url: https://www.facebook.com/beirabaixatv/videos/1180957242058823
+  noites:
+  - nome: Noite de Serenatas (Sexta)
+    data: '2018-11-09'
+    local: Igreja de Santa Maria do Castelo
+  - nome: Noite de Espectáculo (Sábado)
+    data: '2018-11-10'
+    local: Cine-Teatro Avenida
+    video: 0L1YK7MbSv4
+    alinhamento:
+    - musica: delirio-do-geres
+      t: 1
+    - musica: sonho
+      t: 146
+    - musica: a-flor-e-o-espinho
+      t: 513
+    - musica: partizan
+      t: 885
+    - musica: boemia
+      t: 1468
+  premios:
+  - 2ª Melhor Tuna
+---
+
 # XII FITUCB - Festival Internacional de Tunas Universitárias de Castelo Branco (2018)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2018/xii-fitucb.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [EACB - Estudantina Académica de Castelo Branco](https://www.facebook.com/estudantinacb)
-- Cidade: Castelo Branco
-- Datas: 9 e 10 de Novembro de 2018
-- Stream: [Dia 10 (Facebook) - Parte 1](https://www.facebook.com/beirabaixatv/videos/249137722422541) | [Dia 10 (Facebook) - Parte 2](https://www.facebook.com/beirabaixatv/videos/1180957242058823)
-
-## Espectáculo
-
-### [09/11/2018] Noite de Serenatas (Sexta)
-
-- Local: Igreja de Santa Maria do Castelo
-
-### [10/11/2018] Noite de Espectáculo (Sábado)
-
-- Local: Cine-Teatro Avenida
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="0L1YK7MbSv4"><a href="https://www.youtube.com/watch?v=0L1YK7MbSv4">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/0L1YK7MbSv4?t=1){:target="\_blank"} | Delírio do Gerês
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/0L1YK7MbSv4?t=146){:target="\_blank"} | Sonho
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/0L1YK7MbSv4?t=513){:target="\_blank"} | A Flor e o Espinho
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/0L1YK7MbSv4?t=885){:target="\_blank"} | Partizan
-5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/0L1YK7MbSv4?t=1468){:target="\_blank"} | Boémia
-
-## Prémios
-
-- **2ª Melhor Tuna**
-
-## Retrospectiva do Ensaiador
-
-## Notas
-
-## Fotografia e multimédia

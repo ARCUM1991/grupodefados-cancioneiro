@@ -1,36 +1,30 @@
+---
+festival:
+  nome: IV Festival Internacional de Tunas de Santiago de Compostela
+  organizadora: Tuna de Direito de Santiago de Compostela
+  organizadora_url: https://tunaderechosantiago.com/
+  cidade: Santiago de Compostela
+  datas: Abril de 1991
+  stream:
+  - titulo: 1º Dia (YouTube)
+    url: https://www.youtube.com/watch?v=ZHAlw71IczY&ab_channel=TunadeMedicinadeSantiagodeCompostela
+  - titulo: 2º Dia (YouTube)
+    url: https://www.youtube.com/watch?v=077FWtmVTwA&ab_channel=TunadeMedicinadeSantiagodeCompostela
+  noites:
+  - nome: '[04/1991] Noite de Festival'
+    local: Santiago Compostela
+    alinhamento:
+    - titulo: Apresentação da Tuna Universitária do Minho
+      url: https://youtu.be/077FWtmVTwA?t=4731
+    - musica: brasileira
+      url: https://youtu.be/077FWtmVTwA?t=4834
+    - musica: terra-amada
+      url: https://youtu.be/077FWtmVTwA?t=4975
+    - musica: pilinha-de-braga
+      url: https://youtu.be/077FWtmVTwA?t=5396
+    - titulo: Está Calado
+      url: https://youtu.be/077FWtmVTwA?t=5610
+  premios: []
+---
+
 # IV Festival Internacional de Tunas de Santiago de Compostela (1991)
-
-- Tuna organizadora: [Tuna de Direito de Santiago de Compostela](https://tunaderechosantiago.com/)
-- Cidade: Santiago de Compostela
-- Datas: Abril de 1991
-- Stream: [1º Dia (YouTube)](https://www.youtube.com/watch?v=ZHAlw71IczY&ab_channel=TunadeMedicinadeSantiagodeCompostela) | [2º Dia (YouTube)](https://www.youtube.com/watch?v=077FWtmVTwA&ab_channel=TunadeMedicinadeSantiagodeCompostela)
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [04/1991] Noite de Festival
-
-- Local: Santiago Compostela
-
-#### Vídeo da Actuação
-
-#TODO
-
-<!-- #TODO: falta o endereço do vídeo desta actuação -->
-
-#### Alinhamento da Actuação
-
-- :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/077FWtmVTwA?t=4731){:target="\_blank"} | Apresentação da Tuna Universitária do Minho
-
-<!-- -->
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/077FWtmVTwA?t=4834){:target="\_blank"} | Brasileira
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/077FWtmVTwA?t=4975){:target="\_blank"} | Terra Amada
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/077FWtmVTwA?t=5396){:target="\_blank"} | Pilinha de Braga
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/077FWtmVTwA?t=5610){:target="\_blank"} | Está Calado
-
-## Prémios
-
-- **Nenhum Prémio Arrecadado**
-
-## Notas

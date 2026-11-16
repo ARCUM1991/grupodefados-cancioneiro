@@ -1,39 +1,43 @@
+---
+festival:
+  nome: XXVI FITUA - Festival Internacional de Tunas Universitárias de Aveiro
+  organizadora: TUA - Tuna Universitária de Aveiro
+  organizadora_url: https://www.facebook.com/tua.aveiro
+  cidade: Aveiro
+  datas: 15 e 16 de Abril de 2016
+  stream:
+  - titulo: Dia 15 (YouTube)
+    url: https://www.youtube.com/watch?v=PEjkggn83Kg&ab_channel=TunaUniversit%C3%A1riadeAveiro
+  - titulo: Dia 15 (YouTube)
+    url: https://www.youtube.com/watch?v=Gm9ylwEb_2g&ab_channel=TunaUniversit%C3%A1riadeAveiro
+  ensaiador:
+  - Bitoques
+  noites:
+  - nome: Noite de Festival (Sexta-feira)
+    data: '2016-04-15'
+    local: Centro Cultural e de Congressos de Aveiro
+    video: t1ALk0_zhPw
+    alinhamento:
+    - musica: festa-dos-vencidos
+      url: https://youtu.be/t1ALk0_zhPw
+    - musica: sonho
+      t: 299
+    - musica: con-te-partiro
+      t: 553
+    - musica: partizan
+      t: 1053
+    - musica: adeus-e-sempre-adeus
+      t: 1473
+  premios:
+  - Melhor Tuna
+  - Melhor Estandarte
+  - Melhor Instrumental
+  - Tuna Mais Tuna
+  - Tuna Mais Bebedoura
+---
+
 # XXVI FITUA - Festival Internacional de Tunas Universitárias de Aveiro (2016)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2016/xxvi-fitua.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [TUA - Tuna Universitária de Aveiro](https://www.facebook.com/tua.aveiro)
-- Cidade: Aveiro
-- Datas: 15 e 16 de Abril de 2016
-- Stream: [Dia 15 (YouTube)](https://www.youtube.com/watch?v=PEjkggn83Kg&ab_channel=TunaUniversit%C3%A1riadeAveiro) | [Dia 15 (YouTube)](https://www.youtube.com/watch?v=Gm9ylwEb_2g&ab_channel=TunaUniversit%C3%A1riadeAveiro)
-- Ensaiador: Bitoques
-
-## Espectáculo
-
-### [15/04/2016] Noite de Festival (Sexta-feira)
-
-- Local: Centro Cultural e de Congressos de Aveiro
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="t1ALk0_zhPw"><a href="https://www.youtube.com/watch?v=t1ALk0_zhPw">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/t1ALk0_zhPw){:target="\_blank"} | Festa dos Vencidos
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/t1ALk0_zhPw?t=299){:target="\_blank"} | Sonho
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/t1ALk0_zhPw?t=553){:target="\_blank"} | Con Te Partirò
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/t1ALk0_zhPw?t=1053){:target="\_blank"} | Partizan
-5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/t1ALk0_zhPw?t=1473){:target="\_blank"} | Adeus é Sempre Adeus
-
-## Prémios
-
-- **Melhor Tuna**
-- **Melhor Estandarte**
-- **Melhor Instrumental**
-- **Tuna Mais Tuna**
-- **Tuna Mais Bebedoura**
-
-## Notas

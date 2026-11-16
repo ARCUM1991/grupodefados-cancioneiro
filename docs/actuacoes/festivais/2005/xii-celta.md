@@ -1,22 +1,19 @@
+---
+festival:
+  nome: XII Celta - Certame Internacional de Tunas Académicas
+  organizadora: Azeituna - Tuna de Ciências da Universidade do Minho
+  organizadora_url: https://www.facebook.com/azeituna
+  cidade: Braga
+  datas: 2 e 3 de Dezembro de 2005
+  noites:
+  - nome: Noite de Festival
+    data: '2005-12-02'
+    local: Parque de Exposições de Braga
+  participacao: extra-concurso
+---
+
 # XII Celta - Certame Internacional de Tunas Académicas (2005)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2005/xii-celta.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [Azeituna - Tuna de Ciências da Universidade do Minho](https://www.facebook.com/azeituna)
-- Cidade: Braga
-- Datas: 2 e 3 de Dezembro de 2005
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [02/12/2005] Noite de Festival
-
-- Local: Parque de Exposições de Braga
-
-## Prémios
-
-- **Participação Extra-Concurso**
-
-## Notas

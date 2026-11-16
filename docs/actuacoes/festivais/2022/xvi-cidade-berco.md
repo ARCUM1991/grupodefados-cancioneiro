@@ -1,32 +1,26 @@
+---
+festival:
+  nome: XVI Cidade Berço - Festival de Tunas Académicas
+  organizadora: Afonsina - Tuna de Engenharia da Universidade do Minho
+  organizadora_url: https://www.facebook.com/tunaafonsina
+  cidade: Guimarães
+  datas: 4 e 5 de Março de 2022
+  stream:
+  - titulo: Dia 5 (Facebook)
+    url: https://www.facebook.com/tunaafonsina/videos/673056787299543
+  noites:
+  - nome: Noite de Serenatas (Sexta-feira)
+    data: '2023-03-17'
+    local: Largo da Oliveira
+    alinhamento:
+    - musica: donzela-inesperada
+    - musica: a-fonte-e-o-teu-nome
+    - musica: geres-tonico
+  participacao: extra-concurso
+---
+
 # XVI Cidade Berço - Festival de Tunas Académicas (2022)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2022/xvi-cidade-berco.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [Afonsina - Tuna de Engenharia da Universidade do Minho](https://www.facebook.com/tunaafonsina)
-- Cidade: Guimarães
-- Datas: 4 e 5 de Março de 2022
-- Stream: [Dia 5 (Facebook)](https://www.facebook.com/tunaafonsina/videos/673056787299543)
-
-## Espectáculo
-
-### [17/03/2023] Noite de Serenatas (Sexta-feira)
-
-- Local: Largo da Oliveira
-
-#### Alinhamento da Actuação
-
-1. Donzela Inesperada
-2. A Fonte e o Teu Nome
-3. Gerês Tónico
-
-## Prémios
-
-- **Participação Extra-Concurso**
-
-## Retrospectiva do Ensaiador
-
-## Notas
-
-## Fotografia e multimédia

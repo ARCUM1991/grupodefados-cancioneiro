@@ -1,54 +1,48 @@
+---
+festival:
+  nome: XVII CITADÃO - Certame Internacional de Tunas Académicas do Dão
+  organizadora: Tunadão 1998 - Tuna do Instituto Politécnico de Viseu
+  organizadora_url: https://www.facebook.com/tunadao1998
+  cidade: Viseu
+  datas: 5 e 6 de Maio de 2023
+  stream:
+  - titulo: Dia 5 (Facebook)
+    url: https://www.facebook.com/tunadao1998/videos/673173391532144
+  - titulo: Dia 6 (Facebook)
+    url: https://www.facebook.com/tunadao1998/videos/1138231837579305
+  noites:
+  - nome: Noite de Serenatas (Sexta-Feira)
+    data: '2023-05-05'
+    local: Solar do Dão
+    video: tLt6CmXEUnY
+    alinhamento:
+    - titulo: Apresentação para entrada da Tuna Universitária do Minho
+      url: https://youtu.be/tLt6CmXEUnY
+    - musica: en-mi-viejo-san-juan
+      t: 45
+    - musica: tunalmente-molhado
+      t: 375
+  - nome: Noite de Espectáculo (Sábado)
+    data: '2023-05-06'
+    local: Aula Magna do Instituto Politécnico de Viseu
+    video: dD8ctH1LadY
+    alinhamento:
+    - musica: delirio-do-geres
+      url: https://youtu.be/dD8ctH1LadY
+    - musica: sonho
+      t: 152
+    - musica: do-menor-entunado
+      t: 400
+    - musica: partizan
+      t: 870
+    - musica: boemia
+      t: 1289
+  premios:
+  - Melhor Instrumental
+---
+
 # XVII CITADÃO - Certame Internacional de Tunas Académicas do Dão (2023)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2023/xvii-citadao.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [Tunadão 1998 - Tuna do Instituto Politécnico de Viseu](https://www.facebook.com/tunadao1998)
-- Cidade: Viseu
-- Datas: 5 e 6 de Maio de 2023
-- Stream: [Dia 5 (Facebook)](https://www.facebook.com/tunadao1998/videos/673173391532144) | [Dia 6 (Facebook)](https://www.facebook.com/tunadao1998/videos/1138231837579305)
-
-## Espectáculo
-
-### [05/05/2023] Noite de Serenatas (Sexta-Feira)
-
-- Local: Solar do Dão
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="tLt6CmXEUnY"><a href="https://www.youtube.com/watch?v=tLt6CmXEUnY">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-- :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/tLt6CmXEUnY){:target="\_blank"} | Apresentação para entrada da Tuna Universitária do Minho
-
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/tLt6CmXEUnY?t=45){:target="\_blank"} | En Mi Viejo San Juan
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/tLt6CmXEUnY?t=375){:target="\_blank"} | Tunalmente Molhado
-
-### [06/05/2023] Noite de Espectáculo (Sábado)
-
-- Local: Aula Magna do Instituto Politécnico de Viseu
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="dD8ctH1LadY"><a href="https://www.youtube.com/watch?v=dD8ctH1LadY">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/dD8ctH1LadY){:target="\_blank"} | Delírio do Gerês
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/dD8ctH1LadY?t=152){:target="\_blank"} | Sonho
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/dD8ctH1LadY?t=400){:target="\_blank"} | Dó Menor Entunado
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/dD8ctH1LadY?t=870){:target="\_blank"} | Partizan
-5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/dD8ctH1LadY?t=1289){:target="\_blank"} | Boémia
-
-## Prémios
-
-- **Melhor Instrumental**
-
-## Retrospectiva do Ensaiador
-
-## Notas
-
-## Fotografia e multimédia

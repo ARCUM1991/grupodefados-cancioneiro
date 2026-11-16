@@ -1,38 +1,34 @@
+---
+festival:
+  nome: I Vivências - Festival do Cancioneiro Universitário
+  organizadora: Literatuna - Tuna de Letras da Universidade do Minho
+  organizadora_url: https://www.facebook.com/literatuna.um
+  cidade: Braga
+  datas: 4 de Novembro de 2023
+  stream:
+  - titulo: Dia 4 (YouTube)
+    url: https://www.youtube.com/watch?v=rhgyoFhLj78&ab_channel=TunadeLetrasUniversidadedoMinho
+  noites:
+  - nome: Noite de Festival (Sábado)
+    data: '2023-11-04'
+    local: Centro de Juventude de Braga
+    video: 6eFk8HeDNUc
+    alinhamento:
+    - musica: boemia
+      url: https://youtu.be/6eFk8HeDNUc
+    - musica: tunalmente-molhado
+      t: 225
+    - musica: partizan
+      t: 548
+    - musica: sonho
+      t: 935
+    - musica: adeus-e-sempre-adeus
+      t: 1137
+  participacao: extra-concurso
+---
+
 # I Vivências - Festival do Cancioneiro Universitário (2023)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2023/i-vivencias.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [Literatuna - Tuna de Letras da Universidade do Minho](https://www.facebook.com/literatuna.um)
-- Cidade: Braga
-- Datas: 4 de Novembro de 2023
-- Stream: [Dia 4 (YouTube)](https://www.youtube.com/watch?v=rhgyoFhLj78&ab_channel=TunadeLetrasUniversidadedoMinho)
-
-## Espectáculo
-
-### [04/11/2023] Noite de Festival (Sábado)
-
-- Local: Centro de Juventude de Braga
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="6eFk8HeDNUc"><a href="https://www.youtube.com/watch?v=6eFk8HeDNUc">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/6eFk8HeDNUc){:target="\_blank"} | Boémia
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/6eFk8HeDNUc?t=225){:target="\_blank"} | Tunalmente Molhado
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/6eFk8HeDNUc?t=548){:target="\_blank"} | Partizan
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/6eFk8HeDNUc?t=935){:target="\_blank"} | Sonho
-5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/6eFk8HeDNUc?t=1137){:target="\_blank"} | Adeus é Sempre Adeus
-
-## Prémios
-
-- **Participação Extra-Concurso**
-
-## Retrospectiva do Ensaiador
-
-## Notas
-
-## Fotografia e multimédia

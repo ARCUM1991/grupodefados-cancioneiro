@@ -1,39 +1,43 @@
+---
+festival:
+  nome: XXIV Tágides - Festival Internacional de Tunas Universitárias
+  organizadora: anTUNiA - Tuna de Ciências e Tecnologia da Universidade Nova de Lisboa
+  organizadora_url: https://www.facebook.com/anTUNiA
+  cidade: Almada
+  datas: 11 e 12 de Março de 2016
+  stream:
+  - titulo: Dia 12 (YouTube)
+    url: https://www.youtube.com/watch?v=cGaAGRk5rKo
+  ensaiador:
+  - Bitoques
+  noites:
+  - nome: Noite de Festival (Sábado)
+    data: '2016-03-12'
+    local: Academia Almadense
+    video: r_d0EGAcj8g
+    alinhamento:
+    - titulo: Odessa Bulgarish
+      t: 0
+    - musica: festa-dos-vencidos
+      t: 216
+    - musica: sonho
+      t: 461
+    - musica: con-te-partiro
+      t: 710
+    - musica: essencia
+      t: 1025
+    - musica: partizan
+      t: 1338
+    - musica: boemia
+      t: 1751
+  premios:
+  - Melhor Estandarte
+  - Melhor Instrumental
+  - Tuna Mais Tuna
+---
+
 # XXIV Tágides - Festival Internacional de Tunas Universitárias (2016)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2016/xxiv-tagides.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [anTUNiA - Tuna de Ciências e Tecnologia da Universidade Nova de Lisboa ](https://www.facebook.com/anTUNiA)
-- Cidade: Almada
-- Datas: 11 e 12 de Março de 2016
-- Stream: [Dia 12 (YouTube)](https://www.youtube.com/watch?v=cGaAGRk5rKo)
-- Ensaiador: Bitoques
-
-## Espectáculo
-
-### [12/03/2016] Noite de Festival (Sábado)
-
-- Local: Academia Almadense
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="r_d0EGAcj8g"><a href="https://www.youtube.com/watch?v=r_d0EGAcj8g">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=0s){:target="\_blank"} | Odessa Bulgarish
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=216s){:target="\_blank"} | Festa dos Vencidos
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=461s){:target="\_blank"} | Sonho
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=710s){:target="\_blank"} | Con Te Partirò
-5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1025s){:target="\_blank"} | Essência
-6. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1338s){:target="\_blank"} | Partizan
-7. :fontawesome-brands-youtube:{ .icon } [YouTube](https://www.youtube.com/watch?v=r_d0EGAcj8g&t=1751s){:target="\_blank"} | Boémia
-
-## Prémios
-
-- **Melhor Estandarte**
-- **Melhor Instrumental**
-- **Tuna Mais Tuna**
-
-## Notas

@@ -29,13 +29,10 @@ Each song has its own directory with:
 #### Festival/Performance Documentation (`docs/actuacoes/festivais/`)
 
 - Organized by year: `festivais/YYYY/festival-name.md`
-- Each festival page includes:
-  - Poster: `![Icon]({{ image_poster_dir }}/YYYY/festival-slug.jpg){width=500}` in `<figure markdown class="cartaz">`
-  - Metadata: organizer, city, dates, stream links, ensaiador
-  - Performance videos with YouTube embeds in `<div class="video-wrapper">`
-  - Setlist with timestamped YouTube links using `:fontawesome-brands-youtube:{ .icon }`
-  - Optional: "Retrospectiva do Ensaiador" section using `??? Ensaiador-Name` collapsible blocks
-- Index pages (`festivais/index.md`, `festivais/YYYY/index.md`) list all events with markdown links
+- The data lives in a `festival:` front-matter block at the top of each page (dates, city, organiser, ensaiador, prizes, and each night with its YouTube id and setlist). `biblioteca/festivais_dados.py` renders the details table, the nights, the setlists and the prizes from it; do not write those by hand in the body. Schema and rationale: `specs/2026-11-16-festivais-dados-design.md`.
+- Setlist items use the music slug from `catalogo/musicas/` (`{musica: sonho, t: 119}`, `t` = second in the night's video); prizes use the names in `catalogo/premios.yaml`.
+- The body keeps only the H1, the poster (`<figure markdown class="cartaz">`) and human text (Notas, "Retrospectiva do Ensaiador", photos).
+- From the same data: the palmarés (`festivais/premios.md`), the table of all festivals in `festivais/index.md`, and "Onde a tocámos" on each music page. Data problems are listed as INFO during the build.
 
 ## Development Workflow
 

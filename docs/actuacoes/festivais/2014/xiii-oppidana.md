@@ -1,30 +1,25 @@
+---
+festival:
+  nome: XIII Oppidana - Festival de Tunas Cidade da Guarda
+  organizadora: Copituna d'Oppidana - Tuna Académica da Guarda
+  organizadora_url: https://www.facebook.com/copituna.TAG
+  cidade: Guarda
+  datas: 8 de Março de 2014
+  ensaiador:
+  - Gago
+  noites:
+  - nome: Tarde de Serenatas (Sábado)
+    data: '2014-03-08'
+    local: Sé da Guarda
+  - nome: Noite de Espectáculo (Sábado)
+    data: '2014-03-08'
+    local: Teatro Municipal da Guarda
+  premios:
+  - Melhor Estandarte
+---
+
 # XIII Oppidana - Festival de Tunas Cidade da Guarda (2014)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2014/xiii-oppidana.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [Copituna d'Oppidana - Tuna Académica da Guarda](https://www.facebook.com/copituna.TAG)
-- Cidade: Guarda
-- Datas: 8 de Março de 2014
-- Ensaiador: Gago
-
-## Espectáculo
-
-### [08/03/2014] Tarde de Serenatas (Sábado)
-
-- Local: Sé da Guarda
-
-### [08/03/2014] Noite de Espectáculo (Sábado)
-
-- Local: Teatro Municipal da Guarda
-
-## Prémios
-
-- **Melhor Estandarte**
-
-## Retrospectiva do Ensaiador
-
-## Notas
-
-## Fotografia e multimédia

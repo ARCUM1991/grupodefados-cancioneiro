@@ -1,41 +1,39 @@
+---
+festival:
+  nome: XXIV Festuna - Festival Internacional de Tunas de Coimbra
+  organizadora: EUC - Estudantina Universitária de Coimbra
+  organizadora_url: https://www.facebook.com/estudantinacoimbra
+  cidade: Coimbra
+  datas: 26 e 27 de Setembro de 2014
+  stream:
+  - titulo: Dia 26 (Youtube)
+    url: https://www.youtube.com/watch?v=ZSKZ8aFh_YM&ab_channel=tvAAC
+  - titulo: Dia 27 (Youtube)
+    url: https://www.youtube.com/watch?v=30ByglN8ovY&ab_channel=tvAAC
+  ensaiador:
+  - Bitoques
+  noites:
+  - nome: Noite de Espectáculo (Sexta-Feira)
+    data: '2014-09-26'
+    local: Teatro Académico Gil Vicente
+    video: UVx2oZY3LJA
+    alinhamento:
+    - titulo: Apresentação da Tuna Universitária do Minho
+      url: https://youtu.be/UVx2oZY3LJA
+    - musica: feira-de-caruaru
+      t: 423
+    - musica: tunalmente-molhado
+      t: 620
+    - musica: partizan
+      t: 900
+    - musica: o-abraco-acontece
+      t: 1217
+    - musica: boemia
+      t: 1505
+---
+
 # XXIV Festuna - Festival Internacional de Tunas de Coimbra (2014)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2014/xxiv-festuna.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [EUC - Estudantina Universitária de Coimbra](https://www.facebook.com/estudantinacoimbra)
-- Cidade: Coimbra
-- Datas: 26 e 27 de Setembro de 2014
-- Stream: [Dia 26 (Youtube)](https://www.youtube.com/watch?v=ZSKZ8aFh_YM&ab_channel=tvAAC) | [Dia 27 (Youtube)](https://www.youtube.com/watch?v=30ByglN8ovY&ab_channel=tvAAC)
-- Ensaiador: Bitoques
-
-## Espectáculo
-
-### [26/09/2014] Noite de Espectáculo (Sexta-Feira)
-
-- Local: Teatro Académico Gil Vicente
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="UVx2oZY3LJA"><a href="https://www.youtube.com/watch?v=UVx2oZY3LJA">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-- :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/UVx2oZY3LJA){:target="\_blank"} | Apresentação da Tuna Universitária do Minho
-
-<!-- -->
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/UVx2oZY3LJA?t=423){:target="\_blank"} | A Feira de Caruaru
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/UVx2oZY3LJA?t=620){:target="\_blank"} | Tunalmente Molhado
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/UVx2oZY3LJA?t=900){:target="\_blank"} | Partizan
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/UVx2oZY3LJA?t=1217){:target="\_blank"} | O Abraço Acontece
-5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/UVx2oZY3LJA?t=1505){:target="\_blank"} | Boémia
-
-## Prémios
-
-## Retrospectiva do Ensaiador
-
-## Notas
-
-## Fotografia e multimédia

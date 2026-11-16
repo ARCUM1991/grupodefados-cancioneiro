@@ -1,41 +1,42 @@
+---
+festival:
+  nome: XII Citadão - Certame Internacional de Tunas Académicas do Dão
+  organizadora: Tunadão 1998 - Tuna do Instituto Politécnico de Viseu
+  organizadora_url: https://www.facebook.com/tunadao1998
+  cidade: Viseu
+  datas: 29 e 30 de Abril de 2016
+  stream:
+  - titulo: Dia 30 (YouTube)
+    url: https://www.youtube.com/watch?v=c4QKI8jYzxs&ab_channel=TUNAD%C3%83O1998TUNADOI.P.V
+  ensaiador:
+  - Bitoques
+  noites:
+  - nome: Noite de Serenatas (Sexta-Feira)
+    data: '2016-04-29'
+    local: Aula Magna do Instituto Politécnico de Viseu
+  - nome: Noite de Festival (Sábado)
+    data: '2016-04-30'
+    local: Aula Magna do Instituto Politécnico de Viseu
+    video: WtkQXYN4Uwg
+    alinhamento:
+    - musica: festa-dos-vencidos
+      url: https://youtu.be/WtkQXYN4Uwg
+    - musica: sonho
+      t: 307
+    - musica: con-te-partiro
+      t: 566
+    - musica: partizan
+      t: 1066
+    - musica: boemia
+      t: 1531
+  premios:
+  - Melhor Pandeireta
+  - Melhor Pasacalles
+  - Melhor Serenata
+---
+
 # XII Citadão - Certame Internacional de Tunas Académicas do Dão (2016)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2016/xii-citadao.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [Tunadão 1998 - Tuna do Instituto Politécnico de Viseu](https://www.facebook.com/tunadao1998)
-- Cidade: Viseu
-- Datas: 29 e 30 de Abril de 2016
-- Stream: [Dia 30 (YouTube)](https://www.youtube.com/watch?v=c4QKI8jYzxs&ab_channel=TUNAD%C3%83O1998TUNADOI.P.V)
-- Ensaiador: Bitoques
-
-## Espectáculo
-
-### [29/04/2016] Noite de Serenatas (Sexta-Feira)
-
-- Local: Aula Magna do Instituto Politécnico de Viseu
-
-### [30/04/2016] Noite de Festival (Sábado)
-
-- Local: Aula Magna do Instituto Politécnico de Viseu
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="WtkQXYN4Uwg"><a href="https://www.youtube.com/watch?v=WtkQXYN4Uwg">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/WtkQXYN4Uwg){:target="\_blank"} | Festa dos Vencidos
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/WtkQXYN4Uwg?t=307){:target="\_blank"} | Sonho
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/WtkQXYN4Uwg?t=566){:target="\_blank"} | Con Te Partirò
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/WtkQXYN4Uwg?t=1066){:target="\_blank"} | Partizan
-5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/WtkQXYN4Uwg?t=1531){:target="\_blank"} | Boémia
-
-## Prémios
-
-- **Melhor Pandeireta**
-- **Melhor Pasacalles**
-- **Melhor Serenata**
-
-## Notas

@@ -1232,3 +1232,22 @@ html.leitor-pdf-aberto {
 .tem-js .md-typeset .diagrams:not(.cifra-pronta) {
   visibility: hidden;
 }
+
+/* Tabela de todos os festivais: o festival com o ano e a cidade por baixo */
+.md-typeset table.indice-festivais td:first-child {
+  min-width: 9rem;
+}
+.md-typeset .indice-festivais__onde {
+  display: block;
+  color: var(--md-default-fg-color--light);
+  font-family: var(--md-text-font-family);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+.md-typeset table.indice-festivais td:last-child {
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.md-typeset .indice-festivais__sem {
+  color: var(--md-default-fg-color--light);
+}

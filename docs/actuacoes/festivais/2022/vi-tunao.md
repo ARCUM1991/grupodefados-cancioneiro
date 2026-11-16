@@ -1,41 +1,38 @@
+---
+festival:
+  nome: VI Tunão - Festival de Tunas Femininas
+  organizadora: Tun'ao Minho - Tuna Académica Feminina da Universidade do Minho
+  organizadora_url: https://www.facebook.com/TunaoMinho
+  cidade: Braga
+  datas: 18 e 19 de Novembro de 2022
+  stream:
+  - titulo: Dia 18 (Facebook)
+    url: https://www.facebook.com/100063719162143/videos/1282503798989773
+  - titulo: Dia 19 (Facebook)
+    url: https://www.facebook.com/100063719162143/videos/666832631582502
+  noites:
+  - nome: Noite de Espectáculo (Sábado)
+    data: '2022-11-19'
+    local: Altice Fórum Braga
+    video: YQjO0Ef2MGA
+    alinhamento:
+    - titulo: Apresentação para entrada da Tuna Universitária do Minho
+      url: https://youtu.be/YQjO0Ef2MGA
+    - musica: terras-de-portugal
+      t: 30
+    - musica: tanto-mar
+      t: 295
+    - musica: do-menor-entunado
+      t: 531
+    - musica: partizan
+      t: 1010
+    - musica: boemia
+      t: 1433
+  participacao: extra-concurso
+---
+
 # VI Tunão - Festival de Tunas Femininas (2022)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2022/vi-tunao.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [Tun'ao Minho - Tuna Académica Feminina da Universidade do Minho](https://www.facebook.com/TunaoMinho)
-- Cidade: Braga
-- Datas: 18 e 19 de Novembro de 2022
-- Stream: [Dia 18 (Facebook)](https://www.facebook.com/100063719162143/videos/1282503798989773) | [Dia 19 (Facebook)](https://www.facebook.com/100063719162143/videos/666832631582502)
-
-## Espectáculo
-
-### [19/11/2022] Noite de Espectáculo (Sábado)
-
-- Local: Altice Fórum Braga
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="YQjO0Ef2MGA"><a href="https://www.youtube.com/watch?v=YQjO0Ef2MGA">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-- :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/YQjO0Ef2MGA){:target="\_blank"} | Apresentação para entrada da Tuna Universitária do Minho
-
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/YQjO0Ef2MGA?t=30){:target="\_blank"} | Terras de Portugal
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/YQjO0Ef2MGA?t=295){:target="\_blank"} | Tanto Mar
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/YQjO0Ef2MGA?t=531){:target="\_blank"} | Dó Menor Entunado
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/YQjO0Ef2MGA?t=1010){:target="\_blank"} | Partizan
-5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/YQjO0Ef2MGA?t=1433){:target="\_blank"} | Boémia
-
-## Prémios
-
-- **Participação Extra-Concurso**
-
-## Retrospectiva do Ensaiador
-
-## Notas
-
-## Fotografia e multimédia

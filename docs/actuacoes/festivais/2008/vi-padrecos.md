@@ -1,16 +1,14 @@
+---
+festival:
+  nome: PADRECOS 2008 - VI Festival de Tunas
+  organizadora: Tuna da Universidade Católica Portuguesa - Porto
+  organizadora_url: https://www.facebook.com/tucp.porto
+  cidade: Porto
+  datas: '2008'
+  noites:
+  - nome: '[2008] Noite de Festival'
+  premios:
+  - Melhor Solista
+---
+
 # PADRECOS 2008 - VI Festival de Tunas (2008)
-
-- Tuna organizadora: [Tuna da Universidade Católica Portuguesa - Porto](https://www.facebook.com/tucp.porto)
-- Cidade: Porto
-- Datas: 2008
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [2008] Noite de Festival
-
-## Prémios
-
-- **Melhor Solista**
-
-## Notas

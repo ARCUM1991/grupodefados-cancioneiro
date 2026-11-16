@@ -171,6 +171,45 @@ Em vez de colar o código de incorporação do Spotify, usa:
 
 O identificador é a parte depois de `track/` no endereço da música (para um álbum ou uma lista, usa `album` ou `playlist` em `data-tipo` e no endereço). A página mostra um cartão com o nome da música e só carrega o leitor do Spotify quando alguém carrega em ouvir.
 
+### Como acrescento um festival?
+
+Cria `docs/actuacoes/festivais/<ano>/<festival>.md` e põe os dados no topo; a ficha, as noites, os vídeos, o alinhamento e os prémios aparecem sozinhos. No corpo fica só o título, o cartaz e o que for texto (notas, retrospectiva do ensaiador, fotografias):
+
+{% raw %}
+```markdown
+---
+festival:
+  nome: XVI Ciclone - Festival Internacional de Tunas Cidade de Angra do Heroísmo
+  cidade: Angra do Heroísmo, Açores
+  datas: 18 a 21 de Abril de 2024
+  organizadora: TUSA - Tuna Universitas Scientiarum Agrariarum
+  organizadora_url: https://www.facebook.com/tusaacores
+  ensaiador: [Farruko, Benigni]
+  premios: [Melhor Porta-Estandarte, Tuna Mais Tuna (Prémio Mestre Tuso)]
+  noites:
+    - nome: Noite de Espectáculo (Sábado)
+      data: 2024-04-20
+      local: Teatro Angrense
+      video: t_f_LmjFqFI
+      alinhamento:
+        - {musica: alborada-minhota, t: 18}
+        - {musica: sonho, t: 119}
+---
+
+# XVI Ciclone - Festival Internacional de Tunas Cidade de Angra do Heroísmo (2024)
+
+<figure markdown class="cartaz">
+![Icon]({{ image_poster_dir }}/2024/xvi-ciclone.jpg){width=500}
+</figure>
+```
+{% endraw %}
+
+- **Músicas do alinhamento:** usa o nome da pasta da música (`sonho`, `adeus-e-sempre-adeus`); `t` é o segundo do vídeo da noite em que a música começa. Um medley é `{musica: [nem-as-paredes-confesso, adeus-e-sempre-adeus]}`; o que não tem página vai com `{titulo: Nome}`.
+- **Prémios:** usa os nomes de `catalogo/premios.yaml`; um pormenor vai entre parênteses. `premios: []` quer dizer nenhum prémio; sem `premios`, não se sabe. Extra-concurso é `participacao: extra-concurso`.
+- **O que não se sabe, não se escreve.** O build lista os festivais com dados por rever (datas de outro ano, músicas ou prémios desconhecidos).
+
+O festival entra sozinho na tabela de todos os festivais, no [palmarés](./actuacoes/festivais/premios.md) e no "Onde a tocámos" de cada música. Falta só acrescentá-lo à lista do ano em `<ano>/index.md`.
+
 ### Como acrescento um cartaz de festival?
 
 Põe o cartaz em `docs/_assets/images/posters/<ano>/` e corre `tools/miniaturas_cartazes.sh` (macOS) para criar a miniatura usada na grelha dos festivais. Sem miniatura, a grelha usa o cartaz original, que é mais pesado.

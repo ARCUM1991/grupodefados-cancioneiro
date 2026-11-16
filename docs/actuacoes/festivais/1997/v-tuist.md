@@ -1,19 +1,16 @@
+---
+festival:
+  nome: V TUIST – Festival Internacional de Tunas do Instituto Superior Técnico
+  organizadora: TUIST - Tuna Universitária do Instituto Superior Técnico
+  organizadora_url: https://www.facebook.com/tuist
+  cidade: Lisboa
+  datas: '1997'
+  noites:
+  - nome: '[1997] Noite de Festival'
+    local: Coliseu dos Recreios
+  premios:
+  - Melhor Tuna
+  - Melhor Solista
+---
+
 # V TUIST – Festival Internacional de Tunas do Instituto Superior Técnico (1997)
-
-- Tuna organizadora: [TUIST - Tuna Universitária do Instituto Superior Técnico](https://www.facebook.com/tuist)
-- Cidade: Lisboa
-- Datas: 1997
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [1997] Noite de Festival
-
-- Local: Coliseu dos Recreios
-
-## Prémios
-
-- **Melhor Tuna**
-- **Melhor Solista**
-
-## Notas

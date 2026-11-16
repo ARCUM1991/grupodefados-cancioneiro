@@ -1,22 +1,20 @@
+---
+festival:
+  nome: Tágides '97 – Festival Internacional de Tunas Universitárias
+  organizadora: anTUNiA - Tuna de Ciências e Tecnologia da Universidade Nova de Lisboa
+  organizadora_url: https://www.facebook.com/anTUNiA
+  cidade: Almada
+  datas: 4 e 5 de Abril 1997
+  noites:
+  - nome: Noite de Festival
+    data: '1997-04-05'
+    local: Academia Almadense
+  premios:
+  - 3ª Melhor Tuna
+---
+
 # Tágides '97 – Festival Internacional de Tunas Universitárias (1997)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/1997/tagides-97.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [anTUNiA - Tuna de Ciências e Tecnologia da Universidade Nova de Lisboa](https://www.facebook.com/anTUNiA)
-- Cidade: Almada
-- Datas: 4 e 5 de Abril 1997
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [05/04/1997] Noite de Festival
-
-- Local: Academia Almadense
-
-## Prémios
-
-- **3ª Melhor Tuna**
-
-## Notas

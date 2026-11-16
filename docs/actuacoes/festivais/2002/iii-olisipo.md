@@ -1,18 +1,12 @@
+---
+festival:
+  nome: III OLISIPO
+  organizadora: '[]()'
+  datas: '2002'
+  noites:
+  - nome: '[2002] Noite de Festival'
+  premios:
+  - Melhor Solista
+---
+
 # III OLISIPO (2002)
-
-- Tuna organizadora: []()
-- Cidade:
-- Datas: 2002
-- Ensaiador:
-
-## Espectáculo
-
-### [2002] Noite de Festival
-
-- Local:
-
-## Prémios
-
-- **Melhor Solista**
-
-## Notas

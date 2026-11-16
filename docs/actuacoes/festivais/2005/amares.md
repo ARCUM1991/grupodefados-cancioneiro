@@ -1,18 +1,15 @@
+---
+festival:
+  nome: Festival de Tunas de Amares
+  organizadora: Câmara Municipal de Amares
+  organizadora_url: https://amares.pt/#
+  cidade: Braga
+  datas: '2005'
+  noites:
+  - nome: '[2005] Noite de Festival'
+    local: Amares
+  premios:
+  - Melhor Instrumental
+---
+
 # Festival de Tunas de Amares (2005)
-
-- Entidade organizadora: [Câmara Municipal de Amares](https://amares.pt/#)
-- Cidade: Braga
-- Datas: 2005
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [2005] Noite de Festival
-
-- Local: Amares
-
-## Prémios
-
-- **Melhor Instrumental**
-
-## Notas

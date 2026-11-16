@@ -1,18 +1,12 @@
+---
+festival:
+  nome: Encontro Nacional de Tunas de Lugo – Galiza
+  cidade: Lugo
+  datas: '1997'
+  noites:
+  - nome: '[1997] Noite de Festival'
+    local: Lugo
+  participacao: extra-concurso
+---
+
 # Encontro Nacional de Tunas de Lugo – Galiza (1997)
-
-- Tuna organizadora: #TODO
-- Cidade: Lugo
-- Datas: 1997
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [1997] Noite de Festival
-
-- Local: Lugo
-
-## Prémios
-
-- **Participação Extra-Concurso**
-
-## Notas

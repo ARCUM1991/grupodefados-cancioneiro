@@ -1,18 +1,15 @@
+---
+festival:
+  nome: XVII FESTUNA - Festival Internacional de Tunas de Coimbra
+  organizadora: EUC - Estudantina Universitária de Coimbra
+  organizadora_url: https://www.facebook.com/estudantinacoimbra
+  cidade: Coimbra
+  datas: '2007'
+  noites:
+  - nome: Noite de Festival
+    data: '2007-03-19'
+    local: Teatro Académico Gil Vicente
+  premios: []
+---
+
 # XVII FESTUNA - Festival Internacional de Tunas de Coimbra (2007)
-
-- Tuna organizadora: [EUC - Estudantina Universitária de Coimbra](https://www.facebook.com/estudantinacoimbra)
-- Cidade: Coimbra
-- Datas: 2007
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [19/03/2007] Noite de Festival
-
-- Local: Teatro Académico Gil Vicente
-
-## Prémios
-
-- **Nenhum Prémio Arrecadado**
-
-## Notas

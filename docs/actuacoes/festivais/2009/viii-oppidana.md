@@ -1,35 +1,31 @@
+---
+festival:
+  nome: VIII Oppidana – Festival de Tunas Cidade da Guarda
+  organizadora: Copituna d'Oppidana - Tuna Académica da Guarda
+  organizadora_url: https://www.facebook.com/copituna.TAG
+  cidade: Guarda
+  datas: 28 de Março de 2009
+  ensaiador:
+  - Tom Sawyer
+  noites:
+  - nome: Tarde de Serenatas (Sábado)
+    data: '2009-03-28'
+    local: Sé da Guarda
+  - nome: Noite de Festival (Sábado)
+    data: '2009-03-28'
+    local: Teatro Municipal da Guarda
+    alinhamento:
+    - musica: chico-fininho
+    - musica: boemia
+    - musica: a-fonte-e-o-teu-nome
+    - musica: trilhos-ciganos
+    - musica: o-abraco-acontece
+    - musica: adeus-e-sempre-adeus
+  premios: []
+---
+
 # VIII Oppidana – Festival de Tunas Cidade da Guarda (2009)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2009/viii-oppidana.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [Copituna d'Oppidana - Tuna Académica da Guarda](https://www.facebook.com/copituna.TAG)
-- Cidade: Guarda
-- Datas: 28 de Março de 2009
-- Ensaiador: Tom Sawyer
-
-## Espectáculo
-
-### [28/03/2009] Tarde de Serenatas (Sábado)
-
-- Local: Sé da Guarda
-
-### [28/03/2009] Noite de Festival (Sábado)
-
-- Local: Teatro Municipal da Guarda
-
-#### Alinhamento da Actuação
-
-1. Chico Fininho
-2. Boémia
-3. A Fonte e o Teu Nome
-4. Trilhos Ciganos
-5. O Abraço Acontece
-6. Adeus É Sempre Adeus
-
-## Prémios
-
-- **Nenhum Prémio Arrecadado**
-
-## Notas

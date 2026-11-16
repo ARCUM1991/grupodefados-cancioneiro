@@ -1,39 +1,35 @@
+---
+festival:
+  nome: XV Cidade Berço - Festival de Tunas Académicas
+  organizadora: Afonsina - Tuna de Engenharia da Universidade do Minho
+  organizadora_url: https://www.facebook.com/tunaafonsina
+  cidade: Guimarães
+  datas: 6 e 7 de Março de 2020
+  stream:
+  - titulo: Dia 7 (Facebook)
+    url: https://www.facebook.com/tunaafonsina/videos/509021469759135
+  noites:
+  - nome: '[7/03/2020] Noite de Espectáculo (Sábado)'
+    local: Grande Auditório do Centro Cultural Vila Flor
+    video: jcA9L5CeWQU
+    alinhamento:
+    - musica: alborada-minhota
+      url: https://youtu.be/jcA9L5CeWQU
+    - musica: boemia
+      t: 117
+    - musica: terras-de-portugal
+      t: 381
+    - musica: tunalmente-molhado
+      t: 571
+    - musica: bacchanalia
+      t: 921
+    - musica: adeus-e-sempre-adeus
+      t: 1275
+  participacao: extra-concurso
+---
+
 # XV Cidade Berço - Festival de Tunas Académicas (2020)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2020/xv-cidade-berco.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [Afonsina - Tuna de Engenharia da Universidade do Minho](https://www.facebook.com/tunaafonsina)
-- Cidade: Guimarães
-- Datas: 6 e 7 de Março de 2020
-- Stream: [Dia 7 (Facebook)](https://www.facebook.com/tunaafonsina/videos/509021469759135)
-
-## Espectáculo
-
-### [7/03/2020] Noite de Espectáculo (Sábado)
-
-- Local: Grande Auditório do Centro Cultural Vila Flor
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="jcA9L5CeWQU"><a href="https://www.youtube.com/watch?v=jcA9L5CeWQU">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/jcA9L5CeWQU){:target="\_blank"} | Alborada Minhota
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/jcA9L5CeWQU?t=117){:target="\_blank"} | Boémia
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/jcA9L5CeWQU?t=381){:target="\_blank"} | Terras de Portugal
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/jcA9L5CeWQU?t=571){:target="\_blank"} | Tunalmente Molhado
-5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/jcA9L5CeWQU?t=921){:target="\_blank"} | Bacchanalia
-6. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/jcA9L5CeWQU?t=1275){:target="\_blank"} | Adeus é Sempre Adeus
-
-## Prémios
-
-- **Participação Extra-Concurso**
-
-## Retrospectiva do Ensaiador
-
-## Notas
-
-## Fotografia e multimédia

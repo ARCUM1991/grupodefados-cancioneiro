@@ -1,18 +1,12 @@
+---
+festival:
+  nome: Encontro de Tunas Ilha de São Miguel
+  cidade: São Miguel
+  datas: '1992'
+  noites:
+  - nome: '[1992] Noite de Festival'
+    local: São Miguel
+  premios: []
+---
+
 # Encontro de Tunas Ilha de São Miguel (1992)
-
-- Tuna organizadora: #TODO
-- Cidade: São Miguel
-- Datas: 1992
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [1992] Noite de Festival
-
-- Local: São Miguel
-
-## Prémios
-
-- **Nenhum Prémio Arrecadado**
-
-## Notas

@@ -160,6 +160,7 @@ nav:
       - actuacoes/index.md
       - Festivais:
           - actuacoes/festivais/index.md
+          - Palmarés: actuacoes/festivais/premios.md
           - XXIII TUIST: actuacoes/festivais/2024/xxiii-tuist.md
           - XXX Tágides: actuacoes/festivais/2024/xxx-tagides.md
           - 6º Noites de Ronda: actuacoes/festivais/2024/6-noites-de-ronda.md

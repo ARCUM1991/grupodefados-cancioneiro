@@ -1,39 +1,36 @@
+---
+festival:
+  nome: III Tunão - Festival de Tunas Femininas
+  organizadora: Tun'ao Minho - Tuna Académica Feminina da Universidade do Minho
+  organizadora_url: https://www.facebook.com/TunaoMinho
+  cidade: Braga
+  datas: 16 e 17 de Novembro de 2018
+  stream:
+  - titulo: Dia 17 (Facebook)
+    url: https://www.facebook.com/100063719162143/videos/2411885835549415
+  noites:
+  - nome: Noite de Espectáculo (Sábado)
+    data: '2018-11-17'
+    local: Conservatório Calouste Gulbenkian De Braga
+    video: 3QjaRmtlEPk
+    alinhamento:
+    - musica: boemia
+      url: https://youtu.be/3QjaRmtlEPk
+    - musica: o-abraco-acontece
+      t: 292
+    - musica: a-flor-e-o-espinho
+      t: 762
+    - musica: hoy-estoy-aqui
+      t: 1099
+    - musica: sonho
+      t: 1500
+    - musica: adeus-e-sempre-adeus
+      t: 1823
+  participacao: extra-concurso
+---
+
 # III Tunão - Festival de Tunas Femininas (2018)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2018/iii-tunao.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [Tun'ao Minho - Tuna Académica Feminina da Universidade do Minho](https://www.facebook.com/TunaoMinho)
-- Cidade: Braga
-- Datas: 16 e 17 de Novembro de 2018
-- Stream: [Dia 17 (Facebook)](https://www.facebook.com/100063719162143/videos/2411885835549415)
-
-## Espectáculo
-
-### [17/11/2018] Noite de Espectáculo (Sábado)
-
-- Local: Conservatório Calouste Gulbenkian De Braga
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="3QjaRmtlEPk"><a href="https://www.youtube.com/watch?v=3QjaRmtlEPk">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/3QjaRmtlEPk){:target="\_blank"} | Boémia
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/3QjaRmtlEPk?t=292){:target="\_blank"} | O Abraço Acontece
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/3QjaRmtlEPk?t=762){:target="\_blank"} | A Flor e o Espinho
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/3QjaRmtlEPk?t=1099){:target="\_blank"} | Hoy Estoy Aquí
-5. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/3QjaRmtlEPk?t=1500){:target="\_blank"} | Sonho
-6. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/3QjaRmtlEPk?t=1823){:target="\_blank"} | Adeus é Sempre Adeus
-
-## Prémios
-
-- **Participação Extra-Concurso**
-
-## Retrospectiva do Ensaiador
-
-## Notas
-
-## Fotografia e multimédia

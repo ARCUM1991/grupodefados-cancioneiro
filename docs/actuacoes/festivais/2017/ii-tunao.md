@@ -1,21 +1,19 @@
+---
+festival:
+  nome: II Tunão - Festival de Tunas Femininas
+  organizadora: Tun'ao Minho - Tuna Académica Feminina da Universidade do Minho
+  organizadora_url: https://www.facebook.com/TunaoMinho
+  cidade: Braga
+  datas: 17 e 18 de Novembro de 2017
+  noites:
+  - nome: Noite de Festival (Sábado)
+    data: '2017-11-18'
+    local: Conservatório Calouste Gulbenkian De Braga
+  participacao: extra-concurso
+---
+
 # II Tunão - Festival de Tunas Femininas (2017)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2017/ii-tunao.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [Tun'ao Minho - Tuna Académica Feminina da Universidade do Minho](https://www.facebook.com/TunaoMinho)
-- Cidade: Braga
-- Datas: 17 e 18 de Novembro de 2017
-
-## Espectáculo
-
-### [18/11/2017] Noite de Festival (Sábado)
-
-- Local: Conservatório Calouste Gulbenkian De Braga
-
-## Prémios
-
-- **Participação Extra-Concurso**
-
-## Notas

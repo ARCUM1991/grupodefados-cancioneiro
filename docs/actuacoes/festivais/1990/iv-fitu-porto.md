@@ -1,18 +1,15 @@
+---
+festival:
+  nome: IV FITU "Cidade do Porto"
+  organizadora: TUP - Tuna Universitária do Porto
+  organizadora_url: https://www.facebook.com/tunauniversitariaporto
+  cidade: Porto
+  noites:
+  - nome: Noite de Festival
+    data: '1991-11-09'
+    local: Coliseu do Porto
+  premios:
+  - Tuna Mais Simpática
+---
+
 # IV FITU "Cidade do Porto" (1990)
-
-- Tuna organizadora: [TUP - Tuna Universitária do Porto](https://www.facebook.com/tunauniversitariaporto)
-- Cidade: Porto
-- Datas: 9 e 10 de Novembro 1991
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [09/11/1991] Noite de Festival
-
-- Local: Coliseu do Porto
-
-## Prémios
-
-- **Tuna Mais Simpática**
-
-## Notas

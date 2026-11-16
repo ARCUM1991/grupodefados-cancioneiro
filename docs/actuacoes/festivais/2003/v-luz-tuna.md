@@ -1,32 +1,30 @@
+---
+festival:
+  nome: V Festival Luz&Tuna
+  organizadora: Luz&Tuna - Tuna da Universidade Lusíada de Lisboa
+  organizadora_url: https://www.facebook.com/LUZTUNAE
+  cidade: Lisboa
+  datas: '2003'
+  stream:
+  - titulo: (Facebook)
+    url: https://www.facebook.com/LUZTUNAE/videos/1428583263995758
+  noites:
+  - nome: '[2003] Noite de Festival'
+    local: Grande Auditório do Centro Cultural de Belém
+    video: Qbloww036lw
+    alinhamento:
+    - musica: feira-de-caruaru
+      url: https://youtu.be/Qbloww036lw
+    - musica: una-furtiva-lagrima
+      t: 177
+    - musica: adeus-e-sempre-adeus
+      t: 485
+    - musica: funiculi-funicula
+      t: 623
+  premios:
+  - Melhor Tuna
+  - Melhor Pandeireta
+  - Melhor Bandeira
+---
+
 # V Festival Luz&Tuna (2003)
-
-- Tuna organizadora: [Luz&Tuna - Tuna da Universidade Lusíada de Lisboa](https://www.facebook.com/LUZTUNAE)
-- Cidade: Lisboa
-- Datas: 2003
-- Stream: [(Facebook)](https://www.facebook.com/LUZTUNAE/videos/1428583263995758)
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [2003] Noite de Festival
-
-- Local: Grande Auditório do Centro Cultural de Belém
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="Qbloww036lw"><a href="https://www.youtube.com/watch?v=Qbloww036lw">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-1. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/Qbloww036lw){:target="\_blank"} | A Feira de Caruaru
-2. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/Qbloww036lw?t=177){:target="\_blank"} | Una Furtiva Lagrima
-3. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/Qbloww036lw?t=485){:target="\_blank"} | Adeus É Sempre Adeus
-4. :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/Qbloww036lw?t=623){:target="\_blank"} | Funiculì Funiculà
-
-## Prémios
-
-- **Melhor Tuna**
-- **Melhor Pandeireta**
-- **Melhor Bandeira**
-
-## Notas

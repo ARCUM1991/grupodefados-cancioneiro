@@ -1,32 +1,32 @@
+---
+festival:
+  nome: XXIV FITU “Cidade do Porto”
+  organizadora: TUP - Tuna Universitária do Porto
+  organizadora_url: https://www.facebook.com/tunauniversitariaporto
+  cidade: Porto
+  datas: 15 e 16 de Outubro de 2010
+  ensaiador:
+  - Tom Sawyer
+  noites:
+  - nome: Noite de Festival (Sábado)
+    data: '2010-10-16'
+    local: Coliseu do Porto
+    alinhamento:
+    - musica: chico-fininho
+    - musica: boemia
+    - musica: partizan
+    - musica: o-abraco-acontece
+    - musica: adeus-e-sempre-adeus
+  premios:
+  - Melhor Bandeira
+  - Tuna do Público
+---
+
 # XXIV FITU “Cidade do Porto” (2010)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2010/xxiv-fitu-porto.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [TUP - Tuna Universitária do Porto](https://www.facebook.com/tunauniversitariaporto)
-- Cidade: Porto
-- Datas: 15 e 16 de Outubro de 2010
-- Ensaiador: Tom Sawyer
-
-## Espectáculo
-
-### [16/10/2010] Noite de Festival (Sábado)
-
-- Local: Coliseu do Porto
-
-#### Alinhamento da Actuação
-
-1. Chico Fininho
-2. Boémia
-3. Partizan
-4. O Abraço Acontece
-5. Adeus É Sempre Adeus
-
-## Prémios
-
-- **Melhor Bandeira**
-- **Prémio do Público**
 
 ## Notas
 - Estreia em festival do instrumental Partizan

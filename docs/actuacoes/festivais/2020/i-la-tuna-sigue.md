@@ -1,37 +1,30 @@
+---
+festival:
+  nome: I Festival Internacional Virtual de Tunas "La Tuna Sigue"
+  organizadora: TFUS - Tuna Femenina de la Universidad de La Sabana
+  organizadora_url: https://www.facebook.com/tunafemenina.unisabana
+  cidade: Online
+  datas: 27 de Setembro de 2020
+  stream:
+  - titulo: Dia 27 (Facebook)
+    url: https://www.facebook.com/experienciaunisabana/videos/339054353873554/
+  noites:
+  - nome: Noite de Espectáculo (Domingo)
+    data: '2020-09-27'
+    local: Online
+    video: oATZNdwXNL0
+    alinhamento:
+    - titulo: Apresentação da Tuna Universitária do Minho
+      url: https://youtu.be/oATZNdwXNL0
+    - titulo: Entrevista à Tuna Universitária do Minho
+      t: 111
+    - musica: boemia
+      t: 359
+  participacao: online
+---
+
 # I Festival Internacional Virtual de Tunas "La Tuna Sigue" (2020)
 
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2020/i-la-tuna-sigue.jpg){width=500}
 </figure>
-
-- Tuna organizadora: [TFUS - Tuna Femenina de la Universidad de La Sabana](https://www.facebook.com/tunafemenina.unisabana)
-- Cidade: Online
-- Datas: 27 de Setembro de 2020
-- Stream: [Dia 27 (Facebook)](https://www.facebook.com/experienciaunisabana/videos/339054353873554/)
-
-## Espectáculo
-
-### [27/09/2020] Noite de Espectáculo (Domingo)
-
-- Local: Online
-
-#### Vídeo da Actuação
-
-<div class="video-youtube" data-id="oATZNdwXNL0"><a href="https://www.youtube.com/watch?v=oATZNdwXNL0">Ver o vídeo no YouTube</a></div>
-
-#### Alinhamento da Actuação
-
-- :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/oATZNdwXNL0){:target="\_blank"} | Apresentação da Tuna Universitária do Minho
-- :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/oATZNdwXNL0?t=111){:target="\_blank"} | Entrevista à Tuna Universitária do Minho
-- :fontawesome-brands-youtube:{ .icon } [YouTube](https://youtu.be/oATZNdwXNL0?t=359){:target="\_blank"} | Boémia
-
-
-## Prémios
-
-- **Participação online**
-
-## Retrospectiva do Ensaiador
-
-## Notas
-
-## Fotografia e multimédia

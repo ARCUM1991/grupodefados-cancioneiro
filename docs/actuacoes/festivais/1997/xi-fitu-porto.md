@@ -1,19 +1,17 @@
+---
+festival:
+  nome: XI FITU "Cidade do Porto"
+  organizadora: TUP - Tuna Universitária do Porto
+  organizadora_url: https://www.facebook.com/tunauniversitariaporto
+  cidade: Porto
+  datas: 7 e 8 de Novembro 1997
+  noites:
+  - nome: Noite de Festival
+    data: '1997-11-08'
+    local: Coliseu do Porto
+  premios:
+  - 2ª Melhor Tuna
+  - Melhor Solista
+---
+
 # XI FITU "Cidade do Porto" (1997)
-
-- Tuna organizadora: [TUP - Tuna Universitária do Porto](https://www.facebook.com/tunauniversitariaporto)
-- Cidade: Porto
-- Datas: 7 e 8 de Novembro 1997
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [08/11/1997] Noite de Festival
-
-- Local: Coliseu do Porto
-
-## Prémios
-
-- **2ª Melhor Tuna**
-- **Melhor Solista**
-
-## Notas

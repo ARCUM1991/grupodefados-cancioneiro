@@ -1,0 +1,137 @@
+from pathlib import Path
+
+import yaml
+
+from biblioteca import festivais_dados as fd
+
+PAGINA = """---
+festival:
+  nome: XVI Ciclone - Festival Internacional de Tunas
+  cidade: Angra do Heroísmo, Açores
+  datas: 18 a 21 de Abril de 2024
+  organizadora: TUSA
+  organizadora_url: https://exemplo.pt/tusa
+  ensaiador: [Farruko, Benigni]
+  premios: [Melhor Tuna, Tuna Mais Tuna (Prémio Mestre Tuso)]
+  noites:
+    - nome: Noite de Espectáculo (Sábado)
+      data: 2024-04-20
+      local: Teatro Angrense
+      video: abcdefghijk
+      alinhamento:
+        - {musica: sonho, t: 119}
+        - {musica: [nem-as-paredes, adeus], t: 300}
+        - {titulo: Odessa Bulgarish, url: https://open.spotify.com/track/x}
+---
+
+# XVI Ciclone - Festival Internacional de Tunas (2024)
+
+<figure markdown class="cartaz">
+![Icon](x.jpg)
+</figure>
+
+## Notas
+
+Texto de alguém.
+"""
+
+TITULOS = {"sonho": "Sonho", "nem-as-paredes": "Nem às Paredes Confesso", "adeus": "Adeus é Sempre Adeus"}
+CTX = fd.Contexto(raiz="/raiz", titulo_musica=TITULOS.get)
+
+
+def _docs(tmp_path: Path) -> Path:
+    docs = tmp_path / "docs"
+    (docs / "actuacoes/festivais/2024").mkdir(parents=True)
+    (docs / "actuacoes/festivais/2023").mkdir(parents=True)
+    (docs / "actuacoes/festivais/2024/xvi-ciclone.md").write_text(PAGINA, encoding="utf-8")
+    (docs / "actuacoes/festivais/2024/index.md").write_text("# 2024\n", encoding="utf-8")
+    (docs / "actuacoes/festivais/2023/xi-padrecos.md").write_text(
+        "---\nfestival:\n  nome: XI - Padrecos\n  datas: '2007'\n  participacao: extra-concurso\n"
+        "  noites:\n    - {nome: Noite, data: 2023-05-01, alinhamento: [{musica: sonho}, {musica: perdida}]}\n"
+        "---\n\n# XI Padrecos (2023)\n",
+        encoding="utf-8",
+    )
+    return docs
+
+
+def test_ler_e_carregar(tmp_path: Path):
+    festivais = fd.carregar(_docs(tmp_path))
+    assert [f.slug for f in festivais] == ["xvi-ciclone", "xi-padrecos"]  # mais recente primeiro
+    ciclone, padrecos = festivais
+    assert ciclone.pagina == "actuacoes/festivais/2024/xvi-ciclone.md"
+    assert ciclone.curto == "XVI Ciclone"
+    assert padrecos.curto == "XI Padrecos"  # o número sozinho não chega
+    assert padrecos.premios is None  # não se sabe
+    assert fd.ler_dados("# Sem dados\n") == {}
+
+
+def test_corpo_do_festival(tmp_path: Path):
+    ciclone = fd.carregar(_docs(tmp_path))[0]
+    md = fd.corpo_festival(ciclone, CTX)
+    assert "<tr><th>Cidade</th><td>Angra do Heroísmo, Açores</td></tr>" in md
+    assert '<a href="https://exemplo.pt/tusa">TUSA</a>' in md
+    assert "<td>Farruko e Benigni</td>" in md
+    assert "### [20/04/2024] Noite de Espectáculo (Sábado)" in md
+    assert '<div class="video-youtube" data-id="abcdefghijk">' in md
+    # minuto do vídeo e ligação para a música
+    assert "[1:59](https://www.youtube.com/watch?v=abcdefghijk&t=119s)" in md
+    assert "| [Sonho](/raiz/musicas/sonho/)" in md
+    # medley: as duas músicas
+    assert "[Nem às Paredes Confesso](/raiz/musicas/nem-as-paredes/) + [Adeus é Sempre Adeus](/raiz/musicas/adeus/)" in md
+    # sem página: título e ligação própria
+    assert "[Spotify](https://open.spotify.com/track/x)" in md and "| Odessa Bulgarish" in md
+    assert "- **Tuna Mais Tuna (Prémio Mestre Tuso)**" in md
+
+
+def test_premios_omissos_vazios_e_extra_concurso(tmp_path: Path):
+    padrecos = fd.carregar(_docs(tmp_path))[1]
+    assert "Participação extra-concurso." in fd.corpo_festival(padrecos, CTX)
+    padrecos.dados.pop("participacao")
+    assert "## Prémios" not in fd.corpo_festival(padrecos, CTX)  # não se sabe
+    padrecos.dados["premios"] = []
+    assert "Nenhum prémio." in fd.corpo_festival(padrecos, CTX)
+
+
+def test_inserir_a_seguir_ao_cartaz():
+    md = "# T\n\n<figure markdown class=\"cartaz\">\n![x](y)\n</figure>\n\n## Notas\n"
+    out = fd.inserir(md, "BLOCO")
+    assert out.index("</figure>") < out.index("BLOCO") < out.index("## Notas")
+    assert fd.inserir("# T\n\n## Notas\n", "BLOCO").index("BLOCO") < fd.inserir("# T\n\n## Notas\n", "BLOCO").index("## Notas")
+
+
+def test_palmares_tabela_e_onde_tocamos(tmp_path: Path):
+    festivais = fd.carregar(_docs(tmp_path))
+    pal = fd.palmares(festivais, CTX, ["Melhor Tuna", "Tuna Mais Tuna"])
+    assert pal.index("Melhor Tuna") < pal.index("Tuna Mais Tuna")
+    assert "<td>Tuna Mais Tuna</td><td>1</td>" in pal  # o pormenor entre parênteses conta no prémio
+    assert "### 2024" in pal
+    tab = fd.tabela(festivais, CTX)
+    assert tab.count("<tr data-procura") == 2
+    assert 'data-procura="2024 xvi ciclone' in tab
+    assert "Extra-concurso" in tab
+    onde = fd.onde_tocamos("sonho", festivais, CTX)
+    assert onde.startswith("## Onde a tocámos")
+    assert "2024 · [XVI Ciclone](/raiz/actuacoes/festivais/2024/xvi-ciclone/)" in onde
+    assert "[vídeo em 1:59](https://www.youtube.com/watch?v=abcdefghijk&t=119s)" in onde
+    assert "2023 · [XI Padrecos]" in onde
+    assert fd.onde_tocamos("nada", festivais, CTX) == ""
+
+
+def test_avisos(tmp_path: Path):
+    festivais = fd.carregar(_docs(tmp_path))
+    av = fd.avisos(festivais, {"sonho", "nem-as-paredes", "adeus"}, {"Melhor Tuna", "Tuna Mais Tuna"})
+    assert av == [
+        "actuacoes/festivais/2023/xi-padrecos.md: datas '2007' não são de 2023",
+        "actuacoes/festivais/2023/xi-padrecos.md: música 'perdida' não está no catálogo",
+    ]
+
+
+def test_festivais_do_repositorio():
+    """Todas as páginas têm dados, e músicas e prémios batem certo com o catálogo."""
+    docs = Path("docs")
+    festivais = fd.carregar(docs)
+    assert len(festivais) >= 211
+    musicas = {p.stem for p in Path("catalogo/musicas").glob("*.yaml")}
+    premios = set(yaml.safe_load(Path("catalogo/premios.yaml").read_text(encoding="utf-8")))
+    av = fd.avisos(festivais, musicas, premios)
+    assert not [a for a in av if "sem bloco" in a or "catálogo" in a or "premios.yaml" in a], av

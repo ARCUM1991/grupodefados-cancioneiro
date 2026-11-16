@@ -1,19 +1,16 @@
+---
+festival:
+  nome: IV Festival de Tunas da Universidade Lusíada
+  organizadora: TAULP - Tuna Académica da Universidade Lusíada do Porto
+  organizadora_url: https://www.facebook.com/TAULP
+  cidade: Porto
+  datas: '1995'
+  noites:
+  - nome: '[1995] Noite de Festival'
+    local: Porto
+  premios:
+  - Tuna Mais Tuna
+  - Melhor Solista
+---
+
 # IV Festival de Tunas da Universidade Lusíada (1995)
-
-- Tuna organizadora: [TAULP - Tuna Académica da Universidade Lusíada do Porto](https://www.facebook.com/TAULP)
-- Cidade: Porto
-- Datas: 1995
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [1995] Noite de Festival
-
-- Local: Porto
-
-## Prémios
-
-- **Tuna Mais Tuna**
-- **Melhor Solista**
-
-## Notas

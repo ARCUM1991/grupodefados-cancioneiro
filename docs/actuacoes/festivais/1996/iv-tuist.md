@@ -1,18 +1,14 @@
+---
+festival:
+  nome: IV TUIST – Festival Internacional de Tunas do Instituto Superior Técnico
+  organizadora: TUIST - Tuna Universitária do Instituto Superior Técnico
+  organizadora_url: https://www.facebook.com/tuist
+  cidade: Lisboa
+  datas: '1996'
+  noites:
+  - nome: '[1996] Noite de Festival'
+    local: Coliseu dos Recreios
+  premios: []
+---
+
 # IV TUIST – Festival Internacional de Tunas do Instituto Superior Técnico (1996)
-
-- Tuna organizadora: [TUIST - Tuna Universitária do Instituto Superior Técnico](https://www.facebook.com/tuist)
-- Cidade: Lisboa
-- Datas: 1996
-- Ensaiador: #TODO
-
-## Espectáculo
-
-### [1996] Noite de Festival
-
-- Local: Coliseu dos Recreios
-
-## Prémios
-
-- **Nenhum Prémio Arrecadado**
-
-## Notas

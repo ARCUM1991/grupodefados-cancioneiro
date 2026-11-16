@@ -1,3 +1,4 @@
+import logging
 import re
 import sys
 from pathlib import Path
@@ -10,9 +11,14 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from biblioteca import catalogo as _catalogo  # noqa: E402
+from biblioteca import festivais_dados as _festivais_dados  # noqa: E402
 from biblioteca import render as _render  # noqa: E402
 
 _PAGINA_MUSICA = re.compile(r"^(?:labs/)?musicas/([^/]+)/")
+_PAGINA_INDICE_MUSICA = re.compile(r"^musicas/([^/]+)/index\.md$")
+log = logging.getLogger("mkdocs.plugins.festivais")
+# Dados dos festivais lidos em define_env e usados em on_post_page_macros.
+_FESTIVAIS: dict = {}
 
 
 def define_env(env):
@@ -85,6 +91,28 @@ def define_env(env):
     def colecao(slug):
         return _render.colecao(cat, slug)
 
+    # ------------------------------------------------------------- festivais
+    # Os dados vivem no topo de cada página de festival (ver biblioteca/festivais_dados.py).
+    festivais = _festivais_dados.carregar(docs)
+    premios = list((yaml.safe_load(open("catalogo/premios.yaml", encoding="utf-8")) or {}).keys())
+    fctx = _festivais_dados.Contexto(
+        raiz=base_path,
+        titulo_musica=lambda s: cat.musicas[s].titulo if s in cat.musicas else None,
+    )
+    _FESTIVAIS.update(lista=festivais, ctx=fctx, por_pagina={f.pagina: f for f in festivais})
+    problemas = _festivais_dados.avisos(festivais, set(cat.musicas), set(premios))
+    if problemas:
+        # Informação, não aviso: não deve parar o build em modo estrito.
+        log.info("Festivais: %d dados por rever:\n  %s", len(problemas), "\n  ".join(problemas))
+
+    @env.macro
+    def palmares():
+        return _festivais_dados.palmares(festivais, fctx, premios)
+
+    @env.macro
+    def todos_os_festivais():
+        return _festivais_dados.tabela(festivais, fctx)
+
 
 def on_post_page_macros(env):
     """Depois das macros: as listas de festivais passam a grelha de cartazes."""
@@ -99,3 +127,20 @@ def on_post_page_macros(env):
     env.markdown = _festivais.transformar(
         env.markdown, caminho, Path(env.conf["docs_dir"]), raiz
     )
+
+    # Página de um festival: ficha, noites e prémios a partir dos dados do topo.
+    festival = _FESTIVAIS.get("por_pagina", {}).get(caminho)
+    if festival is not None:
+        bloco = _festivais_dados.corpo_festival(festival, _FESTIVAIS["ctx"])
+        env.markdown = _festivais_dados.inserir(env.markdown, bloco)
+        return
+
+    # Página de uma música: em que festivais foi tocada.
+    m = _PAGINA_INDICE_MUSICA.match(caminho)
+    if m and _FESTIVAIS:
+        seccao = _festivais_dados.onde_tocamos(m.group(1), _FESTIVAIS["lista"], _FESTIVAIS["ctx"])
+        if seccao:
+            if "\n## Notas" in env.markdown:
+                env.markdown = env.markdown.replace("\n## Notas", "\n" + seccao + "\n## Notas", 1)
+            else:
+                env.markdown = env.markdown.rstrip() + "\n\n" + seccao
