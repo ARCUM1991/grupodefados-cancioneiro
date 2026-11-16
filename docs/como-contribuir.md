@@ -134,6 +134,10 @@ Para além dos acordes entre parêntesis rectos, a página da cifra reconhece:
 
 Quem lê pode depois transpor o tom, aumentar a letra e pôr a cifra a rolar sozinha, com o ecrã sempre ligado.
 
+Escreve os acordes na grafia que a página reconhece: `Cmaj7` (e não `C7M` ou `C7+`), `E°7` ou `Edim7` (e não `Eº7`), `A(#5)` (e não `A5+`) e `G/D` para o baixo.
+
+As cifras que vieram do Cancioneiro da Tuna têm a letra completa só nas músicas da Tuna e nas que já estão em domínio público. Nas outras ficam só os acordes, linha a linha, porque o site é público e a letra tem direitos de autor. Se souberes que uma música é da Tuna, acrescenta a letra.
+
 ### Como ponho um vídeo do YouTube numa página?
 
 Em vez de colar o código de incorporação do YouTube, usa:
