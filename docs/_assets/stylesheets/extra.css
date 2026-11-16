@@ -1239,6 +1239,7 @@ html.leitor-pdf-aberto {
 }
 .md-typeset .indice-festivais__onde {
   display: block;
+  opacity: 1; /* o tema põe os <small> a 75%, o que tira contraste ao cinzento */
   color: var(--md-default-fg-color--light);
   font-family: var(--md-text-font-family);
   font-size: 0.72rem;
