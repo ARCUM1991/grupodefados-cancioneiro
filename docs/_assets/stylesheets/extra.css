@@ -36,7 +36,8 @@
   --md-footer-bg-color--dark: #ececf0;
   --md-footer-fg-color: var(--tum-tinta);
   --md-footer-fg-color--light: #5f636e;
-  --md-footer-fg-color--lighter: #8a8d96;
+  /* sobre o fundo do rodapé (#ececf0) tem de ter contraste de 4,5 */
+  --md-footer-fg-color--lighter: #5f636e;
   --tum-linha: #ececf0;
   --tum-fundo-suave: #f5f5f8;
   --tum-cabecalho: #ffffff;
