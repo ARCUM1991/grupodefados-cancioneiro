@@ -20,11 +20,13 @@ import yaml
 
 TIPOS = ("partitura", "guia", "audio", "tablatura", "outro")
 ESTADOS = ("repertorio", "arquivo", "labs", "por-classificar")
+# De onde vem a música (independente do estado). Vazio = por classificar.
+CLASSIFICACOES = ("original", "arranjo", "versao", "terceira-parte", "lab")
 VOZES = ("baixo", "medio-baixo", "medio-alto", "alto")
 CAMPOS_FICHA = ("tonalidade", "tempo", "musica", "letra", "arranjo", "estreia")
 
 _CAMPOS_MUSICA = {
-    "slug", "titulo", "estado", "nomes_alternativos", "pagina", "ficha", "ficheiros", "drive",
+    "slug", "titulo", "estado", "classificacao", "nomes_alternativos", "pagina", "ficha", "ficheiros", "drive",
 }  # fmt: skip
 _SEGMENTO = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _FICHEIRO = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]{1,8})?$")
@@ -59,6 +61,7 @@ class Musica:
     slug: str
     titulo: str
     estado: str = "por-classificar"
+    classificacao: str = ""
     nomes_alternativos: list[str] = field(default_factory=list)
     ficha: dict = field(default_factory=dict)
     ficheiros: list[Ficheiro] = field(default_factory=list)
@@ -143,6 +146,7 @@ def _musica(dados, caminho: Path) -> Musica:
         slug=str(dados["slug"]),
         titulo=str(dados["titulo"]),
         estado=str(dados.get("estado") or "por-classificar"),
+        classificacao=str(dados.get("classificacao") or ""),
         nomes_alternativos=[str(n) for n in dados.get("nomes_alternativos") or []],
         ficha={k: v for k, v in (dados.get("ficha") or {}).items() if v not in (None, "")},
         ficheiros=[_ficheiro(f, str(caminho)) for f in dados.get("ficheiros") or []],
@@ -250,6 +254,10 @@ def validar(cat: Catalogo) -> list[str]:
             erros.append(f"{onde}: o slug '{slug}' não coincide com o nome do ficheiro")
         if m.estado not in ESTADOS:
             erros.append(f"{onde}: estado '{m.estado}' inválido (use {', '.join(ESTADOS)})")
+        if m.classificacao and m.classificacao not in CLASSIFICACOES:
+            erros.append(
+                f"{onde}: classificação '{m.classificacao}' inválida (use {', '.join(CLASSIFICACOES)})"
+            )
         for campo in m.ficha:
             if campo not in CAMPOS_FICHA:
                 erros.append(
@@ -300,6 +308,8 @@ def _ficheiro_para_dict(f: Ficheiro) -> dict:
 
 def musica_para_dict(m: Musica) -> dict:
     d: dict = {"slug": m.slug, "titulo": m.titulo, "estado": m.estado}
+    if m.classificacao:
+        d["classificacao"] = m.classificacao
     if m.nomes_alternativos:
         d["nomes_alternativos"] = list(m.nomes_alternativos)
     if m.pagina != f"musicas/{m.slug}/index.md":

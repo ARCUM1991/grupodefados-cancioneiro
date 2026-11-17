@@ -166,7 +166,7 @@ def on_post_page_macros(env):
             str(f.get("tonalidade") or ""),
             str(f.get("tempo") or ""),
             f"Letra: {f['letra']}" if f.get("letra") else "",
-            _render.ESTADO_NOME.get(mus.estado, ""),
+            _render.CLASSIFICACAO_NOME.get(mus.classificacao, ""),
         ]
         env.markdown = _cifras.capa(env.markdown, pilulas)
         # A gravação mais recente da Tuna, logo a seguir ao título.

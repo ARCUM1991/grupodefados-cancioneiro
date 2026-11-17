@@ -246,6 +246,16 @@ Cada página de música começa sempre da mesma maneira:
 
 Para corrigir um título, a voz de uma guia ou o estado de uma música (`repertorio`, `arquivo`, `labs`, `por-classificar`), edita-se o ficheiro da música no catálogo e propõe-se a alteração, como em qualquer outra página.
 
+A **classificação** (`classificacao:` no ficheiro da música) diz de onde vem a música:
+
+- `original`: música e letra da Tuna.
+- `arranjo`: música de outro autor com letra ou arranjo da Tuna.
+- `versao`: música de outro artista, tocada pela Tuna.
+- `terceira-parte`: música de convívio, do cancioneiro da 3.ª parte; não vai a palco.
+- `lab`: em experiência, ainda não é repertório.
+
+Sem `classificacao`, a música aparece como «Por classificar».
+
 ### Como ingiro o material de uma música?
 
 A ingestão traz os ficheiros da Drive para o armazenamento e regista-os no catálogo. Faz-se no computador de quem tem acesso de escrita ao armazenamento (sessão iniciada com `az login`), a partir da raiz do repositório:

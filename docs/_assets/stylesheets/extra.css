@@ -794,8 +794,19 @@ figure.cartaz img {
   background: color-mix(in srgb, var(--tum-vermelho) 10%, transparent);
   color: var(--md-default-fg-color);
 }
-.estado--labs {
+.estado--labs,
+.classificacao--lab {
   border-style: dashed;
+}
+.classificacao--original {
+  border-color: var(--tum-vermelho);
+  background: var(--tum-vermelho);
+  color: #fff;
+}
+.classificacao--arranjo {
+  border-color: var(--tum-vermelho);
+  background: color-mix(in srgb, var(--tum-vermelho) 10%, transparent);
+  color: var(--md-default-fg-color);
 }
 
 .md-typeset table.ficha {

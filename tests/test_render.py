@@ -93,12 +93,15 @@ def test_ficha():
 
 def test_indice_so_liga_paginas_que_existem():
     ctx = Contexto(raiz_site="/sub", paginas={"musicas/essencia/index.md"})
-    html = render.indice_musicas(_cat(), ctx)
+    cat0 = _cat()
+    cat0.musicas["essencia"].classificacao = "original"
+    html = render.indice_musicas(cat0, ctx)
     assert '<a href="/sub/musicas/essencia/">Essência</a>' in html
     assert "<td>Sonho</td>" in html
     assert 'data-procura="essencia"' in html and 'class="filtro-musicas__texto"' in html
-    # dois estados presentes (repertorio e por-classificar): há botões de estado
-    assert 'data-estado="repertorio" aria-pressed="false">Em repertório</button>' in html
+    # duas classificações presentes (original e por classificar): há botões de filtro
+    assert 'data-estado="original" aria-pressed="false">Original</button>' in html
+    assert 'data-estado="por-classificar" aria-pressed="false">Por classificar</button>' in html
     assert html.index("Essência") < html.index("Sonho")
     assert "Por ingerir" in html  # há pastas pendentes
     cat = _cat()
@@ -146,3 +149,15 @@ def test_video_tocavel_e_nao_tocavel():
     assert '<video controls preload="none" playsinline src="https://exemplo.test/material/musicas/fim/guias/bandolim/guia.mp4"' in html
     linha = next(l for l in html.splitlines() if "antigo.avi" in l)
     assert "<video" not in linha and "Descarregar AVI" in linha
+
+
+def test_classificacao_na_ficha_e_validada():
+    cat = _cat()
+    assert "Por classificar" in render.ficha(cat, "essencia")
+    cat.musicas["essencia"].classificacao = "arranjo"
+    html = render.ficha(cat, "essencia")
+    assert 'class="estado classificacao--arranjo"' in html and ">Arranjo</span>" in html
+    from biblioteca import catalogo
+    cat.musicas["essencia"].classificacao = "cover"
+    assert any("classificação 'cover' inválida" in e for e in catalogo.validar(cat))
+    assert catalogo.musica_para_dict(cat.musicas["sonho"]).get("classificacao") is None

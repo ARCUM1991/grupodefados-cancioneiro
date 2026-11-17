@@ -22,6 +22,21 @@ ESTADO_NOME = {
     "labs": "Labs",
     "por-classificar": "Por classificar",
 }
+CLASSIFICACAO_NOME = {
+    "original": "Original",
+    "arranjo": "Arranjo",
+    "versao": "Versão",
+    "terceira-parte": "Terceira parte",
+    "lab": "Lab",
+    "": "Por classificar",
+}
+CLASSIFICACAO_DESCRICAO = {
+    "original": "Música e letra da Tuna.",
+    "arranjo": "Música de outro autor com letra ou arranjo da Tuna.",
+    "versao": "Música de outro artista, tocada pela Tuna.",
+    "terceira-parte": "Música de convívio, do cancioneiro da 3.ª parte; não vai a palco.",
+    "lab": "Em experiência: ainda não é repertório.",
+}
 FICHA_NOME = {
     "tonalidade": "Tonalidade",
     "tempo": "Tempo",
@@ -53,6 +68,14 @@ def _aviso(titulo: str, texto: str = "") -> str:
 def _estado(m: Musica) -> str:
     nome = ESTADO_NOME.get(m.estado, m.estado)
     return f'<span class="estado estado--{escape(m.estado)}">{escape(nome)}</span>'
+
+
+def _classificacao(m: Musica) -> str:
+    c = m.classificacao
+    nome = CLASSIFICACAO_NOME.get(c, c)
+    titulo = CLASSIFICACAO_DESCRICAO.get(c, "")
+    attr = f' title="{escape(titulo, quote=True)}"' if titulo else ""
+    return f'<span class="estado classificacao--{escape(c or "por-classificar")}"{attr}>{escape(nome)}</span>'
 
 
 def _item(cat: Catalogo, f: Ficheiro) -> str:
@@ -129,7 +152,9 @@ def ficha(cat: Catalogo, slug: str | None) -> str:
     m = _musica(cat, slug)
     if isinstance(m, str):
         return m
-    linhas = [f"<tr><th>Estado</th><td>{_estado(m)}</td></tr>"]
+    linhas = [f"<tr><th>Classificação</th><td>{_classificacao(m)}</td></tr>"]
+    if m.estado != "por-classificar":
+        linhas.append(f"<tr><th>Estado</th><td>{_estado(m)}</td></tr>")
     for campo in CAMPOS_FICHA:
         if campo in m.ficha:
             # o valor é Markdown de uma linha (pode ter links): converte-se aqui,
@@ -244,24 +269,24 @@ def indice_musicas(cat: Catalogo, ctx: Contexto) -> str:
         # texto de procura sem acentos: o título e os nomes alternativos
         procura = " ".join(slugificar(n).replace("-", " ") for n in [m.titulo, *m.nomes_alternativos])
         linhas.append(
-            f'<tr data-procura="{escape(procura, quote=True)}" data-estado="{escape(m.estado)}">'
+            f'<tr data-procura="{escape(procura, quote=True)}" data-estado="{escape(m.classificacao or 'por-classificar')}">'
             f"<td>{_link_musica(m, ctx)}</td>"
             f"<td>{_link_cifra(m, ctx) or nao}</td>"
-            f"<td>{_estado(m)}</td>"
+            f"<td>{_classificacao(m)}</td>"
             f"<td>{sim if 'partitura' in tipos else nao}</td>"
             f"<td>{len(guias) or nao}</td>"
             f"<td>{sim if 'audio' in tipos else nao}</td>"
             + (f"<td>{len(m.drive) or nao}</td>" if pendentes else "")
             + "</tr>"
         )
-    estados = [e for e in ESTADO_NOME if any(m.estado == e for m in musicas)]
+    classes = [c for c in CLASSIFICACAO_NOME if any(m.classificacao == c for m in musicas)]
     botoes = ""
-    if len(estados) > 1:
-        botoes = '<div class="filtro-musicas__estados" role="group" aria-label="Estado">'
+    if len(classes) > 1:
+        botoes = '<div class="filtro-musicas__estados" role="group" aria-label="Classificação">'
         botoes += '<button type="button" data-estado="" aria-pressed="true">Todas</button>'
         botoes += "".join(
-            f'<button type="button" data-estado="{e}" aria-pressed="false">{ESTADO_NOME[e]}</button>'
-            for e in estados
+            f'<button type="button" data-estado="{c or "por-classificar"}" aria-pressed="false">{CLASSIFICACAO_NOME[c]}</button>'
+            for c in classes
         )
         botoes += "</div>"
     filtro = (
@@ -275,7 +300,7 @@ def indice_musicas(cat: Catalogo, ctx: Contexto) -> str:
     )
     return (
         f"\n{filtro}\n"
-        '<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="indice-musicas">\n<thead><tr><th>Música</th><th>Cifra</th><th>Estado</th>'
+        '<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="indice-musicas">\n<thead><tr><th>Música</th><th>Cifra</th><th>Classificação</th>'
         '<th>Partitura</th><th title="Instrumentos com guia no manual">Guias</th><th>Áudio</th>'
         + ('<th title="Pastas da Drive ainda por ingerir">Por ingerir</th>' if pendentes else "")
         + "</tr></thead>\n<tbody>\n"
