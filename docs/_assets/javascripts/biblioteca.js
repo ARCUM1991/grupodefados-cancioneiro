@@ -193,7 +193,7 @@
     const id = el.dataset.id;
     const tipo = el.dataset.tipo || "track";
     if (!/^[A-Za-z0-9]{10,}$/.test(id) || !/^(track|album|playlist)$/.test(tipo)) return;
-    const titulo = (document.querySelector(".md-content h1")?.textContent || "").replace("¶", "").trim();
+    const titulo = el.dataset.titulo || (document.querySelector(".md-content h1")?.textContent || "").replace("¶", "").trim();
 
     const botao = document.createElement("button");
     botao.type = "button";

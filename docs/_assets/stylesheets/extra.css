@@ -252,6 +252,25 @@ input,
   width: 40%;
 }
 
+/* Discografia: faixas numeradas com a duração à direita */
+.md-typeset ol.discografia {
+  margin-left: 1.4em;
+}
+.md-typeset ol.discografia li {
+  margin: 0;
+  padding: 0.35em 0;
+  border-bottom: 1px solid var(--tum-linha);
+}
+.md-typeset ol.discografia li::marker {
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .discografia__duracao {
+  float: right;
+  margin-left: 1em;
+  color: var(--md-default-fg-color--light);
+  font-variant-numeric: tabular-nums;
+}
+
 /* ------------------------------------------------------ página inicial */
 
 .inicio {

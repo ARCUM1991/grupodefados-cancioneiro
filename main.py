@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from biblioteca import catalogo as _catalogo  # noqa: E402
 from biblioteca import cifras as _cifras  # noqa: E402
+from biblioteca import discografia as _discografia  # noqa: E402
 from biblioteca import festivais_dados as _festivais_dados  # noqa: E402
 from biblioteca import percussao as _percussao  # noqa: E402
 from biblioteca import render as _render  # noqa: E402
@@ -56,6 +57,7 @@ def define_env(env):
         )
     _CATALOGO["cat"] = cat
     _CATALOGO["percussao"] = _percussao.carregar(Path("catalogo/percussao.yaml"))
+    _CATALOGO["discografia"] = _discografia.carregar(Path("catalogo/discografia.yaml"))
 
     docs = Path(env.conf["docs_dir"])
     ctx = _render.Contexto(
@@ -72,6 +74,10 @@ def define_env(env):
         caminho = getattr(ficheiro, "src_uri", None) or getattr(pagina, "path", None) or ""
         m = _PAGINA_MUSICA.match(caminho)
         return m.group(1) if m else None
+
+    @env.macro
+    def discografia():
+        return _discografia.pagina(_CATALOGO["discografia"], base_path)
 
     @env.macro
     def percussao_kits():
@@ -163,6 +169,8 @@ def on_post_page_macros(env):
             _render.ESTADO_NOME.get(mus.estado, ""),
         ]
         env.markdown = _cifras.capa(env.markdown, pilulas)
+        # A gravação mais recente da Tuna, logo a seguir ao título.
+        env.markdown = _discografia.com_leitor(env.markdown, _CATALOGO.get("discografia", []), m.group(1))
 
     # Página de uma música: a cifra primeiro (vem de cifra.md, ao lado).
     if m:
@@ -185,6 +193,15 @@ def on_post_page_macros(env):
             env.markdown = _percussao.inserir(
                 env.markdown, _percussao.seccao(_CATALOGO["percussao"], m.group(1), raiz)
             )
+
+    # Página de uma música: em que álbuns foi gravada.
+    if m and _CATALOGO.get("discografia"):
+        seccao = _discografia.seccao(_CATALOGO["discografia"], m.group(1), raiz)
+        if seccao:
+            if "\n## Notas" in env.markdown:
+                env.markdown = env.markdown.replace("\n## Notas", "\n" + seccao + "\n## Notas", 1)
+            else:
+                env.markdown = env.markdown.rstrip() + "\n\n" + seccao
 
     # Página de uma música: em que festivais foi tocada.
     if m and _FESTIVAIS:

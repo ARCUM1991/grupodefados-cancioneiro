@@ -69,3 +69,29 @@ def test_virgulas_a_mais_dao_erro(tmp_path):
     f.write_text("musicas:\n  sonho:\n    - [Bombo, maceta, de pano]\n", encoding="utf-8")
     with pytest.raises(ValueError, match="vírgulas a mais"):
         percussao.carregar(f)
+
+
+def test_discografia(tmp_path):
+    from biblioteca import discografia
+
+    f = tmp_path / "d.yaml"
+    f.write_text(
+        "albuns:\n"
+        "  - {titulo: Velho, ano: 2000, spotify: AAAAAAAAAAAA, faixas: [{titulo: Sonho, spotify: BBBBBBBBBBBB, duracao: '2:51', slug: sonho}]}\n"
+        "  - {titulo: Novo, ano: 2014, spotify: CCCCCCCCCCCC, faixas: [{titulo: Sonho, spotify: DDDDDDDDDDDD, slug: sonho}, {titulo: Outra, spotify: EEEEEEEEEEEE}]}\n",
+        encoding="utf-8",
+    )
+    albuns = discografia.carregar(f)
+    assert [a.titulo for a in albuns] == ["Novo", "Velho"]
+    html = discografia.pagina(albuns, "/r")
+    assert html.index("## Novo (2014)") < html.index("## Velho (2000)")
+    assert 'data-tipo="album" data-id="CCCCCCCCCCCC" data-titulo="Novo"' in html
+    assert '<a href="/r/musicas/sonho/">Sonho</a>' in html and "<span class=\"discografia__faixa\">Outra</span>" in html
+    md = '# Sonho { .musica-capa__titulo }\n\n<ul class="musica-capa__pilulas"><li>Em</li></ul>\n\n## Cifra\n'
+    out = discografia.com_leitor(md, albuns, "sonho")
+    assert out.index("</ul>") < out.index('data-id="DDDDDDDDDDDD"') < out.index("## Cifra")
+    assert discografia.com_leitor(out, albuns, "sonho") == out  # não repete
+    assert discografia.com_leitor(md, albuns, "fim") == md
+    s = discografia.seccao(albuns, "sonho")
+    assert s.index("Novo (2014)") < s.index("Velho (2000)")
+    assert discografia.seccao(albuns, "fim") == ""

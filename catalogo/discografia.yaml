@@ -1,0 +1,69 @@
+# Discografia da Tuna, como está no Spotify.
+# Cada faixa liga à página da música quando ela existe no catálogo (slug).
+
+albuns:
+  - titulo: "Essência"
+    ano: 2014
+    spotify: 3VKBLTzlLl8gEU6WSM1ZTn
+    faixas:
+      - {titulo: "Alborada Minhota", spotify: 2ZIJDjiJ5BRdV6BF3WfNur, duracao: "2:46", slug: alborada-minhota}
+      - {titulo: "Essência", spotify: 6tikZits4fmod9n4J0pCcj, duracao: "2:33", slug: essencia}
+      - {titulo: "Partizan", spotify: 1Z4uNOdueuC6vGejEOaJqM, duracao: "5:37", slug: partizan}
+      - {titulo: "Sonho", spotify: 4bzPvkliZotdRX8Du8H7kb, duracao: "2:51", slug: sonho}
+      - {titulo: "O Abraço Acontece", spotify: 3sHpvbwjYTqAufU5omTipe, duracao: "3:19", slug: o-abraco-acontece}
+      - {titulo: "O Tejo Corre No Tejo", spotify: 3z4c2wwRsoSTKpWicbwnoN, duracao: "2:46", slug: o-tejo-corre-no-tejo}
+      - {titulo: "Con Te Partirò", spotify: 02geu8NQOyHYUOPRikrR2A, duracao: "4:13", slug: con-te-partiro}
+      - {titulo: "Desejo", spotify: 3dbaOYpC0Ny4K1wbrBYXlk, duracao: "5:10", slug: desejo}
+      - {titulo: "Una Furtiva Lagrima", spotify: 7unMJjug7yXCM3ZJvc3MyG, duracao: "4:58", slug: una-furtiva-lagrima}
+      - {titulo: "Fim", spotify: 0OQ4pQp0wMqql2kifIdimd, duracao: "3:34", slug: fim}
+      - {titulo: "Adeus É Sempre Adeus", spotify: 4bjzhzPg1UWPurJCCh9yb5, duracao: "2:04", slug: adeus-e-sempre-adeus}
+      - {titulo: "Essência (RMz remix)", spotify: 25bbSIzwZwMyeGeoGflXFP, duracao: "2:32", slug: essencia}
+  - titulo: "Tuna Universitária do Minho"
+    ano: 2000
+    spotify: 1c2aNc566sm9uHNEVZpKbl
+    faixas:
+      - {titulo: "Gaudeamus Igitur", spotify: 5SkCtGVNEo9YhqEVq60AJq, duracao: "1:08"}
+      - {titulo: "Capas Negras", spotify: 76qRWYAe6nreW0S7UVJ9A9, duracao: "5:52", slug: capas-negras}
+      - {titulo: "Gerês Tónico", spotify: 4uJ7ESxvWysDDC5UkWswxg, duracao: "3:12", slug: geres-tonico}
+      - {titulo: "O' Surdato Innamurato", spotify: 2D045nrDdk2xcQ7ZrljIy3, duracao: "3:48"}
+      - {titulo: "Samba da Rosa", spotify: 1iMzJD9g4IePIU4bJ8v5Oh, duracao: "5:15"}
+      - {titulo: "Dança Húngara Nº 5", spotify: 05urC9InCTPFCPsAZDHLCr, duracao: "3:15"}
+      - {titulo: "Amor Vida de Mi Vida", spotify: 1LmjwkHPipQNN7LEPTfZg2, duracao: "3:22"}
+      - {titulo: "Terras de Portugal", spotify: 5OLXCsnUSccNPHidXUIA4k, duracao: "1:49", slug: terras-de-portugal}
+      - {titulo: "Tunalmente Molhado", spotify: 3PTWLB79IhTMlhKVwTnaJW, duracao: "4:03", slug: tunalmente-molhado}
+      - {titulo: "Terra Amada", spotify: 6G1dEUKhcakzE74KnjIOmU, duracao: "5:53", slug: terra-amada}
+      - {titulo: "Noites Cariocas", spotify: 0leqp6hVVkPCezQRcVIrKv, duracao: "3:04"}
+      - {titulo: "Musica Proibita", spotify: 1S4S5wT2UNXogG3OIvFoiP, duracao: "4:05"}
+      - {titulo: "Tango à Cantina", spotify: 2BVPNHfjPaIvWBhYRrS2CO, duracao: "2:25", slug: tango-a-cantina}
+      - {titulo: "A Fonte e o Teu Nome", spotify: 3k70PH1t2LEURiCYwb9Swu, duracao: "3:17", slug: a-fonte-e-o-teu-nome}
+      - {titulo: "Despedida", spotify: 2WtzccmdJCB7xhII1CpzrQ, duracao: "5:08", slug: despedida}
+      - {titulo: "A Pilinha", spotify: 0eU1adssJeH9BsTfyIHeWc, duracao: "2:34", slug: pilinha-de-braga}
+      - {titulo: "Boémia", spotify: 05SI80fhTxSXMkwvNRqvFd, duracao: "2:36", slug: boemia}
+      - {titulo: "Estrela Polar", spotify: 2LfCbdEmTfjqD7e4WS4Q0a, duracao: "4:07"}
+      - {titulo: "Torna a Sorriento", spotify: 5HBhLByVxAa5Z7WPYGZQXJ, duracao: "4:26"}
+      - {titulo: "Odeon", spotify: 6jiJwEw6WJySEfgf1meTLA, duracao: "3:07"}
+      - {titulo: "És Tu", spotify: 0HlznRYzO1cGDv0GFOGrwG, duracao: "3:26", slug: es-tu}
+      - {titulo: "Risos de Estudante", spotify: 05LRNR1YVCGzfmWAMBdyDb, duracao: "2:07", slug: risos-de-estudante}
+      - {titulo: "Rendilheira", spotify: 4P09yToNBwiyXNWuqGuLet, duracao: "5:17", slug: rendilheira}
+      - {titulo: "Non Ti Scordare di Me", spotify: 1ifMYr1o2O1n0n4OeOf5FW, duracao: "3:55"}
+      - {titulo: "Trilhos Ciganos", spotify: 1OXFrZlAAPKRJK3EDffItW, duracao: "4:05", slug: trilhos-ciganos}
+      - {titulo: "Luar Danado", spotify: 44CgewQG4x4ly7WW3xmZSj, duracao: "3:02", slug: luar-danado}
+      - {titulo: "Ilusões", spotify: 73djrs61w3Kc0iS61GHPOy, duracao: "4:30", slug: ilusoes}
+      - {titulo: "Serenata ao Luar", spotify: 7ybQMcmTnuWYmKwzT26oZc, duracao: "4:53"}
+      - {titulo: "Tango do Covil", spotify: 2xJdUV6xfhjiobu55Uht1m, duracao: "2:22", slug: tango-do-covil}
+      - {titulo: "Recordando", spotify: 1WXke1KPI3JC8hnAvcnZPL, duracao: "4:43"}
+      - {titulo: "Hermanamiento Minhiedo", spotify: 1ZscVvnesE40BYZRooIybf, duracao: "3:39"}
+  - titulo: "Tuna Universitária do Minho, edição analógica"
+    ano: 1992
+    spotify: 5IWatwXaX4MKFoCpJYl2Jq
+    faixas:
+      - {titulo: "Capas Negras", spotify: 47cdL9lnimNzmTnGzt36hn, duracao: "4:50", slug: capas-negras}
+      - {titulo: "Luar Danado", spotify: 7glptN9cZcDsSdAGfqD2to, duracao: "3:25", slug: luar-danado}
+      - {titulo: "Recordando", spotify: 2zYL5JGL0RsyWKFboW6mhx, duracao: "4:19"}
+      - {titulo: "Rendilheira", spotify: 2wi50Lo65pNZlQcAlYJiJw, duracao: "4:53", slug: rendilheira}
+      - {titulo: "Despedida", spotify: 1wRpKOyBSa4VxoGeO3ZZqA, duracao: "4:59", slug: despedida}
+      - {titulo: "Gerês Tónico", spotify: 5xNn93Sr66AdgBuTiTiX9p, duracao: "5:15", slug: geres-tonico}
+      - {titulo: "Tango À Cantina", spotify: 1atb3UeGwbnl9xKApSPNqi, duracao: "2:29", slug: tango-a-cantina}
+      - {titulo: "Terra Amada", spotify: 2SE7oZuztmYGlu0pSk95BM, duracao: "7:07", slug: terra-amada}
+      - {titulo: "Tango do Covil", spotify: 4phU6CFsAvVkWKWQGsXlvK, duracao: "2:13", slug: tango-do-covil}
+      - {titulo: "A Pilinha", spotify: 6WifYeWNbPenvjyxLunQi5, duracao: "2:56", slug: pilinha-de-braga}
