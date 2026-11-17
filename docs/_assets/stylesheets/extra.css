@@ -2115,3 +2115,127 @@ html.leitor-pdf-aberto {
 [data-md-color-scheme="slate"] .md-typeset h1.musica-capa__titulo {
   box-shadow: 0 1px 0 var(--tum-vermelho-escuro);
 }
+
+/* ------------------------------------------------- movimento e acabamento
+   Curto, só em resposta a uma acção, só em transform e opacity.
+   Quem pediu menos movimento ao sistema não vê nenhum (bloco no fim). */
+:root {
+  --tum-rapido: 120ms;
+  --tum-medio: 180ms;
+  --tum-lento: 240ms;
+  --tum-curva: cubic-bezier(0.2, 0, 0, 1);
+  /* <details> que abrem com altura animada, onde o browser souber (Chromium) */
+  interpolate-size: allow-keywords;
+}
+
+/* Títulos sem linhas órfãs */
+.md-typeset :is(h1, h2, h3),
+.inicio__capa h1 {
+  text-wrap: balance;
+}
+.md-typeset p {
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Resposta ao toque: o que se carrega cede um pouco */
+  .estante__cartao,
+  .vizinhas a,
+  .saltos a,
+  .programa a,
+  .cartazes a,
+  .tocadas li a,
+  .filtro-musicas__estados button,
+  .filtro-musicas__vista button,
+  .escolha-instrumento button,
+  .cifra-barra button,
+  .barra-inferior a,
+  .barra-inferior button,
+  .localizador__resultados a,
+  .spotify__capa {
+    transition:
+      transform var(--tum-rapido) var(--tum-curva),
+      opacity var(--tum-rapido) var(--tum-curva),
+      border-color var(--tum-medio) var(--tum-curva),
+      background-color var(--tum-medio) var(--tum-curva);
+  }
+  :is(.estante__cartao, .vizinhas a, .programa a, .cartazes a, .spotify__capa):active {
+    transform: scale(0.985);
+  }
+  :is(.saltos a, .tocadas li a, .filtro-musicas__estados button, .filtro-musicas__vista button,
+      .escolha-instrumento button, .cifra-barra button, .barra-inferior a, .barra-inferior button):active {
+    transform: scale(0.94);
+  }
+
+  /* A seta das secções avança quando se aponta */
+  .programa a::after {
+    transition: transform var(--tum-medio) var(--tum-curva);
+  }
+  .programa a:hover::after {
+    transform: translateX(0.25rem);
+  }
+
+  /* Listas que aparecem: os resultados do localizador e o conteúdo recolhido */
+  .md-typeset .localizador__resultados {
+    transition:
+      opacity var(--tum-medio) var(--tum-curva),
+      transform var(--tum-medio) var(--tum-curva);
+  }
+  @starting-style {
+    .md-typeset .localizador__resultados {
+      opacity: 0;
+      transform: translateY(-0.3rem);
+    }
+  }
+  .md-typeset details.recolhida::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--tum-lento) var(--tum-curva),
+      content-visibility var(--tum-lento) allow-discrete;
+  }
+  .md-typeset details.recolhida[open]::details-content {
+    block-size: auto;
+  }
+
+  /* Ao filtrar a lista das músicas, os cartões trocam de sítio em vez de saltar */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--tum-medio);
+  }
+
+  /* Progresso de leitura nas páginas das músicas: uma linha vermelha por baixo
+     do cabeçalho, ligada ao scroll (sem JavaScript). */
+  @supports (animation-timeline: scroll()) {
+    .md-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--tum-vermelho);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      opacity: 0;
+    }
+    body:has(.musica-capa__titulo) .md-header::after {
+      opacity: 1;
+      animation: tum-progresso linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes tum-progresso {
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
+/* Foco visível e consistente em tudo o que é clicável */
+:is(.estante__cartao, .vizinhas a, .saltos a, .programa a, .cartazes a, .tocadas li a, .caminho a,
+    .barra-inferior a, .barra-inferior button, .filtro-musicas__estados button,
+    .filtro-musicas__vista button, .localizador__resultados a, .localizador__resultados button):focus-visible {
+  outline: 2px solid var(--tum-vermelho);
+  outline-offset: 2px;
+}

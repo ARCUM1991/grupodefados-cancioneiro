@@ -85,12 +85,20 @@
       if (tabela) tabela.hidden = visiveis === 0;
     };
 
+    // Ao carregar num botão, a lista troca com uma transição curta (onde o
+    // browser souber e o sistema não pedir menos movimento). Ao escrever, não.
+    const comTransicao = (fn) => {
+      const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (document.startViewTransition && !calmo) document.startViewTransition(fn);
+      else fn();
+    };
+
     campo.addEventListener("input", aplicar);
     botoes.forEach((b) =>
       b.addEventListener("click", () => {
         estado = b.dataset.estado;
         botoes.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
-        aplicar();
+        comTransicao(aplicar);
       })
     );
     const mostrarVista = (v) => {
@@ -102,7 +110,7 @@
       vistas.forEach((b) =>
         b.addEventListener("click", () => {
           try { localStorage.setItem("tum-musicas-vista", b.dataset.vista); } catch (e) { /* sem armazenamento */ }
-          mostrarVista(b.dataset.vista);
+          comTransicao(() => mostrarVista(b.dataset.vista));
         })
       );
       let guardada = "";
