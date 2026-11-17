@@ -1,9 +1,6 @@
 # Boémia - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,33 +9,33 @@ INSTRUMENTAL
 
 <br>
 
-[A] [D]
+São a [A]nossa inspiraç[D]ão
 
-[C] [B7] [Em]
+As rapari[C]g[B7]as [Em]
 
-[A]
+Que nos enchem de pai[A]xão
 
-[D]
+O coraçã[D]o
 
-[A] [D]
+E nas [A]noites a [D]cantar
 
-[D7] [G] [Gm]
+[D7]De capas ao [G]vento [Gm]
 
-[D] [B7] [Em]
+[B7][D]Negras [Em]
 
-[A] [D]
+Nós fazemos ser[A]enatas ao [D]luar
 
-[F#m]
+De tricórnio, bico e [F#m]capa
 
-[Bm] [Em]
+Ao [Bm]ombro [Em]
 
-[F°]
+De taberna em [F°]taberna
 
-[D] [Bm]
+A cantar de bar em [D]bar [Bm]
 
-[Em]
+Somos a Tuna do [Em]Minho
 
-[A] [D]
+Nada [A]fica por con[D]tar
 
 <br>
 
@@ -50,30 +47,36 @@ INSTRUMENTAL
 
 <br>
 
-[A] [D]
+São a [A]nossa inspiraçã[D]o
 
-[C] [B7] [Em]
+As rapari[C]g[B7]as [Em]
 
-[A]
+Que nos enchem de pai[A]xão
 
-[D]
+O coraçã[D]o
 
-[A] [D]
+E nas [A]noites a [D]cantar
 
-[D7] [G] [Gm]
+[D7]De capas ao [G]vento [Gm]
 
-[D] [B7] [Em]
+[B7][D]Negras [Em]
 
-[A] [Em]
+Nós fazemos ser[A]enatas [Em]
 
-[A] [Em]
+Nós fazemos ser[A]enatas [Em]
 
-[A]
+Nós fazemos ser[A]enatas
 
-[D] [B7]
+Ao [D]Luar [B7]
 
-[Em]
+Somos a Tuna do [Em]Minho
 
-[A] [D] [Eb] [D]
+Aqui [A]vai um EFER[D]RE[Eb]AA[D]AAA!!!
+
+EFERREA!
+
+<br>
+
+________________
 
 </div>

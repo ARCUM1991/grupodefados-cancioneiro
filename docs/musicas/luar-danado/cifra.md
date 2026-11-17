@@ -1,9 +1,6 @@
 # Luar Danado - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,43 +9,45 @@ INSTRUMENTAL
 
 <br>
 
-[G]
+Esta his[G]tória
 
-[C]
+Dá que fal[C]ar
 
-[D7] [G]
+Trata de um [D7]caso singular [G]
 
-[B7] [Em]
+De uma [B7]moça, que se encant[Em]ou
 
-[A7] [D]
+Foi por um [A7]tuno que pas[D]sou
 
-[G]
+Foram os [G]dois
 
-[C]
+Ver o luar [C]
 
-[D7] [G]
+Ele gost[D7]ava de opinar [G]
 
-[B7] [Em]
+Mas a [B7]mocinha não topo[Em]u
 
-[A7] [D] [G] [D] [G]
+A opinião [A7]que ele [D]mostrou [G] [D] [G]
 
 <br>
 
-[B7]
+Ele [B7]tentou
 
-[E]
+Não foi em [E]vão
 
-[A7]
+O tuno dis[A7]se:
 
-[D]
+“Estou com “rez[D]ão””
 
-[G] [B7]
+Abre a tua [G]alma para [B7]mim
 
-[Em]
+É que eu sou ass[Em]im
 
-[A7]
+Não tenho [A7]culpa de gostar
 
-[D]
+De te mirar
+
+De te curtir, de te opina[D]r
 
 <br>
 
@@ -56,23 +55,27 @@ REFRÃO
 
 <br>
 
-[B7]
+A rapar[B7]iga
 
-[E]
+Se como[E]veu
 
-[A7]
+E logo o [A7]Tuno
 
-[D]
+Se engrande[D]ceu
 
-[G] [B7]
+E com a [G]capa ele a cobriu [B7]
 
-[Em]
+O resto ninguém [Em]viu
 
-[A7]
+Ele é do [A7]Minho, tem pedal
 
-[D] [D7]
+Gosta de copos
 
-[G] [B7]
+De mulheres e coisa [D]e [D7]tal
+
+(2x)
+
+E [G]a raparig[B7]a…
 
 <br>
 
@@ -81,5 +84,9 @@ INSTRUMENTAL
 <br>
 
 REFRÃO
+
+<br>
+
+________________
 
 </div>

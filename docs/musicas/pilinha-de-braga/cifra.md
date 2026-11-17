@@ -1,9 +1,6 @@
 # Pilinha de Braga - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,52 +9,58 @@ INSTRUMENTAL
 
 <br>
 
-[G] [A7]
+Quando eu era peque[G]nino [A7]
 
-[D] [Bm]
+Minha mãe disse [D]vai, vai [Bm]
 
-[Em] [A7]
+Vai depressa assar [Em]sardinhas [A7]
 
-[D]
+Para o jantar do teu [D]pai
 
-[A7]
+Estava a assar sardinhas
 
-[D]
+Com o lume a arder [A7]
 
-[A7]
+Queimei a pilinha sem ninguém sab[D]er
 
-[D]
+Se fosse outra coisa eu não me import[A7]ava
 
-[G] [A7]
+Mas era a pilinha que eu tanto estim[D]ava
 
-[D] [Bm]
+Menina da saia [G]curta [A7]
 
-[Em] [A7]
+Mande sardinhas [D]assar [Bm]
 
-[D]
+Que eu não queimo a [Em]pilinha [A7]
+
+Para consigo [D]casar
 
 <br>
 
 REFRÃO
 
-[G] [A7]
+Passei-lhe a mão pelas [G]perna[A7]s
 
-[D] [Bm]
+Para as comparar com as [D]minha[Bm]s
 
-[Em] [A7]
+Ela disse ao “sk[Em]inhead[A7]”
 
-[D]
+Vai mas é assar sard[D]inhas
+
+REFRÃO
+
+Ó filha não digas [G]isso [A7]
+
+Trinca lá nessa [D]sardinha [Bm]
+
+Se queres ver o “skin[Em]head” [A7]
+
+Olha para a minha [D]pilinha
 
 REFRÃO
 
-[G] [A7]
+<br>
 
-[D] [Bm]
-
-[Em] [A7]
-
-[D]
-
-REFRÃO
+________________
 
 </div>
