@@ -99,6 +99,19 @@ plugins:
       assets_exclude:
         # o material de ensaio vive no Azure e deve continuar a vir de lá
         - tummanual.blob.core.windows.net/*
+  # Imagem de pré-visualização de cada página (WhatsApp, Facebook…).
+  # Precisa de Pillow e CairoSVG (requirements.txt) e da biblioteca cairo.
+  - social:
+      cards_layout_options:
+        background_color: "#c8102e"
+        color: "#ffffff"
+        font_family: Schibsted Grotesk
+        logo: docs/_assets/images/brasao-circulo.png
+  # Comprime as imagens ao publicar (os originais em docs/ não mudam).
+  # As JPG usam o Pillow; as PNG precisam do pngquant, que só existe no CI.
+  - optimize:
+      optimize_jpg_quality: 75
+      optimize_png: !ENV [OPTIMIZE_PNG, false]
   # Abre as imagens (cartazes, páginas de partitura) em ecrã inteiro, com zoom.
   - glightbox:
       touchNavigation: true

@@ -30,12 +30,22 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt -r requirements-dev.txt
+        run: |
+          # cairo (cartões de pré-visualização) e pngquant (compressão das PNG)
+          sudo apt-get update -q && sudo apt-get install -y -q libcairo2 pngquant
+          pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Testes e validação do catálogo
         run: |
           pytest -q
           python -m biblioteca validar
+
+      # cartões e imagens já processados em builds anteriores
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: mkdocs-${{ hashFiles('mkdocs.yml', 'requirements.txt') }}-${{ github.sha }}
+          restore-keys: mkdocs-${{ hashFiles('mkdocs.yml', 'requirements.txt') }}-
 
       - id: pages
         uses: actions/configure-pages@v5
@@ -43,6 +53,7 @@ jobs:
       - name: Build MkDocs
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}/
+          OPTIMIZE_PNG: "true"
         run: mkdocs build --strict
 
       - uses: actions/upload-pages-artifact@v3
