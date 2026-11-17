@@ -11,6 +11,10 @@ copyright: Copyright © 2024, Tuna Universitária do Minho
 repo_name: tum-manual-ensaiador
 repo_url: https://github.com/ARCUM1991/tum-manual-ensaiador/
 edit_uri: edit/main/docs/
+# As cifras (musicas/<música>/cifra.md) entram na página da música (main.py,
+# biblioteca/cifras.py); não são páginas à parte.
+exclude_docs: |
+  musicas/*/cifra.md
 
 # Configuration
 theme:

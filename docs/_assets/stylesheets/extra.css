@@ -1252,3 +1252,18 @@ html.leitor-pdf-aberto {
 .md-typeset .indice-festivais__sem {
   color: var(--md-default-fg-color--light);
 }
+
+/* Cifra no topo da página da música */
+.md-typeset .cifra-editar {
+  margin: -0.4rem 0 0.6rem;
+  font-size: 0.72rem;
+}
+.md-typeset .cifra-editar a {
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .cifra-editar a:hover {
+  color: var(--md-typeset-a-color);
+}
+.md-typeset table.indice-musicas a.indice-musicas__cifra {
+  font-weight: 600;
+}

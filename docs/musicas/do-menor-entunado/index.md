@@ -6,7 +6,6 @@
 
 ## Recursos
 
-- [Cifra](./cifra.md)
 
 ## Notas do autor
 

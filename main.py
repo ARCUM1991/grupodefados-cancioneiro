@@ -11,6 +11,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from biblioteca import catalogo as _catalogo  # noqa: E402
+from biblioteca import cifras as _cifras  # noqa: E402
 from biblioteca import festivais_dados as _festivais_dados  # noqa: E402
 from biblioteca import render as _render  # noqa: E402
 
@@ -135,8 +136,19 @@ def on_post_page_macros(env):
         env.markdown = _festivais_dados.inserir(env.markdown, bloco)
         return
 
-    # Página de uma música: em que festivais foi tocada.
     m = _PAGINA_INDICE_MUSICA.match(caminho)
+
+    # Página de uma música: a cifra primeiro (vem de cifra.md, ao lado).
+    if m:
+        docs = Path(env.conf["docs_dir"])
+        if _cifras.tem_cifra(docs, m.group(1)):
+            editar = None
+            if env.conf.get("repo_url") and env.conf.get("edit_uri"):
+                editar = f"{env.conf['repo_url'].rstrip('/')}/{env.conf['edit_uri'].strip('/')}/musicas/{m.group(1)}/cifra.md"
+            texto = _cifras.ficheiro(docs, m.group(1)).read_text(encoding="utf-8")
+            env.markdown = _cifras.inserir(env.markdown, _cifras.seccao(texto, editar))
+
+    # Página de uma música: em que festivais foi tocada.
     if m and _FESTIVAIS:
         seccao = _festivais_dados.onde_tocamos(m.group(1), _FESTIVAIS["lista"], _FESTIVAIS["ctx"])
         if seccao:
@@ -144,3 +156,8 @@ def on_post_page_macros(env):
                 env.markdown = env.markdown.replace("\n## Notas", "\n" + seccao + "\n## Notas", 1)
             else:
                 env.markdown = env.markdown.rstrip() + "\n\n" + seccao
+
+
+def on_post_build(env):
+    """As cifras deixaram de ser páginas: os endereços antigos reencaminham para a música."""
+    _cifras.redirecionar(Path(env.conf["site_dir"]), Path(env.conf["docs_dir"]))

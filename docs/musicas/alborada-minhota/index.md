@@ -9,7 +9,6 @@
 
 ## Recursos
 
-- [Cifra](./cifra.md)
 
 ## Notas
 

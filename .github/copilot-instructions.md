@@ -22,7 +22,7 @@ This is a MkDocs-based documentation site for **Tuna Universitária do Minho** (
 Each song has its own directory with:
 
 - `index.md`: Main metadata (tonality, tempo, original song, arranger, Spotify embed, author notes)
-- `cifra.md`: Chord charts wrapped in `<div class="chords">` - chords in `[Am]` format processed by JS
+- `cifra.md`: Chord charts wrapped in `<div class="chords">` - chords in `[Am]` format processed by JS. Not a page of its own (`exclude_docs` in `mkdocs.yml`): `biblioteca/cifras.py` inserts it at the top of the music page (after the Spotify card, before the ficha); old `/musicas/<slug>/cifra/` URLs redirect to `#cifra`. Most are generated from the Tuna's Cancioneiro by `python -m biblioteca.cancioneiro`.
 - `guia-vozes.md`: Voice guides using `<audio>` tags with `{{ cdn_music_dir }}` macro for CDN paths
 - Optional: `guias.md` for instrumental guides
 

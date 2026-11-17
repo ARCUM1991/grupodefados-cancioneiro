@@ -9,7 +9,6 @@
 
 ## Recursos
 
-- [Cifra](./cifra.md)
 - [Bandlab](https://get-bandlab.app.link/invite-link?$canonical_url=https://www.bandlab.com/join/-gmxado&$fallback_url=https://www.bandlab.com/join/-gmxado){:target="\_blank"} :fontawesome-solid-arrow-up-right-from-square:{ .icon .small }
 
 ## Notas do autor

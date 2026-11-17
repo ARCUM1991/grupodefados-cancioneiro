@@ -207,6 +207,15 @@ def _link_musica(m: Musica, ctx: Contexto) -> str:
     return escape(m.titulo)
 
 
+def _link_cifra(m: Musica, ctx: Contexto) -> str:
+    """Ligação directa para a cifra (que está no topo da página da música)."""
+    cifra = m.pagina.rsplit("/", 1)[0] + "/cifra.md"
+    if m.pagina not in ctx.paginas or cifra not in ctx.paginas:
+        return ""
+    url = url_pagina(ctx.raiz_site, m.pagina) + "#cifra"
+    return f'<a class="indice-musicas__cifra" href="{escape(url, quote=True)}" aria-label="Cifra de {escape(m.titulo, quote=True)}">Cifra</a>'
+
+
 def _ordenadas(cat: Catalogo) -> list[Musica]:
     return sorted(cat.musicas.values(), key=lambda m: slugificar(m.titulo))
 
@@ -237,6 +246,7 @@ def indice_musicas(cat: Catalogo, ctx: Contexto) -> str:
         linhas.append(
             f'<tr data-procura="{escape(procura, quote=True)}" data-estado="{escape(m.estado)}">'
             f"<td>{_link_musica(m, ctx)}</td>"
+            f"<td>{_link_cifra(m, ctx) or nao}</td>"
             f"<td>{_estado(m)}</td>"
             f"<td>{sim if 'partitura' in tipos else nao}</td>"
             f"<td>{len(guias) or nao}</td>"
@@ -265,7 +275,7 @@ def indice_musicas(cat: Catalogo, ctx: Contexto) -> str:
     )
     return (
         f"\n{filtro}\n"
-        '<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="indice-musicas">\n<thead><tr><th>Música</th><th>Estado</th>'
+        '<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="indice-musicas">\n<thead><tr><th>Música</th><th>Cifra</th><th>Estado</th>'
         '<th>Partitura</th><th title="Instrumentos com guia no manual">Guias</th><th>Áudio</th>'
         + ('<th title="Pastas da Drive ainda por ingerir">Por ingerir</th>' if pendentes else "")
         + "</tr></thead>\n<tbody>\n"

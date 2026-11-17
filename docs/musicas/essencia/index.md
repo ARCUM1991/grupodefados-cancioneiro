@@ -33,7 +33,3 @@ Pra custar menos a engolir o que da boca sai
 De quem já mostras deu de sempre e bem representar
 A verdadeira essência de trovar
 ```
-
-## Recursos
-
-- [Cifra](./cifra.md)

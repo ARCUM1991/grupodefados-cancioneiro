@@ -242,7 +242,7 @@ Cada página de música começa sempre da mesma maneira:
 
 - `ficha()` mostra o estado, a tonalidade, o tempo, os autores e a estreia, tal como estão no catálogo.
 - `material()` mostra a partitura, os áudios e as guias por instrumento, com leitor na própria página.
-- A letra, as notas e as histórias escrevem-se por baixo, à mão. A cifra fica num ficheiro `cifra.md` ao lado.
+- A letra, as notas e as histórias escrevem-se por baixo, à mão. A cifra fica num ficheiro `cifra.md` ao lado e aparece no topo da página da música, antes da ficha e do material (não é uma página à parte).
 
 Para corrigir um título, a voz de uma guia ou o estado de uma música (`repertorio`, `arquivo`, `labs`, `por-classificar`), edita-se o ficheiro da música no catálogo e propõe-se a alteração, como em qualquer outra página.
 
