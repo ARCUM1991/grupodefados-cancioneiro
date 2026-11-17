@@ -164,10 +164,7 @@ validation:
 # Documentation tree
 nav:
   - Início: index.md
-  - Músicas:
-      - musicas/index.md
-      - Estado da biblioteca: musicas/estado.md
-      - Cancioneiros: cancioneiros/index.md
+  - Músicas: musicas/index.md
   - Instrumentos:
       - instrumentos/index.md
       - Percussão: instrumentos/percussao.md
@@ -179,14 +176,9 @@ nav:
       - actuacoes/index.md
       - Festivais: actuacoes/festivais/index.md
       - Palmarés: actuacoes/festivais/premios.md
-      - FITU Bracara Avgvsta: actuacoes/fitu/33.md
-      - Particulares: actuacoes/particulares.md
   - Discografia: discografia/index.md
-  - Labs:
-      - labs/index.md
-      - Músicas: labs/musicas/index.md
   - Sobre:
+      - sobre.md
       - Ensaiadores: ensaiadores/index.md
-      - Equipa: equipa.md
-      - Contactos: contactos.md
       - Como contribuir: como-contribuir.md
+      - Estado da biblioteca: musicas/estado.md

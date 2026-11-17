@@ -1,7 +1,8 @@
-# Músicas
+---
+search:
+  exclude: true
+---
 
-Aqui estão listadas músicas que ficaram/estão na gaveta, nunca tendo sido apresentadas em público.
+# Músicas em laboratório
 
-- [Música nova Gago](./musica-nova-gago/index.md)
-
-Estas músicas também aparecem no [índice geral](../../musicas/index.md), com o estado "Labs".
+As músicas em laboratório estão agora no filtro «Lab» da [lista das músicas](../../musicas/index.md).

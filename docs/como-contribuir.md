@@ -47,7 +47,7 @@ Respostas a questões frequentes.
 
 **Caso tenhas encontrado algo de errado no Manual e sabes como corrigir**
 
-Em cada página do Manual encontras o símbolo de edição que te reencaminha para a página do GitHub para edição do ficheiro que contém o conteúdo dessa página. Uma vez aí, faz as alterações que achas necessárias e crias a proposta de alteração (comummente conhecido como *Pull Request* ou PR). Depois, esta proposta será revista obrigatoriamente por um dos [Administradores do Manual](./equipa.md). Apenas quando aprovada por este a alteração terá efeito.
+Em cada página do Manual encontras o símbolo de edição que te reencaminha para a página do GitHub para edição do ficheiro que contém o conteúdo dessa página. Uma vez aí, faz as alterações que achas necessárias e crias a proposta de alteração (comummente conhecido como *Pull Request* ou PR). Depois, esta proposta será revista obrigatoriamente por um dos [Administradores do Manual](./sobre.md). Apenas quando aprovada por este a alteração terá efeito.
 
 Podes encontrar mais informação na documentação do GitHub sobre [editar ficheiros](https://docs.github.com/pt/repositories/working-with-files/managing-files/editing-files#editing-files-in-your-repository) e [rever alterações proposta em pull requests] (https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request).
 
@@ -216,7 +216,7 @@ Põe o cartaz em `docs/_assets/images/posters/<ano>/` e corre `tools/miniaturas_
 
 ### Como posso *tag*ar alguém?
 
-Em qualquer componente do Manual é possível *tag*ar um tuno através do do seu GitHub ID. Na página [Equipa](./equipa.md) podes encontrar os GitHub IDs para cada tuno que tem acesso ao repositório do Manual.
+Em qualquer componente do Manual é possível *tag*ar um tuno através do do seu GitHub ID. Na página [Sobre](./sobre.md#colaboradores) podes encontrar os GitHub IDs para cada tuno que tem acesso ao repositório do Manual.
 
 [Exemplo onde o Gago *tag*ou o Loreal](https://github.com/ARCUM1991/tum-manual-ensaiador/discussions/41#discussion-6151968).
 

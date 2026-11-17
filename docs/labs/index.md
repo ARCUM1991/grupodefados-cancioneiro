@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true
+---
+
 # Labs
 
-- [Músicas *em laboratório*](./musicas/index.md)
+As músicas em laboratório estão agora no filtro «Lab» da [lista das músicas](../musicas/index.md).
