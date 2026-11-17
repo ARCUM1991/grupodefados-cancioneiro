@@ -13,3 +13,5 @@
 #### [I Cantar de Estudante – Festival de Tunas da TMUC (2009)](./i-cantar-estudante.md)
 
 #### [XVI Celta – Certame Internacional de Tunas Académicas (2009)](./xvi-celta.md)
+
+#### [Encontro de Tunas de Lodz (2009)](./encontro-lodz.md)

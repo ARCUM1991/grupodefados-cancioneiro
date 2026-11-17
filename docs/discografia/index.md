@@ -7,3 +7,5 @@ Os dados vêm da [página da Tuna no Spotify](https://open.spotify.com/artist/7n
 e estão em `catalogo/discografia.yaml`.
 
 {{ discografia() }}
+
+Há notícia de um CD chamado «Tunalmente», mas falta confirmar o nome, o ano e o alinhamento. Se souberes, acrescenta-o em `catalogo/discografia.yaml`.

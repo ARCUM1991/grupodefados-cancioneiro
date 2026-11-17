@@ -31,6 +31,8 @@ class Album:
     ano: int
     spotify: str
     faixas: list[Faixa] = field(default_factory=list)
+    formato: str = ""
+    ficha: dict[str, str] = field(default_factory=dict)
 
 
 def carregar(caminho: Path) -> list[Album]:
@@ -44,7 +46,11 @@ def carregar(caminho: Path) -> list[Album]:
         for x in [a["spotify"], *(f.spotify for f in faixas)]:
             if not _ID.match(str(x)):
                 raise ValueError(f"discografia: identificador do Spotify inválido: {x!r}")
-        albuns.append(Album(str(a["titulo"]), int(a["ano"]), str(a["spotify"]), faixas))
+        albuns.append(Album(
+            str(a["titulo"]), int(a["ano"]), str(a["spotify"]), faixas,
+            formato=str(a.get("formato") or ""),
+            ficha={str(k): str(v) for k, v in (a.get("ficha") or {}).items()},
+        ))
     return sorted(albuns, key=lambda a: -a.ano)
 
 
@@ -67,8 +73,15 @@ def pagina(albuns: list[Album], raiz: str = "") -> str:
                 nome = f'<a href="{raiz}/musicas/{f.slug}/">{nome}</a>'
             linhas.append(f'<li><span class="discografia__faixa">{nome}</span>'
                           f'<span class="discografia__duracao">{escape(f.duracao)}</span></li>')
+        ficha = ""
+        if a.formato or a.ficha:
+            linhas_ficha = ([f"<tr><th>Formato</th><td>{escape(a.formato)}</td></tr>"] if a.formato else []) + [
+                f"<tr><th>{escape(k)}</th><td>{escape(v)}</td></tr>" for k, v in a.ficha.items()
+            ]
+            ficha = f'<table class="ficha">{"".join(linhas_ficha)}</table>\n\n'
         partes.append(
             f"## {a.titulo} ({a.ano})\n\n"
+            + ficha
             + cartao("album", a.spotify, a.titulo)
             + f'\n<ol class="discografia">{"".join(linhas)}</ol>\n'
         )

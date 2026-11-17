@@ -13,3 +13,5 @@
 #### [XII FITUCB - Festival Internacional de Tunas Universitárias de Castelo Branco (2018)](./xii-fitucb.md)
 
 #### [XXV Celta - Certame Lusitano de Tunas Académicas (2018)](./xxv-celta.md)
+
+#### [FITA – Festival Internacional Tunantes Antofagasta (2018)](./fita-antofagasta.md)

@@ -15,3 +15,5 @@
 #### [I FITALLE - Festival de Tunas da Tuna do Liceu Nacional de Évora (1995)](./i-fitalle.md)
 
 #### [II Celta - Certame Internacional de Tunas Académicas (1995)](./ii-celta.md)
+
+#### [Programa Eferreá (RTP) (1995)](./eferrea-rtp.md)

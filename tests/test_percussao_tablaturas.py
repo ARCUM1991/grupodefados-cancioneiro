@@ -78,7 +78,7 @@ def test_discografia(tmp_path):
     f.write_text(
         "albuns:\n"
         "  - {titulo: Velho, ano: 2000, spotify: AAAAAAAAAAAA, faixas: [{titulo: Sonho, spotify: BBBBBBBBBBBB, duracao: '2:51', slug: sonho}]}\n"
-        "  - {titulo: Novo, ano: 2014, spotify: CCCCCCCCCCCC, faixas: [{titulo: Sonho, spotify: DDDDDDDDDDDD, slug: sonho}, {titulo: Outra, spotify: EEEEEEEEEEEE}]}\n",
+        "  - {titulo: Novo, ano: 2014, formato: CD, ficha: {Estúdio: Alguém}, spotify: CCCCCCCCCCCC, faixas: [{titulo: Sonho, spotify: DDDDDDDDDDDD, slug: sonho}, {titulo: Outra, spotify: EEEEEEEEEEEE}]}\n",
         encoding="utf-8",
     )
     albuns = discografia.carregar(f)
@@ -86,6 +86,8 @@ def test_discografia(tmp_path):
     html = discografia.pagina(albuns, "/r")
     assert html.index("## Novo (2014)") < html.index("## Velho (2000)")
     assert 'data-tipo="album" data-id="CCCCCCCCCCCC" data-titulo="Novo"' in html
+    assert "<tr><th>Formato</th><td>CD</td></tr><tr><th>Estúdio</th><td>Alguém</td></tr>" in html
+    assert html.count('class="ficha"') == 1  # o álbum sem ficha não tem tabela
     assert '<a href="/r/musicas/sonho/">Sonho</a>' in html and "<span class=\"discografia__faixa\">Outra</span>" in html
     md = '# Sonho { .musica-capa__titulo }\n\n<ul class="musica-capa__pilulas"><li>Em</li></ul>\n\n## Cifra\n'
     out = discografia.com_leitor(md, albuns, "sonho")
