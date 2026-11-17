@@ -1,15 +1,21 @@
 /* =====================================================================
-   Tema TUM — a capa e a fita
-   Preto da capa no cabeçalho, com um filete vermelho por baixo (a fita).
-   O vermelho fica para ligações e acções; o latão marca o repertório.
+   Tema TUM — Capa vermelha
+   Fundo branco e o vermelho da Tuna em blocos grandes de corte diagonal,
+   como uma capa ao vento. Uma só letra (a Borna, quando houver licença de
+   webfont; até lá a Schibsted Grotesk), num peso médio: a hierarquia faz-se
+   com o tamanho e a cor.
    ===================================================================== */
 
 :root {
-  --tum-capa: #17171a;
-  --tum-vermelho: #b73436;
-  --tum-vermelho-vivo: #d2473f;
-  --tum-latao: #b8902f;
-  --tum-serifa: "Alegreya", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --tum-vermelho: #c8102e;
+  --tum-vermelho-escuro: #a50d26;
+  --tum-vermelho-vivo: #e0283f;
+  --tum-tinta: #16181d;
+  --tum-letra: "Borna", "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* nome antigo, usado ainda em várias regras abaixo */
+  --tum-serifa: var(--tum-letra);
+  --md-text-font: "Borna", "Schibsted Grotesk";
+  --md-code-font: "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* markdown-it-chords */
   --chord-diagram-font-size: 13px;
@@ -17,76 +23,104 @@
 
 [data-md-color-scheme="default"] {
   --md-primary-fg-color: var(--tum-vermelho);
-  --md-primary-fg-color--light: #c95a57;
-  --md-primary-fg-color--dark: #8f2628;
+  --md-primary-fg-color--light: #e0566b;
+  --md-primary-fg-color--dark: var(--tum-vermelho-escuro);
   --md-accent-fg-color: var(--tum-vermelho-vivo);
-  --md-accent-fg-color--transparent: rgb(183 52 54 / 10%);
-  --md-default-bg-color: #fdfdfc;
-  --md-default-fg-color: #1d1c1f;
-  --md-default-fg-color--light: #56545b;
+  --md-accent-fg-color--transparent: rgb(200 16 46 / 10%);
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color: var(--tum-tinta);
+  --md-default-fg-color--light: #5f636e;
+  --md-default-fg-color--lighter: #a3a6af;
   --md-typeset-a-color: var(--tum-vermelho);
-  --tum-linha: #e4e2e6;
-  --tum-fundo-suave: #f4f3f5;
+  --md-footer-bg-color: #f5f5f8;
+  --md-footer-bg-color--dark: #ececf0;
+  --md-footer-fg-color: var(--tum-tinta);
+  --md-footer-fg-color--light: #5f636e;
+  --md-footer-fg-color--lighter: #8a8d96;
+  --tum-linha: #ececf0;
+  --tum-fundo-suave: #f5f5f8;
+  --tum-cabecalho: #ffffff;
+  --tum-cabecalho-texto: var(--tum-tinta);
 }
 
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #e2605a;
-  --md-primary-fg-color--light: #ee8a84;
-  --md-primary-fg-color--dark: #b73436;
-  --md-accent-fg-color: #f08a80;
-  --md-accent-fg-color--transparent: rgb(226 96 90 / 14%);
-  --md-default-bg-color: #131316;
-  --md-default-fg-color: #ebe9ee;
-  --md-default-fg-color--light: #aeabb5;
-  --md-default-fg-color--lighter: #6f6c77;
-  --md-default-fg-color--lightest: #2b2a30;
-  --md-code-bg-color: #1c1c21;
-  --md-typeset-a-color: #ee8a84;
-  --md-footer-bg-color: #0c0c0e;
-  --md-footer-bg-color--dark: #0c0c0e;
-  --tum-linha: #2e2d34;
-  --tum-fundo-suave: #1c1c21;
+  --md-primary-fg-color: #f04a5f;
+  --md-primary-fg-color--light: #f57d8d;
+  --md-primary-fg-color--dark: var(--tum-vermelho);
+  --md-accent-fg-color: #ff6b7e;
+  --md-accent-fg-color--transparent: rgb(240 74 95 / 14%);
+  --md-default-bg-color: #16181d;
+  --md-default-fg-color: #eef0f4;
+  --md-default-fg-color--light: #b0b4bf;
+  --md-default-fg-color--lighter: #6f7480;
+  --md-default-fg-color--lightest: #2a2d35;
+  --md-code-bg-color: #1e2128;
+  --md-typeset-a-color: #ff7a8b;
+  --md-footer-bg-color: #1e2128;
+  --md-footer-bg-color--dark: #121418;
+  --tum-linha: #2c2f38;
+  --tum-fundo-suave: #1e2128;
+  --tum-cabecalho: #16181d;
+  --tum-cabecalho-texto: #eef0f4;
 }
 
-/* Cabeçalho: a capa, com a fita por baixo */
+/* Letra única */
+body,
+input,
+.md-typeset,
+.md-header,
+.md-tabs,
+.md-nav,
+.md-footer {
+  font-family: var(--tum-letra);
+  font-feature-settings: "ss01";
+}
+
+/* Cabeçalho: claro, com o logótipo vermelho */
 .md-header,
 .md-tabs,
 .md-nav--primary .md-nav__title[for="__drawer"] {
-  background-color: var(--tum-capa);
-  color: #fff;
+  background-color: var(--tum-cabecalho);
+  color: var(--tum-cabecalho-texto);
 }
 .md-header {
-  box-shadow: inset 0 -3px 0 var(--tum-vermelho);
+  box-shadow: 0 1px 0 var(--tum-linha);
 }
-@media screen and (min-width: 76.25em) {
-  .md-header {
-    box-shadow: none;
-  }
-  .md-tabs {
-    box-shadow: inset 0 -3px 0 var(--tum-vermelho);
-  }
+.md-header--shadow {
+  box-shadow: 0 1px 0 var(--tum-linha), 0 6px 18px rgb(22 24 29 / 6%);
+}
+.md-tabs {
+  box-shadow: 0 1px 0 var(--tum-linha);
 }
 .md-header__button.md-logo img {
   height: 2.1rem;
 }
 .md-header__title {
-  font-family: var(--tum-serifa);
-  font-weight: 700;
-  font-size: 1rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
 }
 .md-tabs__link {
-  font-size: 0.78rem;
-  opacity: 0.75;
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.7;
 }
-.md-tabs__item--active .md-tabs__link,
+.md-tabs__item--active .md-tabs__link {
+  opacity: 1;
+  color: var(--md-primary-fg-color);
+}
 .md-tabs__link:hover {
   opacity: 1;
 }
 .md-search__form {
   border-radius: 2rem;
+  background-color: var(--tum-fundo-suave);
 }
-.md-footer-meta {
-  background-color: var(--md-footer-bg-color--dark, #0c0c0e);
+.md-search__input::placeholder {
+  color: var(--md-default-fg-color--light);
+}
+.md-header .md-search__icon {
+  color: var(--md-default-fg-color--light);
 }
 
 /* Largura de leitura e ritmo */
@@ -95,39 +129,37 @@
 }
 .md-typeset {
   font-size: 0.86rem;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
-/* Títulos em Alegreya */
+/* Títulos: grandes e apertados, num só peso */
 .md-typeset h1,
 .md-typeset h2,
 .md-typeset h3,
 .md-typeset h4 {
-  font-family: var(--tum-serifa);
+  font-family: var(--tum-letra);
   color: var(--md-default-fg-color);
-  letter-spacing: 0;
+  font-weight: 500;
 }
 .md-typeset h1 {
-  font-weight: 800;
-  font-size: 2.35em;
-  line-height: 1.12;
+  font-size: 2.6em;
+  line-height: 1;
+  letter-spacing: -0.035em;
   margin-bottom: 0.6em;
   text-wrap: balance;
 }
 .md-typeset h2 {
-  font-weight: 700;
   font-size: 1.6em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   margin-top: 2em;
-  padding-top: 0.6em;
-  border-top: 1px solid var(--tum-linha);
 }
 .md-typeset h3 {
-  font-weight: 700;
-  font-size: 1.28em;
+  font-size: 1.25em;
+  letter-spacing: -0.015em;
 }
 .md-typeset h4 {
-  font-weight: 700;
-  font-size: 1.08em;
+  font-size: 1.05em;
 }
 
 /* Ligações do texto: sublinhado fino, mais forte ao passar */
@@ -163,8 +195,9 @@
   font-size: 0.82rem;
 }
 .md-typeset table th {
-  font-weight: 700;
-  border-bottom: 2px solid var(--md-default-fg-color);
+  font-weight: 500;
+  color: var(--md-default-fg-color--light);
+  border-bottom: 1px solid var(--md-default-fg-color--lighter);
 }
 .md-typeset table td {
   border-top: 1px solid var(--tum-linha);
@@ -175,9 +208,9 @@
   box-shadow: none;
 }
 
-/* Letras de canções: blocos de texto em serifa, não em letra de código */
+/* Letras de canções: blocos de texto, não letra de código */
 .md-typeset pre > code {
-  font-family: var(--tum-serifa);
+  font-family: var(--tum-letra);
   font-size: 1.02rem;
   line-height: 1.6;
 }
@@ -194,12 +227,13 @@
 .inicio {
   margin: 0 0 2.5rem;
 }
+/* A capa: um bloco vermelho com o corte diagonal da capa ao vento */
 .inicio__capa {
-  background: var(--tum-capa);
+  background: var(--tum-vermelho);
   color: #fff;
-  border-radius: 0.9rem;
-  padding: clamp(1.6rem, 5vw, 3.2rem);
-  box-shadow: inset 0 -5px 0 var(--tum-vermelho);
+  margin: 0 -0.8rem;
+  padding: 1.6rem 1.2rem 4rem;
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
   display: grid;
   gap: 1.4rem;
   grid-template-columns: 1fr;
@@ -207,38 +241,50 @@
 }
 @media screen and (min-width: 45em) {
   .inicio__capa {
+    margin: 0;
+    padding: 2.6rem 2.6rem 5rem;
+    border-radius: 1.2rem;
     grid-template-columns: 1fr auto;
   }
 }
 .md-typeset .inicio__capa h1 {
   color: #fff;
-  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  font-size: clamp(2.8rem, 11vw, 4.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
   margin: 0 0 0.35em;
 }
 .inicio__capa p {
   margin: 0;
   max-width: 34rem;
-  color: rgb(255 255 255 / 82%);
-  font-size: 1.02rem;
+  color: rgb(255 255 255 / 88%);
+  font-size: 1rem;
+}
+@media screen and (max-width: 44.99em) {
+  .inicio__logo {
+    display: none;
+  }
 }
 .inicio__logo img {
   display: block;
-  width: clamp(4.5rem, 16vw, 9rem);
+  width: clamp(4rem, 14vw, 8rem);
   height: auto;
 }
 .inicio__pesquisa {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.6rem;
+  width: 100%;
+  max-width: 26rem;
   margin-top: 1.5rem;
-  padding: 0.75rem 1.3rem;
-  min-height: 2.75rem;
-  border-radius: 2rem;
+  padding: 0.8rem 1.1rem;
+  min-height: 2.9rem;
+  border-radius: 0.8rem;
   background: #fff;
-  color: var(--tum-capa);
+  color: var(--md-default-fg-color--light);
   font: inherit;
-  font-weight: 700;
-  white-space: nowrap;
+  font-weight: 500;
+  text-align: left;
   border: 0;
   cursor: pointer;
 }
@@ -247,7 +293,7 @@
   display: none;
 }
 .inicio__pesquisa:hover {
-  background: #f1eeee;
+  background: #f5f5f8;
 }
 .inicio__pesquisa svg {
   width: 1.1rem;
@@ -255,62 +301,95 @@
   fill: var(--tum-vermelho);
 }
 
-/* As secções, como num programa de espectáculo: nome, pontilhado, descrição */
+/* As secções: nomes grandes, uma nota cinzenta e uma seta vermelha */
 .md-typeset .programa {
   list-style: none;
-  margin: 2rem 0 0;
+  margin: 1.2rem 0 0;
   padding: 0;
 }
 .md-typeset .programa li {
   margin: 0;
   margin-left: 0;
-  border-top: 1px solid var(--tum-linha);
-}
-.md-typeset .programa li:last-child {
   border-bottom: 1px solid var(--tum-linha);
 }
 .md-typeset .programa a {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.8rem;
-  padding: 0.95rem 0.2rem;
+  padding: 1rem 0.1rem;
   color: var(--md-default-fg-color);
   text-decoration: none;
 }
 .programa__nome {
-  font-family: var(--tum-serifa);
-  font-weight: 700;
-  font-size: 1.45rem;
+  font-weight: 500;
+  font-size: 1.6rem;
+  letter-spacing: -0.025em;
   white-space: nowrap;
 }
 .programa__pontos {
   flex: 1;
-  min-width: 1.5rem;
-  border-bottom: 2px dotted var(--md-default-fg-color--lighter);
-  transform: translateY(-0.25em);
 }
 .programa__nota {
   color: var(--md-default-fg-color--light);
+  font-size: 0.8rem;
   text-align: right;
+}
+.md-typeset .programa a::after {
+  content: "→";
+  color: var(--md-typeset-a-color);
+  font-size: 1.2rem;
+  transition: transform 0.15s ease;
+}
+.md-typeset .programa a:hover::after,
+.md-typeset .programa a:focus-visible::after {
+  transform: translateX(0.2rem);
 }
 .md-typeset .programa a:hover .programa__nome,
 .md-typeset .programa a:focus-visible .programa__nome {
   color: var(--md-typeset-a-color);
 }
-.md-typeset .programa a:hover .programa__pontos {
-  border-bottom-color: var(--md-typeset-a-color);
-}
 @media screen and (max-width: 34em) {
-  .md-typeset .programa a {
-    flex-direction: column;
-    gap: 0.1rem;
-  }
-  .programa__pontos {
-    display: none;
+  .programa__nome {
+    font-size: 1.4rem;
   }
   .programa__nota {
-    text-align: left;
+    display: none;
   }
+}
+
+/* Músicas tocadas no último festival, em pílulas */
+.md-typeset .tocadas {
+  margin: 1.8rem 0 0;
+}
+.md-typeset .tocadas h2 {
+  margin: 0 0 0.7rem;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .tocadas ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .tocadas li {
+  margin: 0;
+}
+.md-typeset .tocadas li a {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  border: 1.5px solid var(--md-default-fg-color);
+  border-radius: 99rem;
+  color: var(--md-default-fg-color);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+.md-typeset .tocadas li a:hover {
+  border-color: var(--md-typeset-a-color);
+  color: var(--md-typeset-a-color);
 }
 
 /* Align mermaid graphs to the center of the container */
@@ -325,7 +404,7 @@
   position: relative;
   user-select: none;
   height: 4.2em;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 100%;
   color: var(--md-primary-fg-color);
 }
@@ -369,7 +448,7 @@
 
 .md-typeset .chords {
   --cifra-tamanho: 1.05rem;
-  font-family: "Alegreya Sans", system-ui, sans-serif;
+  font-family: var(--tum-letra);
   font-size: var(--cifra-tamanho);
   line-height: 1.45;
   color: var(--md-default-fg-color);
@@ -385,7 +464,7 @@
 }
 .md-typeset .chords .chord {
   height: 2.75em;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 100%;
   color: var(--md-typeset-a-color);
 }
@@ -401,10 +480,9 @@
 /* Marcas de secção ("INSTRUMENTAL") */
 .md-typeset .chords .cifra-seccao {
   margin: 1.4em 0 0.3em;
-  font-family: var(--tum-serifa);
-  font-weight: 700;
-  font-size: 0.95em;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  font-size: 0.72em;
+  letter-spacing: 0.02em;
   color: var(--md-default-fg-color--light);
 }
 .md-typeset .chords .cifra-seccao:first-child {
@@ -433,7 +511,7 @@
   margin: 0.6em 0;
   padding-left: 0.9rem;
   border-left: 3px solid var(--tum-vermelho);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Cifras longas em duas colunas, em ecrãs largos */
@@ -455,7 +533,7 @@
   padding: 0.1rem 0.6rem;
   border: 1px solid var(--tum-linha);
   border-radius: 0.4rem;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.85rem;
   color: var(--md-typeset-a-color);
 }
@@ -468,7 +546,7 @@
   font-family: "JetBrains Mono", "Courier New", monospace;
   font-size: 14px;
   color: var(--md-typeset-a-color);
-  font-weight: 600;
+  font-weight: 500;
   overflow-x: auto;
 }
 .md-typeset .diagrams p {
@@ -525,7 +603,7 @@
   overflow: hidden;
   font-family: var(--tum-serifa);
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 500;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -657,8 +735,8 @@ figure.cartaz img {
   color: var(--md-default-fg-color--light);
 }
 .estado--repertorio {
-  border-color: var(--tum-latao);
-  background: color-mix(in srgb, var(--tum-latao) 16%, transparent);
+  border-color: var(--tum-vermelho);
+  background: color-mix(in srgb, var(--tum-vermelho) 10%, transparent);
   color: var(--md-default-fg-color);
 }
 .estado--labs {
@@ -766,7 +844,7 @@ figure.cartaz img {
   min-height: 2.75rem;
   padding: 0.5rem 2.4rem 0.5rem 0.9rem;
   background: transparent;
-  font-weight: 700;
+  font-weight: 500;
 }
 .md-typeset details.ficheiro > summary::before,
 .md-typeset details.instrumento > summary::before {
@@ -808,7 +886,7 @@ figure.cartaz img {
   margin: 0;
   text-align: left;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 500;
 }
 .md-typeset .ficheiro--audio audio {
   flex: 1 1 16rem;
@@ -826,7 +904,7 @@ figure.cartaz img {
   border-radius: 0.6rem;
 }
 .md-typeset .ficheiro--outro > span {
-  font-weight: 700;
+  font-weight: 500;
 }
 .md-typeset .ficheiro__descarregar {
   font-size: 0.8rem;
@@ -936,7 +1014,7 @@ html.leitor-pdf-aberto {
 
 /* No modo escuro a capa da página inicial destaca-se do fundo */
 [data-md-color-scheme="slate"] .inicio__capa {
-  background: #202026;
+  background: var(--tum-vermelho-escuro);
 }
 
 /* Barra da cifra: presa ao fundo do ecrã, ao alcance do polegar */
@@ -951,13 +1029,15 @@ html.leitor-pdf-aberto {
   width: fit-content;
   max-width: 100%;
   margin: 1.2rem auto 0;
-  padding: 0.35rem 0.6rem;
-  border: 1px solid var(--tum-linha);
-  border-radius: 1.6rem;
-  background: color-mix(in srgb, var(--md-default-bg-color) 88%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 6px 24px rgb(0 0 0 / 16%);
+  padding: 0.35rem 0.5rem 0.35rem 0.8rem;
+  border: 0;
+  border-radius: 1.2rem;
+  background: var(--tum-tinta);
+  color: #fff;
+  box-shadow: 0 10px 30px rgb(22 24 29 / 28%);
+}
+[data-md-color-scheme="slate"] .cifra-barra {
+  background: #2a2d35;
 }
 .cifra-barra__grupo {
   display: flex;
@@ -974,12 +1054,12 @@ html.leitor-pdf-aberto {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--md-default-fg-color);
+  color: #fff;
   font: inherit;
   cursor: pointer;
 }
 .cifra-barra button:hover:not(:disabled) {
-  background: var(--tum-fundo-suave);
+  background: rgb(255 255 255 / 12%);
 }
 .cifra-barra button:disabled {
   opacity: 0.35;
@@ -991,19 +1071,19 @@ html.leitor-pdf-aberto {
   fill: currentColor;
 }
 .cifra-barra__a-menor span {
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.85rem;
 }
 .cifra-barra__a-maior span {
-  font-weight: 700;
+  font-weight: 500;
   font-size: 1.25rem;
 }
 .cifra-barra .cifra-barra__rolar {
-  background: var(--md-default-fg-color);
-  color: var(--md-default-bg-color);
+  background: var(--tum-vermelho);
+  color: #fff;
 }
 .cifra-barra .cifra-barra__rolar:hover:not(:disabled) {
-  background: var(--md-default-fg-color--light);
+  background: var(--tum-vermelho-vivo);
 }
 .cifra-barra--rolando .cifra-barra__rolar {
   background: var(--tum-vermelho);
@@ -1012,7 +1092,7 @@ html.leitor-pdf-aberto {
 .cifra-barra__valor {
   min-width: 2.6rem;
   text-align: center;
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   font-size: 0.95rem;
 }
@@ -1023,7 +1103,7 @@ html.leitor-pdf-aberto {
 }
 .cifra-barra__tom {
   min-width: 2.6rem;
-  color: var(--md-typeset-a-color);
+  color: #ff8a9a;
   cursor: pointer;
 }
 .cifra-barra__tom--mudado {
@@ -1034,10 +1114,10 @@ html.leitor-pdf-aberto {
   min-width: 2.2rem;
   font-size: 0.75rem;
   font-weight: 400;
-  color: var(--md-default-fg-color--light);
+  color: rgb(255 255 255 / 70%);
 }
 .cifra-barra__grupo + .cifra-barra__grupo {
-  border-left: 1px solid var(--tum-linha);
+  border-left: 1px solid rgb(255 255 255 / 16%);
   padding-left: 0.6rem;
 }
 /* A velocidade só aparece enquanto rola; o tom e a letra saem para dar lugar */
@@ -1142,7 +1222,7 @@ html.leitor-pdf-aberto {
   margin-bottom: 0.45rem;
   overflow: hidden;
   border-radius: 0.5rem;
-  background: var(--tum-capa);
+  background: var(--tum-vermelho);
   box-shadow: 0 1px 2px rgb(0 0 0 / 12%), 0 6px 18px rgb(0 0 0 / 10%);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -1156,16 +1236,17 @@ html.leitor-pdf-aberto {
   align-items: flex-end;
   height: 100%;
   padding: 0.9rem;
-  box-shadow: inset 0 -4px 0 var(--tum-vermelho);
-  color: rgb(255 255 255 / 55%);
+  color: #fff;
   font-family: var(--tum-serifa);
-  font-weight: 800;
-  font-size: 2rem;
+  font-weight: 500;
+  font-size: 2.4rem;
+  letter-spacing: -0.04em;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
   line-height: 1;
 }
 .cartazes__nome {
   font-family: var(--tum-serifa);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.95rem;
   line-height: 1.2;
 }
@@ -1265,5 +1346,85 @@ html.leitor-pdf-aberto {
   color: var(--md-typeset-a-color);
 }
 .md-typeset table.indice-musicas a.indice-musicas__cifra {
-  font-weight: 600;
+  font-weight: 500;
+}
+
+/* Página da música: o título numa faixa vermelha com corte diagonal.
+   A faixa é o próprio título mais a lista de pílulas que vem a seguir. */
+.md-typeset h1.musica-capa__titulo {
+  background: var(--tum-vermelho);
+  color: #fff;
+  margin: 0 -0.8rem;
+  padding: 1.3rem 1.2rem 0.7rem;
+  font-size: clamp(2.4rem, 10vw, 3.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.md-typeset h1.musica-capa__titulo .headerlink {
+  color: rgb(255 255 255 / 60%);
+}
+.md-typeset ul.musica-capa__pilulas,
+.md-typeset .musica-capa__fim {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 -0.8rem 1.2rem;
+  padding: 0 1.2rem 2.8rem;
+  list-style: none;
+  background: var(--tum-vermelho);
+  color: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 0 100%);
+}
+.md-typeset ul.musica-capa__pilulas li {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 0.7rem;
+  border-radius: 99rem;
+  background: rgb(255 255 255 / 16%);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+@media screen and (min-width: 45em) {
+  .md-typeset h1.musica-capa__titulo {
+    margin: 0;
+    padding: 1.8rem 2rem 0.8rem;
+    border-radius: 1rem 1rem 0 0;
+  }
+  .md-typeset ul.musica-capa__pilulas,
+  .md-typeset .musica-capa__fim {
+    margin: 0 0 1.4rem;
+    padding: 0 2rem 3.4rem;
+    border-radius: 0 0 1rem 1rem;
+  }
+}
+[data-md-color-scheme="slate"] .md-typeset h1.musica-capa__titulo,
+[data-md-color-scheme="slate"] .md-typeset ul.musica-capa__pilulas,
+[data-md-color-scheme="slate"] .md-typeset .musica-capa__fim {
+  background: var(--tum-vermelho-escuro);
+}
+/* Os botões de editar ficam por cima da faixa: brancos */
+.md-content__inner:has(.musica-capa__titulo) > .md-content__button {
+  position: relative;
+  z-index: 1;
+  margin: 0.9rem 0.5rem 0 0;
+  color: #fff;
+}
+
+/* Sem espaço branco entre o cabeçalho e os blocos vermelhos (no telemóvel) */
+@media screen and (max-width: 44.99em) {
+  .md-content__inner:has(.inicio__capa),
+  .md-content__inner:has(.musica-capa__titulo) {
+    padding-top: 0;
+    margin-top: 0;
+  }
+  .md-content__inner:has(.musica-capa__titulo) > .md-content__button {
+    margin-top: 0.9rem;
+  }
+}
+/* sem fresta entre o título e as pílulas */
+.md-typeset h1.musica-capa__titulo {
+  box-shadow: 0 1px 0 var(--tum-vermelho);
+}
+[data-md-color-scheme="slate"] .md-typeset h1.musica-capa__titulo {
+  box-shadow: 0 1px 0 var(--tum-vermelho-escuro);
 }

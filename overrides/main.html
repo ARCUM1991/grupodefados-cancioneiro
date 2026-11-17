@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
 {# Permite "adicionar ao ecrã principal" no telemóvel, como uma aplicação,
-   e pinta a barra do browser com o preto da capa. #}
+   e pinta a barra do browser da cor do cabeçalho. #}
 {% block extrahead %}
   {#- Marca que há JavaScript, para a cifra ficar escondida até estar desenhada. -#}
   <script>document.documentElement.classList.add("tem-js")</script>
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
-  <meta name="theme-color" content="#17171a">
+  <meta name="theme-color" content="#ffffff">
   <link rel="apple-touch-icon" href="{{ '_assets/images/icone-192.png' | url }}">
   <meta name="apple-mobile-web-app-title" content="Ensaiador">
 {% endblock %}

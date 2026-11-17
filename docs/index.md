@@ -22,6 +22,7 @@ hide:
 <li><a href="discografia/"><span class="programa__nome">Discografia</span><span class="programa__pontos"></span><span class="programa__nota">o que a Tuna gravou</span></a></li>
 <li><a href="ensaiadores/"><span class="programa__nome">Ensaiadores</span><span class="programa__pontos"></span><span class="programa__nota">quem ensaiou a Tuna ao longo dos anos</span></a></li>
 </ul>
+{{ ultimas_tocadas() }}
 </div>
 
 Este manual representa a base de conhecimento do legado acumulado pelos diversos ensaiadores da Tuna ao longo do tempo, servindo como ferramenta essencial para garantir a continuidade e excelência na condução dos ensaios no grupo.

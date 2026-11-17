@@ -66,3 +66,22 @@ def redirecionar(site: Path, docs: Path) -> int:
         )
         n += 1
     return n
+
+
+_PRIMEIRO_H1 = re.compile(r"^# (.+)$", re.M)
+
+
+def capa(markdown: str, pilulas: list[str]) -> str:
+    """Põe o título da música numa faixa vermelha, com o tom, o tempo e a letra em pílulas.
+
+    O título continua a ser o primeiro '# …' da página (é daí que o MkDocs tira o
+    nome da página); só ganha uma classe, e as pílulas vêm logo a seguir.
+    """
+    m = _PRIMEIRO_H1.search(markdown)
+    if not m:
+        return markdown
+    titulo = re.sub(r"\s*\{[^}]*\}\s*$", "", m.group(1))
+    itens = "".join(f"<li>{escape(p)}</li>" for p in pilulas if p)
+    lista = f'<ul class="musica-capa__pilulas">{itens}</ul>' if itens else '<div class="musica-capa__fim"></div>'
+    bloco = f"# {titulo} {{ .musica-capa__titulo }}\n\n{lista}\n"
+    return markdown[: m.start()] + bloco + markdown[m.end() :]

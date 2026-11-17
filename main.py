@@ -20,6 +20,7 @@ _PAGINA_INDICE_MUSICA = re.compile(r"^musicas/([^/]+)/index\.md$")
 log = logging.getLogger("mkdocs.plugins.festivais")
 # Dados dos festivais lidos em define_env e usados em on_post_page_macros.
 _FESTIVAIS: dict = {}
+_CATALOGO: dict = {}
 
 
 def define_env(env):
@@ -51,6 +52,7 @@ def define_env(env):
         raise RuntimeError(
             "Catálogo inválido:\n" + "\n".join(f"  - {e}" for e in erros)
         )
+    _CATALOGO["cat"] = cat
 
     docs = Path(env.conf["docs_dir"])
     ctx = _render.Contexto(
@@ -111,6 +113,10 @@ def define_env(env):
         return _festivais_dados.palmares(festivais, fctx, premios)
 
     @env.macro
+    def ultimas_tocadas():
+        return _festivais_dados.ultimas_tocadas(festivais, fctx)
+
+    @env.macro
     def todos_os_festivais():
         return _festivais_dados.tabela(festivais, fctx)
 
@@ -137,6 +143,18 @@ def on_post_page_macros(env):
         return
 
     m = _PAGINA_INDICE_MUSICA.match(caminho)
+
+    # Página de uma música: o título numa faixa vermelha, com tom, tempo e letra.
+    if m and "cat" in _CATALOGO and m.group(1) in _CATALOGO["cat"].musicas:
+        mus = _CATALOGO["cat"].musicas[m.group(1)]
+        f = mus.ficha or {}
+        pilulas = [
+            str(f.get("tonalidade") or ""),
+            str(f.get("tempo") or ""),
+            f"Letra: {f['letra']}" if f.get("letra") else "",
+            _render.ESTADO_NOME.get(mus.estado, ""),
+        ]
+        env.markdown = _cifras.capa(env.markdown, pilulas)
 
     # Página de uma música: a cifra primeiro (vem de cifra.md, ao lado).
     if m:
