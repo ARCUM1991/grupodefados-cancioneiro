@@ -28,6 +28,25 @@ def palavras_de_pesquisa(*textos: str) -> str:
     return f'\n\n<p class="pesquisa-sem-acentos" aria-hidden="true">{escape(" · ".join(out))}</p>\n'
 
 
+def vizinhas(anterior: tuple[str, str] | None, seguinte: tuple[str, str] | None,
+             rotulos: tuple[str, str] = ("Anterior", "Seguinte")) -> str:
+    """Ligações para a página anterior e a seguinte, (título, endereço) cada."""
+    if not anterior and not seguinte:
+        return ""
+    partes = []
+    if anterior:
+        partes.append(
+            f'<a class="vizinhas__anterior" href="{escape(anterior[1], quote=True)}">'
+            f"<small>← {rotulos[0]}</small>{escape(anterior[0])}</a>"
+        )
+    if seguinte:
+        partes.append(
+            f'<a class="vizinhas__seguinte" href="{escape(seguinte[1], quote=True)}">'
+            f"<small>{rotulos[1]} →</small>{escape(seguinte[0])}</a>"
+        )
+    return f'\n\n<nav class="vizinhas" aria-label="Páginas vizinhas">{"".join(partes)}</nav>\n'
+
+
 def localizador(entradas: list[dict]) -> str:
     """Caixa de procura da página inicial: encontra músicas, festivais e secções
     pelo nome enquanto se escreve, sem ligar a acentos (o resto faz o biblioteca.js).

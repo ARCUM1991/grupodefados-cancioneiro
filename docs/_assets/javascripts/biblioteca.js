@@ -382,8 +382,27 @@
     }
   }
 
+  // Barra inferior (telemóvel): marca a secção onde se está.
+  function barraInferior() {
+    const barra = document.querySelector(".barra-inferior");
+    if (!barra) return;
+    const base = new URL(barra.querySelector('[data-seccao="inicio"]').href).pathname;
+    const resto = location.pathname.slice(base.length).split("/")[0];
+    const seccao = resto === "" ? "inicio" : resto;
+    barra.querySelectorAll("a").forEach((a) => {
+      if (a.dataset.seccao === seccao) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    const procurar = barra.querySelector(".barra-inferior__procurar");
+    if (procurar && !procurar.dataset.ligado) {
+      procurar.dataset.ligado = "1";
+      procurar.addEventListener("click", () => abrirPesquisa(""));
+    }
+  }
+
   function preparar() {
     nomesAcessiveis();
+    barraInferior();
     document.querySelectorAll(".video-youtube:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
       videoYoutube(el);

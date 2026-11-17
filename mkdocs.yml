@@ -1,5 +1,5 @@
 # Project information
-site_name: TUM - Manual de Ensaiador
+site_name: Manual do Ensaiador
 site_url: !ENV [SITE_URL, "https://manual-ensaiador.tum.pt/"]
 site_author: Tuna Universitária do Minho
 site_description: >-
@@ -164,45 +164,29 @@ validation:
 # Documentation tree
 nav:
   - Início: index.md
-  - Como contribuir: como-contribuir.md
-  - Equipa: equipa.md
   - Músicas:
       - musicas/index.md
       - Estado da biblioteca: musicas/estado.md
       - Cancioneiros: cancioneiros/index.md
+  - Instrumentos:
+      - instrumentos/index.md
+      - Percussão: instrumentos/percussao.md
+      - Material teórico: instrumentos/teoria.md
   - Ensaios:
       - ensaios/index.md
       - Aquecimento vocal: ensaios/aquecimentos.md
   - Actuações:
       - actuacoes/index.md
-      - Festivais:
-          - actuacoes/festivais/index.md
-          - Palmarés: actuacoes/festivais/premios.md
-          - "2026": actuacoes/festivais/2026/index.md
-          - XXX Trovas: actuacoes/festivais/2026/xxx-trovas.md
-          - XXXIV FESTUNA: actuacoes/festivais/2026/xxxiv-festuna.md
-          - XIX Barca Celi: actuacoes/festivais/2026/xix-barca-celi.md
-          - "2025": actuacoes/festivais/2025/index.md
-          - MTB 13: actuacoes/festivais/2025/xiii-mtb.md
-          - FITUA: actuacoes/festivais/2025/fitua.md
-          - XIX Cidade Berço: actuacoes/festivais/2025/xix-cidade-berco.md
-          - IX Tunão: actuacoes/festivais/2025/ix-tunao.md
-          - XXXIX FITU Cidade do Porto: actuacoes/festivais/2025/xxxix-fitu-porto.md
-          - XXIII Lethes: actuacoes/festivais/2025/xxiii-lethes.md
-          - "2024": actuacoes/festivais/2024/index.md
-      - FITU Bracara Avgvsta:
-          - actuacoes/index.md
-          - XXXIII FITU Bracara Avgvsta: actuacoes/fitu/33.md
+      - Festivais: actuacoes/festivais/index.md
+      - Palmarés: actuacoes/festivais/premios.md
+      - FITU Bracara Avgvsta: actuacoes/fitu/33.md
       - Particulares: actuacoes/particulares.md
-  - Instrumentos:
-      - instrumentos/index.md
-      - Percussão: instrumentos/percussao.md
-      - Material teórico: instrumentos/teoria.md
-  - Discografia:
-      - discografia/index.md
+  - Discografia: discografia/index.md
   - Labs:
       - labs/index.md
       - Músicas: labs/musicas/index.md
-  - Ensaiadores:
-      - ensaiadores/index.md
-  - Contactos: contactos.md
+  - Sobre:
+      - Ensaiadores: ensaiadores/index.md
+      - Equipa: equipa.md
+      - Contactos: contactos.md
+      - Como contribuir: como-contribuir.md

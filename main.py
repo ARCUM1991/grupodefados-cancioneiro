@@ -186,13 +186,30 @@ def on_post_page_macros(env):
         _nomes += [_mus.titulo, *_mus.nomes_alternativos]
     if _fest is not None:
         _nomes.append(_fest.nome)
-    env.markdown = env.markdown.rstrip() + _navegacao.palavras_de_pesquisa(*_nomes)
+    _fim_da_pagina = _navegacao.palavras_de_pesquisa(*_nomes)
+    # Anterior / seguinte: músicas por ordem alfabética, festivais por data.
+    if _mus:
+        ordem = sorted(_CATALOGO["cat"].musicas.values(), key=lambda x: _navegacao.sem_acentos(x.titulo))
+        i = ordem.index(_mus)
+        viz = lambda x: (x.titulo, f"{raiz}/musicas/{x.slug}/")  # noqa: E731
+        _fim_da_pagina = _navegacao.vizinhas(
+            viz(ordem[i - 1]) if i > 0 else None, viz(ordem[i + 1]) if i + 1 < len(ordem) else None
+        ) + _fim_da_pagina
+    elif _fest is not None:
+        lista = _FESTIVAIS["lista"]  # do mais recente para o mais antigo
+        i = lista.index(_fest)
+        viz = lambda x: (f"{x.curto} ({x.ano})", f"{raiz}/{x.pagina[:-3]}/")  # noqa: E731
+        _fim_da_pagina = _navegacao.vizinhas(
+            viz(lista[i + 1]) if i + 1 < len(lista) else None, viz(lista[i - 1]) if i > 0 else None,
+            ("Festival anterior", "Festival seguinte"),
+        ) + _fim_da_pagina
 
     # Página de um festival: ficha, noites e prémios a partir dos dados do topo.
     festival = _FESTIVAIS.get("por_pagina", {}).get(caminho)
     if festival is not None:
         bloco = _festivais_dados.corpo_festival(festival, _FESTIVAIS["ctx"])
         env.markdown = _festivais_dados.inserir(env.markdown, bloco)
+        env.markdown = env.markdown.rstrip() + _fim_da_pagina
         return
 
     m = _PAGINA_INDICE_MUSICA.match(caminho)
@@ -250,6 +267,8 @@ def on_post_page_macros(env):
                 env.markdown = env.markdown.replace("\n## Notas", "\n" + seccao + "\n## Notas", 1)
             else:
                 env.markdown = env.markdown.rstrip() + "\n\n" + seccao
+
+    env.markdown = env.markdown.rstrip() + _fim_da_pagina
 
 
 def on_post_build(env):

@@ -346,6 +346,126 @@ input,
   color: var(--md-default-fg-color--light);
 }
 
+/* Caminho de regresso nas páginas de música e de festival */
+.md-typeset .caminho,
+.caminho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.72rem;
+}
+.caminho a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.2rem;
+  color: var(--md-default-fg-color--light);
+  text-decoration: none;
+}
+.caminho a:hover {
+  color: var(--tum-vermelho);
+}
+.caminho a:first-child::before {
+  content: "←";
+  margin-right: 0.35rem;
+}
+.caminho a + a::before {
+  content: "›";
+  margin-right: 0.4rem;
+  opacity: 0.6;
+}
+
+/* Anterior / seguinte no fim das músicas e dos festivais */
+.md-typeset .vizinhas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 2.4rem 0 0;
+}
+.md-typeset .vizinhas a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-height: 3.4rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 0.6rem;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+.md-typeset .vizinhas a:hover {
+  border-color: var(--md-default-fg-color);
+}
+.md-typeset .vizinhas small {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.66rem;
+}
+.md-typeset .vizinhas__seguinte {
+  grid-column: 2;
+  text-align: right;
+}
+
+/* Barra inferior: as secções principais à vista no telemóvel.
+   Não aparece nas páginas com a barra da cifra, para não empilhar barras. */
+.barra-inferior {
+  display: none;
+}
+@media screen and (max-width: 76.1875em) {
+  .barra-inferior {
+    position: fixed;
+    z-index: 4;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    padding: 0.2rem 0.2rem calc(0.2rem + env(safe-area-inset-bottom));
+    background: var(--md-default-bg-color);
+    border-top: 1px solid var(--tum-linha);
+  }
+  .barra-inferior a,
+  .barra-inferior button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    min-height: 2.9rem;
+    border: 0;
+    background: none;
+    color: var(--md-default-fg-color--light);
+    font: inherit;
+    font-size: 0.6rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .barra-inferior svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: currentcolor;
+  }
+  .barra-inferior a[aria-current="page"] {
+    color: var(--tum-vermelho);
+  }
+  body {
+    padding-bottom: calc(3.4rem + env(safe-area-inset-bottom));
+  }
+  body:has(.cifra-barra) .barra-inferior {
+    display: none;
+  }
+  body:has(.cifra-barra) {
+    padding-bottom: 0;
+  }
+}
+@media print {
+  .barra-inferior {
+    display: none;
+  }
+}
+
 /* ------------------------------------------------------ página inicial */
 
 .inicio {
