@@ -162,3 +162,12 @@ def test_classificacao_validada():
     cat.musicas["essencia"].classificacao = "cover"
     assert any("classificação 'cover' inválida" in e for e in catalogo.validar(cat))
     assert catalogo.musica_para_dict(cat.musicas["sonho"]).get("classificacao") is None
+
+
+def test_titulos_das_guias_legiveis():
+    t = render.titulo_legivel
+    assert t("nem-as-paredes-confesso-3") == "Nem as paredes confesso 3"
+    assert t("[BAIXOS] Flor e o Espinho") == "Baixos · Flor e o Espinho"
+    assert t("DESEJO Viola 1, Viola 2") == "Desejo Viola 1, Viola 2"
+    assert t("Una-Furtiva-Lagrima-bandolim-1-part.") == "Una Furtiva Lagrima bandolim 1 part"
+    assert t("1ª Parte") == "1ª Parte" and t("Médios altos") == "Médios altos"

@@ -1,0 +1,22 @@
+{#- Português de Portugal: o «pt» do tema usa termos do Brasil ("Buscar", "Compartilhar"). -#}
+{% import "partials/languages/pt.html" as base %}
+{% macro t(key) %}{{ {
+  "language": "pt",
+  "footer.next": "Seguinte",
+  "search": "Procurar",
+  "search.placeholder": "Procurar",
+  "search.share": "Partilhar",
+  "search.reset": "Limpar",
+  "search.result.initializer": "A preparar a pesquisa",
+  "search.result.placeholder": "Escreve para procurar",
+  "search.result.none": "Nenhum resultado",
+  "search.result.one": "1 resultado",
+  "search.result.other": "# resultados",
+  "search.result.term.missing": "Em falta",
+  "select.language": "Escolher a língua",
+  "select.version": "Escolher a versão",
+  "source.file.date.updated": "Última actualização",
+  "tabs": "Separadores",
+  "clipboard.copy": "Copiar",
+  "clipboard.copied": "Copiado"
+}[key] or base.t(key) }}{% endmacro %}

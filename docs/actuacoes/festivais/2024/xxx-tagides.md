@@ -10,7 +10,7 @@ festival:
   - titulo: Dia 9 (Youtube)
     url: https://www.youtube.com/watch?v=g0ZmQSt5KVw
   ensaiador:
-  - Farruko
+  - Farruco
   - Benigni
   noites:
   - nome: Noite de Espectáculo
@@ -46,7 +46,7 @@ festival:
 
 ## Retrospectiva do Ensaiador
 
-??? Farruko
+??? Farruco
     **Alborada**
 
     - Começa bué desafinada, mas depois vai ao sítio

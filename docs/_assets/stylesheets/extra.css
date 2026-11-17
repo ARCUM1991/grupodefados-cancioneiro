@@ -757,6 +757,33 @@ body.palco .md-typeset .chords {
   }
 }
 
+/* Avisos ("Ainda sem material", notas) com as cores do tema, sem azul nem laranja */
+.md-typeset .admonition,
+.md-typeset details:not(.ficheiro, .instrumento, .recolhida) {
+  /* !important: o tema dá uma cor a cada tipo (info, note, warning…) */
+  border: 1px solid var(--tum-linha) !important;
+  border-left: 3px solid var(--tum-vermelho) !important;
+  border-radius: 0.4rem;
+  background: var(--tum-fundo-suave);
+  box-shadow: none !important;
+  font-size: 0.78rem;
+}
+.md-typeset .admonition > .admonition-title,
+.md-typeset details:not(.ficheiro, .instrumento, .recolhida) > summary {
+  background: none !important;
+  font-weight: 500;
+}
+.md-typeset .admonition > .admonition-title::before,
+.md-typeset details:not(.ficheiro, .instrumento, .recolhida) > summary::before {
+  background-color: var(--tum-vermelho) !important;
+}
+/* Notas para quem mantém o manual: discretas, no fim da página */
+.md-typeset .nota-manutencao {
+  margin-top: 2.4rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.68rem;
+}
+
 /* ------------------------------------------------------ página inicial */
 
 .inicio {

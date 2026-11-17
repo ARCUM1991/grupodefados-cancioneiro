@@ -184,7 +184,7 @@ festival:
   datas: 18 a 21 de Abril de 2024
   organizadora: TUSA - Tuna Universitas Scientiarum Agrariarum
   organizadora_url: https://www.facebook.com/tusaacores
-  ensaiador: [Farruko, Benigni]
+  ensaiador: [Farruco, Benigni]
   premios: [Melhor Porta-Estandarte, Tuna Mais Tuna (Prémio Mestre Tuso)]
   noites:
     - nome: Noite de Espectáculo (Sábado)

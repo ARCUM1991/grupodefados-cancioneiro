@@ -11,7 +11,7 @@ festival:
   - titulo: Dia 2 (Youtube)
     url: https://www.youtube.com/watch?v=3g7VxePWh8E
   ensaiador:
-  - Farruko
+  - Farruco
   - Benigni
   noites:
   - nome: Noite de Espectáculo (Sábado)
@@ -44,7 +44,7 @@ festival:
 
 ## Retrospectiva do Ensaiador
 
-??? Farruko
+??? Farruco
 
     **Festa dos Vencidos**
 
@@ -114,7 +114,7 @@ festival:
 
     - Acordeão a mandar pregos
     - Ouve-se muito os ovinhos no início
-    - Farruko, o que foi aquele trompete
+    - Farruco, o que foi aquele trompete
     - Acordeão
     - Merdices desnecessárias
 

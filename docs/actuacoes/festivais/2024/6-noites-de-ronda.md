@@ -9,7 +9,7 @@ festival:
   - titulo: Dia 6 (YouTube)
     url: https://www.youtube.com/watch?v=HNyCQurgKro
   ensaiador:
-  - Farruko
+  - Farruco
   - Benigni
   noites:
   - nome: Noite de Serenatas (Sexta-Feira)

@@ -6,7 +6,7 @@ festival:
   cidade: Porto
   datas: 4 a 5 de outubro
   ensaiador:
-  - Farruko
+  - Farruco
   - Benigni
   noites:
   - nome: Noite de Espectáculo (Sábado)

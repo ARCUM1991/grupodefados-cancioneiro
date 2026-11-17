@@ -6,7 +6,7 @@ site_description: >-
   Documentação para ensaiadores da Tuna Universitária do Minho com
   informação sobre técnicas de ensaio, músicas, instrumentos,
   ensaiadores e actuações.
-copyright: Copyright © 2024, Tuna Universitária do Minho
+copyright: Tuna Universitária do Minho
 # Repository
 repo_name: tum-manual-ensaiador
 repo_url: https://github.com/ARCUM1991/tum-manual-ensaiador/
@@ -19,7 +19,7 @@ exclude_docs: |
 
 # Configuration
 theme:
-  language: pt
+  language: custom # português de Portugal (overrides/partials/languages/custom.html)
   name: material
   custom_dir: overrides # manifesto e cor do browser (overrides/main.html)
   favicon: _assets/images/icone-192.png
@@ -64,6 +64,7 @@ theme:
 
 # Additional configuration
 extra:
+  generator: false # sem «Made with Material for MkDocs» no rodapé
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/ARCUM1991

@@ -9,7 +9,7 @@ festival:
   - titulo: Dia 1 (Facebook)
     url: https://www.facebook.com/100063668105248/videos/1147466483069801
   ensaiador:
-  - Farruko
+  - Farruco
   - Benigni
   noites:
   - nome: Noite de Serenatas (Sexta-Feira)

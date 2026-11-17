@@ -7,6 +7,8 @@ escapado.
 
 from __future__ import annotations
 
+import re
+
 from dataclasses import dataclass, field
 from html import escape
 
@@ -86,9 +88,24 @@ def _classificacao(m: Musica) -> str:
     return f'<span class="estado classificacao--{escape(c or "por-classificar")}"{attr}>{escape(nome)}</span>'
 
 
+_SO_MAIUSCULAS = re.compile(r"\b[A-ZÀ-Ý]{3,}\b")
+
+
+def titulo_legivel(titulo: str) -> str:
+    """Arruma os títulos que são nomes de ficheiro: 'nem-as-paredes-confesso-3',
+    '[BAIXOS] Flor e o Espinho', 'DESEJO Viola 1'. Os outros ficam como estão."""
+    t = titulo.strip().rstrip(".")
+    if " " not in t and re.search(r"[-_]", t):
+        t = re.sub(r"[-_]+", " ", t)  # nome de ficheiro com hífenes em vez de espaços
+    t = re.sub(r"^\[([^\]]+)\]\s*", lambda m: m.group(1).strip() + " · ", t)
+    t = _SO_MAIUSCULAS.sub(lambda m: m.group(0).capitalize(), t)
+    t = re.sub(r"\s+", " ", t).strip(" ·")
+    return (t[:1].upper() + t[1:]) if t else titulo
+
+
 def _item(cat: Catalogo, f: Ficheiro) -> str:
     url = escape(url_ficheiro(cat.config, f.caminho), quote=True)
-    titulo = escape(f.titulo)
+    titulo = escape(titulo_legivel(f.titulo))
     ext = f.extensao
     descarregar = (
         f'<a class="ficheiro__descarregar" href="{url}" download '
@@ -229,8 +246,8 @@ def material(cat: Catalogo, slug: str | None) -> str:
     if m.drive:
         itens = "\n".join(f"    - `{d}`" for d in m.drive)
         partes.append(
-            '\n??? note "Material ainda só na Drive"\n'
-            "    Estas pastas da Drive ainda não foram ingeridas para o manual:\n\n"
+            '\n??? note "Há mais material na Drive"\n'
+            "    Estas pastas da Drive ainda não foram passadas para o manual:\n\n"
             f"{itens}\n"
         )
     return "\n## Material\n" + "".join(partes)

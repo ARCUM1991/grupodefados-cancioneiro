@@ -11,7 +11,7 @@ festival:
   - titulo: Dia 9 (YouTube)
     url: https://www.youtube.com/watch?v=H1vud0v0rKc
   ensaiador:
-  - Farruko
+  - Farruco
   noites:
   - nome: Noite de Festival (Sexta-feira)
     data: '2023-12-08'

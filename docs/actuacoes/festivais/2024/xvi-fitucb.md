@@ -9,7 +9,7 @@ festival:
   - titulo: Dia 25 (Facebook)
     url: https://www.facebook.com/reconquistajornal/videos/988142989519023
   ensaiador:
-  - Farruko
+  - Farruco
   - Benigni
   noites:
   - nome: Noite de Serenatas (Sexta-Feira)

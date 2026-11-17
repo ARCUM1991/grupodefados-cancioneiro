@@ -9,7 +9,7 @@ festival:
   - titulo: Dia 20 (Youtube)
     url: https://www.youtube.com/live/fgDllW4G_y0?si=Zmige7O7VxuycwFv
   ensaiador:
-  - Farruko
+  - Farruco
   - Benigni
   noites:
   - nome: Noite de Serenatas (Sexta-Feira)

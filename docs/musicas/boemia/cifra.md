@@ -1,5 +1,4 @@
 # Boémia - Cifra
-<!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
 <div class="chords">
 
@@ -21,7 +20,7 @@ E nas [A]noites a [D]cantar
 
 [D7]De capas ao [G]vento [Gm]
 
-[B7][D]Negras [Em]
+[D]Negras [B7] [Em]
 
 Nós fazemos ser[A]enatas ao [D]luar
 
@@ -59,7 +58,7 @@ E nas [A]noites a [D]cantar
 
 [D7]De capas ao [G]vento [Gm]
 
-[B7][D]Negras [Em]
+[D]Negras [B7] [Em]
 
 Nós fazemos ser[A]enatas [Em]
 
