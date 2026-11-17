@@ -18,7 +18,7 @@ from pathlib import Path
 _MARCA = re.compile(r"^<!--.*?-->\s*$", re.M)
 _H1 = re.compile(r"^#\s.*\n?", re.M)
 # onde a cifra entra: antes da ficha, ou do material, ou da primeira secção
-_ANTES = [re.compile(r"^<table class=\"ficha\">", re.M), re.compile(r"^## ", re.M)]
+_ANTES = [re.compile(r"^(?:<table class=\"ficha\">|<!--ficha-->)", re.M), re.compile(r"^## ", re.M)]
 
 
 def ficheiro(docs: Path, slug: str) -> Path:
@@ -38,7 +38,7 @@ def seccao(texto_cifra: str, editar_url: str | None = None) -> str:
             f'<p class="cifra-editar"><a href="{escape(editar_url, quote=True)}" '
             'title="Corrigir a cifra no GitHub">Corrigir a cifra</a></p>\n\n'
         )
-    return f"## Cifra {{#cifra}}\n\n{editar}{corpo}\n"
+    return f"## Cifra {{#cifra}}\n\n{corpo}\n\n{editar}"
 
 
 def inserir(markdown: str, bloco: str) -> str:

@@ -29,6 +29,7 @@ PAGINA = """# Sonho
 def test_seccao_sem_titulo_nem_marca():
     s = cifras.seccao(CIFRA, "https://github.com/x/edit/main/docs/musicas/sonho/cifra.md")
     assert s.startswith("## Cifra {#cifra}\n")
+    assert s.index("[Em]Vieste") < s.index("Corrigir a cifra")  # a correcção fica no fim
     assert "# Sonho - Cifra" not in s and "<!--" not in s
     assert '<a href="https://github.com/x/edit/main/docs/musicas/sonho/cifra.md"' in s
     assert "[Em]Vieste" in s

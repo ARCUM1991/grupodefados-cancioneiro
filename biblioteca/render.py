@@ -160,10 +160,13 @@ def ficha(cat: Catalogo, slug: str | None) -> str:
     m = _musica(cat, slug)
     if isinstance(m, str):
         return m
-    linhas = [f"<tr><th>Classificação</th><td>{_classificacao(m)}</td></tr>"]
+    # O tom, o tempo, a letra e a classificação já estão na capa da página.
+    linhas = []
     if m.estado != "por-classificar":
         linhas.append(f"<tr><th>Estado</th><td>{_estado(m)}</td></tr>")
     for campo in CAMPOS_FICHA:
+        if campo in ("tonalidade", "tempo", "letra"):
+            continue
         if campo in m.ficha:
             # o valor é Markdown de uma linha (pode ter links): converte-se aqui,
             # porque o Markdown dentro de uma tabela HTML não é processado pelo site
@@ -171,6 +174,8 @@ def ficha(cat: Catalogo, slug: str | None) -> str:
             if valor.startswith("<p>") and valor.endswith("</p>") and valor.count("<p>") == 1:
                 valor = valor[3:-4]
             linhas.append(f"<tr><th>{FICHA_NOME[campo]}</th><td>{valor}</td></tr>")
+    if not linhas:
+        return "\n<!--ficha-->\n"  # marca o sítio (a cifra entra antes), sem tabela vazia
     return '\n<table class="ficha">\n' + "\n".join(linhas) + "\n</table>\n"
 
 

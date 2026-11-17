@@ -15,6 +15,7 @@ from biblioteca import cifras as _cifras  # noqa: E402
 from biblioteca import discografia as _discografia  # noqa: E402
 from biblioteca import festivais_dados as _festivais_dados  # noqa: E402
 from biblioteca import navegacao as _navegacao  # noqa: E402
+from biblioteca import pagina_musica as _pagina_musica  # noqa: E402
 from biblioteca import percussao as _percussao  # noqa: E402
 from biblioteca import render as _render  # noqa: E402
 from biblioteca import tablaturas as _tablaturas  # noqa: E402
@@ -267,6 +268,10 @@ def on_post_page_macros(env):
                 env.markdown = env.markdown.replace("\n## Notas", "\n" + seccao + "\n## Notas", 1)
             else:
                 env.markdown = env.markdown.rstrip() + "\n\n" + seccao
+
+    # Página de uma música: sem secções vazias e com os atalhos no topo.
+    if m:
+        env.markdown = _pagina_musica.com_atalhos(_pagina_musica.sem_seccoes_vazias(env.markdown))
 
     env.markdown = env.markdown.rstrip() + _fim_da_pagina
 

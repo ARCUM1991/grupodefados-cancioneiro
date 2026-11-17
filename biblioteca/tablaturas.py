@@ -28,4 +28,4 @@ def seccao(texto: str, editar_url: str | None = None) -> str:
             f'<p class="cifra-editar"><a href="{escape(editar_url, quote=True)}" '
             'title="Corrigir a tablatura no GitHub">Corrigir a tablatura</a></p>\n\n'
         )
-    return f"## Tablatura (bandolim) {{#tablatura}}\n\n{editar}<div class=\"tablatura\" markdown>\n\n{corpo}\n\n</div>\n"
+    return f"## Tablatura (bandolim) {{#tablatura}}\n\n<div class=\"tablatura\" markdown>\n\n{corpo}\n\n</div>\n\n{editar}"

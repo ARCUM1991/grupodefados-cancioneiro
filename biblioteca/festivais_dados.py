@@ -363,7 +363,14 @@ def onde_tocamos(slug: str, festivais: list[Festival], ctx: Contexto) -> str:
                 linhas.append(f"- {f.ano} · [{f.curto}]({ctx.url(f.pagina)}) · {noite}{video}")
     if not linhas:
         return ""
-    return "## Onde a tocámos\n\n" + "\n".join(linhas) + "\n"
+    lista = "\n".join(linhas)
+    if len(linhas) > 6:
+        # consulta ocasional: fica recolhida para não alongar a página
+        lista = (
+            f'<details class="recolhida" markdown><summary>{len(linhas)} actuações</summary>\n\n'
+            f"{lista}\n\n</details>"
+        )
+    return "## Onde a tocámos\n\n" + lista + "\n"
 
 
 # ------------------------------------------------------------------ avisos

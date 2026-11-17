@@ -466,6 +466,74 @@ input,
   }
 }
 
+/* Página da música: atalhos para as secções, logo abaixo da capa */
+.md-typeset .saltos {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.9rem 0 0;
+  padding-bottom: 0.2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.md-typeset .saltos a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.4rem; /* 48 px */
+  padding: 0 0.95rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 2rem;
+  color: var(--md-default-fg-color);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+.md-typeset .saltos a:hover {
+  border-color: var(--md-default-fg-color);
+}
+/* O destino de um atalho não fica tapado pelo cabeçalho fixo */
+.md-typeset :is(h2, h3, h4)[id] {
+  scroll-margin-top: 4rem;
+}
+/* Listas longas de consulta, recolhidas */
+.md-typeset details.recolhida {
+  border: 1px solid var(--tum-linha);
+  border-radius: 0.6rem;
+  padding: 0 0.9rem;
+  background: none;
+  box-shadow: none;
+  font-size: inherit;
+}
+.md-typeset details.recolhida > summary {
+  min-height: 2.6rem;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+.md-typeset details.recolhida > summary::before,
+.md-typeset details.recolhida > summary::after {
+  position: static;
+  margin-left: auto;
+  order: 2;
+}
+.md-typeset details.recolhida > summary::before {
+  display: none;
+}
+/* Tablatura no telemóvel: letra menor e sinal de que desliza para o lado */
+@media screen and (max-width: 44.99em) {
+  .md-typeset .tablatura pre > code {
+    font-size: 0.58rem;
+    padding-left: 0.6rem;
+  }
+  .md-typeset .tablatura pre {
+    background:
+      linear-gradient(to left, var(--md-default-bg-color), transparent) right / 1.2rem 100% no-repeat local,
+      linear-gradient(to left, rgb(22 24 29 / 14%), transparent) right / 0.8rem 100% no-repeat scroll;
+  }
+}
+
 /* ------------------------------------------------------ página inicial */
 
 .inicio {
@@ -1506,8 +1574,8 @@ html.leitor-pdf-aberto {
     padding-left: 0.3rem;
   }
   .cifra-barra button {
-    width: 2.05rem;
-    height: 2.05rem;
+    width: 2.2rem; /* 44 px, como nos ecrãs largos */
+    height: 2.2rem;
   }
   .cifra-barra__grupo + .cifra-barra__grupo {
     padding-left: 0.25rem;
@@ -1701,10 +1769,13 @@ html.leitor-pdf-aberto {
 
 /* Cifra no topo da página da música */
 .md-typeset .cifra-editar {
-  margin: -0.4rem 0 0.6rem;
+  margin: 0.6rem 0 0;
   font-size: 0.72rem;
 }
 .md-typeset .cifra-editar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem; /* 44 px */
   color: var(--md-default-fg-color--light);
 }
 .md-typeset .cifra-editar a:hover {

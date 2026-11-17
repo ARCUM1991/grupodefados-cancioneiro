@@ -83,12 +83,14 @@ def test_texto_do_catalogo_e_escapado():
 
 
 def test_ficha():
-    html = render.ficha(_cat(), "essencia")
-    assert "Em repertório" in html and "Tonalidade" in html and "Pélvis" in html
-    assert "Arranjo" not in html
     cat = _cat()
+    html = render.ficha(cat, "essencia")
+    # o tom, o tempo e a letra estão na capa; a ficha fica com o resto
+    assert "Em repertório" in html and "Tonalidade" not in html and "Letra" not in html
     cat.musicas["essencia"].ficha["musica"] = "[Original](https://exemplo.test/x), de Alguém"
     assert '<td><a href="https://exemplo.test/x">Original</a>, de Alguém</td>' in render.ficha(cat, "essencia")
+    # sem nada para mostrar, não há tabela: só a marca do sítio
+    assert render.ficha(cat, "sonho").strip() == "<!--ficha-->"
 
 
 def test_indice_e_uma_estante_por_classificacao():
@@ -151,13 +153,10 @@ def test_video_tocavel_e_nao_tocavel():
     assert "<video" not in linha and "Descarregar AVI" in linha
 
 
-def test_classificacao_na_ficha_e_validada():
-    cat = _cat()
-    assert "Por classificar" in render.ficha(cat, "essencia")
-    cat.musicas["essencia"].classificacao = "arranjo"
-    html = render.ficha(cat, "essencia")
-    assert 'class="estado classificacao--arranjo"' in html and ">Arranjo</span>" in html
+def test_classificacao_validada():
     from biblioteca import catalogo
+
+    cat = _cat()
     cat.musicas["essencia"].classificacao = "cover"
     assert any("classificação 'cover' inválida" in e for e in catalogo.validar(cat))
     assert catalogo.musica_para_dict(cat.musicas["sonho"]).get("classificacao") is None
