@@ -15,6 +15,7 @@ edit_uri: edit/main/docs/
 # biblioteca/cifras.py); não são páginas à parte.
 exclude_docs: |
   musicas/*/cifra.md
+  musicas/*/tablatura.md
 
 # Configuration
 theme:
@@ -182,6 +183,7 @@ nav:
       - Particulares: actuacoes/particulares.md
   - Instrumentos:
       - instrumentos/index.md
+      - Percussão: instrumentos/percussao.md
   - Discografia:
       - discografia/index.md
   - Labs:

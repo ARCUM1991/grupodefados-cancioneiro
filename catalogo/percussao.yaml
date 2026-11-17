@@ -1,0 +1,167 @@
+# Percussão: o que levar e como tocar, por música.
+# Fonte: "Percussão de Cada Música" e "Percussão Kit Mínimo-Médio"
+# (Drive, TUM - Material/Percussão/Listas de Percussões).
+# Cada instrumento é [nome] ou [nome, nota]; [] quer dizer que a música não leva percussão.
+# Se o nome ou a nota tiverem vírgulas, põe-nos entre aspas.
+
+kits:
+  - nome: Kit mínimo
+    instrumentos:
+      - [1 cajón, preferencialmente o amarelo]
+      - [Pandeiretas, ver a quantidade consoante o pessoal; evitar levar as boas]
+      - [Shaker amarelo, preferencialmente o que tem fita-cola]
+      - [Clavas, preferencialmente as de madeira rija (som mais intenso)]
+  - nome: Kit médio
+    instrumentos:
+      - [2 cajóns]
+      - [Pandeiretas, ver a quantidade consoante o pessoal; evitar levar as boas]
+      - [Shaker amarelo, preferencialmente o que tem fita-cola]
+      - [Clavas, preferencialmente as de madeira rija (som mais intenso)]
+      - [Bongós]
+  - nome: Kit médio, se forem gaitas
+    instrumentos:
+      - [2 cajóns]
+      - [Pandeiretas, ver a quantidade consoante o pessoal; evitar levar as boas]
+      - [Shaker amarelo, preferencialmente o que tem fita-cola]
+      - [Clavas]
+      - [Bongós]
+      - [Bombo de pele + maceta, levar a maceta de madeira]
+      - [Timbalão de pele]
+      - [Timbalão de latão]
+      - [3 cintas de couro]
+      - [Estojo de baquetas]
+      - [Adufe, preferencialmente o que tem fita-cola]
+      - [Castanholas]
+
+musicas:
+  a-fonte-e-o-teu-nome:
+    - [2 ovinhos, com a mesma tonalidade]
+    - [Bongós]
+    - [Clavas, usar as suaves]
+    - [Pipe chime]
+    - [Pau de chuva]
+  adeus-e-sempre-adeus:
+    - [Cajón]
+    - [Pandeiretas]
+  ai-coracao:
+    - [Cajón]
+    - [Pandeiretas]
+    - [Vibraslap]
+    - [Tarola + suporte + capa + baquetas de madeira, é a larga; a capa por cima abafa o som]
+    - [Clava grande + batente]
+    - ["Estojo de baquetas de madeira + baquetas de prato, bombo e tímpanos", "no saco do pipe chime"]
+    - [Bombo + cinta de couro + capa + maceta de esponja vermelha, capa por cima para abafar o som]
+    - ['Suporte individual com prato de 18" + baquetas de prato, par de cowbells de plástico, triângulo + batente e pipe chime', "as baquetas de prato são as bordô"]
+    - ["Caixa afro + suporte + baquetas de tímpano", "toca-se com as baquetas de tímpano de ponta cinzenta, do saco do pipe chime"]
+    - [Timbalão de pele + extensão de madeira (suporte do adufe) + suporte de caixa + capa + baquetas de madeira, capa por cima para abafar o som]
+    - [Castanholas]
+  bacchanalia:
+    - [Caixa + suporte]
+    - [Estojo de baquetas]
+    - [Timbalão de pele + suporte, o suporte é o de caixa com o suporte de madeira próprio para adufes]
+    - [Darbuka]
+    - [Triângulo + batente + suporte, o suporte é o de prato girafa; são precisas 2 cordas para segurar o triângulo]
+    - [Prato de 18" Istanbul + baquetas + suporte, baquetas de prato (as de ponta branca)]
+    - [Bombo de pele + maceta, maceta com a ponta revestida a pano (para toques suaves)]
+  boemia:
+    - [Cajón]
+    - [Pandeiretas]
+  delirio-do-geres:
+    - [2 caxixis]
+    - [Timbalão de pele, usar o suporte de caixa com a extensão do adufe]
+    - [Bombo]
+    - [Bongós]
+  despedida: []
+  do-menor-entunado:
+    - [Djembé + baquetas, é o djembé torto; as baquetas são as de palha]
+    - [Adufe + suporte, o suporte é o de caixa com o suporte de madeira próprio para adufes]
+    - [Pau de chuva]
+    - [Prato de 20" + baquetas, baquetas de prato (as de ponta branca)]
+    - [Pipe chime]
+    - [Bombo de pele + maceta, maceta com a ponta revestida a pano (para toques suaves)]
+    - [Triângulo + batente]
+    - [2 caxixis]
+  donzela-inesperada:
+    - [2 ovinhos, com a mesma tonalidade]
+    - [Bongós]
+    - [Clavas, usar as suaves]
+    - [Pipe chime]
+    - [Pau de chuva]
+    - [Prato de 20" + baquetas, baquetas de prato (as de ponta branca)]
+  a-flor-e-o-espinho:
+    - [Shaker one shot]
+    - [Prato suspenso]
+    - [Caixa, com baquetas vassoura de metal]
+    - [2 ovinhos, com a mesma tonalidade]
+    - [Bombo de pele, maceta com a ponta revestida a pano (para toques suaves)]
+    - [Pau de chuva]
+  geres-tonico:
+    - [Pandeiretas, só pandeiretas]
+  hoy-estoy-aqui:
+    - [Cajón]
+    - [Bongós]
+    - [Pandeiretas]
+    - [Shaker]
+    - [Congas]
+  ingobernable:
+    - [Cajón]
+    - [Bongós]
+    - [Cowbell, tocado com 2 baquetas]
+    - [Par de baquetas]
+    - [Vibraslap]
+  luar-danado:
+    - [Cajón]
+    - [Pandeiretas]
+  menina-estas-a-janela:
+    - [2 ovinhos, com a mesma tonalidade]
+    - [Bongós]
+    - [Clavas, usar as suaves]
+  en-mi-viejo-san-juan:
+    - [2 ovinhos, com a mesma tonalidade]
+    - [Bongós]
+    - [Clavas, usar as suaves]
+  sonho:
+    - [Cajón]
+    - [Pandeiretas]
+    - [Cavalofones]
+  partizan:
+    - ['Bateria: tapete, bombo de pé + pedal, tarola afro + suporte, prato de choques, prato de 16" à esquerda e de 20" à direita', "dois pares de baquetas em cima do bombo (de bateria e de prato); o cajón serve de banco"]
+    - [Bongós]
+    - [Darbuka]
+    - [Clavas]
+    - [Triângulo, pendurado no suporte]
+    - [Par de cowbells de plástico, pendurado no suporte]
+    - [Caixa de acessórios, usam-se vários acessórios durante a música; ter a caixa por perto]
+  pilinha-de-braga:
+    - [Cajón]
+    - [Pandeiretas]
+  rapsodia:
+    - [Cajón]
+    - [Pandeiretas]
+    - [Bongós]
+    - [Apito do comboio, há dois; é o maior]
+  risos-de-estudante:
+    - [Cajón]
+    - [Pandeiretas]
+  sevillanita:
+    - [Cajón]
+    - [Bongós]
+    - [Congas]
+    - [Shaker amarelo]
+  tanto-mar:
+    - [Bongós]
+    - [Pandeiretas]
+    - [Triângulo, só no final]
+    - [Cajón]
+    - [Congas]
+  terras-de-portugal:
+    - [Cajón]
+    - [Pandeiretas]
+  tunalmente-molhado:
+    - [Pandeiretas]
+    - ["1 ovinho", "usar o azul (médio, suave)"]
+  yo-sin-ti:
+    - [Bongós]
+    - [2 ovinhos, com a mesma tonalidade]
+    - [Clavas, usar as suaves]
+    - [Pau de chuva]

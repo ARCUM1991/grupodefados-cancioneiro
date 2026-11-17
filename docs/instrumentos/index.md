@@ -7,6 +7,10 @@ mas ainda só na Drive, e as que não têm guia.
 
 {{ por_instrumento() }}
 
+## Percussão
+
+Os [kits para as saídas e o que cada música leva](percussao.md).
+
 ## Material teórico
 
 {{ colecao("teoria") }}

@@ -13,7 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from biblioteca import catalogo as _catalogo  # noqa: E402
 from biblioteca import cifras as _cifras  # noqa: E402
 from biblioteca import festivais_dados as _festivais_dados  # noqa: E402
+from biblioteca import percussao as _percussao  # noqa: E402
 from biblioteca import render as _render  # noqa: E402
+from biblioteca import tablaturas as _tablaturas  # noqa: E402
 
 _PAGINA_MUSICA = re.compile(r"^(?:labs/)?musicas/([^/]+)/")
 _PAGINA_INDICE_MUSICA = re.compile(r"^musicas/([^/]+)/index\.md$")
@@ -53,6 +55,7 @@ def define_env(env):
             "Catálogo inválido:\n" + "\n".join(f"  - {e}" for e in erros)
         )
     _CATALOGO["cat"] = cat
+    _CATALOGO["percussao"] = _percussao.carregar(Path("catalogo/percussao.yaml"))
 
     docs = Path(env.conf["docs_dir"])
     ctx = _render.Contexto(
@@ -69,6 +72,11 @@ def define_env(env):
         caminho = getattr(ficheiro, "src_uri", None) or getattr(pagina, "path", None) or ""
         m = _PAGINA_MUSICA.match(caminho)
         return m.group(1) if m else None
+
+    @env.macro
+    def percussao_kits():
+        titulos = {s: m.titulo for s, m in cat.musicas.items()}
+        return _percussao.pagina(_CATALOGO["percussao"], titulos, base_path)
 
     @env.macro
     def ficha(slug=None):
@@ -159,12 +167,24 @@ def on_post_page_macros(env):
     # Página de uma música: a cifra primeiro (vem de cifra.md, ao lado).
     if m:
         docs = Path(env.conf["docs_dir"])
-        if _cifras.tem_cifra(docs, m.group(1)):
-            editar = None
+
+        def _editar(nome):
             if env.conf.get("repo_url") and env.conf.get("edit_uri"):
-                editar = f"{env.conf['repo_url'].rstrip('/')}/{env.conf['edit_uri'].strip('/')}/musicas/{m.group(1)}/cifra.md"
+                return f"{env.conf['repo_url'].rstrip('/')}/{env.conf['edit_uri'].strip('/')}/musicas/{m.group(1)}/{nome}"
+            return None
+
+        if _cifras.tem_cifra(docs, m.group(1)):
             texto = _cifras.ficheiro(docs, m.group(1)).read_text(encoding="utf-8")
-            env.markdown = _cifras.inserir(env.markdown, _cifras.seccao(texto, editar))
+            env.markdown = _cifras.inserir(env.markdown, _cifras.seccao(texto, _editar("cifra.md")))
+        # A tablatura de bandolim logo a seguir à cifra (também antes da ficha).
+        if _tablaturas.tem_tablatura(docs, m.group(1)):
+            texto = _tablaturas.ficheiro(docs, m.group(1)).read_text(encoding="utf-8")
+            env.markdown = _cifras.inserir(env.markdown, _tablaturas.seccao(texto, _editar("tablatura.md")))
+        # A percussão antes do material.
+        if "percussao" in _CATALOGO:
+            env.markdown = _percussao.inserir(
+                env.markdown, _percussao.seccao(_CATALOGO["percussao"], m.group(1), raiz)
+            )
 
     # Página de uma música: em que festivais foi tocada.
     if m and _FESTIVAIS:
