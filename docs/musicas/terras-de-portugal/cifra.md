@@ -1,9 +1,6 @@
 # Terras de Portugal - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,66 +9,66 @@ INSTRUMENTAL
 
 <br>
 
-[Dm] [A]
+Lá [Dm]vem o sol a despon[A]tar
 
-[Dm]
+Num campo verde de [Dm]esmeraldas
 
-[D7] [F#m]
+[D7]Papoilas rubras a [F#m]sangrar
 
-[G]
+Com tal fulgor [G]sem par
 
-[D]
+Em floridas gri[D]naldas
 
-[Dm] [A]
+O [Dm]ar é calmo e per[A]fumado
 
-[Dm]
+Vibrar já sinto o [Dm]coração
 
-[Gm]
+Con[Gm]tando eu vou sempre embalado
 
-[Dm]
+Este amor [Dm]elevado
 
-[A] [D]
+[A]Repetindo a cançã[D]o
 
-[Dm] [A]
+Sua[Dm]ve brisa flut[A]ua
 
-[Dm]
+Poente, fresco e inaga[Dm]rrado
 
-[D7] [F#m]
+A [D7]bela e sedutor[F#m]a lua
 
-[G]
+A correr quase [G]nua
 
-[D]
+Pelo mar prate[D]ado
 
-[Dm] [A]
+[Dm]Esconde o coração [A]perdido
 
-[Dm]
+Naquele espelho de cris[Dm]tal
 
-[Gm]
+Um [Gm]beijo dado defendido
 
-[Dm]
+Ao seu amor mais [Dm]querido
 
-[A] [D]
+[A]Terras de Portu[D]gal
 
 <br>
 
-[A]
+Os lábios teus hei-de beij[A]ar
 
-[G] [D]
+Doce romã [G]de embriagar [D]
 
-[A] [G] [D]
+Mimosa flor [A]do [G]meu jardim [D]
 
-[E] [A]
+Trovas de [E]amor dentro de [A]mim
 
-[D] [A]
+Não posso [D]mais sem ti [A]viver
 
-[G] [D]
+Gozar a [G]vida e o prazer [D]
 
-[Bb] [Gm]
+Quero fica[Bb]r no azul dos [Gm]céus
 
-[D] [B7]
+Deixa-me [D]olhar os olhos [B7]teus
 
-[Em] [A] [D]
+Eu já não [Em]sei quais [A]são os [D]meus
 
-[Bb] [Gm] [D]
+Teus [Bb]lábios [Gm]hei-de beijar [D]
 
 </div>

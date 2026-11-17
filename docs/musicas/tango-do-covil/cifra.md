@@ -1,9 +1,6 @@
 # Tango do Covil - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,76 +9,108 @@ INSTRUMENTAL
 
 <br>
 
-[D] [F#]
+[D]Ai, quem me [F#]dera ser cantor
 
-[Bm]
+Quem me [Bm]dera ser tenor
 
-[A7]
+Quem [A7]sabe ter a voz
 
-[D]
+Igual aos [D]rouxinóis
 
-[D#5]
+Igual ao [D#5]trovador
 
-[C#7]
+Que cant[C#7]e aos arrebóis
 
-[D]
+F#/A7
 
-[C#7] [F#m]
+P'ra te dizer gentil
 
-[B7] [E7]
+[D]Bem vinda
 
-[D] [F#]
+[C#7]Deixa eu cantar [F#m]tua beleza
 
-[Bm]
+[B7]Tu és a mais lind[E7]a princesa
 
-[A7]
+A7              D/A7
 
-[D]
+Aqui deste covil
 
-[D#5]
+[D]Ai, quem [F#]me dera ser doutor
 
-[C#7]
+Formado [Bm]e professor
 
-[D]
+Ter um [A7]diploma, anel
 
-[C#7] [F#m]
+E voz [D]de bacharel
 
-[B7] [E7]
+Fazer [D#5]em teu louvor
 
-[D] [F#]
+Discursos a [C#7]granel
 
-[Bm]
+F#/A7
 
-[A7]
+P'ra te dizer gentil
 
-[D]
+[D]Bem vinda
 
-[D#5]
+[C#7]Tu és a dama [F#m]mais formosa
 
-[C#7]
+[B7]E ouso dizer a [E7]mais gostosa
 
-[D]
+A7              D/A7
 
-[C#7] [F#m]
+Aqui deste covil
 
-[B7] [E7]
+[D]Ai, quem me der[F#]a ser garçon
 
-[D] [F#]
+Ter um [Bm]sapato bom
 
-[Bm]
+Quem [A7]sabe até talvez
 
-[A7]
+Ser um [D]garçon francês
 
-[D]
+Falar de [D#5]champignon
 
-[D#5]
+Falar de [C#7]molho inglês
 
-[C#7]
+F#/A7
 
-[D]
+P'ra te dizer gentil
 
-[C#7] [F#m]
+[D]Bem vinda
 
-[B7] [E7]
+[C#7]És tão graciosa [F#m]e tão miúda
+
+[B7]Tu és a dama [E7]mais boazuda
+
+A7            D/A7
+
+Aqui deste covil
+
+[D]Ai, quem me [F#]dera ser gardel
+
+Tenor e [Bm]bacharel
+
+Francês e [A7]rouxinol
+
+Doutor [D]em champignon
+
+Garçon e [D#5]professor
+
+Locutor de [C#7]futebol
+
+F#/A7
+
+P'ra te dizer febril
+
+[D]Bem vinda
+
+[C#7]Tua beleza é [F#m]quase um crime
+
+[B7]Tu tens a bunda [E7]mais sublime
+
+A7                    D/A7
+
+Aqui deste covil
 
 </div>

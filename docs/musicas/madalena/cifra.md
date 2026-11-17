@@ -1,9 +1,6 @@
 # Madalena - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,40 +9,46 @@ INSTRUMENTAL
 
 <br>
 
-[Dm] [Gm]
+Cho[Dm]rar, como eu chor[Gm]ava
 
-[A7] [Dm]
+Nin[A7]guém pode cho[Dm]rar
 
-[D7] [Gm]
+[D7]Amar, como eu [Gm]amava
 
-[A7] [Dm] [D7]
+Nin[A7]guém deve [Dm]amar [D7]
 
-[Gm] [C]
+Chorava que dava [Gm]pena, [C]
 
-[F]
+Por amor a Mada[F]lena
 
-[Dm] [Gm]
+Mas [Dm]ela, me abandonou [Gm]
 
-[Dm]
+E assim murchou em meu jard[Dm]im
 
-[Bb] [A] [Dm] [D7]
+Essa [Bb]lin[A]da [Dm]flor [D7]
 
 INSTRUMENTAL
 
-[Gm] [C]
+Lalalalalala
 
-[F]
+E [Gm]Madalena [C]foi
 
-[A7] [Dm] [D7]
+Como um [F]anjo salvador
 
-[Gm] [C]
+Que [A7]eu adorava com fé [D7] [Dm]
 
-[F]
+Um [Gm]barco sem [C]timão
 
-[A7]
+Perdido em [F]alto mar,
 
-[Dm] [D7]
+Sou Mad[A7]alena
+
+Sem ti [Dm]amor [D7]
 
 REFRÃO
+
+<br>
+
+________________
 
 </div>

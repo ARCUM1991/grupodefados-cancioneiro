@@ -1,9 +1,6 @@
 # Risos de Estudante - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,56 +9,68 @@ INSTRUMENTAL
 
 <br>
 
-[A7] [D]
+O riso [A7]é para expandi[D]r
 
-[A7]
+Uma alegria que exis[A7]te
 
-[D]
+Mas quantas vezes a rir
 
-[A7] [D] [D7]
+Como a tentar iludir
 
-[G]
+Um estudante está [D]triste
 
-[D]
+Em son[A7]oras gargal[D]hadas [D7]
 
-[A7]
+Lá vão eles por aí [G]fora
 
-[D]
+Cabeleiras desgre[D]nhadas
 
-<br>
+Com as capas abraç[A7]adas
 
-[A7] [D]
-
-[A7]
-
-[D]
-
-[A7] [D] [D7]
-
-[G]
-
-[D]
-
-[A7]
-
-[D]
+Enquanto a sua alma [D]chora
 
 <br>
 
-[A7]
+Ninguém [A7]sabe decifr[D]ar
 
-[D]
+A expressão do seu [A7]semblante
 
-[A7]
+Sempre triste e a cantar
 
-[D]
+Sempre alegre e a chorar
 
-[G]
+És um mistério estud[D]ante
 
-[D]
+A [A7]tua capa tão [D]nobre [D7]
 
-[A7]
+P´ró mundo tem um [G]defeito
 
-[D]
+É que embora rota e [D]pobre
+
+É como um manto que [A7]encobre
+
+Os segredos do teu [D]peito
+
+<br>
+
+O [A7]riso
+
+Nunca demonstra coisa alg[D]uma
+
+É fictício como as [A7]espuma
+
+Duma onda que se solt[D]a
+
+O [G]riso
+
+É como o fumo enub[D]lado
+
+Que pelo vento é arrast[A7]ado
+
+E que vai, mas jamais [D]volta
+
+<br>
+
+________________
 
 </div>

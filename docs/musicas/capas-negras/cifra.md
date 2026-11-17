@@ -1,9 +1,6 @@
 # Capas Negras - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,30 +9,46 @@ INSTRUMENTAL
 
 <br>
 
-[Cm] [Fm] [G7] [Cm]
+[Cm]Capas [Fm]negras [G7]são o símbolo do amo[Cm]r
 
-[Cm] [Fm] [G7] [Cm]
+[Cm]Gosto [Fm]delas [G7]porque exprimem a minha [Cm]dor
 
-[Fm] [G7] [Cm]
+[Fm]Velhas[G7], ainda têm a mesma [Cm]cor
 
-[G7] [Cm]
+[G7]Negras, elas guardam o meu [Cm]amor
 
-[Fm] [G7] [Cm]
+[Fm]Velhas, ainda [G7]têm a mesma cor [Cm]
 
-[G7] [C]
+[G7]Negras, elas guardam meu [C]amor
 
-[G7] [C] [Am] [G7]
+As [G7]nossas [C]capas, são [Am]negras como andori[G7]nhas
 
-[Dm] [G7] [C] [G7] [C]
+São negras, [Dm]negras [G7]mas tão rotas e velhinhas [C] [G7] [C]
 
-[G7] [C] [C7] [F] [Fm]
+Sol[G7]tas ao [C]vento, [C7]as nossas capas pret[F]inhas [Fm]
 
-[C] [G7] [Cm]
+Voando [C]leves, [G7]mais leves do que andorinh[Cm]as
+
+Sombras negras numa noite de luar
+
+Escondem peitos, corações a palpitar
+
+Elas, soltas ao vento a voar
+
+Capas nunca mais hão-de acabar
+
+Elas, soltas ao vento a voar
+
+Capas nunca mais hão-de acabar
 
 REFRÃO
 
 FINAL
 
 [G7] [C]
+
+<br>
+
+________________
 
 </div>

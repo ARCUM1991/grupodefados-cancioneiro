@@ -136,7 +136,7 @@ Quem lê pode depois transpor o tom, aumentar a letra e pôr a cifra a rolar soz
 
 Escreve os acordes na grafia que a página reconhece: `Cmaj7` (e não `C7M` ou `C7+`), `E°7` ou `Edim7` (e não `Eº7`), `A(#5)` (e não `A5+`) e `G/D` para o baixo.
 
-As cifras que vieram do Cancioneiro da Tuna têm a letra completa só nas músicas da Tuna e nas que já estão em domínio público. Nas outras ficam só os acordes, linha a linha, porque o site é público e a letra tem direitos de autor. Se souberes que uma música é da Tuna, acrescenta a letra.
+As cifras que vieram do Cancioneiro da Tuna têm a letra completa, excepto nas músicas cuja letra é de autores de fora da Tuna e ainda está protegida (por exemplo Carlos Tê, Chico Buarque ou Alexandre O'Neill): nessas ficam só os acordes, linha a linha, porque o site é público. Mencionar o autor não chega; publicar a letra precisa de autorização de quem a escreveu.
 
 ### Como actualizo as cifras a partir do Cancioneiro?
 
@@ -147,7 +147,7 @@ python -m biblioteca.cancioneiro --ver   # mostra o que mudaria, sem escrever na
 python -m biblioteca.cancioneiro         # descarrega o Cancioneiro e reescreve as cifras
 ```
 
-- As músicas com letra da Tuna ou em domínio público ficam com a letra completa; as outras, só com os acordes. A lista está em `catalogo/cancioneiro.yaml`: para passar uma música a letra completa, acrescenta-a a `letra_completa`.
+- As músicas em `letra_completa` (`catalogo/cancioneiro.yaml`) ficam com a letra completa; as outras, só com os acordes. Fora da lista ficam só as letras protegidas de autores de fora da Tuna.
 - Cada cifra gerada começa com uma linha `<!-- Gerada a partir do Cancioneiro … -->`. **Se corrigires uma cifra à mão, apaga essa linha**: a partir daí o comando deixa-a como está.
 - O comando avisa das músicas que estão no Cancioneiro mas ainda não têm página no manual, e das que não têm acordes.
 

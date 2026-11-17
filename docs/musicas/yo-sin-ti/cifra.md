@@ -1,9 +1,6 @@
 # Yo Sin Ti - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,23 +9,31 @@ INSTRUMENTAL
 
 <br>
 
-[D]
+[D]Cada vez, que estoy a solas
 
-[G] [D] [Gm] [D] [D]
+Triste estoy y me doy cuenta
 
-[F]
+[D][G]Que sin ti, no [D][Gm]hay ilusión de [D]amor
 
-[A#] [A#m] [F]
+[F]Veo el mar, de imensas holas
 
-[A#] [A]
+Veo un sin fin, lleno de estrellas
 
-[C#m] [D7] [Gm] [A] [A7]
+[A#]Que sin [A#m]ti, pierden su [F]intensidad (ah, ah, ah, ah)
+
+[A#]Faltas tu, a cada [A]instante, en la luz del sol brillante
+
+[C#m]Yo sin [D7]ti, no volve[Gm]ré a sonrir, [A]com[A7]o antes
 
 <br>
 
-[D]
+[D]Por favor (Vén a mi)
 
-[G/D] [Gm] [D] [D]
+Vén que te estraño (Vén por favor)
+
+Vén a mi, toma mis manos (No)
+
+[G/D]No me dejes [Gm]tu, [D]morir de [D]amor (Morir de amor)
 
 <br>
 
@@ -36,14 +41,18 @@ INSTRUMENTAL
 
 <br>
 
-[Bm]
+[Bm]Morir de amooor
 
-[Em] [A]
+[Em]No me dejes, [A]Noooo (No)
 
-[D]
+Mori[D]r de amor (No me dejes morir de amor)
 
-[Bm] [G]
+[Bm]No me dejes morir de [G]amor (No me dejes my amor)
 
-[Em] [D]
+[Em]Morir de amor [D]
+
+<br>
+
+________________
 
 </div>

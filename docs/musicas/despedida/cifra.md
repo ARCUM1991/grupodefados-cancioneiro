@@ -1,9 +1,6 @@
 # Despedida - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,42 +9,46 @@ INSTRUMENTAL
 
 <br>
 
-[Em] [B7] [Em]
+[Em]Minha velha [B7]capa, minha [Em]amada,
 
-[B7]
+Eterna namo[B7]rada
 
-[Em]
+Duma alma sonha[Em]dora,
 
-[C] [B7]
+Eu que a ti me [C]ded[B7]iquei
 
-[Em]
+Nunca te deixei,
 
-[Em] [B7] [Em]
+Vou deixar-te ago[Em]ra.
 
-[E7] [Am]
+[Em]Minha velha [B7]capa que ainda rez[Em]as,
 
-[D] [B7] [Em]
+[E7]Minhas alegrias e triste[Am]zas
 
-[C] [B] [Am] [G] [Am/F#]
+Chora, o teu dono que te [D]chora [B7]amarga[Em]mente
 
-[B7] [Em] [E7]
+E que leva no seu [B][C]peito [Am]eter[G]na[Am/F#]mente,
 
-[Am] [D] [B7] [Em]
+A saudade de tão [B7]cedo te [Em]deixar [E7]
 
-[C] [B] [Am] [G] [Am/F#]
+[Am]Chora, minha velha compa[D]nheira [B7]pobrez[Em]inha
 
-[B7] [E] [B7] [E]
+Que no seio agasa[C]lhas[B]te a [Am]alma [Am/F#][G]minha
 
-[B7] [E]
+Que te leva agora a ti [B7]p’ra te guardar [E] [B7] [E]
 
-[B7] [F#m]
+[B7]Adeus, ade[E]us
 
-[B7] [E] [B7] [E]
+[B7]Capa [F#m]velhinha, fica contigo
 
-[B7] [E] [E7]
+Alma do teu amig[B7]o, para não ficares sozinh[E]a [E] [B7]
 
-[A] [E]
+[B7]Adeus, [E]adeus [E7]
 
-[B7] [E] [A] [A9] [B7] [E]
+Capa saud[A]osa, na despedida [E]
+
+Minha alma está ves[B7]tida, como tu negra e chor[E]osa [E] [B7] [A9] [A]
+
+________________
 
 </div>

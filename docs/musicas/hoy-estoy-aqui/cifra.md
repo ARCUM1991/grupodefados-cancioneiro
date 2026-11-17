@@ -1,9 +1,6 @@
 # Hoy Estoy Aqui - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -16,28 +13,44 @@ INSTRUMENTAL
 
 <br>
 
-[F] [G] [C]
+Hoy estoy [F]aquí, [G]mañana me [C]voy,
 
-[F] [C] [E7] [Am]
+[F]Pasado [C]mañana[E7], dónde me encontr[Am]aré?
 
-[F] [G] [C]
+Hoy estoy [F]aquí, [G]mañana me [C]voy,
 
-[F] [C] [E7] [Am] [E] [Am] [E] [Am] [E] [Am]
+[F]Pasado [C]mañana[E7], dónde me encontr[Am]aré[E]? [Am] [E] [Am] [E] [Am]
 
-[G] [C]
+[G]Cartita recibirás[C], retratos te mandaré.
 
-[F] [C] [E7] [Am]
+[F]Pero a mi perso[C]na [E7]nunca la tendr[Am]ás
 
-[F] [C] [E7] [Am] [E] [Am] [E] [Am] [E] [Am]
+[F]Pero a mi perso[C]na [E7]nunca la tendr[Am]ás [Am] [E] [Am] [E] [Am] [E]
 
 INSTRUMENTAL
 
-[F] [G] [C]
+Mañana me [F]voy [G]a la guarnición[C],
 
-[F] [C] [E7] [Am]
+[F]soldado [C]seré, [E7]dame tu bendi[Am]ción.
 
-[F] [G] [C]
+Mañana me [F]voy [G]a la guarnición[C],
 
-[F] [C] [E7] [Am] [E] [Am] [E] [Am] [E] [Am]
+[F]soldado [C]seré, [E7]dame tu bendi[Am]ción[E]. [Am] [E] [Am] [E] [Am]
+
+Cartita recibirás, retratos te mandaré.
+
+Pero a mi persona nunca la tendrás
+
+Pero a mi persona nunca la tendrás
+
+Final (vocal)
+
+Hoy estoy aquí, mañana me voy,
+
+Pasado mañana, dónde me encontraré?
+
+Hoy estoy aquí, mañana me voy,
+
+Pasado mañana, dónde me encontraré? A E Am
 
 </div>

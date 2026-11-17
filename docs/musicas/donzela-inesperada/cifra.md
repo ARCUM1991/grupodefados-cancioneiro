@@ -1,9 +1,6 @@
 # Donzela Inesperada - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,44 +9,70 @@ INSTRUMENTAL
 
 <br>
 
-[Gm7] [A]
+Deus te salve rap[Gm7]ariga [A]
 
-[Dm] [Gm7]
+De traje e capa [Dm]molhad[Gm7]a
 
-[Dm] [Dm9]
+C9(omit 5) A
 
-[Gm7] [A]
+Vi-te na noite cinzenta
 
-[Dm] [Gm7]
+No jardim amarg[Dm]urada [Dm9]
 
-[Dm] [Dm9]
+No céu escuro estava [Gm7]escrito [A]
 
-[Gm7] [A]
+Nas negras nuvens bri[Dm]lhava [Gm7]
 
-[Dm] [Gm7]
+C9(omit 5) A
 
-[Dm]
+Tens uma cara tão linda
+
+P’ra seres minha namo[Dm]rada [Dm9]
+
+Tu és a rosa mais [Gm7]pura [A]
+
+Que eu algum dia já vi [Gm7] [Dm]
+
+C9(omit 5) A
+
+Não há rosa neste campus
+
+Que seja igual a [Dm]ti
 
 <br>
 
 INSTRUMENTAL
 
-[Gm7] [E°7]
+Gm7 C9(omit 5) A Am/F G G#º7 A
 
-[A] [Dm] [Gm7]
+Eu dormindo fui [Gm7]sonhando [E°7]
 
-[Dm] [Dm9]
+Nave[A]gando por [Dm]aí [Gm7]
 
-[Gm7] [E°7]
+C9(omit 5) A
 
-[A] [Dm] [Gm7]
+Com o bico no entanto
 
-[Dm] [Dm9]
+Apontado para [Dm]ti [Dm9]
+
+Sou um tuno enamora[Gm7]do [E°7]
+
+Que [A]por ti chor[Dm]a a [Gm7]Deus
+
+C9(omit 5) A
+
+P’ra te provar o que sinto
+
+Eu vergava o Promet[Dm]eu [Dm9]
 
 INSTRUMENTAL
 
 [Gm] [G#°7] [A] [Dm]
 
 [Bb] [G7/B] [E°7] [G°7] [Bb°7] [C#°7] [Dm9]
+
+<br>
+
+________________
 
 </div>

@@ -1,9 +1,6 @@
 # Silencio - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,38 +9,44 @@ INSTRUMENTAL
 
 <br>
 
-[B7] [Em]
+Duermen [B7]en mi [Em]jardín
 
-[Am] [B7]
+Las blancas azu[Am]cenas [B7]
 
-[Em]
+Los nardos y las [Em]rosas
 
-[E] [E7] [Am]
+Mi [E]alm[E7]a muy triste y pes[Am]arosa
 
-[Em] [B7]
+A las [Em]flores quiere ocu[B7]ltar
 
-[Em]
+Su amargo dolor [Em]
 
-[D] [D7] [G]
+Yo no [D]quiero que las flo[D7]res sepa[G]n
 
-[B7] [Em]
+Los torm[B7]entos que me da la [Em]vida
 
-[D] [D7] [G]
+Si supier[D]an lo que estoy [D7]sufriendo [G]
 
-[C] [Am] [B7]
+De [C]pena morirí[Am]an tambi[B7]én
 
-[G#] [A]
+VOCAL
 
-[E] [C#7] [F#m] [B7] [E] [B7]
+Silencio, que están durmiendo
+
+Los nardos y las azucenas
+
+No [G#]quiero que sepan mis [A]penas
+
+Por[E]que si [C#7]me vem llorand[F#m]o, morir[B7]án. [B7] [E]
 
 INSTRUMENTAL
 
 [E] [B7] [E]
 
-[G#] [A]
+No [G#]quiero que sepan mis [A]penas
 
-[E] [C#7] [F#m] [B7] [E] [Am]
+Por[E]que si [C#7]me vem llorand[F#m]o, morir[B7]án. [Am] [E]
 
-[E]
+Mori[E]rán
 
 </div>

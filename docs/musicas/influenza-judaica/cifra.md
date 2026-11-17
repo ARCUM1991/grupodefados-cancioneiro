@@ -1,9 +1,6 @@
 # Influenza Judaica - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,30 +9,42 @@ INSTRUMENTAL
 
 <br>
 
-[D]
+[D]Escuta o doce aroma do milagre
 
-[F] [Bbm] [F]
+[F]Sente a juventu[Bbm]de no teu [F]peito
 
-[D]
+[D]Vê a vida a andar, cair p’ra trás
 
-[F] [Bbm] [F]
+[F]Saboreia o [Bbm]ar que te tran[F]sforma
 
-[G] [Gm] [C9]
+[G]Pois, já não [Gm]sou [C9]eu
 
-[D] [Bb9]
+D                            G7/9
 
-[D] [Bb9] [C#9]
+E tudo o que eu sou
 
-[D] [Bb9]
+É [D]tudo que eu te [Bb9]dou
 
-[D] [Bb] [C] [D]
+Sem [D]nada a esconder [Bb9]sou eu… [C#9]
 
-[D]
+D                                   G7/9
 
-[F]
+Porque onde tu estás
 
-[F]
+[D]É onde eu quero estar [Bb9]
 
-[F]
+[D]Nos olh[Bb]os me [C]lês a alma [D]
+
+E [D]depois da tela se encurtar
+
+[F]E das nuvens se transfigurarem
+
+As palavras [F]custam a impor
+
+[F]Mas a luz nasce do nevoeiro
+
+<br>
+
+________________
 
 </div>

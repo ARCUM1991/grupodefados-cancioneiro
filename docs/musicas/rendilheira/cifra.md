@@ -1,9 +1,6 @@
 # Rendilheira - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,28 +9,38 @@ INSTRUMENTAL
 
 <br>
 
-[D7]
+Rendilheira que vos [D7]saem
 
-[G]
+As lindas rendas à [G]mão
 
-[D7]
+Eu queria se vós me [D7]désseis
 
-[C] [G]
+Para alm[C]ofada o coraçã[G]o
 
-[D] [G]
+[D]Oh vem à [G]janela
 
-[D7]
+Que a noite está bela
 
-[G]
+Vem ver o luar [D7]
 
-[D7]
+Linda rendilheira
 
-[G]
+Deixa a travesseira
 
-[D7]
+Vem-me ouvir cantar [G]
 
-[C] [G]
+Somos virgens nas ore[D7]lhas
+
+E viris no “cavaqu[G]inho”
+
+É grande a nossa bele[D7]za
+
+Somos os [C]Tunos, Tunos [G]do Minho
 
 REFRÃO
+
+<br>
+
+________________
 
 </div>

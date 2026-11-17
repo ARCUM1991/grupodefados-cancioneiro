@@ -1,9 +1,6 @@
 # Clavelitos - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,48 +9,60 @@ INSTRUMENTAL
 
 <br>
 
-[Am] [E7] [Am]
+[Am]Mocita [E7]dame el clavel [Am]
 
-[E7]
+Dame el clavel de tu [E7]boca
 
-[Am]
+Para eso no hay que tener
 
-[G7] [C]
+Mucha verguenza [Am]ni poca
 
-[G7] [C]
+[G7]Yo te dare el casca[C]vel
 
-[E7] [Am]
+Te lo pro[G7]meto mocit[C]a
 
-[E7] [A]
+[E7]Si tu me das ese [Am]miel
 
-<br>
-
-[Am] [E7] [Am]
-
-[E7]
-
-[Am]
-
-[G7] [C]
-
-[G7] [C]
-
-[E7] [Am]
-
-[E7] [A]
+Que llev[E7]as en la boquit[A]a
 
 <br>
 
-[A]
+[Am]La tarde [E7]que a media [Am]luz
 
-[E7]
+Vi tu boquita de guinda [E7]
 
-[A]
+Yo no hé visto en santa cruz
 
-[A7] [D]
+Otra boquita tan [Am]linda
 
-[A]
+[G7]Y luego al ver el clav[C]el
 
-[E7] [A]
+Que llev[G7]avas en el [C]pelo
+
+[E7]Mirandolo crei ver [Am]
+
+Un peda[E7]cito de cielo [A]
+
+<br>
+
+Clave[A]litos, clavelitos
+
+Clavelitos de mi [E7]corazón
+
+Hoy te traigo, clavelitos
+
+Colorados igual que un fre[A]són.
+
+Si algún día, clavelitos
+
+No logr[A7]ara ponerte el clavel[D],
+
+No te creas que ya no te quie[A]ro
+
+Es que [E7]no te los pude coger [A]
+
+<br>
+
+________________
 
 </div>

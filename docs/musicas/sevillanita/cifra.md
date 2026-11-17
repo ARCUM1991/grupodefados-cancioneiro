@@ -1,9 +1,6 @@
 # Sevillanita - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,34 +9,38 @@ INSTRUMENTAL
 
 <br>
 
-[Am] [Em]
+Sevillanita [Am]que estas [Em]haciendo?
 
-[Am] [G]
+Mira este tuno que [Am]no te quier[G]e mal
 
-[Em] [Am] [Em]
+Tus ojos [Em]brillan [Am]y yo no [Em]entiendo
 
-[C] [B7] [Em]
+Porque no [C]vuelves con[B7]migo a Portug[Em]al
 
-[Am] [Em]
+Vengo del norte, [Am]tierra muy [Em]distante
 
-[Am] [G]
+Aqui te veio cerca [Am]de Gibraltar [G]
 
-[Em] [Am] [Em]
+Entrego a [Em]ti   [Am]      todo [Em]mi destino
 
-[C] [B7] [Em]
+Como lá [C]tierra [B7]se entrega al mar [Em]
 
-[Am]
+Por que no [Am]vienes?
 
-[Em]
+Por que no quier[Em]es?
 
-[Am] [D] [G] [E7]
+Te pido [Am]solo una [D]razón [E7] [G]
 
-[Am]
+Si no me [Am]quieres mas
 
-[Em]
+Me vuelvo [Em]ahora
 
-[C] [B7] [Em]
+Pero [C]aqui se qued[B7]a mi corazó[Em]n
 
 INSTRUMENTAL
+
+<br>
+
+________________
 
 </div>

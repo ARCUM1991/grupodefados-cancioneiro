@@ -1,9 +1,6 @@
 # Desejo - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,48 +9,56 @@ INSTRUMENTAL
 
 <br>
 
-[Dm]
+[Dm]Só
 
-[Bb] [Dm]
+Vou partir na escuridão [Dm] [Bb]
 
-[Gm]
+Quando a noite me encon[Gm]trar
 
-[C]
+Perdidamente apa[C]ixonado
 
-[Dm] [A7]
+Por um sonho que perdi [A7] [Dm]
 
-[Dm]
+[Dm]Só
 
-[Gm]
+Talvez não [Gm]vá ficar
 
-[Bb]
+Talvez [Bb]não vá sentir
 
-[A]
+Se o dia [A]não voltar
 
-[D]
+Longe do mundo eu vou [D]ficar
 
-[G]
+P’ra que tu me possas [G]ouvir
 
-[Em] [A]
+Neste [Em]desejo de te [A]amar
 
-[D]
+Nesta vontade de te [D]sentir
 
 <br>
 
-[G]
+Perto de ti quero ficar
 
-[Em] [A]
+E no teu mundo me perd[G]er
 
-[D]
+Sinto que [Em]o tempo irá [A]mudar
+
+Esse teu jeito de me quere[D]r
 
 INSTRUMENTAL
 
 [D] [A] [D] [G] [Em] [A] [D]
 
-[D7] [G]
+Perto de ti quero ficar
 
-[Em] [A]
+E no teu mundo [D7]me perd[G]er
 
-[Bb] [A] [D]
+Sinto que o [Em]tempo irá [A]mudar
+
+Esse teu jeito de me [Bb]quere[A]r [D]
+
+<br>
+
+________________
 
 </div>

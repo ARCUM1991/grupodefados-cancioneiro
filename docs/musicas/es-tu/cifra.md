@@ -1,9 +1,6 @@
 # És Tu - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,70 +9,88 @@ INSTRUMENTAL
 
 <br>
 
-[Dm]
+Anda sem abrigo
 
-[Am]
+O meu cora[Dm]ção
 
-[E]
+Que apesar de amig[Am]o
 
-[Am]
+Se falo con[E]tigo
 
-[Dm]
+Dizes sempre [Am]não…
 
-[Am]
+Há-de vir um dia
 
-[E]
+Quando eu for [Dm]morrer
 
-[Am]
+Nessa luz sombr[Am]ia
 
-<br>
+Mesmo na agonia [E]
 
-[G]
-
-[C]
-
-[Dm]
-
-[E7]
-
-[Am]
-
-[B7]
-
-[E7]
+Hei-de ainda [Am]dizer
 
 <br>
 
-[Dm]
+[G]Ai…
 
-[Am]
+[C]Quem é dona do meu ser
 
-[E]
+És tu
 
-[Am]
+Porque passas sem me ver
 
-[Dm]
+Não [Dm]sei
 
-[Am]
+Vivo só dentro de [E7]mim
 
-[E]
+Louca amargu[Am]ra
 
-[Am]
+[B7]Já não creio na ventura
+
+Que sempre son[E7]hei
 
 <br>
 
-[G]
+Quando passas louca
 
-[C]
+A desperta[Dm]r desejos
 
-[C7] [F]
+Oh cabeça oca [Am]
 
-[F°] [Dm] [C]
+Sinto em [E]minha boca
 
-[A]
+O gosto dos teu[Am]s beijos
 
-[C] [G]
+Cheios de veneno
 
-[C]
+Cheios de [Dm]amargor
+
+No teu peito ard[Am]endo
+
+Morre-se vivendo [E]
+
+Vive-se de dor [Am]
+
+<br>
+
+[G]Ai…
+
+[C]Meu amor quem ri agora
+
+És tu
+
+[C7]Mas um dia há-de surgir a [F]dor
+
+Hás-de sofrer como eu sofri de amor [C] [Dm] [F°]
+
+Que era só [A]teu
+
+[C]E depois quem há-de [G]rir
+
+Sou [C]eu…
+
+<br>
+
+________________
 
 </div>

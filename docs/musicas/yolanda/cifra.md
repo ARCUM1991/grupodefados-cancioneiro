@@ -1,9 +1,6 @@
 # Yolanda - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,62 +9,62 @@ INSTRUMENTAL
 
 <br>
 
-[C] [D]
+Esto no puede ser mas que [C]una cancion [D]
 
-[G] [C] [D] [G]
+Quisiera fuera una declarac[G]ion de amo[C]r [G] [D]
 
-[C] [D]
+Romantica, sin rep[C]arar ni formas darle[D]s
 
-[G] [C] [D] [G]
+Que pogan freno a lo que siento a [G]raudale[C]s [G] [D]
 
-[G7] [C]
+Te amo, [C] [G7]
 
-[D]
+Te amo, [D]
 
-[G] [C] [D] [G]
+Eternamente [G]te amo [G] [D] [C]
 
-[C] [D]
+Si me faltaras, yo [C]voy a morirme [D]
 
-[G] [C] [D] [G]
+Si he de morir quiro que sea [G]contig[C]o, [G] [D]
 
-[C] [D]
+Mi soledad se siente [C]acompañada [D]
 
-[G] [C] [D] [G]
+Por eso a veces es que nec[G]esito [G] [D] [C]
 
-[G7] [C]
+Tu mano, [C] [G7]
 
-[D]
+Tu mano. [D]
 
-[G] [C] [D] [G]
+Eternamente tu [G]mano. [G] [D] [C]
 
-[C] [D]
+Cuando te vi, sabia [C]que era cierto [D]
 
-[G] [C] [D] [G]
+Este temor de hallarme descu[G]biert[C]o[D], [G]
 
-[C] [D]
+Tu me desnudas con [C]siete razones, [D]
 
-[G] [C] [D] [G]
+Me abres el pecho siempre que me [G]colma[C]s [G] [D]
 
 <br>
 
-[G7] [C]
+De amores, [C] [G7]
 
-[D]
+De amores [D]
 
-[G] [C] [D] [G]
+Eternamente de amor[G]es. [G] [D] [C]
 
-[C]
+Si alguna vez me sien[C]to derrotado
 
-[G] [C] [D] [G]
+Renuncio a ver el sol cada [G]maña[C]na[D], [G]
 
-[C] [D]
+Besando el credo que me has [C]enseñad[D]o
 
-[G] [C] [D] [G]
+Miro tu cara y vivo en la [G]venta[C]na[D]. [G]
 
-[G7] [C]
+Yolanda, [C] [G7]
 
-[D]
+Yolanda, [D]
 
-[G] [C] [D] [G]
+Eternamente Yolan[G]da. [G] [D] [C]
 
 </div>

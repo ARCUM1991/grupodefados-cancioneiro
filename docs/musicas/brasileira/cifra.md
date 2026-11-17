@@ -1,9 +1,6 @@
 # Brasileira - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,32 +9,38 @@ INSTRUMENTAL
 
 <br>
 
-[C]
+Ai [C]ai, ai ai meu Deus
 
-[G7]
+O que me acon[G7]teceu
 
-[C] [G7]
+O mundo está perdido
 
-[C]
+Eu não me entend[C]o [G7]mais, ai
 
-[C7] [F]
+Ai [C]ai, ai ai meu Deus
 
-[C]
+Não descu[C7]ro a confi[F]ssão
 
-[G7] [C]
+Para mim não está [C]bem claro
 
-[C7] [F]
+O que é que eu [G7]faço com a paixã[C]o
 
-[C] [D7] [G7]
+Basta [C7]ver como eu [F]estou
 
-[C] [C7] [F]
+Enje[C]itado, [D7]sem [G7]amor
 
-[C]
+[C]Vem [C7]depressa, me abraç[F]ar
 
-[G7] [C]
+Seja santa, ou [C]seja alguém
 
-[C] [G7] [C]
+Para a [G7]gente se [C]animar
 
-[C7] [F] [C] [G7] [C] [G7] [C]
+Na-na-na-na-n[C]a, Na-na-na-na-n[G7]a, Na-na-na-na-na, Na-na-na-n[C]a-na,
+
+Na-na-na-na-[C7]na, [F]Na-na-n[C]a-na, [G7]Na-na-[C]na[G7]-na. [C]
+
+<br>
+
+________________
 
 </div>

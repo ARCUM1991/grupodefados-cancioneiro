@@ -1,9 +1,6 @@
 # Terra Amada - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,52 +9,60 @@ INSTRUMENTAL
 
 <br>
 
-[Em]
+A minha terra
 
-[A]
+Terra [Em]abençoada
 
-[D]
+É um cant[A]inho
 
-[A] [D]
+Cheio de [D]luz
 
-[Em]
+Mui[A]to bran[D]quinha
 
-[D]
+Muito arbor[Em]izada
 
-[A] [D]
+O seu [D]aspecto
 
-<br>
-
-[D]
-
-[Em]
-
-[A]
-
-[D]
-
-[A] [D]
-
-[Em]
-
-[D]
-
-[A] [D]
+De encan[A]tar seduz [D]
 
 <br>
 
-[Em]
+Em sonhos [D]vejo
 
-[A]
+Passar as [Em]varinas
 
-[D]
+Cantos [A]alegres
 
-[Gm]
+Com trigo [D]doirado
 
-[D]
+Em [A]sonhos [D]oiço
 
-[A]
+Tocar a [Em]matina
 
-[D]
+Na linda [D]Igreja
+
+Do seu [A]povoado [D]
+
+<br>
+
+Ó Terra amada
+
+Torrão [Em]Natal
+
+De ti tão [A]longe
+
+Sinto meu [D]mal
+
+Oh [Gm]brisa
+
+Por caridad[D]e
+
+Leva em meu [A]nome
+
+Tanta sau[D]dade
+
+<br>
+
+________________
 
 </div>

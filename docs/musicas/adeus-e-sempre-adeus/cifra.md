@@ -1,65 +1,66 @@
 # Adeus é Sempre Adeus - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INTRO
 
 [E] [A] [Am]
 
-[E]
+Quando alguém vai de par[E]tida
 
-[Am]
+À hora da despedi[Am]da
 
-[C] [G]
+Sempre diz [C]até à [G]volta
 
-[F] [E] [Am]
+Sem bem [F]saber o que [E]diz [Am]
 
-[E]
+Deixai que parta [E]feliz
 
-[A]
-
-<br>
-
-[E]
-
-[Am]
-
-[C] [G]
-
-[F] [E] [Am]
-
-[E]
-
-[A]
+[A]Mesmo que volte não volte
 
 <br>
 
-[F#m]
+Nada mais é como out[E]rora
 
-[Bm]
+Só restam sombras [Am]agora
 
-[E]
+Que desco[C]nsolo meu Deus [G]
 
-[E7]
+Que dese[F]spero e revolta [Am] [E]
 
-[A]
+Quem parte nunca mais [E]volta
 
-[A7]
+Adeus é sempre [A]adeus
 
-[D] [Dm]
+<br>
 
-[A]
+Nesta vida não há
 
-[F#m] [Bm]
+Dois momentos [F#m]iguais
 
-[E] [A] [Am]
+Muda a luz muda a [Bm]cor
 
-[Dm]
+Se algum beijo se dá [E]
 
-[A]
+Não se dá nunca [E7]mais
+
+Com o mesmo [A]sabor
+
+É melhor não voltar
+
+Nunca mais regres[A7]sar
+
+Pois que tudo [D]mudou [Dm]
+
+É melhor esque[A]cer
+
+Pois nin[F#m]guém torna a [Bm]ver
+
+O que um [E]dia dei[A]xou [Am]
+
+O [Dm]adeus, o adeus, o adeus
+
+É sempre ade[A]us
 
 </div>

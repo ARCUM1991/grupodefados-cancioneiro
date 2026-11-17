@@ -1,9 +1,6 @@
 # A Fonte e O Teu Nome - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INTRO
@@ -12,36 +9,44 @@ INTRO
 
 [Bm7(9)] [A7] [G7] [Cmaj7] [Cmaj7] [Bm11] [Bb7]
 
-[Amaj7]
+[Amaj7]Naquele monte distante
 
-[F#7] [Bm7]
+Há uma fonte, que [F#7]tem o teu [Bm7]nome
 
-[E7] [Amaj7]
+Fonte que sempre me lembra
 
-[A7]
+O passado incons[E7]tante que o tempo [Amaj7]consome
 
-[Dmaj7] [Dmaj7/C#] [Bm7]
+A água murmura baix[A7]inho
 
-[E7]
+E conta [Dmaj7]histórias de amo[Dmaj7/C#]r e cari[Bm7]nho
 
-[Amaj7] [F#7] [Bm7] [E7]
+E [E7]lembra momentos felizes
 
-[Amaj7]
+Em que ambos [Amaj7]seguimos o [F#7]mesmo [Bm7]caminho [E7]
 
-[F#7] [Bm7]
+[Amaj7]Mas como à fonte não volta
 
-[C#7]
+Essa água que corre o [F#7]romance fin[Bm7]dou
 
-[F#m] [F#m/E] [F#m/D#]
+Ouço de longe o [C#7]lamento
 
-[Dmaj7] [E7]
+Da fonte que [F#m]sente a sauda[F#m/E]de de alguém [F#m/D#]
 
-[Amaj7]
+A [Dmaj7]fonte chorou [E7]
+
+E os teus olhos [Amaj7]também.
 
 INSTRUMENTAL
+
+A água murmura baixinho...
 
 FINAL
 
 [D4(7)] [Cmaj7] [Bm11] [Bb7] [Amaj7] [Fmaj7] [Amaj7] [Fmaj7]
+
+<br>
+
+________________
 
 </div>

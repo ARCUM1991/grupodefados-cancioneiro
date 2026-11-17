@@ -1,21 +1,22 @@
 # Dos Palomitas - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
-[Em] [G] [C] [D7] [G]
+[Em]Dos palomitas se [G]lamentaba[C]n [D7]llor[G]ando,
 
-[Em] [G] [B7] [Em]
+una a la [Em]otra se consol[G]ab[B7]an [Em]diciendo.
 
-[Em] [G] [C] [D7] [G]
+[Em]Quien te ha cortado [G]tus bellas alas [D7][C]palo[G]ma,
 
-[Em] [G] [B7] [Em]
+algún falsario [Em]ha sorpr[G]en[B7]did[Em]o tu vuelo.
 
-[C] [D7] [G] [C] [D7] [G]
+[C]¡Ay[D7], [G]ay, ay! [C]Palom[D7]a. [G]
 
-[Em] [G] [B7] [Em]
+algún falsa[Em]rio ha sorpre[G]ndi[B7]do [Em]tu vuelo.
+
+<br>
+
+________________
 
 </div>

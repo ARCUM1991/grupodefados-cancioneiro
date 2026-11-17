@@ -1,9 +1,6 @@
 # Ilusões - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,68 +9,72 @@ INSTRUMENTAL
 
 <br>
 
-[Em] [B7] [C] [G]
+[Em]Ohh[B7]hh [G] [C]
 
-[Em] [B7]
+[Em]Quando o sol poent[B7]e caminha docemente
 
-[C] [G]
+E a [C]terra com as sombras se [G]escurece
 
-[Em] [G]
+[Em]Toda a natureza [G]com mimos de beleza
 
-[Am] [C] [B7]
+O [Am]mundo de [C]fantasmas [B7]adormece
 
-[Em] [B7]
+[Em]Nuvens vaporosas [B7]de branco como as virgens
 
-[C] [E7] [Am]
+[C]Bailando com [E7]requebras graci[Am]osas
 
-[Em]
+Soltam ventani[Em]as de vertigens
 
-[C] [B7] [E]
-
-<br>
-
-[E] [B7]
-
-[F#m] [B7] [E] [E7]
-
-[A] [E°7/Bb] [E] [C#7]
-
-[F#m]
-
-[E] [B7] [B+]
-
-[E] [B7]
-
-[F#m] [B7] [E] [E7]
-
-[Am] [D] [E] [C#7]
-
-[F#m]
-
-[B7] [E] [Am] [B7]
+P’ ras [C]estrela[B7]s lá vão [E]elas
 
 <br>
 
-[Em] [B7]
+Meu [E]anjo, deixa pegar na [B7]tua mão
 
-[C] [E]
+E [F#m]escuta [B7]o que te diz meu cor[E]aç[E7]ão
 
-[Em] [G]
+Meu [A]anjo[E°7/Bb], com teus sorrisos [E]e carin[C#7]hos
 
-[Am] [C] [B7]
+Vamos também [F#m]bailar juntinhos
 
-[Em] [B7]
+Entre [E]as nuvens de [B7]ilusã[B+]o
 
-[C] [E7] [Am]
+Meu [E]anjo, deixa pegar na [B7]tua mão
 
-[Em]
+E [F#m]escuta [B7]o que te diz meu cor[E]aç[E7]ão
 
-[C] [B7] [E]
+Meu [Am]anjo, [D]com teus sorrisos [E]e carin[C#7]hos
+
+Vamos também [F#m]bailar juntinhos
+
+Entre [B7]as nuvens de [E]ilusão [B7] [Am]
+
+<br>
+
+[Em]Feito de magia [B7]estranha sinfonia
+
+[C]Novelos de algodão que o [E]vento leva
+
+[Em]Nuvens prateada[G]s caminham de mãos dadas
+
+Rom[Am]pendo pelo[C]s céus a negra [B7]terra
+
+[Em]Ouve meu amor [B7]enquanto não é dia
+
+Não [C]penses mais no [E7]mundo que é [Am]melhor
+
+Quando agora ao som [Em]da ventania
+
+Pelo [C]ar [B7]a [E]sonhar
 
 <br>
 
 REFRÃO
 
-[B7] [Am] [E°7/Bb] [E]
+Entre [B7]as nuvens de [Am]ilusão [E] [E°7/Bb]
+
+<br>
+
+________________
 
 </div>

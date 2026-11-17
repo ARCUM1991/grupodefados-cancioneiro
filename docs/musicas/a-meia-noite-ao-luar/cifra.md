@@ -1,9 +1,6 @@
 # À Meia-noite ao Luar - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INTRO
@@ -12,42 +9,50 @@ INTRO
 
 <br>
 
-[A]
+À meia noite ao [A]luar
 
-[D]
+Vai p’la rua a cantar
 
-[G] [D]
+O boémio sonha[D]dor (BIS)
 
-[A]
+E a [G]recatada [D]donzela
 
-[D]
+De mansinho abre a [A]janela
+
+À doce canção de [D]amor
 
 <br>
 
-[D] [A]
+[D]Dão as doze badal[A]adas
 
-[D]
+Ao ouvir-se as guitarradas
 
-[G] [D]
+Surge o luar que é de [D]prata (BIS)
 
-[A]
+E a [G]recatada [D]donzela
 
-[D]
+De mansinho abre a [A]janela
 
-[D]
+Vem ouvir a sere[D]nata
 
-[A]
+[D]Ai como é belo
 
-[G]
+À luz da [A]Lua
 
-[A] [D]
+Ouvir-se o [G]fado
 
-[D]
+Em [A]plena [D]rua
 
-[A]
+[D]Sou cantador
 
-[G]
+Apaixon[A]ado
 
-[A] [D]
+Trinando as [G]cordas
+
+A can[A]tar o [D]fado
+
+<br>
+
+________________
 
 </div>

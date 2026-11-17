@@ -1,49 +1,62 @@
 # La Banda - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
-[E]
+[E]Po po po po po pom, po po po po po pom
 
-[B7]
+Po po po po po pom [B7]pom pom pom pom
 
-[E]
+Po po po po po pom, po po po po po pom
 
-[B7]
+Po po po po po pom [E]pom pom pom pom
 
-[E]
+Po po po po po pom, po po po po po pom
 
-<br>
+La la la la la la, la la la la la la
 
-[E] [B7]
+Po [B7]po po po po pom, po po po po po pom
 
-[E]
+La la la la la la, la la la la la la
 
-[B7]
+Po po po po po pom, po po po po po pom
 
-[E]
+La la la la la la, la la la la la la
 
-<br>
+Po [E]po po po po pom, po po po po po pom
 
-[B7]
-
-[E]
-
-[B7]
-
-[E] [Em]
+La la la la la la, la la la la la la
 
 <br>
 
-[E] [B7]
+[E]Que Suene La Banda (Que La [B7]Fiesta Va A Empezar)
 
-[E]
+Que [E]Suene La Banda (Que Tenemos que Bailar)
 
-[B7]
+[B7]Yo Tengo Una Pena (Y Me Duele El Corazón)
 
-[E]
+[E]Mi Vida Es Serena (Y Está Llena De Pasión)                 (x2 - No fim, termina em Em)
+
+<br>
+
+Ay…. [B7]Como Late El Corazón
+
+Ay…[E]. Cuando Bailo Com Mi Amor
+
+[B7]Ay, Ay, Ay, Ay... Como Late El Corazón
+
+Ay…[E]. [Em]Cuando Bailo Com Mi Amor
+
+Ay, Ay, Ay, Ay
+
+<br>
+
+[E]Cantando, Bailando, Siem[B7]pre Yo Estaré
+
+[E]Muy Luntos Bailando Hasta amanecer
+
+[B7]Que Suene La banda, Vamos A Beber
+
+[E]Que Suene La Banda Hasta amanecer
 
 </div>

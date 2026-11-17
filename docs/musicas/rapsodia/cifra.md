@@ -1,9 +1,6 @@
 # Rapsódia - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,71 +9,79 @@ INSTRUMENTAL
 
 <br>
 
-[G] [D]
+S. [G]João p’ra [D]ver as moças
 
-[G]
+Ai fez uma font[G]e de prata
 
-[D]
+Se as moças não vão [D]à água
 
-[G]
+Ai S. João todo [G]se mata
 
-[D]
+E repenica e repenica e [D]repenica
 
-[G]
+É S. João a [G]suar a bica
 
-[D]
+E repapoila e repapoila e [D]repapoila
 
-[G]
+É feijão branco e arroz [G]na caçoila
 
 INSTRUMENTAL
 
 [G] [D] [G] [D] [G]
 
-[G] [D]
+Olh’ó coc[G]hicho que não se farta [D]de apitar
 
-[G]
+Repipipipipipi e nunca mai[G]s desafina
 
-[D]
+Rapaziada quem é que [D]quer apitar
 
-[G]
+Repipipipipipi no cochicho [G]da menina
 
-<br>
-
-[D]
-
-[G]
-
-[C]
-
-[G] [D] [G]
+(bis)
 
 <br>
 
-[D]
+Lisboa, gaiata, de chinel[D]a no pé
 
-[G]
+Lisboa, travessa, que linda [G]que ela é
 
-[D]
+Lisboa, ladina, que bailas [C]a cantar
 
-[G]
+Sereia peq[G]uenina que [D]Deus guarda [G]ao pé do mar
 
-[C]
+(bis)
 
-[G] [D] [G]
+<br>
+
+Um craveiro numa água furtada
+
+Cheira bem, cheira a [D]Lisboa
+
+Uma rosa a florir na tapada
+
+Cheira bem, cheira a [G]Lisboa
+
+A fragrata que se ergue [D]na proa,
+
+A varina que teima em [G]passar
+
+Cheiram bem porque são [C]de Lisboas
+
+Lisboa [G]tem cheir[D]o de flo[G]r e de mar
 
 INSTRUMENTAL
 
 [G] [D] [G] [C]
 
-[C] [Am] [Dm]
+De quem [C]eu gos[Am]to, nem às pared[Dm]es confesso
 
-[G] [C]
+E nem [G]aposto que não gosto [C]de ninguém
 
-[C7] [F]
+Podes [C7]chorar, podes rogar, [F]podes sorrir
 
-[Dm]
+tam[Dm]bém
 
-[G] [C]
+De quem [G]eu gosto, nem às pare[C]des confesso
 
 INSTRUMENTAL
 
@@ -84,42 +89,52 @@ INSTRUMENTAL
 
 <br>
 
-[G] [C]
+________________
 
-[Am] [Dm]
+<br>
 
-[G]
+Stº. António [G]já [C]se acabou
 
-[C]
+O S. Pedro está[Am]-se a [Dm]acabar
+
+S. [G]João, S. João, S. João
+
+Dá cá um balão para [C]eu brincar
+
+(bis)
 
 INSTRUMENTAL
 
 [C] [G] [C] [D] [G]
 
-[G] [E] [Am]
+[G]Quatro pare[E]des cai[Am]adas
 
-[D] [G]
+[D]Um cheirinho a [G]alecrim
 
-[D]
+Um cacho de uva[D]s doiradas
 
-[C] [G]
+Duas [C]rosas num [G]jardim
 
 <br>
 
-[G] [E] [Am]
+[G]Um S. [E]José de [Am]azulejo
 
-[D] [G]
+[D]Mais o sol da [G]primavera
 
-[C]
+Uma promessa [C]de beijos
 
-[Cm] [G]
+[Cm]Dois braços à minh[G]a espera
 
-[D]
+É uma casa portu[D]guesa com certeza
 
-[G]
+É com certeza uma casa [G]portuguesa.
 
 FINAL
 
 [G] [C] [G] [D7] [G]
+
+<br>
+
+________________
 
 </div>
