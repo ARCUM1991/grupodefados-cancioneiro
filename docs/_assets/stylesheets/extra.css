@@ -94,7 +94,8 @@ input,
   box-shadow: 0 1px 0 var(--tum-linha);
 }
 .md-header__button.md-logo img {
-  height: 2.1rem;
+  height: 2.4rem;
+  width: auto;
 }
 .md-header__title {
   font-weight: 500;
@@ -318,6 +319,11 @@ input,
   display: block;
   width: clamp(4rem, 14vw, 8rem);
   height: auto;
+  /* o escudo é vermelho: num círculo branco destaca-se da capa */
+  box-sizing: border-box;
+  padding: 0.55rem;
+  background: #fff;
+  border-radius: 50%;
 }
 .inicio__pesquisa {
   display: flex;

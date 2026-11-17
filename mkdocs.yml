@@ -23,7 +23,7 @@ theme:
   name: material
   custom_dir: overrides # manifesto e cor do browser (overrides/main.html)
   favicon: _assets/images/icone-192.png
-  logo: _assets/images/logo-red.svg
+  logo: _assets/images/brasao-112.webp
   # A letra vem do extra_css (uma só, em peso médio); o tema não carrega outra.
   font: false
   features:
