@@ -784,6 +784,77 @@ body.palco .md-typeset .chords {
   font-size: 0.68rem;
 }
 
+/* Página inicial: favoritas, abertas há pouco e a dica de instalar */
+.md-typeset .pessoal .tocadas {
+  margin-top: 1.2rem;
+}
+.md-typeset .pessoal__instalar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin: 1.2rem 0 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 0.6rem;
+  font-size: 0.76rem;
+}
+.md-typeset .pessoal__instalar span {
+  flex: 1 1 14rem;
+}
+.md-typeset .pessoal__instalar button {
+  min-height: 2.2rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--tum-vermelho);
+  color: #fff;
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.md-typeset .pessoal__instalar .pessoal__dispensar {
+  background: none;
+  color: var(--md-default-fg-color--light);
+  padding: 0 0.4rem;
+}
+/* Estrela de favorita, na capa da música */
+.md-typeset .favorita {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.2rem;
+  margin: 0.7rem 0 0;
+  padding: 0 0.9rem 0 0.7rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 2rem;
+  background: none;
+  color: var(--md-default-fg-color--light);
+  font: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.md-typeset .favorita svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+}
+.md-typeset .favorita[aria-pressed="true"] {
+  border-color: var(--tum-vermelho);
+  color: var(--md-default-fg-color);
+}
+.md-typeset .favorita[aria-pressed="true"] svg {
+  fill: var(--tum-vermelho);
+  stroke: var(--tum-vermelho);
+}
+@media print {
+  .favorita {
+    display: none !important;
+  }
+}
+
 /* ------------------------------------------------------ página inicial */
 
 .inicio {

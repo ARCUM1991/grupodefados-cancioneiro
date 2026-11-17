@@ -424,8 +424,156 @@
     }
   }
 
+  // ---------------------------------------------- favoritas e recentes
+  // Sem contas: fica tudo no browser de cada um. Na página de uma música há uma
+  // estrela na capa; a página inicial mostra as favoritas e as abertas há pouco.
+  const lerLista = (chave) => {
+    try {
+      const v = JSON.parse(localStorage.getItem(chave) || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch (e) {
+      return [];
+    }
+  };
+  const gravarLista = (chave, lista) => {
+    try {
+      localStorage.setItem(chave, JSON.stringify(lista));
+    } catch (e) {
+      /* sem armazenamento: vale só nesta página */
+    }
+  };
+  const ESTRELA =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>';
+
+  function musicaAberta() {
+    const titulo = document.querySelector("h1.musica-capa__titulo");
+    if (!titulo) return;
+    const nome = titulo.textContent.replace("¶", "").trim();
+    const url = location.pathname;
+    // recentes: esta música passa para o início
+    const recentes = lerLista("tum-recentes").filter((m) => m.u !== url);
+    recentes.unshift({ t: nome, u: url });
+    gravarLista("tum-recentes", recentes.slice(0, 8));
+
+    const pilulas = document.querySelector(".musica-capa__pilulas, .musica-capa__fim");
+    if (!pilulas || document.querySelector(".favorita")) return;
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "favorita";
+    botao.innerHTML = ESTRELA + "<span></span>";
+    const pintar = () => {
+      const e = lerLista("tum-favoritas").some((m) => m.u === url);
+      botao.setAttribute("aria-pressed", String(e));
+      botao.querySelector("span").textContent = e ? "Favorita" : "Marcar como favorita";
+    };
+    botao.addEventListener("click", () => {
+      const lista = lerLista("tum-favoritas");
+      const fora = lista.filter((m) => m.u !== url);
+      gravarLista("tum-favoritas", fora.length === lista.length ? [{ t: nome, u: url }, ...lista] : fora);
+      pintar();
+    });
+    pintar();
+    pilulas.after(botao);
+  }
+
+  let pedidoDeInstalar = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    pedidoDeInstalar = e;
+    paginaInicialPessoal();
+  });
+
+  function paginaInicialPessoal() {
+    const el = document.querySelector(".pessoal");
+    if (!el) return;
+    el.textContent = "";
+    const grupo = (titulo, lista) => {
+      if (!lista.length) return;
+      const s = document.createElement("section");
+      s.className = "tocadas";
+      const h = document.createElement("h2");
+      h.textContent = titulo;
+      const ul = document.createElement("ul");
+      lista.forEach((m) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = m.u;
+        a.textContent = m.t;
+        li.append(a);
+        ul.append(li);
+      });
+      s.append(h, ul);
+      el.append(s);
+    };
+    const favoritas = lerLista("tum-favoritas");
+    grupo("As tuas favoritas", favoritas);
+    grupo("Abertas há pouco", lerLista("tum-recentes").filter((m) => !favoritas.some((f) => f.u === m.u)).slice(0, 6));
+
+    // Instalar: no Android e no computador o browser deixa pedir; no iPhone é à mão.
+    let dispensada = false;
+    try { dispensada = localStorage.getItem("tum-instalar") === "nao"; } catch (e) { /* */ }
+    const instalada = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) && !window.MSStream;
+    if (!dispensada && !instalada && (pedidoDeInstalar || iphone)) {
+      const dica = document.createElement("p");
+      dica.className = "pessoal__instalar";
+      const texto = document.createElement("span");
+      texto.textContent = pedidoDeInstalar
+        ? "Podes ter o manual no ecrã principal, como uma aplicação, e abrir as músicas sem rede."
+        : "Para teres o manual como aplicação: no Safari, carrega em Partilhar e depois em «Adicionar ao ecrã principal».";
+      dica.append(texto);
+      if (pedidoDeInstalar) {
+        const sim = document.createElement("button");
+        sim.type = "button";
+        sim.textContent = "Instalar";
+        sim.addEventListener("click", () => {
+          pedidoDeInstalar.prompt();
+          pedidoDeInstalar = null;
+          dica.remove();
+        });
+        dica.append(sim);
+      }
+      const nao = document.createElement("button");
+      nao.type = "button";
+      nao.className = "pessoal__dispensar";
+      nao.textContent = "Agora não";
+      nao.addEventListener("click", () => {
+        try { localStorage.setItem("tum-instalar", "nao"); } catch (e) { /* */ }
+        dica.remove();
+        el.hidden = !el.children.length;
+      });
+      dica.append(nao);
+      el.append(dica);
+    }
+    el.hidden = !el.children.length;
+  }
+
+  // Pede ao service worker para guardar as páginas das músicas (uma vez por dia,
+  // e não em ligações com poupança de dados), para as cifras abrirem sem rede.
+  function guardarMusicasParaOffline() {
+    if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    const urls = [...document.querySelectorAll('a.estante__cartao[href], .tocadas a[href*="/musicas/"]')].map((a) => a.href);
+    const dados = document.querySelector(".localizador__dados");
+    if (dados) {
+      try {
+        JSON.parse(dados.textContent).forEach((d) => d.g === "Música" && urls.push(new URL(d.u, location.href).href));
+      } catch (e) { /* */ }
+    }
+    if (!urls.length) return;
+    const hoje = new Date().toISOString().slice(0, 10);
+    try {
+      if (localStorage.getItem("tum-offline") === hoje) return;
+      localStorage.setItem("tum-offline", hoje);
+    } catch (e) { /* */ }
+    navigator.serviceWorker.controller.postMessage({ tipo: "aquecer", urls: [...new Set(urls)] });
+  }
+
   function preparar() {
     nomesAcessiveis();
+    musicaAberta();
+    paginaInicialPessoal();
+    guardarMusicasParaOffline();
     barraInferior();
     document.querySelectorAll(".video-youtube:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";

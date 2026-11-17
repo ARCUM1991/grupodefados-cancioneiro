@@ -14,6 +14,8 @@ hide:
 <div class="inicio__logo"><img src="_assets/images/brasao-256.webp" alt="Brasão da Tuna Universitária do Minho" width="144" height="144"></div>
 </div>
 
+<div class="pessoal" hidden></div>
+
 <ul class="programa">
 <li><a href="musicas/"><span class="programa__nome">Músicas</span><span class="programa__pontos"></span><span class="programa__nota">partituras, guias, áudios, letras e cifras</span></a></li>
 <li><a href="instrumentos/"><span class="programa__nome">Instrumentos</span><span class="programa__pontos"></span><span class="programa__nota">as guias de cada naipe e o material teórico</span></a></li>

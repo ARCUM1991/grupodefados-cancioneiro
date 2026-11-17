@@ -9,6 +9,14 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="apple-touch-icon" href="{{ '_assets/images/icone-192.png' | url }}">
   <meta name="apple-mobile-web-app-title" content="Ensaiador">
+  {#- Guarda o que já foi aberto, para abrir sem rede (docs/sw.js). -#}
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("{{ 'sw.js' | url }}").catch(function () {});
+      });
+    }
+  </script>
 {% endblock %}
 
 {#- Caminho de regresso nas páginas que não estão no menu (músicas e festivais). -#}
