@@ -94,7 +94,8 @@ def define_env(env):
 
     @env.macro
     def indice_musicas():
-        return _render.indice_musicas(cat, ctx)
+        gravadas = {f.slug for a in _CATALOGO.get("discografia", []) for f in a.faixas if f.slug}
+        return _render.indice_musicas(cat, ctx, gravadas)
 
     @env.macro
     def por_instrumento():

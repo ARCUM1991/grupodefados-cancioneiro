@@ -272,6 +272,80 @@ input,
   font-variant-numeric: tabular-nums;
 }
 
+/* Lista das músicas: uma estante arrumada por classificação */
+.filtro-musicas__estados button small {
+  margin-left: 0.35rem;
+  opacity: 0.6;
+}
+.md-typeset .estante__grupo {
+  margin: 2rem 0 0;
+}
+.md-typeset .estante__grupo h2 {
+  margin: 0 0 0.1rem;
+}
+.md-typeset .estante__grupo h2 small {
+  margin-left: 0.3rem;
+  font-size: 0.6em;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .estante__descricao {
+  margin: 0 0 0.8rem;
+  font-size: 0.78rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .estante__grelha {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 0.6rem;
+}
+.md-typeset .estante__cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 0.6rem;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.md-typeset a.estante__cartao:hover,
+.md-typeset a.estante__cartao:focus-visible {
+  border-color: var(--md-default-fg-color);
+  color: var(--md-default-fg-color);
+}
+.md-typeset .estante__grupo--original .estante__cartao {
+  border-left: 4px solid var(--tum-vermelho);
+}
+.md-typeset .estante__titulo {
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+.md-typeset .estante__tom {
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .estante__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.45rem;
+}
+.md-typeset .estante__tem {
+  padding: 0.05rem 0.5rem;
+  border-radius: 1rem;
+  background: var(--tum-fundo-suave);
+  font-size: 0.62rem;
+}
+.md-typeset .estante__tem--cifra {
+  background: var(--tum-vermelho);
+  color: #fff;
+}
+.md-typeset .estante__nada {
+  font-size: 0.62rem;
+  color: var(--md-default-fg-color--light);
+}
+
 /* ------------------------------------------------------ página inicial */
 
 .inicio {
@@ -1410,9 +1484,6 @@ html.leitor-pdf-aberto {
 }
 .md-typeset .cifra-editar a:hover {
   color: var(--md-typeset-a-color);
-}
-.md-typeset table.indice-musicas a.indice-musicas__cifra {
-  font-weight: 500;
 }
 
 /* Página da música: o título numa faixa vermelha com corte diagonal.

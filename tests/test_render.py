@@ -91,23 +91,23 @@ def test_ficha():
     assert '<td><a href="https://exemplo.test/x">Original</a>, de Alguém</td>' in render.ficha(cat, "essencia")
 
 
-def test_indice_so_liga_paginas_que_existem():
-    ctx = Contexto(raiz_site="/sub", paginas={"musicas/essencia/index.md"})
-    cat0 = _cat()
-    cat0.musicas["essencia"].classificacao = "original"
-    html = render.indice_musicas(cat0, ctx)
-    assert '<a href="/sub/musicas/essencia/">Essência</a>' in html
-    assert "<td>Sonho</td>" in html
-    assert 'data-procura="essencia"' in html and 'class="filtro-musicas__texto"' in html
-    # duas classificações presentes (original e por classificar): há botões de filtro
-    assert 'data-estado="original" aria-pressed="false">Original</button>' in html
-    assert 'data-estado="por-classificar" aria-pressed="false">Por classificar</button>' in html
-    assert html.index("Essência") < html.index("Sonho")
-    assert "Por ingerir" in html  # há pastas pendentes
+def test_indice_e_uma_estante_por_classificacao():
+    ctx = Contexto(raiz_site="/sub", paginas={"musicas/essencia/index.md", "musicas/essencia/cifra.md"})
     cat = _cat()
-    for m in cat.musicas.values():
-        m.drive = []
-    assert "Por ingerir" not in render.indice_musicas(cat, ctx)
+    cat.musicas["essencia"].classificacao = "original"
+    html = render.indice_musicas(cat, ctx, gravadas={"essencia"})
+    # só as músicas com página são ligações
+    assert '<a class="estante__cartao" data-procura="essencia" href="/sub/musicas/essencia/">' in html
+    assert '<div class="estante__cartao" data-procura="sonho">' in html
+    # originais primeiro, por classificar no fim, cada grupo com a contagem
+    assert html.index("Originais <small>1</small>") < html.index("Por classificar <small>2</small>")
+    assert 'data-estado="original" aria-pressed="false">Originais<small>1</small></button>' in html
+    assert 'class="filtro-musicas__texto"' in html
+    # o que cada música tem
+    essencia = html[html.index('data-procura="essencia"'):html.index("</a>")]
+    assert "Cifra" in essencia and "Ouvir" in essencia
+    assert "Ainda sem material" in html[html.index('data-procura="sonho"'):]
+    assert "&lt;Fim&gt;" in html  # o título é escapado
 
 
 def test_por_instrumento():

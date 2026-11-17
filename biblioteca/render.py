@@ -30,6 +30,14 @@ CLASSIFICACAO_NOME = {
     "lab": "Lab",
     "": "Por classificar",
 }
+CLASSIFICACAO_PLURAL = {
+    "original": "Originais",
+    "arranjo": "Arranjos",
+    "versao": "Versões",
+    "terceira-parte": "Terceira parte",
+    "lab": "Lab",
+    "": "Por classificar",
+}
 CLASSIFICACAO_DESCRICAO = {
     "original": "Música e letra da Tuna.",
     "arranjo": "Música de outro autor com letra ou arranjo da Tuna.",
@@ -232,15 +240,6 @@ def _link_musica(m: Musica, ctx: Contexto) -> str:
     return escape(m.titulo)
 
 
-def _link_cifra(m: Musica, ctx: Contexto) -> str:
-    """Ligação directa para a cifra (que está no topo da página da música)."""
-    cifra = m.pagina.rsplit("/", 1)[0] + "/cifra.md"
-    if m.pagina not in ctx.paginas or cifra not in ctx.paginas:
-        return ""
-    url = url_pagina(ctx.raiz_site, m.pagina) + "#cifra"
-    return f'<a class="indice-musicas__cifra" href="{escape(url, quote=True)}" aria-label="Cifra de {escape(m.titulo, quote=True)}">Cifra</a>'
-
-
 def _ordenadas(cat: Catalogo) -> list[Musica]:
     return sorted(cat.musicas.values(), key=lambda m: slugificar(m.titulo))
 
@@ -257,57 +256,79 @@ def _instrumentos_na_drive(cat: Catalogo, m: Musica) -> set[str]:
     return encontrados
 
 
-def indice_musicas(cat: Catalogo, ctx: Contexto) -> str:
-    sim, nao = "✓", "—"
-    linhas = []
+def indice_musicas(cat: Catalogo, ctx: Contexto, gravadas: frozenset[str] | set[str] = frozenset()) -> str:
+    """A lista das músicas como uma estante: arrumada por classificação, um cartão por música.
+
+    Cada cartão diz o que a música tem (cifra, tablatura, partitura, guias,
+    gravação). A procura e os botões filtram no browser (biblioteca.js).
+    """
     musicas = _ordenadas(cat)
-    # a coluna "Por ingerir" só existe enquanto houver pastas da Drive pendentes
-    pendentes = any(m.drive for m in musicas)
+    grupos: dict[str, list[Musica]] = {c: [] for c in CLASSIFICACAO_NOME}
     for m in musicas:
+        grupos.setdefault(m.classificacao, []).append(m)
+
+    def etiquetas(m: Musica) -> str:
+        pasta = m.pagina.rsplit("/", 1)[0]
         tipos = {f.tipo for f in m.ficheiros}
         guias = {f.instrumento for f in m.ficheiros if f.tipo == "guia"}
-        # texto de procura sem acentos: o título e os nomes alternativos
+        t = []
+        if f"{pasta}/cifra.md" in ctx.paginas:
+            t.append('<span class="estante__tem estante__tem--cifra">Cifra</span>')
+        if f"{pasta}/tablatura.md" in ctx.paginas:
+            t.append('<span class="estante__tem">Tablatura</span>')
+        if "partitura" in tipos:
+            t.append('<span class="estante__tem">Partitura</span>')
+        if guias:
+            t.append(f'<span class="estante__tem">{len(guias)} {"guia" if len(guias) == 1 else "guias"}</span>')
+        if "audio" in tipos or m.slug in gravadas:
+            t.append('<span class="estante__tem">Ouvir</span>')
+        return "".join(t) or '<span class="estante__nada">Ainda sem material</span>'
+
+    def cartao(m: Musica) -> str:
         procura = " ".join(slugificar(n).replace("-", " ") for n in [m.titulo, *m.nomes_alternativos])
-        linhas.append(
-            f'<tr data-procura="{escape(procura, quote=True)}" data-estado="{escape(m.classificacao or 'por-classificar')}">'
-            f"<td>{_link_musica(m, ctx)}</td>"
-            f"<td>{_link_cifra(m, ctx) or nao}</td>"
-            f"<td>{_classificacao(m)}</td>"
-            f"<td>{sim if 'partitura' in tipos else nao}</td>"
-            f"<td>{len(guias) or nao}</td>"
-            f"<td>{sim if 'audio' in tipos else nao}</td>"
-            + (f"<td>{len(m.drive) or nao}</td>" if pendentes else "")
-            + "</tr>"
+        tom = str((m.ficha or {}).get("tonalidade") or "")
+        corpo = (
+            f'<span class="estante__titulo">{escape(m.titulo)}</span>'
+            + (f'<span class="estante__tom">em {escape(tom)}</span>' if tom else "")
+            + f'<span class="estante__etiquetas">{etiquetas(m)}</span>'
         )
-    classes = [c for c in CLASSIFICACAO_NOME if any(m.classificacao == c for m in musicas)]
-    botoes = ""
-    if len(classes) > 1:
-        botoes = '<div class="filtro-musicas__estados" role="group" aria-label="Classificação">'
-        botoes += '<button type="button" data-estado="" aria-pressed="true">Todas</button>'
-        botoes += "".join(
-            f'<button type="button" data-estado="{c or "por-classificar"}" aria-pressed="false">{CLASSIFICACAO_NOME[c]}</button>'
-            for c in classes
+        attrs = f'class="estante__cartao" data-procura="{escape(procura, quote=True)}"'
+        if m.pagina in ctx.paginas:
+            url = escape(url_pagina(ctx.raiz_site, m.pagina), quote=True)
+            return f'<a {attrs} href="{url}">{corpo}</a>'
+        return f"<div {attrs}>{corpo}</div>"
+
+    seccoes, botoes = [], []
+    for c, lista in grupos.items():
+        if not lista:
+            continue
+        chave = c or "por-classificar"
+        nome = CLASSIFICACAO_NOME.get(c, c)
+        titulo = CLASSIFICACAO_PLURAL.get(c, nome)
+        desc = CLASSIFICACAO_DESCRICAO.get(c, "")
+        seccoes.append(
+            f'<section class="estante__grupo estante__grupo--{chave}" data-estado="{chave}">'
+            f'<h2 id="{chave}">{escape(titulo)} <small>{len(lista)}</small></h2>'
+            + (f'<p class="estante__descricao">{escape(desc)}</p>' if desc else "")
+            + '<div class="estante__grelha">' + "".join(cartao(m) for m in lista) + "</div></section>"
         )
-        botoes += "</div>"
+        botoes.append(
+            f'<button type="button" data-estado="{chave}" aria-pressed="false">{escape(titulo)}'
+            f"<small>{len(lista)}</small></button>"
+        )
     filtro = (
         '<div class="filtro-musicas">'
         '<input type="search" class="filtro-musicas__texto" placeholder="Procurar uma música" '
         'aria-label="Procurar uma música" autocomplete="off">'
-        f"{botoes}"
+        '<div class="filtro-musicas__estados" role="group" aria-label="Classificação">'
+        f'<button type="button" data-estado="" aria-pressed="true">Todas<small>{len(musicas)}</small></button>'
+        + "".join(botoes)
+        + "</div>"
         '<p class="filtro-musicas__vazio" hidden>Nenhuma música com esse nome. '
         "Experimenta outra palavra ou apaga o filtro.</p>"
         "</div>"
     )
-    return (
-        f"\n{filtro}\n"
-        '<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="indice-musicas">\n<thead><tr><th>Música</th><th>Cifra</th><th>Classificação</th>'
-        '<th>Partitura</th><th title="Instrumentos com guia no manual">Guias</th><th>Áudio</th>'
-        + ('<th title="Pastas da Drive ainda por ingerir">Por ingerir</th>' if pendentes else "")
-        + "</tr></thead>\n<tbody>\n"
-        + "\n".join(linhas)
-        + "\n</tbody>\n</table></div></div>\n"
-    )
-
+    return f'\n{filtro}\n<div class="estante">' + "".join(seccoes) + "</div>\n"
 
 def por_instrumento(cat: Catalogo, ctx: Contexto) -> str:
     blocos = []

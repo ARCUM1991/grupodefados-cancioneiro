@@ -62,23 +62,26 @@
     const campo = filtro.querySelector(".filtro-musicas__texto");
     const vazio = filtro.querySelector(".filtro-musicas__vazio");
     const botoes = [...filtro.querySelectorAll(".filtro-musicas__estados button")];
-    const tabela = filtro.parentElement.querySelector("table.indice-musicas");
-    if (!campo || !tabela) return;
-    const linhas = [...tabela.querySelectorAll("tbody tr")];
+    const estante = filtro.parentElement.querySelector(".estante");
+    if (!campo || !estante) return;
+    const grupos = [...estante.querySelectorAll(".estante__grupo")];
     let estado = "";
 
     const aplicar = () => {
       const termos = semAcentos(campo.value).split(/\s+/).filter(Boolean);
-      let visiveis = 0;
-      linhas.forEach((linha) => {
-        const texto = linha.dataset.procura || "";
-        const mostra =
-          termos.every((t) => texto.includes(t)) && (!estado || linha.dataset.estado === estado);
-        linha.hidden = !mostra;
-        if (mostra) visiveis++;
+      let total = 0;
+      grupos.forEach((g) => {
+        const doGrupo = !estado || g.dataset.estado === estado;
+        let visiveis = 0;
+        g.querySelectorAll(".estante__cartao").forEach((c) => {
+          const mostra = doGrupo && termos.every((t) => (c.dataset.procura || "").includes(t));
+          c.hidden = !mostra;
+          if (mostra) visiveis++;
+        });
+        g.hidden = visiveis === 0;
+        total += visiveis;
       });
-      vazio.hidden = visiveis > 0;
-      tabela.hidden = visiveis === 0;
+      vazio.hidden = total > 0;
     };
 
     campo.addEventListener("input", aplicar);
