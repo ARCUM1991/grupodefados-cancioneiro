@@ -184,6 +184,7 @@ nav:
   - Instrumentos:
       - instrumentos/index.md
       - Percussão: instrumentos/percussao.md
+      - Material teórico: instrumentos/teoria.md
   - Discografia:
       - discografia/index.md
   - Labs:

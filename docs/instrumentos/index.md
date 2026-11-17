@@ -13,4 +13,4 @@ Os [kits para as saídas e o que cada música leva](percussao.md).
 
 ## Material teórico
 
-{{ colecao("teoria") }}
+Os [aquecimentos de vozes, as afinações e os acordes de viola braguesa](teoria.md), com ligações para o material de outros autores.
