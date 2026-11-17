@@ -353,22 +353,34 @@ input,
 }
 /* A capa: um bloco vermelho com o corte diagonal da capa ao vento */
 .inicio__capa {
-  background: var(--tum-vermelho);
+  /* o fundo vermelho com o corte diagonal vai num pseudo-elemento, para o
+     corte não esconder a lista de resultados do localizador */
+  position: relative;
+  z-index: 1;
   color: #fff;
   margin: 0 -0.8rem;
   padding: 1.6rem 1.2rem 4rem;
-  clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
   display: grid;
   gap: 1.4rem;
   grid-template-columns: 1fr;
   align-items: center;
 }
+.inicio__capa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tum-capa-fundo, var(--tum-vermelho));
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
+}
 @media screen and (min-width: 45em) {
   .inicio__capa {
     margin: 0;
     padding: 2.6rem 2.6rem 5rem;
-    border-radius: 1.2rem;
     grid-template-columns: 1fr auto;
+  }
+  .inicio__capa::before {
+    border-radius: 1.2rem;
   }
 }
 .md-typeset .inicio__capa h1 {
@@ -428,6 +440,99 @@ input,
   width: 1.1rem;
   height: 1.1rem;
   fill: var(--tum-vermelho);
+}
+
+/* Localizador: procura músicas e festivais pelo nome, na capa */
+.localizador {
+  position: relative;
+  max-width: 28rem;
+  margin-top: 1.5rem;
+}
+.localizador__caixa {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1.1rem;
+  min-height: 2.9rem;
+  border-radius: 0.8rem;
+  background: #fff;
+}
+.localizador__caixa svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: var(--tum-vermelho);
+}
+.md-typeset .localizador__texto {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #16181d;
+  font: inherit;
+  font-size: 0.85rem;
+}
+.localizador__caixa:focus-within {
+  outline: 3px solid rgb(255 255 255 / 55%);
+  outline-offset: 2px;
+}
+.md-typeset .localizador__resultados {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  max-height: 60vh;
+  overflow: auto;
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(22 24 29 / 28%);
+}
+.md-typeset .localizador__resultados li {
+  margin: 0;
+}
+.md-typeset .localizador__resultados a,
+.md-typeset .localizador__resultados button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.8rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: none;
+  color: #16181d;
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.md-typeset .localizador__resultados small {
+  flex: none;
+  color: #5f636e;
+  font-size: 0.68rem;
+}
+.md-typeset .localizador__resultados li[aria-selected="true"] > *,
+.md-typeset .localizador__resultados a:hover,
+.md-typeset .localizador__resultados button:hover {
+  background: #f5f5f8;
+}
+.md-typeset .localizador__tudo button {
+  color: var(--tum-vermelho);
+  border-top: 1px solid #e6e3df;
+  border-radius: 0 0 0.55rem 0.55rem;
+}
+/* Títulos sem acentos, só para a pesquisa do site os encontrar */
+.pesquisa-sem-acentos {
+  display: none;
 }
 
 /* As secções: nomes grandes, uma nota cinzenta e uma seta vermelha */
@@ -1154,7 +1259,7 @@ html.leitor-pdf-aberto {
 
 /* No modo escuro a capa da página inicial destaca-se do fundo */
 [data-md-color-scheme="slate"] .inicio__capa {
-  background: var(--tum-vermelho-escuro);
+  --tum-capa-fundo: var(--tum-vermelho-escuro);
 }
 
 /* Barra da cifra: presa ao fundo do ecrã, ao alcance do polegar */

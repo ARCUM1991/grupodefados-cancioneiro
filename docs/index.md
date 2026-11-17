@@ -9,7 +9,7 @@ hide:
 <div>
 <h1>Manual do Ensaiador</h1>
 <p>O que os ensaiadores da Tuna Universitária do Minho foram aprendendo, num só sítio: as músicas, as guias de cada instrumento, os ensaios e as actuações.</p>
-<button type="button" class="inicio__pesquisa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>Procurar no manual</button>
+{{ localizador() }}
 </div>
 <div class="inicio__logo"><img src="_assets/images/brasao-256.webp" alt="Brasão da Tuna Universitária do Minho" width="144" height="144"></div>
 </div>

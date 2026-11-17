@@ -97,3 +97,14 @@ def test_discografia(tmp_path):
     s = discografia.seccao(albuns, "sonho")
     assert s.index("Novo (2014)") < s.index("Velho (2000)")
     assert discografia.seccao(albuns, "fim") == ""
+
+
+def test_pesquisa_sem_acentos_e_localizador():
+    from biblioteca import navegacao
+
+    assert navegacao.sem_acentos("Boémia — Ai Coração!") == "boemia ai coracao"
+    p = navegacao.palavras_de_pesquisa("Boémia", "Boémia", "Sonho")
+    assert 'class="pesquisa-sem-acentos"' in p and ">boemia<" in p and "sonho" not in p
+    assert navegacao.palavras_de_pesquisa("Sonho") == ""
+    html = navegacao.localizador([{"t": "Fim</script>", "u": "/musicas/fim/", "g": "Música", "p": "fim"}])
+    assert 'class="localizador__texto"' in html and "<\\/script>" in html

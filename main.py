@@ -14,6 +14,7 @@ from biblioteca import catalogo as _catalogo  # noqa: E402
 from biblioteca import cifras as _cifras  # noqa: E402
 from biblioteca import discografia as _discografia  # noqa: E402
 from biblioteca import festivais_dados as _festivais_dados  # noqa: E402
+from biblioteca import navegacao as _navegacao  # noqa: E402
 from biblioteca import percussao as _percussao  # noqa: E402
 from biblioteca import render as _render  # noqa: E402
 from biblioteca import tablaturas as _tablaturas  # noqa: E402
@@ -124,6 +125,31 @@ def define_env(env):
         log.info("Festivais: %d dados por rever:\n  %s", len(problemas), "\n  ".join(problemas))
 
     @env.macro
+    def localizador():
+        sa = _navegacao.sem_acentos
+        entradas = [
+            {"t": m.titulo, "u": f"{base_path}/musicas/{m.slug}/", "g": "Música",
+             "p": " ".join(sa(n) for n in [m.titulo, *m.nomes_alternativos])}
+            for m in sorted(cat.musicas.values(), key=lambda m: sa(m.titulo))
+            if m.pagina in ctx.paginas
+        ]
+        entradas += [
+            {"t": f.nome, "u": f"{base_path}/{f.pagina[:-3]}/", "g": f"Festival · {f.ano}",
+             "p": f"{sa(f.nome)} {f.ano}"}
+            for f in festivais
+        ]
+        entradas += [
+            {"t": t, "u": f"{base_path}/{u}", "g": "Secção", "p": sa(t)}
+            for t, u in [
+                ("Músicas", "musicas/"), ("Festivais", "actuacoes/festivais/"),
+                ("Palmarés", "actuacoes/festivais/premios/"), ("Instrumentos", "instrumentos/"),
+                ("Percussão", "instrumentos/percussao/"), ("Material teórico", "instrumentos/teoria/"),
+                ("Discografia", "discografia/"), ("Ensaiadores", "ensaiadores/"), ("Ensaios", "ensaios/"),
+            ]
+        ]
+        return _navegacao.localizador(entradas)
+
+    @env.macro
     def palmares():
         return _festivais_dados.palmares(festivais, fctx, premios)
 
@@ -149,6 +175,18 @@ def on_post_page_macros(env):
     env.markdown = _festivais.transformar(
         env.markdown, caminho, Path(env.conf["docs_dir"]), raiz
     )
+
+    # Pesquisa do site sem acentos: o título (e os outros nomes da música) sem
+    # acentos, num parágrafo escondido no fim da página.
+    _m = _PAGINA_INDICE_MUSICA.match(caminho)
+    _mus = _CATALOGO["cat"].musicas.get(_m.group(1)) if _m and "cat" in _CATALOGO else None
+    _fest = _FESTIVAIS.get("por_pagina", {}).get(caminho)
+    _nomes = [getattr(pagina, "title", "") or ""]
+    if _mus:
+        _nomes += [_mus.titulo, *_mus.nomes_alternativos]
+    if _fest is not None:
+        _nomes.append(_fest.nome)
+    env.markdown = env.markdown.rstrip() + _navegacao.palavras_de_pesquisa(*_nomes)
 
     # Página de um festival: ficha, noites e prémios a partir dos dados do topo.
     festival = _FESTIVAIS.get("por_pagina", {}).get(caminho)

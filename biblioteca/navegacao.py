@@ -1,0 +1,47 @@
+"""Encontrar e orientar: o localizador da página inicial, as palavras sem
+acentos para a pesquisa do site, o caminho de regresso e o anterior/seguinte."""
+
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from html import escape
+
+
+def sem_acentos(texto: str) -> str:
+    t = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", " ", t.lower())).strip()
+
+
+def palavras_de_pesquisa(*textos: str) -> str:
+    """Parágrafo escondido com os títulos sem acentos, para a pesquisa do site
+    encontrar "boemia" ou "palmares". Vazio se nada mudar ao tirar os acentos."""
+    vistos, out = set(), []
+    for t in textos:
+        s = sem_acentos(t or "")
+        if s and s != re.sub(r"\s+", " ", (t or "").lower()).strip() and s not in vistos:
+            vistos.add(s)
+            out.append(s)
+    if not out:
+        return ""
+    return f'\n\n<p class="pesquisa-sem-acentos" aria-hidden="true">{escape(" · ".join(out))}</p>\n'
+
+
+def localizador(entradas: list[dict]) -> str:
+    """Caixa de procura da página inicial: encontra músicas, festivais e secções
+    pelo nome enquanto se escreve, sem ligar a acentos (o resto faz o biblioteca.js).
+
+    Cada entrada: {"t": título, "u": endereço, "g": grupo, "p": texto de procura}.
+    """
+    dados = json.dumps(entradas, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return (
+        '<div class="localizador">'
+        '<label class="localizador__caixa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>'
+        '<input type="search" class="localizador__texto" placeholder="Procurar uma música ou um festival" '
+        'aria-label="Procurar uma música ou um festival" autocomplete="off" role="combobox" '
+        'aria-expanded="false" aria-controls="localizador-resultados"></label>'
+        '<ul class="localizador__resultados" id="localizador-resultados" role="listbox" hidden></ul>'
+        f'<script type="application/json" class="localizador__dados">{dados}</script>'
+        "</div>"
+    )

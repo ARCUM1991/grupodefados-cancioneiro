@@ -1,0 +1,11 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>Esta página não existe</h1>
+  <p>O endereço pode ter mudado, ou a ligação que seguiste está errada.</p>
+  <p>
+    <a class="md-button md-button--primary" href="{{ 'musicas/' | url }}">Ver as músicas</a>
+    <a class="md-button" href="{{ '.' | url }}">Ir para o início</a>
+  </p>
+  <p>Também podes procurar pelo nome na lupa, no topo da página.</p>
+{% endblock %}

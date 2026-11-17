@@ -117,6 +117,100 @@
     });
   }
 
+  // -------------------------------------------------------- localizador
+  // A caixa da página inicial: encontra músicas, festivais e secções pelo nome,
+  // sem ligar a acentos. A última linha passa a procura à pesquisa do site.
+  function abrirPesquisa(texto) {
+    const interruptor = document.querySelector('[data-md-toggle="search"]');
+    if (!interruptor) return;
+    interruptor.checked = true;
+    interruptor.dispatchEvent(new Event("change", { bubbles: true }));
+    const campo = document.querySelector(".md-search__input");
+    if (!campo) return;
+    campo.focus();
+    if (texto) {
+      campo.value = texto;
+      campo.dispatchEvent(new Event("input", { bubbles: true }));
+      campo.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true }));
+    }
+  }
+
+  function localizador(el) {
+    const campo = el.querySelector(".localizador__texto");
+    const lista = el.querySelector(".localizador__resultados");
+    let dados = [];
+    try {
+      dados = JSON.parse(el.querySelector(".localizador__dados").textContent);
+    } catch (e) {
+      return;
+    }
+    let activo = -1;
+
+    const fechar = () => {
+      lista.hidden = true;
+      campo.setAttribute("aria-expanded", "false");
+      activo = -1;
+    };
+    const marcar = (i) => {
+      const itens = [...lista.children];
+      activo = (i + itens.length) % itens.length;
+      itens.forEach((li, k) => li.setAttribute("aria-selected", String(k === activo)));
+      itens[activo]?.scrollIntoView({ block: "nearest" });
+    };
+    const desenhar = () => {
+      const termos = semAcentos(campo.value).split(/\s+/).filter(Boolean);
+      lista.textContent = "";
+      if (!termos.length) return fechar();
+      // primeiro os que começam pela procura, depois os que a contêm
+      const achados = dados
+        .filter((d) => termos.every((t) => d.p.includes(t)))
+        .sort((a, b) => a.p.startsWith(termos[0]) - b.p.startsWith(termos[0]) ? (b.p.startsWith(termos[0]) ? 1 : -1) : 0)
+        .slice(0, 8);
+      achados.forEach((d) => {
+        const li = document.createElement("li");
+        li.setAttribute("role", "option");
+        const a = document.createElement("a");
+        a.href = d.u;
+        const nome = document.createElement("span");
+        nome.textContent = d.t;
+        const grupo = document.createElement("small");
+        grupo.textContent = d.g;
+        a.append(nome, grupo);
+        li.append(a);
+        lista.append(li);
+      });
+      const li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.className = "localizador__tudo";
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = achados.length
+        ? `Procurar «${campo.value.trim()}» em todo o manual`
+        : `Nenhuma música nem festival com esse nome. Procurar «${campo.value.trim()}» em todo o manual`;
+      b.addEventListener("click", () => abrirPesquisa(campo.value.trim()));
+      li.append(b);
+      lista.append(li);
+      lista.hidden = false;
+      campo.setAttribute("aria-expanded", "true");
+      activo = -1;
+    };
+
+    campo.addEventListener("input", desenhar);
+    campo.addEventListener("focus", desenhar);
+    campo.addEventListener("keydown", (e) => {
+      if (lista.hidden) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); marcar(activo + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); marcar(activo - 1); }
+      else if (e.key === "Escape") fechar();
+      else if (e.key === "Enter") {
+        e.preventDefault();
+        const alvo = lista.children[activo < 0 ? 0 : activo]?.querySelector("a, button");
+        if (alvo) alvo.click();
+      }
+    });
+    document.addEventListener("click", (e) => { if (!el.contains(e.target)) fechar(); });
+  }
+
   // ------------------------------------------------------------ YouTube
   // A página mostra só a imagem do vídeo; o leitor do YouTube (pesado, e com
   // rastreio) só carrega quando alguém carrega em reproduzir.
@@ -305,6 +399,10 @@
     document.querySelectorAll(".inicio__pesquisa:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
       botaoDePesquisa(el);
+    });
+    document.querySelectorAll(".localizador:not([data-ligado])").forEach((el) => {
+      el.dataset.ligado = "1";
+      localizador(el);
     });
     document.querySelectorAll(".escolha-instrumento:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
