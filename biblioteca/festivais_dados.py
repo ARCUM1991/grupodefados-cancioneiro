@@ -277,7 +277,17 @@ def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
         return "_Ainda sem prémios registados._"
     pos = {p: i for i, p in enumerate(ordem)}
     chaves = sorted(contagem, key=lambda p: (pos.get(p, len(pos)), p))
-    tabela = ['<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="palmares">',
+    total = sum(len(v) for v in contagem.values())
+    premiados = {f.pagina for v in contagem.values() for f in v}
+    melhor = len(contagem.get("Melhor Tuna", []))
+    numeros = (
+        '<ul class="numeros">'
+        f"<li><strong>{total}</strong> prémios</li>"
+        f"<li><strong>{len(premiados)}</strong> festivais premiados</li>"
+        + (f"<li><strong>{melhor}</strong> vezes Melhor Tuna</li>" if melhor else "")
+        + "</ul>\n\n"
+    )
+    tabela = [numeros + '<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="palmares">',
               "<thead><tr><th>Prémio</th><th>Vezes</th><th>Anos</th></tr></thead><tbody>"]
     for p in chaves:
         fs = contagem[p]
@@ -292,14 +302,22 @@ def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
     for f in festivais:
         if f.premios:
             por_ano.setdefault(f.ano, []).append(f)
-    anos = []
+    # Por ano, recolhido por década (a mais recente aberta): é consulta ocasional.
+    decadas: dict[str, list[str]] = {}
     for ano in sorted(por_ano, reverse=True):
         itens = "\n".join(
             f"- [{f.curto}]({ctx.url(f.pagina)}): " + ", ".join(f.premios or [])
             for f in por_ano[ano]
         )
-        anos.append(f"### {ano}\n\n{itens}")
-    return "\n".join(tabela) + "\n\n## Por ano\n\n" + "\n\n".join(anos) + "\n"
+        decadas.setdefault(ano[:3] + "0", []).append(f"**{ano}**\n\n{itens}")
+    blocos = []
+    for i, (d, anos_d) in enumerate(decadas.items()):
+        n = sum(len(f.premios or []) for a in por_ano for f in por_ano[a] if a[:3] + "0" == d)
+        blocos.append(
+            f'<details class="recolhida" markdown{" open" if i == 0 else ""}>'
+            f"<summary>Anos {d[2:]} · {n} prémios</summary>\n\n" + "\n\n".join(anos_d) + "\n\n</details>"
+        )
+    return "\n".join(tabela) + "\n\n## Por ano\n\n" + "\n\n".join(blocos) + "\n"
 
 
 def tabela(festivais: list[Festival], ctx: Contexto) -> str:
@@ -323,7 +341,7 @@ def tabela(festivais: list[Festival], ctx: Contexto) -> str:
         else:
             celula = f'<span class="indice-festivais__sem">{escape(txt_premios)}</span>'
         linhas.append(
-            f'<tr data-procura="{escape(procura, quote=True)}">'
+            f'<tr data-procura="{escape(procura, quote=True)}" data-estado="{f.ano[:3]}0">'
             f'<td><a href="{escape(ctx.url(f.pagina), quote=True)}" title="{escape(f.nome, quote=True)}">{escape(f.curto)}</a>'
             f'<small class="indice-festivais__onde">{escape(sub)}</small></td>'
             f"<td>{celula}</td></tr>"
@@ -332,6 +350,14 @@ def tabela(festivais: list[Festival], ctx: Contexto) -> str:
         '<div class="filtro-musicas">'
         '<input type="search" class="filtro-musicas__texto" placeholder="Procurar por ano, festival, cidade ou prémio" '
         'aria-label="Procurar festivais" autocomplete="off">'
+        '<div class="filtro-musicas__estados" role="group" aria-label="Década">'
+        f'<button type="button" data-estado="" aria-pressed="true">Todos<small>{len(festivais)}</small></button>'
+        + "".join(
+            f'<button type="button" data-estado="{d}" aria-pressed="false">Anos {d[2:]}'
+            f"<small>{sum(1 for f in festivais if f.ano[:3] + '0' == d)}</small></button>"
+            for d in sorted({f.ano[:3] + "0" for f in festivais}, reverse=True)
+        )
+        + "</div>"
         '<p class="filtro-musicas__vazio" hidden>Nenhum festival encontrado. '
         "Experimenta outra palavra ou apaga o filtro.</p></div>"
     )
@@ -421,3 +447,32 @@ def ultimas_tocadas(festivais: list[Festival], ctx: Contexto, maximo: int = 8) -
             titulo = f'Tocadas no <a href="{escape(ctx.url(f.pagina), quote=True)}">{escape(f.curto)}</a> ({f.ano})'
             return f'<section class="tocadas"><h2>{titulo}</h2><ul>{itens}</ul></section>'
     return ""
+
+
+def resumo_do_ano(ano: str, festivais: list[Festival], ctx: Contexto) -> str:
+    """Resumo de um ano: quantos festivais, os prémios e as músicas tocadas (HTML)."""
+    do_ano = [f for f in festivais if f.ano == ano]
+    if not do_ano:
+        return ""
+    premios = [p for f in do_ano for p in (f.premios or [])]
+    slugs: list[str] = []
+    for f in do_ano:
+        for n in f.noites:
+            for it in n.get("alinhamento") or []:
+                for s in musicas_de(it):
+                    if s not in slugs and ctx.titulo_musica(s):
+                        slugs.append(s)
+    n = len(do_ano)
+    numeros = [f"<li><strong>{n}</strong> {'festival' if n == 1 else 'festivais'}</li>"]
+    if premios:
+        numeros.append(f"<li><strong>{len(premios)}</strong> {'prémio' if len(premios) == 1 else 'prémios'}</li>")
+    if slugs:
+        numeros.append(f"<li><strong>{len(slugs)}</strong> {'música tocada' if len(slugs) == 1 else 'músicas tocadas'}</li>")
+    html = f'<ul class="numeros">{"".join(numeros)}</ul>'
+    if slugs:
+        itens = "".join(
+            f'<li><a href="{escape(ctx.url(f"musicas/{s}/index.md"), quote=True)}">{escape(ctx.titulo_musica(s) or s)}</a></li>'
+            for s in slugs
+        )
+        html += f'<section class="tocadas"><h2>Músicas tocadas em {ano}</h2><ul>{itens}</ul></section>'
+    return html + "\n"

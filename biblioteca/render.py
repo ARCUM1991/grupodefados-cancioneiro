@@ -239,9 +239,9 @@ def material(cat: Catalogo, slug: str | None) -> str:
 # ------------------------------------------------------------------- vistas
 
 
-def _link_musica(m: Musica, ctx: Contexto) -> str:
+def _link_musica(m: Musica, ctx: Contexto, ancora: str = "") -> str:
     if m.pagina in ctx.paginas:
-        return f'<a href="{escape(url_pagina(ctx.raiz_site, m.pagina), quote=True)}">{escape(m.titulo)}</a>'
+        return f'<a href="{escape(url_pagina(ctx.raiz_site, m.pagina) + ancora, quote=True)}">{escape(m.titulo)}</a>'
     return escape(m.titulo)
 
 
@@ -297,7 +297,10 @@ def indice_musicas(cat: Catalogo, ctx: Contexto, gravadas: frozenset[str] | set[
             + (f'<span class="estante__tom">em {escape(tom)}</span>' if tom else "")
             + f'<span class="estante__etiquetas">{etiquetas(m)}</span>'
         )
-        attrs = f'class="estante__cartao" data-procura="{escape(procura, quote=True)}"'
+        attrs = (
+            f'class="estante__cartao" data-procura="{escape(procura, quote=True)}" '
+            f'data-estado="{m.classificacao or "por-classificar"}"'
+        )
         if m.pagina in ctx.paginas:
             url = escape(url_pagina(ctx.raiz_site, m.pagina), quote=True)
             return f'<a {attrs} href="{url}">{corpo}</a>'
@@ -329,11 +332,22 @@ def indice_musicas(cat: Catalogo, ctx: Contexto, gravadas: frozenset[str] | set[
         f'<button type="button" data-estado="" aria-pressed="true">Todas<small>{len(musicas)}</small></button>'
         + "".join(botoes)
         + "</div>"
+        '<div class="filtro-musicas__vista" role="group" aria-label="Ordem">'
+        '<button type="button" data-vista="tipo" aria-pressed="true">Por tipo</button>'
+        '<button type="button" data-vista="az" aria-pressed="false">A–Z</button>'
+        "</div>"
         '<p class="filtro-musicas__vazio" hidden>Nenhuma música com esse nome. '
         "Experimenta outra palavra ou apaga o filtro.</p>"
         "</div>"
     )
-    return f'\n{filtro}\n<div class="estante">' + "".join(seccoes) + "</div>\n"
+    # A mesma lista por ordem alfabética, para quem sabe o nome (escolhe-se nos botões).
+    az = (
+        '<div class="estante estante--az" data-vista="az" hidden>'
+        '<section class="estante__grupo"><div class="estante__grelha">'
+        + "".join(cartao(m) for m in musicas)
+        + "</div></section></div>"
+    )
+    return f'\n{filtro}\n<div class="estante" data-vista="tipo">' + "".join(seccoes) + f"</div>\n{az}\n"
 
 def por_instrumento(cat: Catalogo, ctx: Contexto) -> str:
     blocos = []
@@ -347,14 +361,14 @@ def por_instrumento(cat: Catalogo, ctx: Contexto) -> str:
         ]
         em_falta = [m for m in musicas if m not in no_manual and m not in so_drive]
 
-        def lista(ms: list[Musica]) -> str:
-            return ", ".join(_link_musica(m, ctx) for m in ms) or "—"
+        def lista(ms: list[Musica], ancora: str = "") -> str:
+            return ", ".join(_link_musica(m, ctx, ancora) for m in ms) or "—"
 
         blocos.append(
             f'<details class="instrumento"><summary>{escape(nome)} '
             f'<span class="contagem">{len(no_manual)} no manual, {len(so_drive)} só na Drive</span>'
             "</summary>"
-            f"<p><strong>Com guia no manual:</strong> {lista(no_manual)}</p>"
+            f'<p class="instrumento__guias"><strong>Com guia no manual:</strong> {lista(no_manual, f"#guias-{slug}")}</p>'
             f"<p><strong>Com guia só na Drive:</strong> {lista(so_drive)}</p>"
             f"<p><strong>Sem guia:</strong> {lista(em_falta)}</p>"
             "</details>"

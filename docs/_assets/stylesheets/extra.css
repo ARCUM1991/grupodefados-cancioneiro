@@ -605,6 +605,158 @@ body.palco .md-typeset .chords {
   }
 }
 
+/* Números de resumo (palmarés, página de um ano) */
+.md-typeset ul.numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 0.6rem 0 1.4rem;
+  padding: 0;
+  list-style: none;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.78rem;
+}
+.md-typeset ul.numeros li {
+  margin: 0;
+}
+.md-typeset .numeros strong {
+  display: block;
+  color: var(--tum-vermelho);
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+[data-md-color-scheme="slate"] .md-typeset .numeros strong {
+  color: var(--md-typeset-a-color);
+}
+
+/* Palmarés: os anos são ligações; ficam com tamanho de dedo */
+.md-typeset table.palmares td:last-child a,
+.md-typeset .instrumento p a {
+  display: inline-block;
+  padding: 0.3rem 0.15rem;
+}
+
+/* Linha do tempo vertical (ensaiadores) */
+.md-typeset .linha-do-tempo {
+  margin: 1.4rem 0;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid var(--tum-linha);
+}
+.md-typeset .linha-do-tempo li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+  gap: 0 0.8rem;
+  margin: 0;
+  padding: 0.55rem 0 0.55rem 1.1rem;
+}
+.md-typeset .linha-do-tempo li::before {
+  content: "";
+  position: absolute;
+  left: -0.36rem;
+  top: 0.95rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--tum-vermelho);
+}
+.md-typeset .linha-do-tempo li:first-child::before {
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--tum-vermelho) 22%, transparent);
+}
+.md-typeset .linha-do-tempo__duvida::before {
+  background: var(--md-default-bg-color);
+  border: 2px solid var(--md-default-fg-color--lighter);
+}
+.md-typeset .linha-do-tempo__quando {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.2rem;
+}
+.md-typeset .linha-do-tempo__quem {
+  font-size: 1.05rem;
+}
+.md-typeset .linha-do-tempo__nota {
+  grid-column: 2;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+}
+.md-typeset .linha-do-tempo__duvida .linha-do-tempo__quem {
+  color: var(--md-default-fg-color--light);
+}
+
+/* Lista das músicas: escolha da ordem, vista A–Z e linhas compactas no telemóvel */
+.filtro-musicas__vista {
+  display: inline-flex;
+  margin: 0 0 0.4rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 2rem;
+  overflow: hidden;
+}
+.filtro-musicas__vista button {
+  min-height: 2.2rem;
+  padding: 0 0.9rem;
+  border: 0;
+  background: none;
+  color: var(--md-default-fg-color--light);
+  font: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.filtro-musicas__vista button[aria-pressed="true"] {
+  background: var(--tum-fundo-suave);
+  color: var(--md-default-fg-color);
+}
+.md-typeset .estante--az .estante__grupo {
+  margin-top: 0.8rem;
+}
+@media screen and (max-width: 44.99em) {
+  /* no telemóvel a estante é uma lista densa: uma música por linha */
+  .md-typeset .estante__grelha {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .md-typeset .estante__cartao {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.5rem;
+    min-height: 2.8rem;
+    padding: 0.6rem 0.2rem;
+    border: 0;
+    border-bottom: 1px solid var(--tum-linha);
+    border-radius: 0;
+  }
+  .md-typeset .estante__grupo--original .estante__cartao {
+    border-left: 0;
+  }
+  .md-typeset .estante__titulo {
+    flex: 1 1 auto;
+    font-size: 0.92rem;
+  }
+  .md-typeset .estante__etiquetas {
+    flex: 0 0 100%;
+    margin-top: 0.15rem;
+  }
+  /* capa da página inicial mais baixa: as secções aparecem no primeiro ecrã */
+  .inicio__capa {
+    padding-top: 1.2rem;
+    padding-bottom: 3rem;
+  }
+  .md-typeset .inicio__capa h1 {
+    font-size: clamp(2.2rem, 9vw, 3rem);
+  }
+  /* ficha (discografia): o nome do campo pode partir em vez de tapar o valor */
+  .md-typeset table.ficha th {
+    white-space: normal;
+    width: 7.2rem;
+    padding-right: 0.8rem;
+  }
+}
+
 /* ------------------------------------------------------ página inicial */
 
 .inicio {
@@ -1747,10 +1899,10 @@ html.leitor-pdf-aberto {
   color: #fff;
   font-family: var(--tum-serifa);
   font-weight: 500;
-  font-size: 2.4rem;
-  letter-spacing: -0.04em;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
   clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
-  line-height: 1;
+  line-height: 1.1;
 }
 .cartazes__nome {
   font-family: var(--tum-serifa);

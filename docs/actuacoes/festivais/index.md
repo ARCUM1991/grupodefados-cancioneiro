@@ -1,6 +1,6 @@
 # Festivais
 
-Nesta secção podem encontrar todos os festivais que participámos no passado, bem como detalhes dos mesmos, o reportório que levamos, links para as actuações e observações relevantes bem como retrospectivas.
+Os festivais em que a Tuna participou desde 1990: o repertório levado, os vídeos e os prémios. Os mais recentes primeiro; em baixo, todos os anos e a lista completa.
 
 ## [2026](./2026/index.md)
 
@@ -64,6 +64,6 @@ Nesta secção podem encontrar todos os festivais que participámos no passado, 
 
 ## Todos os festivais
 
-Ver também o [palmarés](./premios.md).
+Procura por nome, cidade ou prémio, ou escolhe uma década. Os prémios estão também no [palmarés](./premios.md).
 
 {{ todos_os_festivais() }}

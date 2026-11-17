@@ -1,46 +1,26 @@
 # Ensaiadores
 
-## Historial de ensaiadores
+Quem ensaiou a Tuna, do mais recente para o mais antigo.
 
-Quem foi ensaiador em cada ano.
-
-- 1989: Veloso
-- 1990: Veloso
-- 1991: Veloso
-- 1992: Veloso
-- 1993: Veloso
-- 1994: Veloso
-- 1995: Veloso
-- 1996: Veloso
-- 1997: Veloso
-- 1998: Veloso
-- 1999: Veloso, Clíster
-- 2000: Veloso, Clíster
-- 2001: Protagonista
-- 2002: Protagonista, Magestic
-- 2003: Pelé
-- 2004: Pelé, Clíster
-- 2005: Clíster, Amora (a partir de Julho)
-- 2006: Amora
-- 2007: Amora (até Fevereiro), Xamuça (até Agosto), Amora
-- 2008: Amora (até Agosto), Tom Sawyer
-- 2009: Tom Sawyer
-- 2010: Tom Sawyer
-- 2011: Tom Sawyer
-- 2012: Tom Sawyer (até Março), Gago
-- 2013: Gago
-- 2014: Gago (até Agosto), Bitoques
-- 2015: Bitoques
-- 2016: Bitoques (até Agosto), Ceguinho
-- 2017: Ceguinho (até Agosto), Balhulha
-- 2018: Balhulha
-- 2019: Balhulha
-- 2020: Balhulha
-- 2021: Balhulha, Sansão, Pão-de-Lov
-- 2022: por confirmar
-- 2023: Farruco (começou em Janeiro)
-- 2024: Farruco
-- 2025: Farruco
+<ol class="linha-do-tempo" markdown="0">
+<li><span class="linha-do-tempo__quando">2023 – hoje</span><span class="linha-do-tempo__quem">Farruco</span><span class="linha-do-tempo__nota">desde Janeiro de 2023</span></li>
+<li class="linha-do-tempo__duvida"><span class="linha-do-tempo__quando">2022</span><span class="linha-do-tempo__quem">Por confirmar</span></li>
+<li><span class="linha-do-tempo__quando">2021</span><span class="linha-do-tempo__quem">Sansão e Pão-de-Lov</span><span class="linha-do-tempo__nota">com o Balhulha</span></li>
+<li><span class="linha-do-tempo__quando">2017 – 2021</span><span class="linha-do-tempo__quem">Balhulha</span><span class="linha-do-tempo__nota">desde Setembro de 2017</span></li>
+<li><span class="linha-do-tempo__quando">2016 – 2017</span><span class="linha-do-tempo__quem">Ceguinho</span><span class="linha-do-tempo__nota">de Setembro de 2016 a Agosto de 2017</span></li>
+<li><span class="linha-do-tempo__quando">2014 – 2016</span><span class="linha-do-tempo__quem">Bitoques</span><span class="linha-do-tempo__nota">de Setembro de 2014 a Agosto de 2016</span></li>
+<li><span class="linha-do-tempo__quando">2012 – 2014</span><span class="linha-do-tempo__quem">Gago</span><span class="linha-do-tempo__nota">de Abril de 2012 a Agosto de 2014</span></li>
+<li><span class="linha-do-tempo__quando">2008 – 2012</span><span class="linha-do-tempo__quem">Tom Sawyer</span><span class="linha-do-tempo__nota">de Setembro de 2008 a Março de 2012</span></li>
+<li><span class="linha-do-tempo__quando">2007 – 2008</span><span class="linha-do-tempo__quem">Amora</span><span class="linha-do-tempo__nota">de Setembro de 2007 a Agosto de 2008</span></li>
+<li><span class="linha-do-tempo__quando">2007</span><span class="linha-do-tempo__quem">Xamuça</span><span class="linha-do-tempo__nota">de Março a Agosto de 2007</span></li>
+<li><span class="linha-do-tempo__quando">2005 – 2007</span><span class="linha-do-tempo__quem">Amora</span><span class="linha-do-tempo__nota">de Julho de 2005 a Fevereiro de 2007</span></li>
+<li><span class="linha-do-tempo__quando">2004 – 2005</span><span class="linha-do-tempo__quem">Clíster</span></li>
+<li><span class="linha-do-tempo__quando">2003 – 2004</span><span class="linha-do-tempo__quem">Pelé</span></li>
+<li><span class="linha-do-tempo__quando">2002</span><span class="linha-do-tempo__quem">Magestic</span><span class="linha-do-tempo__nota">com o Protagonista</span></li>
+<li><span class="linha-do-tempo__quando">2001 – 2002</span><span class="linha-do-tempo__quem">Protagonista</span></li>
+<li><span class="linha-do-tempo__quando">1999 – 2000</span><span class="linha-do-tempo__quem">Clíster</span><span class="linha-do-tempo__nota">com o Veloso</span></li>
+<li><span class="linha-do-tempo__quando">1989 – 2000</span><span class="linha-do-tempo__quem">Veloso</span></li>
+</ol>
 
 Também foram ensaiadores, mas falta saber em que anos: Chicha, Benigni e Botafogo.
 Se souberes, corrige esta página.

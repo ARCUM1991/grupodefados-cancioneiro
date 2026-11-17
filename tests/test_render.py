@@ -99,14 +99,16 @@ def test_indice_e_uma_estante_por_classificacao():
     cat.musicas["essencia"].classificacao = "original"
     html = render.indice_musicas(cat, ctx, gravadas={"essencia"})
     # só as músicas com página são ligações
-    assert '<a class="estante__cartao" data-procura="essencia" href="/sub/musicas/essencia/">' in html
-    assert '<div class="estante__cartao" data-procura="sonho">' in html
+    assert '<a class="estante__cartao" data-procura="essencia" data-estado="original" href="/sub/musicas/essencia/">' in html
+    assert '<div class="estante__cartao" data-procura="sonho" data-estado="por-classificar">' in html
+    # há também a vista A–Z, com as mesmas músicas, escondida até se escolher
+    assert '<div class="estante estante--az" data-vista="az" hidden>' in html and 'data-vista="az" aria-pressed="false">A–Z' in html
     # originais primeiro, por classificar no fim, cada grupo com a contagem
     assert html.index("Originais <small>1</small>") < html.index("Por classificar <small>2</small>")
     assert 'data-estado="original" aria-pressed="false">Originais<small>1</small></button>' in html
     assert 'class="filtro-musicas__texto"' in html
     # o que cada música tem
-    essencia = html[html.index('data-procura="essencia"'):html.index("</a>")]
+    essencia = html[html.index('data-procura="essencia"'):html.index("</a>", html.index('data-procura="essencia"'))]
     assert "Cifra" in essencia and "Ouvir" in essencia
     assert "Ainda sem material" in html[html.index('data-procura="sonho"'):]
     assert "&lt;Fim&gt;" in html  # o título é escapado

@@ -56,8 +56,8 @@ def test_pagina_de_ano(tmp_path: Path):
     # ordem da lista mantida; miniatura usada quando existe; sem cartaz mostra o nome
     assert md.index("XVI Ciclone") < md.index("6º Noites de Ronda")
     assert 'src="/raiz/_assets/images/posters/miniaturas/2024/xvi-ciclone.jpg"' in md
-    assert '<span class="cartazes__sem" aria-hidden="true">2024</span>' in md
-    assert md.count("6º Noites de Ronda") == 2  # o nome no cartão e no title, não na capa
+    assert '<span class="cartazes__sem" aria-hidden="true">6º Noites de Ronda</span>' in md
+    assert md.count("6º Noites de Ronda") == 3  # na capa (não há cartaz), no cartão e no title
     assert 'href="xvi-ciclone/"' in md
     assert "#### [" not in md
     assert "Texto livre depois da lista." in md

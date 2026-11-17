@@ -205,6 +205,12 @@ def on_post_page_macros(env):
             ("Festival anterior", "Festival seguinte"),
         ) + _fim_da_pagina
 
+    # Página de um ano de festivais: resumo (festivais, prémios, músicas tocadas).
+    _ano = re.match(r"^actuacoes/festivais/(\d{4})/index\.md$", caminho)
+    if _ano and _FESTIVAIS:
+        resumo = _festivais_dados.resumo_do_ano(_ano.group(1), _FESTIVAIS["lista"], _FESTIVAIS["ctx"])
+        env.markdown = re.sub(r"^(# .*\n)", lambda mm: mm.group(1) + "\n" + resumo, env.markdown, count=1, flags=re.M)
+
     # Página de um festival: ficha, noites e prémios a partir dos dados do topo.
     festival = _FESTIVAIS.get("por_pagina", {}).get(caminho)
     if festival is not None:

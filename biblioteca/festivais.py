@@ -84,7 +84,8 @@ def _cartao(f: Festival, docs: Path, raiz: str) -> str:
         )
     else:
         # sem cartaz: o ano, grande, sobre a capa preta (o nome já vem por baixo)
-        capa = f'<span class="cartazes__sem" aria-hidden="true">{escape(f.ano or "TUM")}</span>'
+        # sem cartaz: o nome do festival no lugar da imagem (em vez de mosaicos iguais)
+        capa = f'<span class="cartazes__sem" aria-hidden="true">{escape(f.curto)}</span>'
     ano = f'<span class="cartazes__ano">{escape(f.ano)}</span>' if f.ano else ""
     return (
         f'<li><a href="{escape(f.url, quote=True)}" title="{titulo}">'

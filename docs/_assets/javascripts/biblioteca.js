@@ -58,30 +58,31 @@
     aplicar(ler());
   }
 
+  // Filtro das listas (músicas e festivais): procura pelo nome sem ligar a
+  // acentos, botões por tipo ou década, e a escolha entre "por tipo" e "A–Z".
   function filtroDeMusicas(filtro) {
     const campo = filtro.querySelector(".filtro-musicas__texto");
     const vazio = filtro.querySelector(".filtro-musicas__vazio");
     const botoes = [...filtro.querySelectorAll(".filtro-musicas__estados button")];
-    const estante = filtro.parentElement.querySelector(".estante");
-    if (!campo || !estante) return;
-    const grupos = [...estante.querySelectorAll(".estante__grupo")];
+    const vistas = [...filtro.querySelectorAll(".filtro-musicas__vista button")];
+    const ambito = filtro.parentElement;
+    const itens = [...ambito.querySelectorAll("[data-procura]")];
+    if (!campo || !itens.length) return;
+    const grupos = [...ambito.querySelectorAll(".estante__grupo")];
+    const estantes = [...ambito.querySelectorAll(".estante")];
+    const tabela = ambito.querySelector("table.indice-festivais");
     let estado = "";
 
     const aplicar = () => {
       const termos = semAcentos(campo.value).split(/\s+/).filter(Boolean);
-      let total = 0;
-      grupos.forEach((g) => {
-        const doGrupo = !estado || g.dataset.estado === estado;
-        let visiveis = 0;
-        g.querySelectorAll(".estante__cartao").forEach((c) => {
-          const mostra = doGrupo && termos.every((t) => (c.dataset.procura || "").includes(t));
-          c.hidden = !mostra;
-          if (mostra) visiveis++;
-        });
-        g.hidden = visiveis === 0;
-        total += visiveis;
+      itens.forEach((i) => {
+        i.hidden = !(termos.every((t) => (i.dataset.procura || "").includes(t)) && (!estado || i.dataset.estado === estado));
       });
-      vazio.hidden = total > 0;
+      grupos.forEach((g) => (g.hidden = !g.querySelector("[data-procura]:not([hidden])")));
+      const onde = estantes.find((e) => !e.hidden) || ambito;
+      const visiveis = onde.querySelectorAll("[data-procura]:not([hidden])").length;
+      vazio.hidden = visiveis > 0;
+      if (tabela) tabela.hidden = visiveis === 0;
     };
 
     campo.addEventListener("input", aplicar);
@@ -92,7 +93,22 @@
         aplicar();
       })
     );
-    aplicar();
+    const mostrarVista = (v) => {
+      estantes.forEach((e) => (e.hidden = e.dataset.vista !== v));
+      vistas.forEach((o) => o.setAttribute("aria-pressed", String(o.dataset.vista === v)));
+      aplicar();
+    };
+    if (vistas.length) {
+      vistas.forEach((b) =>
+        b.addEventListener("click", () => {
+          try { localStorage.setItem("tum-musicas-vista", b.dataset.vista); } catch (e) { /* sem armazenamento */ }
+          mostrarVista(b.dataset.vista);
+        })
+      );
+      let guardada = "";
+      try { guardada = localStorage.getItem("tum-musicas-vista") || ""; } catch (e) { /* sem armazenamento */ }
+      mostrarVista(guardada === "az" ? "az" : "tipo");
+    } else aplicar();
   }
 
   // Nomes acessíveis em elementos do tema que vêm sem eles.

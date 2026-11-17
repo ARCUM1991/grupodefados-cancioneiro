@@ -104,7 +104,8 @@ def test_palmares_tabela_e_onde_tocamos(tmp_path: Path):
     pal = fd.palmares(festivais, CTX, ["Melhor Tuna", "Tuna Mais Tuna"])
     assert pal.index("Melhor Tuna") < pal.index("Tuna Mais Tuna")
     assert "<td>Tuna Mais Tuna</td><td>1</td>" in pal  # o pormenor entre parênteses conta no prémio
-    assert "### 2024" in pal
+    assert "**2024**" in pal and '<details class="recolhida" markdown open>' in pal
+    assert "<strong>2</strong> prémios" in pal
     tab = fd.tabela(festivais, CTX)
     assert tab.count("<tr data-procura") == 2
     assert 'data-procura="2024 xvi ciclone' in tab
