@@ -98,6 +98,8 @@ const ICONE = {
     mais: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
     rolar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7z"/></svg>',
     parar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>',
+    palco: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zM5 14h2v3h3v2H5zm12 3v-3h2v5h-5v-2z"/></svg>',
+    sair: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h2v5H5V8h3zm6 0h2v3h3v2h-5zM5 14h5v5H8v-3H5zm9 0h5v2h-3v3h-2z"/></svg>',
     ecra: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0-5 2.39 3.42a7 7 0 0 0-4.78 0zM3.34 7l4.15-.36a7 7 0 0 0-2.39 4.14zM3.36 17l1.75-3.79a7 7 0 0 0 2.39 4.15zM20.65 7l-1.77 3.79a7 7 0 0 0-2.38-4.15zM20.64 17l-4.14.36a7 7 0 0 0 2.38-4.16zM12 22l-2.41-3.44a7 7 0 0 0 4.82 0z"/></svg>',
 };
 
@@ -162,8 +164,13 @@ function barraDaCifra(cifra, md) {
         return;
     }
     cifra.classList.add("cifra");
-    let meiosTons = 0;
+    // O tom escolhido fica guardado por música.
+    const chaveTom = "tum-tom:" + location.pathname;
+    let meiosTons = Number(preferencia.ler(chaveTom, "0")) || 0;
     let bloqueio = null;
+    let suspenso = false; // quem mexe na página com o dedo suspende o rolar, não o cancela
+    let retomar = 0;
+    let emPalco = false;
     let tamanho = Number(preferencia.ler("tum-cifra-tamanho", "2"));
     let velocidade = Number(preferencia.ler("tum-cifra-velocidade", "2"));
     let rolando = false;
@@ -223,7 +230,12 @@ function barraDaCifra(cifra, md) {
     const vel = valor("cifra-barra__vel-valor");
     gRolar.append(rolar, lento, vel, rapido);
 
-    barra.append(gTom, gLetra, gRolar);
+    const gPalco = grupo("Modo palco");
+    const palco = botao(ICONE.palco, "Modo palco: só a cifra, letra maior, ecrã sempre ligado", "cifra-barra__palco");
+    palco.setAttribute("aria-pressed", "false");
+    gPalco.append(palco);
+
+    barra.append(gTom, gLetra, gRolar, gPalco);
 
     const actualizarTamanho = () => {
         tamanho = Math.min(Math.max(tamanho, 0), TAMANHOS_LETRA.length - 1);
@@ -268,12 +280,14 @@ function barraDaCifra(cifra, md) {
 
     const mudarTom = (delta) => {
         meiosTons = ((meiosTons + delta + 6 + 12) % 12) - 6; // entre −6 e +5
+        preferencia.gravar(chaveTom, String(meiosTons));
         actualizar();
     };
     descer.addEventListener("click", () => mudarTom(-1));
     subir.addEventListener("click", () => mudarTom(1));
     tom.addEventListener("click", () => {
         meiosTons = 0;
+        preferencia.gravar(chaveTom, "0");
         actualizar();
     });
     menor.addEventListener("click", () => {
@@ -310,7 +324,9 @@ function barraDaCifra(cifra, md) {
 
     const passo = (agora) => {
         if (!rolando || !cifra.isConnected) return pararRolar();
-        if (ultimo) {
+        if (suspenso) {
+            ultimo = 0; // ao retomar, recomeça de onde o dedo deixou a página
+        } else if (ultimo) {
             resto += ((agora - ultimo) / 1000) * VELOCIDADES[velocidade];
             const inteiro = Math.floor(resto);
             if (inteiro) {
@@ -342,17 +358,89 @@ function barraDaCifra(cifra, md) {
         rolar.setAttribute("aria-label", "Rolar automaticamente");
         rolar.title = "Rolar automaticamente";
         barra.classList.remove("cifra-barra--rolando");
-        largarEcra();
+        suspenso = false;
+        if (!emPalco) largarEcra();
     }
     rolar.addEventListener("click", () => (rolando ? pararRolar() : comecarRolar()));
-    // Quem mexe na página com o dedo ou a roda toma o controlo: o rolamento pára.
-    ["wheel", "touchstart", "keydown"].forEach((ev) =>
-        window.addEventListener(ev, (e) => {
-            if (rolando && !barra.contains(e.target)) pararRolar();
-        }, { passive: true })
-    );
+    // Quem mexe na página com o dedo ou a roda suspende o rolar; quando larga,
+    // o rolar retoma a partir do sítio para onde a página foi levada.
+    const suspender = (e) => {
+        if (!rolando || barra.contains(e.target)) return;
+        suspenso = true;
+        clearTimeout(retomar);
+        if (e.type === "wheel") retomar = setTimeout(() => (suspenso = false), 900);
+    };
+    const largar = () => {
+        if (!rolando) return;
+        clearTimeout(retomar);
+        retomar = setTimeout(() => (suspenso = false), 700);
+    };
+    window.addEventListener("wheel", suspender, { passive: true });
+    window.addEventListener("touchstart", suspender, { passive: true });
+    window.addEventListener("touchend", largar, { passive: true });
+    window.addEventListener("touchcancel", largar, { passive: true });
     document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && rolando) pedirEcra();
+        if (!document.hidden && (rolando || emPalco)) pedirEcra();
+    });
+
+    // Modo palco: só a cifra, em escuro e com letra maior, com o ecrã sempre
+    // ligado. No iPhone não há ecrã inteiro para páginas, por isso é a própria
+    // página que esconde tudo o resto.
+    let esquemaAntes = null;
+    let tamanhoAntes = null;
+    const sairDoPalco = () => {
+        if (!emPalco) return;
+        emPalco = false;
+        document.body.classList.remove("palco");
+        if (esquemaAntes !== null) document.body.setAttribute("data-md-color-scheme", esquemaAntes);
+        if (tamanhoAntes !== null) {
+            tamanho = tamanhoAntes;
+            actualizarTamanho();
+        }
+        palco.innerHTML = ICONE.palco;
+        palco.setAttribute("aria-pressed", "false");
+        palco.setAttribute("aria-label", palco.title = "Modo palco: só a cifra, letra maior, ecrã sempre ligado");
+        if (!rolando) largarEcra();
+        cifra.scrollIntoView({ block: "start" });
+    };
+    const entrarNoPalco = () => {
+        emPalco = true;
+        esquemaAntes = document.body.getAttribute("data-md-color-scheme");
+        tamanhoAntes = tamanho;
+        document.body.setAttribute("data-md-color-scheme", "slate");
+        document.body.classList.add("palco");
+        tamanho = Math.min(tamanho + 2, TAMANHOS_LETRA.length - 1);
+        actualizarTamanho();
+        // a preferência de tamanho é a de fora do palco
+        preferencia.gravar("tum-cifra-tamanho", String(tamanhoAntes));
+        palco.innerHTML = ICONE.sair;
+        palco.setAttribute("aria-pressed", "true");
+        palco.setAttribute("aria-label", palco.title = "Sair do modo palco");
+        pedirEcra();
+        window.scrollTo(0, 0);
+    };
+    palco.addEventListener("click", () => (emPalco ? sairDoPalco() : entrarNoPalco()));
+
+    // Teclado e pedais (os pedais de virar página enviam setas ou espaço):
+    // no palco, avançam ou recuam quase um ecrã. Fora do palco, qualquer tecla
+    // de navegação pára o rolar, como antes.
+    window.addEventListener("keydown", (e) => {
+        if (!cifra.isConnected) return;
+        if (e.target instanceof HTMLElement && e.target.matches("input, textarea, select")) return;
+        if (emPalco) {
+            const salto = Math.round(window.innerHeight * 0.8);
+            if (["ArrowDown", "ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) {
+                e.preventDefault();
+                window.scrollBy({ top: salto, behavior: "smooth" });
+            } else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) {
+                e.preventDefault();
+                window.scrollBy({ top: -salto, behavior: "smooth" });
+            } else if (e.key === "Escape") {
+                sairDoPalco();
+            }
+        } else if (rolando && !barra.contains(e.target)) {
+            pararRolar();
+        }
     });
 
     let espera = 0;

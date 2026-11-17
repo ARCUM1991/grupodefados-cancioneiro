@@ -466,6 +466,77 @@ input,
   }
 }
 
+/* Modo palco: só a cifra, em escuro, sem cabeçalho nem menus.
+   A barra da cifra fica, para sair e para rolar. */
+body.palco .md-header,
+body.palco .md-tabs,
+body.palco .md-footer,
+body.palco .md-sidebar,
+body.palco .md-top,
+body.palco .barra-inferior,
+body.palco .md-content__inner > :not(.chords, .cifra-acordes, .cifra-barra) {
+  display: none !important;
+}
+body.palco {
+  padding-bottom: 0;
+  background: #0d0e11;
+}
+body.palco .md-main__inner {
+  margin-top: 0;
+}
+body.palco .md-content__inner {
+  margin: 0 0.6rem;
+  padding: 0.8rem 0 5rem;
+}
+body.palco .md-content__inner::before {
+  display: none;
+}
+body.palco .md-typeset .chords {
+  line-height: 1.5;
+}
+.cifra-barra__palco[aria-pressed="true"] {
+  background: var(--tum-vermelho);
+  color: #fff;
+}
+/* enquanto rola, a barra fica só com o rolar e o palco */
+.cifra-barra--rolando .cifra-barra__grupo[aria-label="Modo palco"] {
+  display: flex;
+}
+
+/* Imprimir a cifra: só o título e a cifra, no tom que está no ecrã */
+@media print {
+  .md-header,
+  .md-tabs,
+  .md-footer,
+  .md-sidebar,
+  .caminho,
+  .saltos,
+  .vizinhas,
+  .spotify,
+  .cifra-barra,
+  .cifra-editar,
+  .md-content__button {
+    display: none !important;
+  }
+  .md-typeset h1.musica-capa__titulo,
+  .md-typeset ul.musica-capa__pilulas {
+    background: none !important;
+    color: #000 !important;
+    clip-path: none !important;
+    margin: 0;
+    padding: 0;
+  }
+  .md-typeset ul.musica-capa__pilulas li {
+    background: none;
+    color: #000;
+    border: 1px solid #999;
+  }
+  .md-typeset .chords .chord .inner {
+    color: #000;
+    font-weight: 700;
+  }
+}
+
 /* Página da música: atalhos para as secções, logo abaixo da capa */
 .md-typeset .saltos {
   display: flex;
@@ -1574,8 +1645,12 @@ html.leitor-pdf-aberto {
     padding-left: 0.3rem;
   }
   .cifra-barra button {
-    width: 2.2rem; /* 44 px, como nos ecrãs largos */
+    width: 1.95rem; /* 39 × 44 px: cabem os dez botões num telemóvel estreito */
     height: 2.2rem;
+  }
+  .cifra-barra {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
   }
   .cifra-barra__grupo + .cifra-barra__grupo {
     padding-left: 0.25rem;
