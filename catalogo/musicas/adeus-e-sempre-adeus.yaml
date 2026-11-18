@@ -7,12 +7,12 @@ ficheiros:
 - tipo: guia
   instrumento: acordeao
   titulo: Vídeo
-  caminho: musicas/adeus-e-sempre-adeus/guias/acordeao/img-5130.mov
+  caminho: musicas/adeus-e-sempre-adeus/guias/acordeao/img-5130.mp4
   origem: GUIAS/Acordeão/Adeus é sempre Adeus/IMG_5130.MOV
 - tipo: guia
   instrumento: bandolim
   titulo: 2ªvoz
-  caminho: musicas/adeus-e-sempre-adeus/guias/bandolim/adeus-e-sempre-adeus-2avoz.avi
+  caminho: musicas/adeus-e-sempre-adeus/guias/bandolim/adeus-e-sempre-adeus-2avoz.mp4
   origem: GUIAS/Bandolim/Adeus é Sempre Adeus/Adeus é Sempre Adeus - 2ªvoz.avi
 - tipo: guia
   instrumento: guitarras

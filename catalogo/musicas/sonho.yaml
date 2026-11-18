@@ -14,7 +14,7 @@ ficheiros:
 - tipo: guia
   instrumento: bandolim
   titulo: 1ªvoz
-  caminho: musicas/sonho/guias/bandolim/sonho-1avoz.avi
+  caminho: musicas/sonho/guias/bandolim/sonho-1avoz.mp4
   origem: GUIAS/Bandolim/Sonho/Sonho - 1ªvoz.avi
 - tipo: guia
   instrumento: guitarras
@@ -24,17 +24,17 @@ ficheiros:
 - tipo: guia
   instrumento: pandeiretas
   titulo: 1ª Parte
-  caminho: musicas/sonho/guias/pandeiretas/1a-parte.mov
+  caminho: musicas/sonho/guias/pandeiretas/1a-parte.mp4
   origem: GUIAS/Pandeiretas/Sonho/1ª Parte.mov
 - tipo: guia
   instrumento: pandeiretas
   titulo: 2ª Parte
-  caminho: musicas/sonho/guias/pandeiretas/2a-parte.mov
+  caminho: musicas/sonho/guias/pandeiretas/2a-parte.mp4
   origem: GUIAS/Pandeiretas/Sonho/2ª Parte.mov
 - tipo: guia
   instrumento: pandeiretas
   titulo: Final
-  caminho: musicas/sonho/guias/pandeiretas/final.mov
+  caminho: musicas/sonho/guias/pandeiretas/final.mp4
   origem: GUIAS/Pandeiretas/Sonho/Final.mov
 - tipo: guia
   instrumento: percussao

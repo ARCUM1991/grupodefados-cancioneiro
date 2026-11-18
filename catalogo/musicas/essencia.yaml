@@ -9,17 +9,17 @@ ficheiros:
 - tipo: guia
   instrumento: bandolim
   titulo: 1ªvoz
-  caminho: musicas/essencia/guias/bandolim/essencia-1avoz.avi
+  caminho: musicas/essencia/guias/bandolim/essencia-1avoz.mp4
   origem: GUIAS/Bandolim/Essência/Essência - 1ªvoz.avi
 - tipo: guia
   instrumento: bandolim
   titulo: 2ªvoz
-  caminho: musicas/essencia/guias/bandolim/essencia-2avoz.avi
+  caminho: musicas/essencia/guias/bandolim/essencia-2avoz.mp4
   origem: GUIAS/Bandolim/Essência/Essência - 2ªvoz.avi
 - tipo: guia
   instrumento: bandolim
   titulo: AcordesRitmo
-  caminho: musicas/essencia/guias/bandolim/essencia-acordesritmo.avi
+  caminho: musicas/essencia/guias/bandolim/essencia-acordesritmo.mp4
   origem: GUIAS/Bandolim/Essência/Essência - AcordesRitmo.avi
 - tipo: guia
   instrumento: braguesa
@@ -29,7 +29,7 @@ ficheiros:
 - tipo: guia
   instrumento: cavaquinho
   titulo: Vídeo
-  caminho: musicas/essencia/guias/cavaquinho/img-0026.mov
+  caminho: musicas/essencia/guias/cavaquinho/img-0026.mp4
   origem: GUIAS/Cavaquinho/Essência/IMG_0026.MOV
 - tipo: guia
   instrumento: guitarras

@@ -123,12 +123,12 @@ ficheiros:
 - tipo: guia
   instrumento: guitarras
   titulo: Final
-  caminho: musicas/amor-a-portugal/guias/guitarras/final.mov
+  caminho: musicas/amor-a-portugal/guias/guitarras/final.mp4
   origem: GUIAS/Guitarras/Amor a Portugal/Final.mov
 - tipo: guia
   instrumento: guitarras
   titulo: Geral
-  caminho: musicas/amor-a-portugal/guias/guitarras/geral.mov
+  caminho: musicas/amor-a-portugal/guias/guitarras/geral.mp4
   origem: GUIAS/Guitarras/Amor a Portugal/Geral.mov
 - tipo: guia
   instrumento: guitarras
@@ -143,7 +143,7 @@ ficheiros:
 - tipo: guia
   instrumento: guitarras
   titulo: Início
-  caminho: musicas/amor-a-portugal/guias/guitarras/inicio.mov
+  caminho: musicas/amor-a-portugal/guias/guitarras/inicio.mp4
   origem: GUIAS/Guitarras/Amor a Portugal/Início.mov
 - tipo: guia
   instrumento: trombone

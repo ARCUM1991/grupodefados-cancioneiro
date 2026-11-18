@@ -8,32 +8,32 @@ ficheiros:
 - tipo: guia
   instrumento: bandolim
   titulo: Vídeo 1
-  caminho: musicas/nem-as-paredes-confesso/guias/bandolim/img-8558.mov
+  caminho: musicas/nem-as-paredes-confesso/guias/bandolim/img-8558.mp4
   origem: GUIAS/Bandolim/Nem às paredes confesso/IMG_8558.mov
 - tipo: guia
   instrumento: bandolim
   titulo: Vídeo 2
-  caminho: musicas/nem-as-paredes-confesso/guias/bandolim/img-8559.mov
+  caminho: musicas/nem-as-paredes-confesso/guias/bandolim/img-8559.mp4
   origem: GUIAS/Bandolim/Nem às paredes confesso/IMG_8559.MOV
 - tipo: guia
   instrumento: braguesa
   titulo: Vídeo
-  caminho: musicas/nem-as-paredes-confesso/guias/braguesa/img-8571.mov
+  caminho: musicas/nem-as-paredes-confesso/guias/braguesa/img-8571.mp4
   origem: GUIAS/Braguesa/Nem às paredes confesso/IMG_8571.mov
 - tipo: guia
   instrumento: guitarras
   titulo: nem-as-paredes-confesso-1
-  caminho: musicas/nem-as-paredes-confesso/guias/guitarras/nem-as-paredes-confesso-1.mov
+  caminho: musicas/nem-as-paredes-confesso/guias/guitarras/nem-as-paredes-confesso-1.mp4
   origem: GUIAS/Guitarras/Nem às Paredes Confesso/nem-as-paredes-confesso-1.mov
 - tipo: guia
   instrumento: guitarras
   titulo: nem-as-paredes-confesso-2
-  caminho: musicas/nem-as-paredes-confesso/guias/guitarras/nem-as-paredes-confesso-2.mov
+  caminho: musicas/nem-as-paredes-confesso/guias/guitarras/nem-as-paredes-confesso-2.mp4
   origem: GUIAS/Guitarras/Nem às Paredes Confesso/nem-as-paredes-confesso-2.mov
 - tipo: guia
   instrumento: guitarras
   titulo: nem-as-paredes-confesso-3
-  caminho: musicas/nem-as-paredes-confesso/guias/guitarras/nem-as-paredes-confesso-3.mov
+  caminho: musicas/nem-as-paredes-confesso/guias/guitarras/nem-as-paredes-confesso-3.mp4
   origem: GUIAS/Guitarras/Nem às Paredes Confesso/nem-as-paredes-confesso-3.MOV
 - tipo: guia
   instrumento: vozes

@@ -10,12 +10,12 @@ ficheiros:
 - tipo: guia
   instrumento: braguesa
   titulo: Vídeo
-  caminho: musicas/o-abraco-acontece/guias/braguesa/img-8621.mov
+  caminho: musicas/o-abraco-acontece/guias/braguesa/img-8621.mp4
   origem: GUIAS/Braguesa/O Abraço Acontece/IMG_8621.MOV
 - tipo: guia
   instrumento: guitarras
   titulo: Inicio
-  caminho: musicas/o-abraco-acontece/guias/guitarras/inicio.mov
+  caminho: musicas/o-abraco-acontece/guias/guitarras/inicio.mp4
   origem: GUIAS/Guitarras/O Abraço Acontece/Inicio.mov
 - tipo: guia
   instrumento: guitarras
@@ -25,7 +25,7 @@ ficheiros:
 - tipo: guia
   instrumento: guitarras
   titulo: Solo
-  caminho: musicas/o-abraco-acontece/guias/guitarras/solo.mov
+  caminho: musicas/o-abraco-acontece/guias/guitarras/solo.mp4
   origem: GUIAS/Guitarras/O Abraço Acontece/Solo.MOV
 - tipo: guia
   instrumento: vozes

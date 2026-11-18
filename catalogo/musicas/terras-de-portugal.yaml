@@ -5,7 +5,7 @@ ficheiros:
 - tipo: guia
   instrumento: bandolim
   titulo: 1ªvoz
-  caminho: musicas/terras-de-portugal/guias/bandolim/terras-de-portugal-1avoz.avi
+  caminho: musicas/terras-de-portugal/guias/bandolim/terras-de-portugal-1avoz.mp4
   origem: GUIAS/Bandolim/Terras de Portugal/Terras de Portugal - 1ªvoz.avi
 - tipo: guia
   instrumento: pandeiretas
@@ -33,12 +33,12 @@ ficheiros:
   instrumento: vozes
   voz: alto
   titulo: voz altos - terras de portugal
-  caminho: musicas/terras-de-portugal/guias/vozes/voz-altos-terras-de-portugal.3gp
+  caminho: musicas/terras-de-portugal/guias/vozes/voz-altos-terras-de-portugal.m4a
   origem: GUIAS/Vozes/Terras de Portugal/voz altos - terras de portugal.3gp
 - tipo: guia
   instrumento: vozes
   titulo: voz médios - terras de portugal
-  caminho: musicas/terras-de-portugal/guias/vozes/voz-medios-terras-de-portugal.3gp
+  caminho: musicas/terras-de-portugal/guias/vozes/voz-medios-terras-de-portugal.m4a
   origem: GUIAS/Vozes/Terras de Portugal/voz médios - terras de portugal.3gp
 - tipo: partitura
   titulo: Terras de Portugal

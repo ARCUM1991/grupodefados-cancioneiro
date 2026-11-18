@@ -13,12 +13,12 @@ ficheiros:
 - tipo: guia
   instrumento: bandolim
   titulo: 1ªvoz
-  caminho: musicas/tunalmente-molhado/guias/bandolim/tunalmente-1avoz.avi
+  caminho: musicas/tunalmente-molhado/guias/bandolim/tunalmente-1avoz.mp4
   origem: GUIAS/Bandolim/Tunalmente Molhado/Tunalmente - 1ªvoz.avi
 - tipo: guia
   instrumento: bandolim
   titulo: 2ªvoz
-  caminho: musicas/tunalmente-molhado/guias/bandolim/tunalmente-2avoz.avi
+  caminho: musicas/tunalmente-molhado/guias/bandolim/tunalmente-2avoz.mp4
   origem: GUIAS/Bandolim/Tunalmente Molhado/Tunalmente - 2ªvoz.avi
 - tipo: guia
   instrumento: braguesa
