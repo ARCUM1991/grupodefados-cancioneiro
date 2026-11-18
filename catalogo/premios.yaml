@@ -1,11 +1,11 @@
 # Prémios de festivais: nome a mostrar -> outras grafias encontradas nas páginas.
 # Nas páginas escreve-se o nome a mostrar; um pormenor vai entre parênteses,
 # por exemplo "Tuna Mais Tuna (Grande Prémio XXII Lethes)".
-# A ordem é a do palmarés.
+# A ordem é a do palmarés: Melhor Tuna e Tuna Mais Tuna são os mais importantes.
 Melhor Tuna: []
+Tuna Mais Tuna: [Tuna + Tuna]
 2ª Melhor Tuna: [2º Melhor Tuna]
 3ª Melhor Tuna: [3ª melhor Tuna]
-Tuna Mais Tuna: [Tuna + Tuna]
 Melhor Tuna Portuguesa: []
 Melhor Original: []
 Melhor Tema Original: []

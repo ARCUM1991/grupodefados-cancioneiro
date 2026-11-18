@@ -1,6 +1,6 @@
 # Project information
 site_name: Manual do Ensaiador
-site_url: !ENV [SITE_URL, "https://manual-ensaiador.tum.pt/"]
+site_url: !ENV [SITE_URL, "https://arcum1991.github.io/tum-manual-ensaiador/"]
 site_author: Tuna Universitária do Minho
 site_description: >-
   Documentação para ensaiadores da Tuna Universitária do Minho com

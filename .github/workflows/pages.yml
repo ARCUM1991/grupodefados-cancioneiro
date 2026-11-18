@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+  # nos PRs só se faz o build (testes + mkdocs --strict), sem publicar
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -12,8 +14,9 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  # os deploys da main nunca se cancelam; um PR novo cancela o build anterior do mesmo PR
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -48,19 +51,22 @@ jobs:
           restore-keys: mkdocs-${{ hashFiles('mkdocs.yml', 'requirements.txt') }}-
 
       - id: pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Build MkDocs
         env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}/
+          SITE_URL: ${{ steps.pages.outputs.base_url || 'https://arcum1991.github.io/tum-manual-ensaiador' }}/
           OPTIMIZE_PNG: "true"
         run: mkdocs build --strict
 
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

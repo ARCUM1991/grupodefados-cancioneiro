@@ -70,7 +70,7 @@
     if (!campo || !itens.length) return;
     const grupos = [...ambito.querySelectorAll(".estante__grupo")];
     const estantes = [...ambito.querySelectorAll(".estante")];
-    const tabela = ambito.querySelector("table.indice-festivais");
+    const tabela = ambito.querySelector("table.indice-festivais, .lista-festivais");
     let estado = "";
 
     const aplicar = () => {

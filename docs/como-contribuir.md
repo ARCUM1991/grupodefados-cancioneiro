@@ -12,7 +12,7 @@ Ao longo da documentação podem encontrar notas `#TODO`, que correspondem a inf
 
 O Manual é composto por 3 componentes:
 
-- [o manual *per si*](https://manual-ensaiador.tum.pt/): onde está reunido todo o legado de conhecimento para perpetuar. O código fonte encontra-se no [repositório do Manual](https://github.com/ARCUM1991/tum-manual-ensaiador). Cada página é escrita em [Markdown](https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
+- [o manual *per si*](https://arcum1991.github.io/tum-manual-ensaiador/): onde está reunido todo o legado de conhecimento para perpetuar. O código fonte encontra-se no [repositório do Manual](https://github.com/ARCUM1991/tum-manual-ensaiador). Cada página é escrita em [Markdown](https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
 - [GitHub Issues](https://github.com/ARCUM1991/tum-manual-ensaiador/issues): local onde se reportam problemas/acções para melhorar o Manual.
 - [GitHub Discussions](https://github.com/ARCUM1991/tum-manual-ensaiador/discussions): fórum onde se discutem assuntos relacionados com a componente musical Tunae.
 

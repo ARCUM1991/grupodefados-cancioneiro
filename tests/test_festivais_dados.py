@@ -80,7 +80,23 @@ def test_corpo_do_festival(tmp_path: Path):
     assert "[Nem às Paredes Confesso](/raiz/musicas/nem-as-paredes/) + [Adeus é Sempre Adeus](/raiz/musicas/adeus/)" in md
     # sem página: título e ligação própria
     assert "[Spotify](https://open.spotify.com/track/x)" in md and "| Odessa Bulgarish" in md
-    assert "- **Tuna Mais Tuna (Prémio Mestre Tuso)**" in md
+    assert (
+        '<li class="premio-item premio-item--destaque">'
+        '<span class="premio premio--destaque">Tuna Mais Tuna (Prémio Mestre Tuso)</span></li>'
+    ) in md
+
+
+def test_destaque_dos_premios():
+    assert fd.nivel_premio("Melhor Tuna") == "maior"
+    assert fd.nivel_premio("Tuna Mais Tuna (Grande Prémio XXII Lethes)") == "destaque"
+    assert fd.nivel_premio("2ª Melhor Tuna") is None
+    assert fd.nivel_premio("Melhor Pandeireta") is None
+    # Melhor Tuna primeiro, depois Tuna Mais Tuna; os outros pela ordem original
+    assert fd.ordenar_premios(
+        ["Melhor Pandeireta", "Tuna Mais Tuna", "Melhor Serenata", "Melhor Tuna"]
+    ) == ["Melhor Tuna", "Tuna Mais Tuna", "Melhor Pandeireta", "Melhor Serenata"]
+    assert fd.premio_html("Melhor Tuna") == '<span class="premio premio--maior">Melhor Tuna</span>'
+    assert fd.premio_html("Melhor <Solista>") == "Melhor &lt;Solista&gt;"
 
 
 def test_premios_omissos_vazios_e_extra_concurso(tmp_path: Path):
@@ -103,11 +119,21 @@ def test_palmares_tabela_e_onde_tocamos(tmp_path: Path):
     festivais = fd.carregar(_docs(tmp_path))
     pal = fd.palmares(festivais, CTX, ["Melhor Tuna", "Tuna Mais Tuna"])
     assert pal.index("Melhor Tuna") < pal.index("Tuna Mais Tuna")
-    assert "<td>Tuna Mais Tuna</td><td>1</td>" in pal  # o pormenor entre parênteses conta no prémio
+    # os dois prémios principais em cartões; o pormenor entre parênteses conta no prémio
+    assert (
+        '<section class="palmares-cartao palmares-cartao--destaque"><header class="palmares-cartao__topo">'
+        '<span class="premio premio--destaque">Tuna Mais Tuna</span>'
+        '<span class="palmares-vezes"><strong>1</strong> vez</span></header>'
+    ) in pal
+    assert '<ul class="palmares-anos"><li><a href="/raiz/actuacoes/festivais/2024/xvi-ciclone/"' in pal
+    assert "<table" not in pal.split("## Por ano")[0]
     assert "**2024**" in pal and '<details class="recolhida" markdown open>' in pal
     assert "<strong>2</strong> prémios" in pal
     tab = fd.tabela(festivais, CTX)
-    assert tab.count("<tr data-procura") == 2
+    assert tab.count('<li class="lista-festivais__item" data-procura') == 2
+    assert "<table" not in tab
+    # os prémios em pastilhas; Tuna Mais Tuna com o selo de destaque
+    assert '<li><span class="premio premio--destaque">Tuna Mais Tuna (Prémio Mestre Tuso)</span></li>' in tab
     assert 'data-procura="2024 xvi ciclone' in tab
     assert "Extra-concurso" in tab
     onde = fd.onde_tocamos("sonho", festivais, CTX)

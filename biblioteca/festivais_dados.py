@@ -237,7 +237,11 @@ def corpo_festival(f: Festival, ctx: Contexto) -> str:
     if premios is not None or d.get("participacao"):
         out.append("## Prémios")
         if premios:
-            out.append("\n".join(f"- **{escape(p)}**" for p in premios))
+            itens = "".join(
+                f'<li class="premio-item premio-item--{nivel_premio(p) or "normal"}">{premio_html(p)}</li>'
+                for p in ordenar_premios(premios)
+            )
+            out.append(f'<ul class="premios">{itens}</ul>')
         elif d.get("participacao") == "extra-concurso":
             out.append("Participação extra-concurso.")
         else:
@@ -267,6 +271,29 @@ def _premio_base(p: str) -> str:
     return re.sub(r"\s*\(.*\)\s*$", "", p).strip()
 
 
+# Os prémios mais importantes: Melhor Tuna acima de tudo, depois Tuna Mais Tuna.
+_NIVEL = {"Melhor Tuna": "maior", "Tuna Mais Tuna": "destaque"}
+
+
+def nivel_premio(p: str) -> Optional[str]:
+    """'maior' (Melhor Tuna), 'destaque' (Tuna Mais Tuna) ou None."""
+    return _NIVEL.get(_premio_base(p))
+
+
+def ordenar_premios(premios: list[str]) -> list[str]:
+    """Melhor Tuna primeiro, depois Tuna Mais Tuna; os outros ficam pela ordem da página."""
+    peso = {"maior": 0, "destaque": 1}
+    return sorted(premios, key=lambda p: peso.get(nivel_premio(p) or "", 2))
+
+
+def premio_html(p: str) -> str:
+    """Nome do prémio, com a marca de destaque quando é um dos mais importantes."""
+    nivel = nivel_premio(p)
+    if not nivel:
+        return escape(p)
+    return f'<span class="premio premio--{nivel}">{escape(p)}</span>'
+
+
 def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
     """Contagem por prémio e lista por ano."""
     contagem: dict[str, list[Festival]] = {}
@@ -279,24 +306,47 @@ def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
     chaves = sorted(contagem, key=lambda p: (pos.get(p, len(pos)), p))
     total = sum(len(v) for v in contagem.values())
     premiados = {f.pagina for v in contagem.values() for f in v}
-    melhor = len(contagem.get("Melhor Tuna", []))
     numeros = (
         '<ul class="numeros">'
         f"<li><strong>{total}</strong> prémios</li>"
         f"<li><strong>{len(premiados)}</strong> festivais premiados</li>"
-        + (f"<li><strong>{melhor}</strong> vezes Melhor Tuna</li>" if melhor else "")
-        + "</ul>\n\n"
+        "</ul>"
     )
-    tabela = [numeros + '<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table class="palmares">',
-              "<thead><tr><th>Prémio</th><th>Vezes</th><th>Anos</th></tr></thead><tbody>"]
-    for p in chaves:
-        fs = contagem[p]
-        anos = ", ".join(
-            f'<a href="{escape(ctx.url(f.pagina), quote=True)}" title="{escape(f.nome, quote=True)}">{f.ano}</a>'
+
+    def anos(fs: list[Festival]) -> str:
+        # Um ano por festival: o mesmo ano pode repetir-se (festivais diferentes).
+        itens = "".join(
+            f'<li><a href="{escape(ctx.url(f.pagina), quote=True)}" title="{escape(f.nome, quote=True)}">{f.ano}</a></li>'
             for f in sorted(fs, key=lambda x: x.ano)
         )
-        tabela.append(f"<tr><td>{escape(p)}</td><td>{len(fs)}</td><td>{anos}</td></tr>")
-    tabela.append("</tbody></table></div></div>")
+        return f'<ul class="palmares-anos">{itens}</ul>'
+
+    def vezes(n: int) -> str:
+        return f'<span class="palmares-vezes"><strong>{n}</strong> {"vez" if n == 1 else "vezes"}</span>'
+
+    # Os dois prémios mais importantes em cartões no topo; os outros numa lista.
+    principais = [p for p in chaves if nivel_premio(p)]
+    outros = [p for p in chaves if not nivel_premio(p)]
+    tabela = [numeros]
+    if principais:
+        tabela.append('<div class="palmares-destaques">')
+        for p in principais:
+            tabela.append(
+                f'<section class="palmares-cartao palmares-cartao--{nivel_premio(p)}">'
+                f'<header class="palmares-cartao__topo">{premio_html(p)}{vezes(len(contagem[p]))}</header>'
+                f"{anos(contagem[p])}</section>"
+            )
+        tabela.append("</div>")
+    if outros:
+        tabela.append('<div class="palmares-lista">')
+        for p in outros:
+            tabela.append(
+                '<section class="palmares-linha">'
+                f'<header class="palmares-linha__topo"><span class="palmares-linha__nome">{escape(p)}</span>'
+                f"{vezes(len(contagem[p]))}</header>"
+                f"{anos(contagem[p])}</section>"
+            )
+        tabela.append("</div>")
 
     por_ano: dict[str, list[Festival]] = {}
     for f in festivais:
@@ -306,7 +356,7 @@ def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
     decadas: dict[str, list[str]] = {}
     for ano in sorted(por_ano, reverse=True):
         itens = "\n".join(
-            f"- [{f.curto}]({ctx.url(f.pagina)}): " + ", ".join(f.premios or [])
+            f"- [{f.curto}]({ctx.url(f.pagina)}): " + ", ".join(premio_html(p) for p in ordenar_premios(f.premios or []))
             for f in por_ano[ano]
         )
         decadas.setdefault(ano[:3] + "0", []).append(f"**{ano}**\n\n{itens}")
@@ -321,7 +371,8 @@ def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
 
 
 def tabela(festivais: list[Festival], ctx: Contexto, miniatura: Optional[Callable[[Festival], Optional[str]]] = None) -> str:
-    """Todos os festivais, com filtro (o mesmo do índice de músicas).
+    """Todos os festivais, com filtro (o mesmo do índice de músicas): uma linha
+    por festival, com o cartaz, o nome e os prémios em pastilhas.
 
     ``miniatura`` dá o endereço da miniatura do cartaz de um festival (ou None);
     sem cartaz, a linha mostra um rectângulo com o ano.
@@ -350,15 +401,21 @@ def tabela(festivais: list[Festival], ctx: Contexto, miniatura: Optional[Callabl
         procura = " ".join(slugificar(x).replace("-", " ") for x in [f.ano, f.nome, cidade, txt_premios])
         sub = " · ".join(x for x in [f.ano, cidade.split(",")[0].strip()] if x)
         if premios:
-            celula = "<br>".join(escape(p) for p in premios)
+            pastilhas = "".join(
+                f'<li>{premio_html(p)}</li>' if nivel_premio(p) else f'<li><span class="premio-pastilha">{escape(p)}</span></li>'
+                for p in ordenar_premios(premios)
+            )
+            celula = f'<ul class="lista-festivais__premios" aria-label="Prémios">{pastilhas}</ul>'
+        elif txt_premios:
+            celula = f'<p class="lista-festivais__sem">{escape(txt_premios)}</p>'
         else:
-            celula = f'<span class="indice-festivais__sem">{escape(txt_premios)}</span>'
+            celula = ""
         linhas.append(
-            f'<tr data-procura="{escape(procura, quote=True)}" data-estado="{f.ano[:3]}0">'
-            f'<td><a class="indice-festivais__linha" href="{escape(ctx.url(f.pagina), quote=True)}" title="{escape(f.nome, quote=True)}">'
+            f'<li class="lista-festivais__item" data-procura="{escape(procura, quote=True)}" data-estado="{f.ano[:3]}0">'
+            f'<a class="indice-festivais__linha" href="{escape(ctx.url(f.pagina), quote=True)}" title="{escape(f.nome, quote=True)}">'
             f'{cartaz}<span><span class="indice-festivais__nome">{escape(f.curto)}</span>'
-            f'<small class="indice-festivais__onde">{escape(sub)}</small></span></a></td>'
-            f"<td>{celula}</td></tr>"
+            f'<small class="indice-festivais__onde">{escape(sub)}</small></span></a>'
+            f"{celula}</li>"
         )
     filtro = (
         '<div class="filtro-musicas">'
@@ -377,11 +434,9 @@ def tabela(festivais: list[Festival], ctx: Contexto, miniatura: Optional[Callabl
     )
     return (
         f"\n{filtro}\n"
-        '<div class="md-typeset__scrollwrap"><div class="md-typeset__table">'
-        '<table class="indice-musicas indice-festivais">\n'
-        "<thead><tr><th>Festival</th><th>Prémios</th></tr></thead>\n<tbody>\n"
+        '<ul class="lista-festivais">\n'
         + "\n".join(linhas)
-        + "\n</tbody></table></div></div>\n"
+        + "\n</ul>\n"
     )
 
 

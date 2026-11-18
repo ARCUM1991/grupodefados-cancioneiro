@@ -13,7 +13,7 @@ Repositório para o Manual do Ensaiador
 
 ### Desenvolvimento
 
-Servir o site: `mkdocs serve`.
+Servir o site: `mkdocs serve`. Fica em <http://127.0.0.1:8000/tum-manual-ensaiador/>, o mesmo caminho do GitHub Pages (vem do `site_url` no `mkdocs.yml`).
 
 Correr os testes: `pip install -r requirements-dev.txt && pytest`.
 

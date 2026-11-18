@@ -571,8 +571,149 @@ body.palco .md-typeset .chords {
   color: var(--md-typeset-a-color);
 }
 
-/* Palmarés: os anos são ligações; ficam com tamanho de dedo */
-.md-typeset table.palmares td:last-child a,
+/* Prémios: Melhor Tuna é o mais importante, Tuna Mais Tuna logo a seguir */
+.md-typeset .premio {
+  display: inline-block;
+  padding: 0.05em 0.5em;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.md-typeset .premio--maior {
+  background: var(--md-primary-fg-color);
+  color: #fff;
+}
+.md-typeset .premio--maior::before {
+  content: "★ ";
+}
+.md-typeset .premio--destaque {
+  border: 1px solid var(--md-primary-fg-color);
+  color: var(--md-primary-fg-color);
+}
+[data-md-color-scheme="slate"] .md-typeset .premio--maior {
+  color: var(--md-default-bg-color);
+}
+
+/* Lista de prémios na página de um festival */
+.md-typeset ul.premios {
+  margin: 0.6rem 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset ul.premios li {
+  margin: 0.25rem 0;
+}
+.md-typeset ul.premios li.premio-item--maior {
+  font-size: 1.15rem;
+}
+.md-typeset ul.premios li.premio-item--destaque {
+  font-size: 1.02rem;
+}
+.md-typeset ul.premios li.premio-item--normal::before {
+  content: "· ";
+  color: var(--md-default-fg-color--lighter);
+}
+
+/* Palmarés: cartões para os dois prémios principais, lista para os outros */
+.md-typeset .palmares-destaques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+.md-typeset .palmares-cartao {
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 0.6rem;
+}
+.md-typeset .palmares-cartao--maior {
+  border-color: var(--md-primary-fg-color);
+  background: var(--md-accent-fg-color--transparent);
+}
+.md-typeset .palmares-cartao__topo,
+.md-typeset .palmares-linha__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+.md-typeset .palmares-cartao__topo {
+  margin-bottom: 0.8rem;
+}
+.md-typeset .palmares-cartao .premio {
+  font-size: 0.95rem;
+}
+.md-typeset .palmares-vezes {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.md-typeset .palmares-vezes strong {
+  color: var(--md-default-fg-color);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.md-typeset .palmares-cartao .palmares-vezes strong {
+  color: var(--md-primary-fg-color);
+  font-size: 2rem;
+  line-height: 1;
+}
+.md-typeset .palmares-cartao--maior .palmares-vezes strong {
+  font-size: 2.6rem;
+}
+.md-typeset .palmares-lista {
+  margin: 0 0 2rem;
+  border-top: 1px solid var(--tum-linha);
+}
+.md-typeset .palmares-linha {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--tum-linha);
+}
+.md-typeset .palmares-linha__topo {
+  margin-bottom: 0.45rem;
+}
+.md-typeset .palmares-linha__nome {
+  font-weight: 600;
+}
+.md-typeset ul.palmares-anos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset ul.palmares-anos li {
+  margin: 0;
+}
+.md-typeset ul.palmares-anos a {
+  display: inline-block;
+  min-width: 2.75rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: 0.35rem;
+  background: var(--tum-fundo-suave);
+  color: var(--md-default-fg-color);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+}
+.md-typeset ul.palmares-anos a:hover,
+.md-typeset ul.palmares-anos a:focus-visible {
+  background: var(--md-primary-fg-color);
+  color: #fff;
+}
+.md-typeset .palmares-cartao--maior ul.palmares-anos a {
+  background: var(--md-default-bg-color);
+}
+[data-md-color-scheme="slate"] .md-typeset ul.palmares-anos a {
+  background: var(--md-default-fg-color--lightest);
+}
+
+/* Instrumentos: as ligações ficam com tamanho de dedo */
 .md-typeset .instrumento p a {
   display: inline-block;
   padding: 0.3rem 0.15rem;
@@ -2437,9 +2578,78 @@ html.leitor-pdf-aberto {
   visibility: hidden;
 }
 
-/* Tabela de todos os festivais: o festival com o ano e a cidade por baixo */
-.md-typeset table.indice-festivais td:first-child {
-  min-width: 9rem;
+/* Lista de todos os festivais: cartaz e nome à esquerda, prémios à direita;
+   no telemóvel os prémios passam para baixo do nome */
+.md-typeset ul.lista-festivais {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--tum-linha);
+}
+.md-typeset ul.lista-festivais > li.lista-festivais__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 0.6rem 1.6rem;
+  margin: 0;
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid var(--tum-linha);
+}
+.md-typeset ul.lista-festivais > li.lista-festivais__item:hover {
+  background: var(--tum-fundo-suave);
+}
+.md-typeset .lista-festivais .indice-festivais__cartaz {
+  width: 2.6rem;
+  height: 3.65rem;
+}
+.md-typeset .lista-festivais .indice-festivais__nome {
+  font-family: var(--tum-serifa);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.md-typeset ul.lista-festivais__premios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset ul.lista-festivais__premios li {
+  margin: 0;
+}
+.md-typeset .lista-festivais__premios .premio,
+.md-typeset .premio-pastilha {
+  display: inline-block;
+  padding: 0.25em 0.65em;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+.md-typeset .premio-pastilha {
+  background: var(--tum-fundo-suave);
+  color: var(--md-default-fg-color);
+}
+.md-typeset ul.lista-festivais > li.lista-festivais__item:hover .premio-pastilha {
+  background: var(--md-default-bg-color);
+}
+.md-typeset .lista-festivais__sem {
+  margin: 0;
+  padding: 0 0.65em; /* alinha com o texto dentro das pastilhas */
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset ul.lista-festivais > li.lista-festivais__item {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.85rem 0.2rem;
+  }
+  /* alinhados com o nome, não com o cartaz */
+  .md-typeset .lista-festivais__premios,
+  .md-typeset .lista-festivais__sem {
+    padding-left: calc(2.6rem + 0.7rem) !important;
+  }
 }
 .md-typeset .indice-festivais__onde {
   display: block;
@@ -2448,13 +2658,6 @@ html.leitor-pdf-aberto {
   font-family: var(--md-text-font-family);
   font-size: 0.72rem;
   font-weight: 400;
-}
-.md-typeset table.indice-festivais td:last-child {
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
-.md-typeset .indice-festivais__sem {
-  color: var(--md-default-fg-color--light);
 }
 
 /* Cifra no topo da página da música */
