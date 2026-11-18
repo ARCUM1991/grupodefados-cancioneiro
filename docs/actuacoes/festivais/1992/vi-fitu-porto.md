@@ -15,3 +15,7 @@ festival:
 ---
 
 # VI FITU "Cidade do Porto" (1992)
+
+<figure markdown class="cartaz">
+![Icon]({{ image_poster_dir }}/1992/vi-fitu-porto.jpg){width=500}
+</figure>

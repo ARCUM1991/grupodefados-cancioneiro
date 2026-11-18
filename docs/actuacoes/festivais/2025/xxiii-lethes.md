@@ -11,6 +11,10 @@ festival:
 
 # XXIII Lethes - Festival de Tunas "Cidade de Viana do Castelo" (2025)
 
+<figure markdown class="cartaz">
+![Icon]({{ image_poster_dir }}/2025/xxiii-lethes.jpg){width=500}
+</figure>
+
 ## Notas
 
 - Terceira participação seguida no Lethes; foi o último festival da época.

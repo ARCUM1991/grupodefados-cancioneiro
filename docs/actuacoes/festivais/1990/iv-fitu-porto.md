@@ -13,3 +13,7 @@ festival:
 ---
 
 # IV FITU "Cidade do Porto" (1990)
+
+<figure markdown class="cartaz">
+![Icon]({{ image_poster_dir }}/1990/iv-fitu-porto.jpg){width=500}
+</figure>

@@ -320,10 +320,23 @@ def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
     return "\n".join(tabela) + "\n\n## Por ano\n\n" + "\n\n".join(blocos) + "\n"
 
 
-def tabela(festivais: list[Festival], ctx: Contexto) -> str:
-    """Todos os festivais, com filtro (o mesmo do índice de músicas)."""
+def tabela(festivais: list[Festival], ctx: Contexto, miniatura: Optional[Callable[[Festival], Optional[str]]] = None) -> str:
+    """Todos os festivais, com filtro (o mesmo do índice de músicas).
+
+    ``miniatura`` dá o endereço da miniatura do cartaz de um festival (ou None);
+    sem cartaz, a linha mostra um rectângulo com o ano.
+    """
     linhas = []
     for f in festivais:
+        src = miniatura(f) if miniatura else None
+        if src:
+            cartaz = (
+                f'<img class="indice-festivais__cartaz sem-lightbox" src="{escape(src, quote=True)}" alt="" '
+                'loading="lazy" decoding="async" width="44" height="62">'
+            )
+        else:
+            cartaz = f'<span class="indice-festivais__cartaz indice-festivais__cartaz--sem" aria-hidden="true">{f.ano[2:]}</span>'
+
         premios = f.premios
         if premios:
             txt_premios = ", ".join(premios)
@@ -342,8 +355,9 @@ def tabela(festivais: list[Festival], ctx: Contexto) -> str:
             celula = f'<span class="indice-festivais__sem">{escape(txt_premios)}</span>'
         linhas.append(
             f'<tr data-procura="{escape(procura, quote=True)}" data-estado="{f.ano[:3]}0">'
-            f'<td><a href="{escape(ctx.url(f.pagina), quote=True)}" title="{escape(f.nome, quote=True)}">{escape(f.curto)}</a>'
-            f'<small class="indice-festivais__onde">{escape(sub)}</small></td>'
+            f'<td><a class="indice-festivais__linha" href="{escape(ctx.url(f.pagina), quote=True)}" title="{escape(f.nome, quote=True)}">'
+            f'{cartaz}<span><span class="indice-festivais__nome">{escape(f.curto)}</span>'
+            f'<small class="indice-festivais__onde">{escape(sub)}</small></span></a></td>'
             f"<td>{celula}</td></tr>"
         )
     filtro = (

@@ -12,6 +12,10 @@ festival:
 
 # MTB 13 - Música, Tunas e Boémia (2025)
 
+<figure markdown class="cartaz">
+![Icon]({{ image_poster_dir }}/2025/xiii-mtb.jpg){width=500}
+</figure>
+
 ## Notas
 
 - Tema da edição: os anos 90.

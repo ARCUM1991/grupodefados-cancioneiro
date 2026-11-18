@@ -4,8 +4,6 @@ Os festivais em que a Tuna participou desde 1990: o repertório levado, os víde
 
 ## [2026](./2026/index.md)
 
-#### [XXX Trovas - Festival de Tunas Femininas (2026)](./2026/xxx-trovas.md)
-
 #### [XXXIV FESTUNA - Festival Internacional de Tunas de Coimbra (2026)](./2026/xxxiv-festuna.md)
 
 #### [XIX Barca Celi (2026)](./2026/xix-barca-celi.md)
@@ -17,8 +15,6 @@ Os festivais em que a Tuna participou desde 1990: o repertório levado, os víde
 #### [FITUA - Festival Internacional de Tunas Universitárias de Aveiro (2025)](./2025/fitua.md)
 
 #### [XIX Cidade Berço - Festival de Tunas Académicas (2025)](./2025/xix-cidade-berco.md)
-
-#### [IX Tunão (2025)](./2025/ix-tunao.md)
 
 #### [XXXIX FITU Cidade do Porto - Festival Internacional de Tunas Universitárias (2025)](./2025/xxxix-fitu-porto.md)
 

@@ -855,6 +855,39 @@ body.palco .md-typeset .chords {
   }
 }
 
+/* Lista de todos os festivais: a miniatura do cartaz ao lado do nome */
+.md-typeset .indice-festivais__linha {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+.md-typeset .indice-festivais__linha:hover .indice-festivais__nome {
+  color: var(--md-typeset-a-color);
+  text-decoration: underline;
+}
+.md-typeset .indice-festivais__cartaz {
+  flex: none;
+  width: 2.2rem;
+  height: 3.1rem;
+  border-radius: 0.2rem;
+  object-fit: cover;
+  background: var(--tum-fundo-suave);
+}
+.md-typeset .indice-festivais__cartaz--sem {
+  display: flex;
+  align-items: flex-end;
+  padding: 0.2rem 0.25rem;
+  background: var(--tum-vermelho);
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 1;
+}
+.md-typeset .indice-festivais__nome {
+  display: block;
+}
+
 /* ------------------------------------------------------ página inicial */
 
 .inicio {

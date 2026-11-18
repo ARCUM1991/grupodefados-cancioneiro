@@ -19,3 +19,7 @@ festival:
 ---
 
 # II Certamen Internacional de Tunas "Ciudad de Alicante" (2011)
+
+<figure markdown class="cartaz">
+![Icon]({{ image_poster_dir }}/2011/ii-ciudad-alicante.jpg){width=500}
+</figure>

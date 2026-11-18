@@ -160,7 +160,15 @@ def define_env(env):
 
     @env.macro
     def todos_os_festivais():
-        return _festivais_dados.tabela(festivais, fctx)
+        from biblioteca import festivais as _fest
+
+        def miniatura(f):
+            cartaz = _fest.cartaz_de(docs / f.pagina)
+            if not cartaz or not (docs / "_assets/images/posters" / cartaz).exists():
+                return None
+            return f"{base_path}/{_fest._miniatura(docs, cartaz)}"
+
+        return _festivais_dados.tabela(festivais, fctx, miniatura)
 
 
 def on_post_page_macros(env):

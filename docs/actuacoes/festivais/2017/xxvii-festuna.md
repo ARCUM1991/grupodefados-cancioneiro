@@ -13,7 +13,3 @@ festival:
 ---
 
 # XXVII Festuna - Festival Internacional de Tunas de Coimbra (2017)
-
-<figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2017/xxvii-festuna.jpg){width=500}
-</figure>

@@ -13,3 +13,7 @@ festival:
 ---
 
 # II TUIST - Festival Internacional de Tunas do Instituto Superior Técnico (1994)
+
+<figure markdown class="cartaz">
+![Icon]({{ image_poster_dir }}/1994/ii-tuist.jpg){width=500}
+</figure>

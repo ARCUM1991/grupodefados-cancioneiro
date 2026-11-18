@@ -15,7 +15,3 @@ festival:
 ---
 
 # II FIHT - Festival Internacional de Hinoportuna (2014)
-
-<figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2014/ii-fiht.jpg){width=500}
-</figure>

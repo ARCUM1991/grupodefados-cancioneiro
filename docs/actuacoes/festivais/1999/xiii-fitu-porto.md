@@ -14,3 +14,7 @@ festival:
 ---
 
 # XIII FITU "Cidade do Porto" (1999)
+
+<figure markdown class="cartaz">
+![Icon]({{ image_poster_dir }}/1999/xiii-fitu-porto.jpg){width=500}
+</figure>
