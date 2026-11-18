@@ -825,52 +825,100 @@ body.palco .md-typeset .chords {
 .inicio {
   margin: 0 0 2.5rem;
 }
-/* A capa: um palco. Azulejo escuro, um foco vermelho que segue o rato e seis
-   cordas que vibram por trás do título (biblioteca.js). O fundo vai num
-   elemento à parte, para o recorte não esconder os resultados da procura. */
+/* A capa: ocupa a largura toda do ecrã. Por trás do título há uma parede com
+   os cartazes dos festivais, inclinada, em colunas que sobem e descem devagar,
+   com as cores de cada cartaz; do lado do texto esbate-se na cor do tema. A margem de baixo é uma
+   onda. O fundo vai num elemento à parte, para o recorte não esconder os
+   resultados da procura. */
+html:has(.inicio__capa) body {
+  overflow-x: clip;
+}
+/* a capa encosta ao cabeçalho, em qualquer largura */
+.md-main__inner:has(.inicio__capa) {
+  margin-top: 0;
+}
+.md-content__inner:has(.inicio__capa) {
+  margin-top: 0;
+  padding-top: 0;
+}
+.md-content__inner:has(.inicio__capa)::before {
+  display: none;
+}
 .inicio__capa {
+  /* a capa segue o tema: --cf é o fundo e --ct a tinta, em valores RGB */
+  --cf: 255 255 255;
+  --ct: 22 24 29;
   position: relative;
   z-index: 1;
   container-type: inline-size;
-  color: #fff;
-  padding: 1.4rem 1.2rem 1.6rem;
+  color: rgb(var(--ct));
+  padding: 1.6rem 0 calc(2.2rem + 7vw);
 }
 .inicio__cena {
   position: absolute;
-  inset: 0;
+  inset-block: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
   z-index: -1;
   overflow: hidden;
-  border-radius: 1.1rem;
-  background:
-    radial-gradient(42rem 26rem at var(--mx, 74%) var(--my, 16%), rgb(200 16 46 / 58%), transparent 70%),
-    var(--tum-tinta);
+  background: rgb(var(--cf));
 }
-[data-md-color-scheme="slate"] .inicio__cena {
-  background-color: #0c0d10;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+.inicio__parede {
+  position: absolute;
+  inset: -45% -12%;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  rotate: -10deg;
 }
-.inicio__cordas {
+.inicio__coluna {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: clamp(6.5rem, 13vw, 10.5rem);
+}
+.inicio__coluna:nth-child(n + 4) {
+  display: none;
+}
+.md-typeset .inicio__coluna img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+/* uma sombra por cima dos cartazes deixa ler o texto */
+.inicio__cena::after {
+  content: "";
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  z-index: 1;
+  background: linear-gradient(90deg, rgb(var(--cf) / 92%) 0%, rgb(var(--cf) / 84%) 55%, rgb(var(--cf) / 64%) 100%);
 }
-.inicio__cordas path {
-  fill: none;
-  stroke: #fff;
-  stroke-opacity: 0.2;
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
+@media screen and (min-width: 45em) {
+  .inicio__coluna:nth-child(n + 4) {
+    display: flex;
+  }
+  .inicio__cena::after {
+    background: linear-gradient(90deg, rgb(var(--cf) / 95%) 0%, rgb(var(--cf) / 78%) 42%, rgb(var(--cf) / 22%) 100%);
+  }
 }
-.inicio__cordas path:nth-child(odd) {
-  stroke: var(--tum-vermelho-vivo);
-  stroke-opacity: 0.6;
+.md-typeset .inicio__margem {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: -1px;
+  width: 200%;
+  max-width: none;
+  height: clamp(2.2rem, 7vw, 5.5rem);
+  fill: var(--md-default-bg-color);
 }
 .inicio__topo {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  color: rgb(255 255 255 / 76%);
+  color: rgb(var(--ct) / 76%);
   font-size: 0.74rem;
 }
 .md-typeset .inicio__topo img {
@@ -884,7 +932,7 @@ body.palco .md-typeset .chords {
 .md-typeset .inicio__capa h1 {
   max-width: 11ch;
   margin: 2.4rem 0 0.25em;
-  color: #fff;
+  color: rgb(var(--ct));
   font-size: clamp(2.9rem, 12.5cqw, 7.4rem);
   line-height: 0.88;
   letter-spacing: -0.055em;
@@ -896,7 +944,7 @@ body.palco .md-typeset .chords {
 .inicio__capa p {
   margin: 0 0 1.4rem;
   max-width: 26rem;
-  color: rgb(255 255 255 / 74%);
+  color: rgb(var(--ct) / 74%);
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -904,26 +952,28 @@ body.palco .md-typeset .chords {
 .inicio__capa .localizador {
   max-width: 32rem;
   margin-top: 0;
+  /* por cima dos atalhos, que a animação de entrada põe numa camada própria */
+  z-index: 3;
 }
 .inicio__capa .localizador__caixa {
   min-height: 3.3rem;
-  border: 1px solid rgb(255 255 255 / 24%);
-  background: rgb(255 255 255 / 9%);
+  border: 1px solid rgb(var(--ct) / 24%);
+  background: rgb(var(--cf) / 55%);
   box-shadow: none;
   backdrop-filter: blur(10px);
 }
 .inicio__capa .localizador__caixa svg {
-  fill: #fff;
+  fill: rgb(var(--ct));
 }
 .md-typeset .inicio__capa .localizador__texto {
-  color: #fff;
+  color: rgb(var(--ct));
 }
 .md-typeset .inicio__capa .localizador__texto::placeholder {
-  color: rgb(255 255 255 / 66%);
+  color: rgb(var(--ct) / 66%);
 }
 .inicio__capa .localizador__caixa:focus-within {
-  border-color: #fff;
-  outline: 3px solid rgb(255 255 255 / 30%);
+  border-color: rgb(var(--ct));
+  outline: 3px solid rgb(var(--ct) / 30%);
 }
 .md-typeset .inicio__atalhos {
   display: flex;
@@ -937,22 +987,19 @@ body.palco .md-typeset .chords {
   min-height: 2.2rem;
   padding: 0 0.95rem;
   border-radius: 2rem;
-  background: rgb(255 255 255 / 11%);
-  color: #fff;
+  background: rgb(var(--ct) / 11%);
+  color: rgb(var(--ct));
   font-size: 0.76rem;
   text-decoration: none;
 }
 .md-typeset .inicio__atalhos a:hover,
 .md-typeset .inicio__atalhos a:focus-visible {
-  background: #fff;
-  color: var(--tum-tinta);
+  background: rgb(var(--ct));
+  color: rgb(var(--cf));
 }
 @media screen and (min-width: 45em) {
   .inicio__capa {
-    padding: 2.2rem 2.6rem 2.8rem;
-  }
-  .inicio__cena {
-    border-radius: 1.3rem;
+    padding-top: 2.6rem;
   }
   .md-typeset .inicio__capa h1 {
     margin-top: 4rem;
@@ -961,20 +1008,20 @@ body.palco .md-typeset .chords {
 /* Botão para parar o movimento da capa */
 .inicio__pausa {
   position: absolute;
-  right: 0.8rem;
-  top: 0.8rem;
+  right: 0;
+  top: 1.5rem;
   display: grid;
   place-items: center;
   width: 2.2rem;
   height: 2.2rem;
   border: 0;
   border-radius: 50%;
-  background: rgb(255 255 255 / 12%);
-  color: #fff;
+  background: rgb(var(--ct) / 12%);
+  color: rgb(var(--ct));
   cursor: pointer;
 }
 .inicio__pausa:hover {
-  background: rgb(255 255 255 / 24%);
+  background: rgb(var(--ct) / 24%);
 }
 .inicio__pausa svg {
   width: 1rem;
@@ -989,6 +1036,10 @@ body.palco .md-typeset .chords {
   display: inline;
 }
 
+[data-md-color-scheme="slate"] .inicio__capa {
+  --cf: 22 24 29;
+  --ct: 255 255 255;
+}
 @media (prefers-reduced-motion: no-preference) {
   /* Entrada: o título sobe linha a linha e o resto segue-o */
   .inicio__linha {
@@ -1014,8 +1065,12 @@ body.palco .md-typeset .chords {
   .inicio__atalhos a:nth-child(2) { animation-delay: 490ms; }
   .inicio__atalhos a:nth-child(3) { animation-delay: 540ms; }
   .inicio__atalhos a:nth-child(4) { animation-delay: 590ms; }
-  .inicio__cordas {
-    animation: capa-cordas 1.2s ease-out both;
+  /* As colunas de cartazes sobem e descem, alternadas; a margem desliza */
+  .inicio__coluna { animation: capa-coluna 80s linear infinite; }
+  .inicio__coluna:nth-child(even) { animation-direction: reverse; animation-duration: 100s; }
+  .inicio__margem { animation: capa-margem 46s linear infinite; }
+  .inicio--parada :is(.inicio__coluna, .inicio__margem) {
+    animation-play-state: paused;
   }
 }
 @keyframes capa-subir {
@@ -1024,8 +1079,11 @@ body.palco .md-typeset .chords {
 @keyframes capa-surgir {
   from { opacity: 0; transform: translateY(0.9rem); }
 }
-@keyframes capa-cordas {
-  from { opacity: 0; }
+@keyframes capa-coluna {
+  to { transform: translateY(-50%); }
+}
+@keyframes capa-margem {
+  to { transform: translateX(-50%); }
 }
 /* Por baixo da montra, as outras secções em azulejos */
 .md-content__inner:has(.inicio__capa) ul.programa {

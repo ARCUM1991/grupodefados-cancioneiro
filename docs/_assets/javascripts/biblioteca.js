@@ -551,8 +551,7 @@
     navigator.serviceWorker.controller.postMessage({ tipo: "aquecer", urls: [...new Set(urls)] });
   }
 
-  // Capa da página inicial: cordas que vibram, um foco que segue o rato e um
-  // botão que pára tudo o que mexe (a escolha fica guardada).
+  // Capa da página inicial: um botão pára tudo o que mexe (fica guardado).
   function capaAnimada() {
     const capa = document.querySelector(".inicio__capa");
     if (!capa || capa.dataset.ligado) return;
@@ -577,33 +576,6 @@
         aplicar(parada);
       });
     }
-    // As cordas vibram sozinhas, devagar; o rato dá-lhes força e leva o foco.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const cordas = [...capa.querySelectorAll(".inicio__cordas path")];
-    let forca = 0.6;
-    const quadro = (t) => {
-      requestAnimationFrame(quadro);
-      if (parada || document.hidden || !capa.isConnected) return;
-      cordas.forEach((c, k) => {
-        const y = 22 + k * 11;
-        const ventres = 1 + (k % 3);
-        const d = Math.sin(t / (380 + k * 70)) * (1.2 + k * 0.5) * forca * 2;
-        const passo = 100 / ventres;
-        let caminho = `M0 ${y}Q${passo / 2} ${(y + d).toFixed(2)} ${passo} ${y}`;
-        for (let v = 2; v <= ventres; v++) caminho += `T${passo * v} ${y}`;
-        c.setAttribute("d", caminho);
-      });
-      forca = Math.max(0.6, forca * 0.985);
-    };
-    requestAnimationFrame(quadro);
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    capa.addEventListener("pointermove", (e) => {
-      if (parada) return;
-      const r = capa.getBoundingClientRect();
-      capa.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
-      capa.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
-      forca = Math.min(3, forca + 0.2);
-    });
   }
 
   function preparar() {

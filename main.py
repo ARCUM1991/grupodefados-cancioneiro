@@ -179,8 +179,8 @@ def define_env(env):
     def cena_da_capa():
         from biblioteca import inicio as _inicio
 
-        da_tuna = [m.titulo for m in _render._ordenadas(cat) if m.classificacao in ("original", "arranjo")]
-        return _inicio.cena_da_capa(da_tuna or [m.titulo for m in _render._ordenadas(cat)][:16])
+        cartazes = [src for src in map(_miniatura_do_cartaz, festivais) if src]
+        return _inicio.cena_da_capa(cartazes[:30])
 
     @env.macro
     def todos_os_festivais():

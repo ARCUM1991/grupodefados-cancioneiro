@@ -3,6 +3,7 @@ com os números do catálogo e os cartazes mais recentes."""
 
 from __future__ import annotations
 
+import math
 from html import escape
 from typing import Callable, Optional
 
@@ -56,12 +57,31 @@ def montra(
     return f'<div class="montra">{musicas}{festas}</div>'
 
 
-def cena_da_capa(titulos: list[str]) -> str:
-    """O fundo da capa: o foco de luz e seis cordas. Aqui as cordas vão direitas;
-    é o biblioteca.js que as põe a vibrar (para quem não pediu menos movimento)."""
-    cordas = "".join(f'<path d="M0 {22 + 11 * k}H100"/>' for k in range(6))
+def _margem() -> str:
+    """A margem de baixo da capa: uma onda irregular que se repete a cada 1200
+    (o desenho tem duas cópias, para deslizar sem costura)."""
+    pontos = []
+    for x in range(0, 2401, 30):
+        a = 2 * math.pi * x / 1200
+        y = 42 + 20 * math.sin(a) + 9 * math.sin(2 * a + 1.3) + 5 * math.sin(3 * a + 0.4)
+        pontos.append(f"{x} {y:.1f}")
     return (
-        '<div class="inicio__cena" aria-hidden="true">'
-        '<svg class="inicio__cordas" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">'
-        f"{cordas}</svg></div>"
+        '<svg class="inicio__margem" viewBox="0 0 2400 80" preserveAspectRatio="none" focusable="false">'
+        f'<path d="M0 80V{pontos[0].split()[1]}L{"L".join(pontos[1:])}V80Z"/></svg>'
     )
+
+
+def cena_da_capa(cartazes: list[str], colunas: int = 6, por_coluna: int = 5) -> str:
+    """O fundo da capa: uma parede com os cartazes mais recentes, em colunas (cada
+    uma com os cartazes duas vezes, para subir sem costura), e a margem em onda.
+    Decorativo: os cartazes, com nome e ligação, estão na página dos festivais."""
+    partes = []
+    for c in range(colunas):
+        lote = cartazes[c * por_coluna : (c + 1) * por_coluna] or cartazes[:por_coluna]
+        imagens = "".join(
+            f'<img class="sem-lightbox" src="{escape(src, quote=True)}" alt="" decoding="async" width="180" height="252">'
+            for src in lote * 2
+        )
+        partes.append(f'<div class="inicio__coluna">{imagens}</div>')
+    parede = f'<div class="inicio__parede">{"".join(partes)}</div>' if cartazes else ""
+    return f'<div class="inicio__cena" aria-hidden="true">{parede}{_margem()}</div>'
