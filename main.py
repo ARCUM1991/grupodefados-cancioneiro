@@ -158,6 +158,30 @@ def define_env(env):
     def ultimas_tocadas():
         return _festivais_dados.ultimas_tocadas(festivais, fctx)
 
+    def _miniatura_do_cartaz(f):
+        from biblioteca import festivais as _fest
+
+        cartaz = _fest.cartaz_de(docs / f.pagina)
+        if not cartaz or not (docs / "_assets/images/posters" / cartaz).exists():
+            return None
+        return f"{base_path}/{_fest._miniatura(docs, cartaz)}"
+
+    @env.macro
+    def montra():
+        from collections import Counter
+
+        from biblioteca import inicio as _inicio
+
+        por_classe = Counter(m.classificacao for m in cat.musicas.values())
+        return _inicio.montra(por_classe, festivais, fctx, _miniatura_do_cartaz)
+
+    @env.macro
+    def cena_da_capa():
+        from biblioteca import inicio as _inicio
+
+        da_tuna = [m.titulo for m in _render._ordenadas(cat) if m.classificacao in ("original", "arranjo")]
+        return _inicio.cena_da_capa(da_tuna or [m.titulo for m in _render._ordenadas(cat)][:16])
+
     @env.macro
     def todos_os_festivais():
         from biblioteca import festivais as _fest

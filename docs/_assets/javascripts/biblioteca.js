@@ -406,24 +406,6 @@
     }
   }
 
-  // Barra inferior (telemóvel): marca a secção onde se está.
-  function barraInferior() {
-    const barra = document.querySelector(".barra-inferior");
-    if (!barra) return;
-    const base = new URL(barra.querySelector('[data-seccao="inicio"]').href).pathname;
-    const resto = location.pathname.slice(base.length).split("/")[0];
-    const seccao = resto === "" ? "inicio" : resto;
-    barra.querySelectorAll("a").forEach((a) => {
-      if (a.dataset.seccao === seccao) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
-    });
-    const procurar = barra.querySelector(".barra-inferior__procurar");
-    if (procurar && !procurar.dataset.ligado) {
-      procurar.dataset.ligado = "1";
-      procurar.addEventListener("click", () => abrirPesquisa(""));
-    }
-  }
-
   // ---------------------------------------------- favoritas e recentes
   // Sem contas: fica tudo no browser de cada um. Na página de uma música há uma
   // estrela na capa; a página inicial mostra as favoritas e as abertas há pouco.
@@ -569,12 +551,67 @@
     navigator.serviceWorker.controller.postMessage({ tipo: "aquecer", urls: [...new Set(urls)] });
   }
 
+  // Capa da página inicial: cordas que vibram, um foco que segue o rato e um
+  // botão que pára tudo o que mexe (a escolha fica guardada).
+  function capaAnimada() {
+    const capa = document.querySelector(".inicio__capa");
+    if (!capa || capa.dataset.ligado) return;
+    capa.dataset.ligado = "1";
+    const botao = capa.querySelector(".inicio__pausa");
+    const aplicar = (parada) => {
+      capa.classList.toggle("inicio--parada", parada);
+      if (botao) {
+        botao.setAttribute("aria-pressed", String(parada));
+        const texto = parada ? "Retomar as animações da capa" : "Parar as animações da capa";
+        botao.setAttribute("aria-label", texto);
+        botao.title = texto;
+      }
+    };
+    let parada = false;
+    try { parada = localStorage.getItem("tum-capa-parada") === "1"; } catch (e) { /* */ }
+    aplicar(parada);
+    if (botao) {
+      botao.addEventListener("click", () => {
+        parada = !parada;
+        try { localStorage.setItem("tum-capa-parada", parada ? "1" : "0"); } catch (e) { /* */ }
+        aplicar(parada);
+      });
+    }
+    // As cordas vibram sozinhas, devagar; o rato dá-lhes força e leva o foco.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cordas = [...capa.querySelectorAll(".inicio__cordas path")];
+    let forca = 0.6;
+    const quadro = (t) => {
+      requestAnimationFrame(quadro);
+      if (parada || document.hidden || !capa.isConnected) return;
+      cordas.forEach((c, k) => {
+        const y = 22 + k * 11;
+        const ventres = 1 + (k % 3);
+        const d = Math.sin(t / (380 + k * 70)) * (1.2 + k * 0.5) * forca * 2;
+        const passo = 100 / ventres;
+        let caminho = `M0 ${y}Q${passo / 2} ${(y + d).toFixed(2)} ${passo} ${y}`;
+        for (let v = 2; v <= ventres; v++) caminho += `T${passo * v} ${y}`;
+        c.setAttribute("d", caminho);
+      });
+      forca = Math.max(0.6, forca * 0.985);
+    };
+    requestAnimationFrame(quadro);
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    capa.addEventListener("pointermove", (e) => {
+      if (parada) return;
+      const r = capa.getBoundingClientRect();
+      capa.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+      capa.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+      forca = Math.min(3, forca + 0.2);
+    });
+  }
+
   function preparar() {
     nomesAcessiveis();
+    capaAnimada();
     musicaAberta();
     paginaInicialPessoal();
     guardarMusicasParaOffline();
-    barraInferior();
     document.querySelectorAll(".video-youtube:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
       videoYoutube(el);

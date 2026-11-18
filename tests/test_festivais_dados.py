@@ -136,3 +136,17 @@ def test_festivais_do_repositorio():
     premios = set(yaml.safe_load(Path("catalogo/premios.yaml").read_text(encoding="utf-8")))
     av = fd.avisos(festivais, musicas, premios)
     assert not [a for a in av if "sem bloco" in a or "catálogo" in a or "premios.yaml" in a], av
+
+
+def test_montra_da_pagina_inicial():
+    from biblioteca import inicio
+
+    ctx = fd.Contexto(raiz="/raiz", titulo_musica=lambda s: None)
+    f1 = fd.Festival(ano="2024", slug="a", pagina="actuacoes/festivais/2024/a.md", dados={"nome": "XVI Ciclone", "premios": ["Melhor Tuna", "Tuna Mais Tuna"]})
+    f2 = fd.Festival(ano="1990", slug="b", pagina="actuacoes/festivais/1990/b.md", dados={"nome": "IV FITU"})
+    html = inicio.montra({"original": 10, "versao": 3, "": 5}, [f1, f2], ctx, lambda f: "/raiz/c.jpg" if f is f1 else None)
+    assert '<span class="montra__numero">18</span>' in html and "<strong>10</strong> originais" in html
+    assert "por classificar" not in html.lower()  # o que falta classificar não é montra
+    assert '<span class="montra__numero">2</span>' in html and "de 1990 a 2024" in html
+    assert html.count("<img") == 1 and 'alt="Cartaz: XVI Ciclone (2024)"' in html
+    assert "<strong>2</strong> prémios no palmarés" in html
