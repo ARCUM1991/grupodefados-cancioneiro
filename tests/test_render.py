@@ -54,13 +54,36 @@ def test_material_leitores_por_extensao():
 
 def test_material_agrupa_guias_pela_ordem_do_vocabulario():
     html = render.material(_cat(), "essencia")
-    assert html.index('id="guias-vozes"') < html.index('id="guias-bandolim"') < html.index('id="guias-trompete"')
+    # as vozes vêm por naipe (aqui só há baixos), antes dos outros instrumentos
+    assert html.index('id="guias-vozes-baixo"') < html.index('id="guias-bandolim"') < html.index('id="guias-trompete"')
     assert html.index("### Partitura") < html.index("### Áudio") < html.index("### Guias")
     assert "GUIAS/Braguesa/Essência" in html
-    # escolha de instrumento: "Todos" e um botão por instrumento, na mesma ordem
+    # escolha: um botão por instrumento (ou naipe), sem "Todos"; o primeiro vem escolhido
     escolha = html[html.index('class="escolha-instrumento"'):html.index("</div>", html.index('class="escolha-instrumento"'))]
-    assert escolha.index(">Todos<") < escolha.index(">Vozes<") < escolha.index(">Bandolim<") < escolha.index(">Trompete<")
+    assert ">Todos<" not in escolha
+    assert escolha.index(">Baixos<") < escolha.index(">Bandolim<") < escolha.index(">Trompete<")
+    assert 'data-instrumento="vozes-baixo" aria-pressed="true">Baixos<' in escolha
+    assert 'data-instrumento="bandolim" aria-pressed="false">Bandolim<' in escolha
     assert '<section class="guias-instrumento" data-instrumento="bandolim">' in html
+
+
+def test_vozes_separadas_por_naipe():
+    cat = _cat()
+    fs = cat.musicas["essencia"].ficheiros
+    fs.append(Ficheiro("guia", "Médios altos", "musicas/essencia/guias/vozes/ma.mp3", "vozes", "medio-alto"))
+    fs.append(Ficheiro("guia", "Solista", "musicas/essencia/guias/vozes/solo.mp3", "vozes"))
+    html = render.material(cat, "essencia")
+    # do mais agudo ao mais grave; as guias sem naipe ficam em "Outras vozes"
+    assert html.index('id="guias-vozes-medio-alto"') < html.index('id="guias-vozes-baixo"') < html.index('id="guias-vozes"')
+    assert ">Outras vozes<" in html
+    ctx = Contexto(raiz_site="/sub", paginas={"musicas/essencia/index.md"})
+    inst = render.por_instrumento(cat, ctx)
+    vozes = inst[inst.index("<summary>Vozes"):inst.index("</details>", inst.index("<summary>Vozes"))]
+    assert '<strong>Médios altos:</strong> <a href="/sub/musicas/essencia/#guias-vozes-medio-alto">' in vozes
+    assert '<strong>Baixos:</strong> <a href="/sub/musicas/essencia/#guias-vozes-baixo">' in vozes
+    assert '<strong>Outras vozes:</strong> <a href="/sub/musicas/essencia/#guias-vozes">' in vozes
+    banda = inst[inst.index("<summary>Bandolim"):]
+    assert '#guias-bandolim">' in banda
 
 
 def test_material_sem_ficheiros_e_slug_inexistente():
@@ -93,7 +116,7 @@ def test_ficha():
     assert render.ficha(cat, "sonho").strip() == "<!--ficha-->"
 
 
-def test_indice_e_uma_estante_por_classificacao():
+def test_indice_e_uma_lista_alfabetica_filtrada_por_tipo():
     ctx = Contexto(raiz_site="/sub", paginas={"musicas/essencia/index.md", "musicas/essencia/cifra.md"})
     cat = _cat()
     cat.musicas["essencia"].classificacao = "original"
@@ -101,11 +124,15 @@ def test_indice_e_uma_estante_por_classificacao():
     # só as músicas com página são ligações
     assert '<a class="estante__cartao" data-procura="essencia" data-estado="original" href="/sub/musicas/essencia/">' in html
     assert '<div class="estante__cartao" data-procura="sonho" data-estado="por-classificar">' in html
-    # há também a vista A–Z, com as mesmas músicas, escondida até se escolher
-    assert '<div class="estante estante--az" data-vista="az" hidden>' in html and 'data-vista="az" aria-pressed="false">A–Z' in html
-    # originais primeiro, por classificar no fim, cada grupo com a contagem
-    assert html.index("Originais <small>1</small>") < html.index("Por classificar <small>2</small>")
-    assert 'data-estado="original" aria-pressed="false">Originais<small>1</small></button>' in html
+    # uma só lista, por ordem alfabética, sem a escolha "por tipo" / "A–Z"
+    assert html.count('class="estante__grupo"') == 1 and "data-vista" not in html
+    assert html.index('data-procura="essencia"') < html.index('data-procura="sonho"')
+    # botões: todas, e um por tipo (originais primeiro, por classificar no fim), com a contagem
+    assert 'data-estado="" aria-pressed="true">Todas<small>3</small></button>' in html
+    assert html.index(">Originais<small>1</small>") < html.index(">Por classificar<small>2</small>")
+    assert 'title="Música e letra da Tuna."' in html
+    # o tipo aparece no cartão
+    assert '<span class="estante__tipo">Original</span><span class="estante__titulo">' in html
     assert 'class="filtro-musicas__texto"' in html
     # o que cada música tem
     essencia = html[html.index('data-procura="essencia"'):html.index("</a>", html.index('data-procura="essencia"'))]

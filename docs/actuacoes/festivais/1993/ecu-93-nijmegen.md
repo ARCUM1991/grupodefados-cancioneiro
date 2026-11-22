@@ -11,4 +11,4 @@ festival:
 
 # ECU 93 – Festival de Cultura Europeia (1993)
 
-Festival de cultura europeia, sem concurso. Faltam as datas e o alinhamento: se souberes, completa esta página.
+Festival de cultura europeia, sem concurso.

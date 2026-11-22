@@ -499,25 +499,6 @@ def avisos(festivais: list[Festival], musicas: set[str], premios: set[str]) -> l
     return out
 
 
-def ultimas_tocadas(festivais: list[Festival], ctx: Contexto, maximo: int = 8) -> str:
-    """Pílulas com as músicas do festival mais recente que tenha alinhamento (HTML)."""
-    for f in festivais:
-        slugs: list[str] = []
-        for n in f.noites:
-            for it in n.get("alinhamento") or []:
-                for s in musicas_de(it):
-                    if s not in slugs and ctx.titulo_musica(s):
-                        slugs.append(s)
-        if slugs:
-            itens = "".join(
-                f'<li><a href="{escape(ctx.url(f"musicas/{s}/index.md"), quote=True)}">{escape(ctx.titulo_musica(s) or s)}</a></li>'
-                for s in slugs[:maximo]
-            )
-            titulo = f'Tocadas no <a href="{escape(ctx.url(f.pagina), quote=True)}">{escape(f.curto)}</a> ({f.ano})'
-            return f'<section class="tocadas"><h2>{titulo}</h2><ul>{itens}</ul></section>'
-    return ""
-
-
 def resumo_do_ano(ano: str, festivais: list[Festival], ctx: Contexto) -> str:
     """Resumo de um ano: quantos festivais, os prémios e as músicas tocadas (HTML)."""
     do_ano = [f for f in festivais if f.ano == ano]

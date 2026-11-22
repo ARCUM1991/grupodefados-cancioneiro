@@ -132,7 +132,7 @@ Para além dos acordes entre parêntesis rectos, a página da cifra reconhece:
 - **Refrão:** o texto entre `<strong>` e `</strong>` fica destacado com uma barra vermelha à esquerda.
 - **Tempos:** uma linha só com acordes e tracinhos (`[Gm]-- [C]-- [Dm]--`) mostra os acordes na própria linha.
 
-Quem lê pode depois transpor o tom, aumentar a letra e pôr a cifra a rolar sozinha, com o ecrã sempre ligado.
+Quem lê pode depois transpor o tom, aumentar a letra e usar o modo palco, com o ecrã sempre ligado.
 
 Escreve os acordes na grafia que a página reconhece: `Cmaj7` (e não `C7M` ou `C7+`), `E°7` ou `Edim7` (e não `Eº7`), `A(#5)` (e não `A5+`) e `G/D` para o baixo.
 

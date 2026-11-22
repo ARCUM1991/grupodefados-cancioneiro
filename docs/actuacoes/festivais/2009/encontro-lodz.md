@@ -11,4 +11,4 @@ festival:
 
 # Encontro de Tunas de Lodz (2009)
 
-Encontro na Polónia, sem concurso. Faltam as datas e o alinhamento: se souberes, completa esta página.
+Encontro na Polónia, sem concurso.

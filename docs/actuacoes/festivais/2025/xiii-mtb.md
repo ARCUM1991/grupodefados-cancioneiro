@@ -19,4 +19,3 @@ festival:
 ## Notas
 
 - Tema da edição: os anos 90.
-- Fonte: publicação da Tuna no Facebook. Faltam as datas, o ensaiador, o alinhamento e os vídeos.

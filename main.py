@@ -154,10 +154,6 @@ def define_env(env):
     def palmares():
         return _festivais_dados.palmares(festivais, fctx, premios)
 
-    @env.macro
-    def ultimas_tocadas():
-        return _festivais_dados.ultimas_tocadas(festivais, fctx)
-
     def _miniatura_do_cartaz(f):
         from biblioteca import festivais as _fest
 

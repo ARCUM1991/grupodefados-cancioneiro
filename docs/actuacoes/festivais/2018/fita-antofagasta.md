@@ -10,4 +10,4 @@ festival:
 
 # FITA – Festival Internacional Tunantes Antofagasta (2018)
 
-A Tuna esteve no Chile. Faltam as datas, o alinhamento e os prémios: se souberes, completa esta página.
+A Tuna esteve no Chile.

@@ -25,4 +25,3 @@ festival:
 ## Notas
 
 - O cartaz não tem o ano. 2026 foi deduzido pelo número da edição e bate certo com os dias da semana; confirma-o antes de o dar por certo.
-- Fonte: publicação da Tuna no Facebook e o cartaz. Faltam o ensaiador, o alinhamento e os vídeos.

@@ -18,7 +18,3 @@ festival:
 <figure markdown class="cartaz">
 ![Icon]({{ image_poster_dir }}/2025/xxxix-fitu-porto.jpg){width=500}
 </figure>
-
-## Notas
-
-- Fonte: publicação da Tuna no Facebook e o cartaz. Faltam o ensaiador, o alinhamento e os vídeos.

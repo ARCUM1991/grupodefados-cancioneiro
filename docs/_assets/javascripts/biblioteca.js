@@ -38,15 +38,33 @@
   function escolhaDeInstrumento(grupo) {
     const botoes = [...grupo.querySelectorAll("button")];
     const seccoes = [...grupo.parentElement.querySelectorAll(".guias-instrumento")];
-    const disponiveis = new Set(botoes.map((b) => b.dataset.instrumento));
+    const chaves = botoes.map((b) => b.dataset.instrumento);
+
+    // Uma guia de cada vez. Se o pedido não existe nesta música, tenta o mesmo
+    // instrumento (ex.: "vozes" guardado de antes → o primeiro naipe das
+    // vozes); senão fica a primeira guia.
+    const escolher = (pedido) =>
+      chaves.find((c) => c === pedido) ||
+      (pedido && chaves.find((c) => c.split("-")[0] === pedido.split("-")[0])) ||
+      chaves[0];
 
     const aplicar = (instrumento) => {
-      // Um instrumento guardado que esta música não tem: mostra-se tudo.
-      const activo = disponiveis.has(instrumento) ? instrumento : "";
+      const activo = escolher(instrumento);
       botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.instrumento === activo)));
       seccoes.forEach((s) => {
-        s.hidden = Boolean(activo) && s.dataset.instrumento !== activo;
+        s.hidden = s.dataset.instrumento !== activo;
       });
+      return activo;
+    };
+
+    // Uma ligação para #guias-<instrumento> (vinda da página Instrumentos)
+    // abre essa guia e leva até ela.
+    const daLigacao = () => {
+      const m = decodeURIComponent(location.hash).match(/^#guias-(.+)$/);
+      if (!m || !chaves.includes(m[1])) return false;
+      aplicar(m[1]);
+      document.getElementById(`guias-${m[1]}`)?.scrollIntoView({ block: "start" });
+      return true;
     };
 
     botoes.forEach((b) =>
@@ -55,7 +73,8 @@
         aplicar(b.dataset.instrumento);
       })
     );
-    aplicar(ler());
+    window.addEventListener("hashchange", daLigacao);
+    if (!daLigacao()) aplicar(ler());
   }
 
   // Filtro das listas (músicas e festivais): procura pelo nome sem ligar a

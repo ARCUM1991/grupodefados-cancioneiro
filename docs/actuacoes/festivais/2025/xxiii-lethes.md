@@ -18,4 +18,3 @@ festival:
 ## Notas
 
 - Terceira participação seguida no Lethes; foi o último festival da época.
-- Fonte: publicação da Tuna no Facebook. Faltam as datas, o ensaiador, o alinhamento e os vídeos.

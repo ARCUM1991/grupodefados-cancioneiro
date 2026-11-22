@@ -314,12 +314,22 @@ input,
   border-color: var(--md-default-fg-color);
   color: var(--md-default-fg-color);
 }
-.md-typeset .estante__grupo--original .estante__cartao {
+.md-typeset .estante__cartao[data-estado="original"] {
   border-left: 4px solid var(--tum-vermelho);
 }
 .md-typeset .estante__titulo {
   font-size: 0.95rem;
   line-height: 1.25;
+}
+.md-typeset .estante__tipo {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.md-typeset .estante__cartao[data-estado="original"] .estante__tipo {
+  color: var(--md-primary-fg-color);
 }
 .md-typeset .estante__tom {
   font-size: 0.68rem;
@@ -408,7 +418,7 @@ input,
 }
 
 /* Modo palco: só a cifra, em escuro, sem cabeçalho nem menus.
-   A barra da cifra fica, para sair e para rolar. */
+   A barra da cifra fica, para sair. */
 body.palco .md-header,
 body.palco .md-tabs,
 body.palco .md-footer,
@@ -437,10 +447,6 @@ body.palco .md-typeset .chords {
 .cifra-barra__palco[aria-pressed="true"] {
   background: var(--tum-vermelho);
   color: #fff;
-}
-/* enquanto rola, a barra fica só com o rolar e o palco */
-.cifra-barra--rolando .cifra-barra__grupo[aria-label="Modo palco"] {
-  display: flex;
 }
 
 /* Imprimir a cifra: só o título e a cifra, no tom que está no ecrã */
@@ -811,22 +817,20 @@ body.palco .md-typeset .chords {
     border-bottom: 1px solid var(--tum-linha);
     border-radius: 0;
   }
-  .md-typeset .estante__grupo--original .estante__cartao {
+  .md-typeset .estante__cartao[data-estado="original"] {
     border-left: 0;
   }
   .md-typeset .estante__titulo {
     flex: 1 1 auto;
     font-size: 0.92rem;
   }
+  /* no telemóvel o tipo vem a seguir ao título, na mesma linha */
+  .md-typeset .estante__tipo {
+    order: 2;
+  }
   .md-typeset .estante__etiquetas {
     flex: 0 0 100%;
     margin-top: 0.15rem;
-  }
-  /* ficha (discografia): o nome do campo pode partir em vez de tapar o valor */
-  .md-typeset table.ficha th {
-    white-space: normal;
-    width: 7.2rem;
-    padding-right: 0.8rem;
   }
 }
 
@@ -1702,7 +1706,7 @@ html:has(.inicio__capa) body {
   --cifra-tamanho: 1.05rem;
   font-family: var(--tum-letra);
   font-size: var(--cifra-tamanho);
-  line-height: 1.45;
+  line-height: 1.35;
   color: var(--md-default-fg-color);
   padding: 0.2rem 0 1rem;
   overflow-x: auto;
@@ -1714,8 +1718,12 @@ html:has(.inicio__capa) body {
 .md-typeset .chords p:empty {
   height: 0.9em;
 }
+/* Entre estrofes (o <br> da cifra) fica mais espaço do que entre linhas */
+.md-typeset .chords p:has(> br:only-child) {
+  height: 1.1em;
+}
 .md-typeset .chords .chord {
-  height: 2.75em;
+  height: 2.45em;
   font-weight: 500;
   font-size: 100%;
   color: var(--md-typeset-a-color);
@@ -1729,33 +1737,46 @@ html:has(.inicio__capa) body {
 .md-typeset .chords .chord sup {
   font-size: 0.72em;
 }
-/* Marcas de secção ("INSTRUMENTAL") */
+/* Marcas de secção ("INSTRUMENTAL", "REFRÃO"): uma etiqueta, não o
+   destaque do refrão (o <strong> que as rodeia fica sem barra) */
 .md-typeset .chords .cifra-seccao {
-  margin: 1.4em 0 0.3em;
-  font-weight: 500;
-  font-size: 0.72em;
-  letter-spacing: 0.02em;
-  color: var(--md-default-fg-color--light);
+  margin: 1.5em 0 0.45em;
+  font-weight: 700;
+  font-size: 0.68em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-typeset-a-color);
+}
+.md-typeset .chords .cifra-seccao strong {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: inherit;
 }
 .md-typeset .chords .cifra-seccao:first-child {
   margin-top: 0;
 }
-/* Linhas só com tempos ("[Gm]-- [C]--"): os acordes vão na própria linha */
+/* Linhas só de acordes ("[Gm]-- [C]--", ou só "[D] [G]" quando a letra não
+   pode ir): os acordes vão na própria linha. Nas linhas só de acordes cada
+   um fica numa casa da mesma largura, para se lerem como compassos */
 .md-typeset .chords .cifra-tempos {
   color: var(--md-default-fg-color--light);
-  margin: 0.15em 0;
+  margin: 0.35em 0;
 }
 .md-typeset .chords .cifra-tempos .chord {
   height: auto;
 }
+.md-typeset .chords .cifra-so-acordes .chord {
+  min-width: 3.4em;
+}
+.md-typeset .chords .cifra-tempos:not(.cifra-so-acordes) .chord .inner {
+  margin-right: 0.25em;
+}
 .md-typeset .chords .cifra-tempos .chord .inner {
   position: static;
   display: inline;
-  margin: 0 0.25em 0 0.6em;
-  font-size: 0.95em;
-}
-.md-typeset .chords .cifra-tempos .chord:first-child .inner {
-  margin-left: 0;
+  font-size: 1em;
 }
 /* Refrão: marcado na cifra com <strong> */
 .md-typeset .chords strong {
@@ -1764,6 +1785,16 @@ html:has(.inicio__capa) body {
   padding-left: 0.9rem;
   border-left: 3px solid var(--tum-vermelho);
   font-weight: 500;
+}
+
+/* No telemóvel a letra fica um pouco mais pequena, para as linhas não partirem */
+@media screen and (max-width: 30em) {
+  .md-typeset .chords {
+    font-size: calc(var(--cifra-tamanho) * 0.88);
+  }
+  .md-typeset .chords .cifra-so-acordes .chord {
+    min-width: 2.9em;
+  }
 }
 
 /* Cifras longas em duas colunas, em ecrãs largos */
@@ -2016,12 +2047,22 @@ figure.cartaz img {
 .md-typeset table.ficha th {
   padding-right: 1.6rem;
   text-align: left;
-  white-space: nowrap;
-  width: 6rem;
+  /* um nome comprido ("Direcção musical") parte em duas linhas em vez de
+     passar por cima do valor */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  width: 7.5rem;
   border-bottom: 0;
   border-top: 1px solid var(--tum-linha);
   color: var(--md-default-fg-color--light);
   font-weight: 400;
+}
+
+@media screen and (max-width: 44.99em) {
+  .md-typeset table.ficha th {
+    width: 6.6rem;
+    padding-right: 0.8rem;
+  }
 }
 
 /* Botões de escolha (instrumento, estado) */
@@ -2338,17 +2379,6 @@ html.leitor-pdf-aberto {
   font-weight: 500;
   font-size: 1.25rem;
 }
-.cifra-barra .cifra-barra__rolar {
-  background: var(--tum-vermelho);
-  color: #fff;
-}
-.cifra-barra .cifra-barra__rolar:hover:not(:disabled) {
-  background: var(--tum-vermelho-vivo);
-}
-.cifra-barra--rolando .cifra-barra__rolar {
-  background: var(--tum-vermelho);
-  color: #fff;
-}
 .cifra-barra__valor {
   min-width: 2.6rem;
   text-align: center;
@@ -2370,27 +2400,9 @@ html.leitor-pdf-aberto {
   text-decoration: underline dotted;
   text-underline-offset: 0.2em;
 }
-.cifra-barra__vel-valor {
-  min-width: 2.2rem;
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: rgb(255 255 255 / 70%);
-}
 .cifra-barra__grupo + .cifra-barra__grupo {
   border-left: 1px solid rgb(255 255 255 / 16%);
   padding-left: 0.6rem;
-}
-/* A velocidade só aparece enquanto rola; o tom e a letra saem para dar lugar */
-.cifra-barra:not(.cifra-barra--rolando) .cifra-barra__vel,
-.cifra-barra:not(.cifra-barra--rolando) .cifra-barra__vel-valor {
-  display: none;
-}
-.cifra-barra--rolando .cifra-barra__grupo:not([aria-label="Rolar automaticamente"]) {
-  display: none;
-}
-.cifra-barra--rolando .cifra-barra__grupo + .cifra-barra__grupo {
-  border-left: 0;
-  padding-left: 0;
 }
 @media screen and (max-width: 30em) {
   .cifra-barra {

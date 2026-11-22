@@ -25,5 +25,4 @@ hide:
 <li><a href="discografia/"><span class="programa__nome">Discografia</span><span class="programa__pontos"></span><span class="programa__nota">o que a Tuna gravou, de 1992 a 2014</span></a></li>
 <li><a href="sobre/"><span class="programa__nome">Sobre</span><span class="programa__pontos"></span><span class="programa__nota">ensaiadores, quem mantém o manual e como contribuir</span></a></li>
 </ul>
-{{ ultimas_tocadas() }}
 </div>

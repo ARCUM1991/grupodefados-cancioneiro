@@ -49,11 +49,13 @@ ficheiros:
   origem: GUIAS/Vozes/Nem às Paredes Confesso/Baixo.aac
 - tipo: guia
   instrumento: vozes
+  voz: medio-alto
   titulo: MédioAlto
   caminho: musicas/nem-as-paredes-confesso/guias/vozes/medioalto.aac
   origem: GUIAS/Vozes/Nem às Paredes Confesso/MédioAlto.aac
 - tipo: guia
   instrumento: vozes
+  voz: medio-baixo
   titulo: MédioBaixo
   caminho: musicas/nem-as-paredes-confesso/guias/vozes/mediobaixo.aac
   origem: GUIAS/Vozes/Nem às Paredes Confesso/MédioBaixo.aac

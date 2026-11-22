@@ -55,6 +55,14 @@ FICHA_NOME = {
     "arranjo": "Arranjo",
     "estreia": "Estreia",
 }
+# Naipes das vozes, pela ordem em que aparecem (do mais agudo ao mais grave).
+VOZ_NOME = {
+    "alto": "Altos",
+    "medio-alto": "Médios altos",
+    "medio-baixo": "Médios baixos",
+    "baixo": "Baixos",
+    "": "Outras vozes",
+}
 EXT_PDF = {"pdf"}
 EXT_AUDIO = {"mp3", "m4a", "aac", "wav", "ogg", "oga", "flac"}
 EXT_IMAGEM = {"png", "jpg", "jpeg", "gif", "webp"}
@@ -155,6 +163,23 @@ def _por_instrumento(cat: Catalogo, ficheiros: list[Ficheiro]) -> list[tuple[str
     return [(s, grupos[s]) for s in ordem]
 
 
+def _grupos_de_guias(cat: Catalogo, ficheiros: list[Ficheiro]) -> list[tuple[str, str, list[Ficheiro]]]:
+    """(chave, nome, ficheiros) por instrumento; as vozes separadas por naipe.
+
+    A chave serve de âncora (``#guias-<chave>``): ``bandolim``, ``vozes-baixo``…
+    """
+    grupos: list[tuple[str, str, list[Ficheiro]]] = []
+    for instr, fs in _por_instrumento(cat, ficheiros):
+        if instr != "vozes":
+            grupos.append((instr, cat.instrumentos.get(instr, instr or "Outros"), fs))
+            continue
+        for voz, nome in VOZ_NOME.items():
+            daquela = [f for f in fs if (f.voz or "") == voz]
+            if daquela:
+                grupos.append((f"vozes-{voz}" if voz else "vozes", nome, daquela))
+    return grupos
+
+
 def _musica(cat: Catalogo, slug: str | None) -> Musica | str:
     if not slug:
         return _aviso(
@@ -214,22 +239,21 @@ def material(cat: Catalogo, slug: str | None) -> str:
     if por_tipo.get("audio"):
         seccao("Áudio", _itens(cat, por_tipo["audio"]))
     if por_tipo.get("guia"):
-        blocos = []
-        for instr, fs in _por_instrumento(cat, por_tipo["guia"]):
-            nome = cat.instrumentos.get(instr, instr or "Outros")
-            blocos.append(
-                f'<section class="guias-instrumento" data-instrumento="{escape(instr)}">'
-                f'<h4 id="guias-{escape(instr)}">'
-                f"{escape(nome)}</h4>\n{_itens(cat, fs)}\n</section>"
-            )
-        grupos = _por_instrumento(cat, por_tipo["guia"])
+        # Uma guia de cada vez: escolhe-se o instrumento (ou o naipe das vozes)
+        # e só essa fica à vista (biblioteca.js); sem JS vêem-se todas.
+        grupos = _grupos_de_guias(cat, por_tipo["guia"])
+        blocos = [
+            f'<section class="guias-instrumento" data-instrumento="{escape(chave)}">'
+            f'<h4 id="guias-{escape(chave)}">'
+            f"{escape(nome)}</h4>\n{_itens(cat, fs)}\n</section>"
+            for chave, nome, fs in grupos
+        ]
         escolha = ""
         if len(grupos) > 1:
-            botoes = '<button type="button" data-instrumento="" aria-pressed="true">Todos</button>'
-            botoes += "".join(
-                f'<button type="button" data-instrumento="{escape(i)}" aria-pressed="false">'
-                f"{escape(cat.instrumentos.get(i, i or 'Outros'))}</button>"
-                for i, _ in grupos
+            botoes = "".join(
+                f'<button type="button" data-instrumento="{escape(chave)}" aria-pressed="{"true" if i == 0 else "false"}">'
+                f"{escape(nome)}</button>"
+                for i, (chave, nome, _) in enumerate(grupos)
             )
             escolha = (
                 '<div class="escolha-instrumento" role="group" '
@@ -279,10 +303,11 @@ def _instrumentos_na_drive(cat: Catalogo, m: Musica) -> set[str]:
 
 
 def indice_musicas(cat: Catalogo, ctx: Contexto, gravadas: frozenset[str] | set[str] = frozenset()) -> str:
-    """A lista das músicas como uma estante: arrumada por classificação, um cartão por música.
+    """A lista das músicas: todas por ordem alfabética, um cartão por música.
 
-    Cada cartão diz o que a música tem (cifra, tablatura, partitura, guias,
-    gravação). A procura e os botões filtram no browser (biblioteca.js).
+    Os botões mostram só um tipo (originais, arranjos, …) e a procura filtra
+    pelo nome, no browser (biblioteca.js). Cada cartão diz o tipo e o que a
+    música tem (cifra, tablatura, partitura, guias, gravação).
     """
     musicas = _ordenadas(cat)
     grupos: dict[str, list[Musica]] = {c: [] for c in CLASSIFICACAO_NOME}
@@ -309,8 +334,10 @@ def indice_musicas(cat: Catalogo, ctx: Contexto, gravadas: frozenset[str] | set[
     def cartao(m: Musica) -> str:
         procura = " ".join(slugificar(n).replace("-", " ") for n in [m.titulo, *m.nomes_alternativos])
         tom = str((m.ficha or {}).get("tonalidade") or "")
+        tipo = CLASSIFICACAO_NOME.get(m.classificacao, "") if m.classificacao else ""
         corpo = (
-            f'<span class="estante__titulo">{escape(m.titulo)}</span>'
+            (f'<span class="estante__tipo">{escape(tipo)}</span>' if tipo else "")
+            + f'<span class="estante__titulo">{escape(m.titulo)}</span>'
             + (f'<span class="estante__tom">em {escape(tom)}</span>' if tom else "")
             + f'<span class="estante__etiquetas">{etiquetas(m)}</span>'
         )
@@ -323,75 +350,82 @@ def indice_musicas(cat: Catalogo, ctx: Contexto, gravadas: frozenset[str] | set[
             return f'<a {attrs} href="{url}">{corpo}</a>'
         return f"<div {attrs}>{corpo}</div>"
 
-    seccoes, botoes = [], []
+    botoes = []
     for c, lista in grupos.items():
         if not lista:
             continue
         chave = c or "por-classificar"
-        nome = CLASSIFICACAO_NOME.get(c, c)
-        titulo = CLASSIFICACAO_PLURAL.get(c, nome)
+        titulo = CLASSIFICACAO_PLURAL.get(c, CLASSIFICACAO_NOME.get(c, c))
         desc = CLASSIFICACAO_DESCRICAO.get(c, "")
-        seccoes.append(
-            f'<section class="estante__grupo estante__grupo--{chave}" data-estado="{chave}">'
-            f'<h2 id="{chave}">{escape(titulo)} <small>{len(lista)}</small></h2>'
-            + (f'<p class="estante__descricao">{escape(desc)}</p>' if desc else "")
-            + '<div class="estante__grelha">' + "".join(cartao(m) for m in lista) + "</div></section>"
-        )
         botoes.append(
-            f'<button type="button" data-estado="{chave}" aria-pressed="false">{escape(titulo)}'
-            f"<small>{len(lista)}</small></button>"
+            f'<button type="button" data-estado="{chave}" aria-pressed="false"'
+            + (f' title="{escape(desc, quote=True)}"' if desc else "")
+            + f">{escape(titulo)}<small>{len(lista)}</small></button>"
         )
     filtro = (
         '<div class="filtro-musicas">'
         '<input type="search" class="filtro-musicas__texto" placeholder="Procurar uma música" '
         'aria-label="Procurar uma música" autocomplete="off">'
-        '<div class="filtro-musicas__estados" role="group" aria-label="Classificação">'
+        '<div class="filtro-musicas__estados" role="group" aria-label="Tipo de música">'
         f'<button type="button" data-estado="" aria-pressed="true">Todas<small>{len(musicas)}</small></button>'
         + "".join(botoes)
         + "</div>"
-        '<div class="filtro-musicas__vista" role="group" aria-label="Ordem">'
-        '<button type="button" data-vista="tipo" aria-pressed="true">Por tipo</button>'
-        '<button type="button" data-vista="az" aria-pressed="false">A–Z</button>'
-        "</div>"
         '<p class="filtro-musicas__vazio" hidden>Nenhuma música com esse nome. '
         "Experimenta outra palavra ou apaga o filtro.</p>"
         "</div>"
     )
-    # A mesma lista por ordem alfabética, para quem sabe o nome (escolhe-se nos botões).
-    az = (
-        '<div class="estante estante--az" data-vista="az" hidden>'
-        '<section class="estante__grupo"><div class="estante__grelha">'
+    # Uma só lista, por ordem alfabética; os botões escondem os outros tipos.
+    return (
+        f'\n{filtro}\n<div class="estante"><section class="estante__grupo"><div class="estante__grelha">'
         + "".join(cartao(m) for m in musicas)
-        + "</div></section></div>"
+        + "</div></section></div>\n"
     )
-    return f'\n{filtro}\n<div class="estante" data-vista="tipo">' + "".join(seccoes) + f"</div>\n{az}\n"
 
 def por_instrumento(cat: Catalogo, ctx: Contexto) -> str:
+    """Para cada instrumento, as músicas com guia; cada ligação abre essa guia.
+
+    As vozes vêm separadas por naipe (baixos, médios baixos, médios altos…).
+    """
     blocos = []
     musicas = _ordenadas(cat)
+
+    def lista(ms: list[Musica], ancora: str = "") -> str:
+        return ", ".join(_link_musica(m, ctx, ancora) for m in ms) or "—"
+
+    def guias(m: Musica, slug: str) -> list[Ficheiro]:
+        return [f for f in m.ficheiros if f.tipo == "guia" and f.instrumento == slug]
+
     for slug, nome in cat.instrumentos.items():
-        no_manual = [
-            m for m in musicas if any(f.tipo == "guia" and f.instrumento == slug for f in m.ficheiros)
-        ]
-        so_drive = [
-            m for m in musicas if m not in no_manual and slug in _instrumentos_na_drive(cat, m)
-        ]
+        no_manual = [m for m in musicas if guias(m, slug)]
+        so_drive = [m for m in musicas if m not in no_manual and slug in _instrumentos_na_drive(cat, m)]
         em_falta = [m for m in musicas if m not in no_manual and m not in so_drive]
 
-        def lista(ms: list[Musica], ancora: str = "") -> str:
-            return ", ".join(_link_musica(m, ctx, ancora) for m in ms) or "—"
-
+        if slug == "vozes":
+            linhas = []
+            for voz, nome_voz in VOZ_NOME.items():
+                com = [m for m in no_manual if any((f.voz or "") == voz for f in guias(m, slug))]
+                if com:
+                    chave = f"vozes-{voz}" if voz else "vozes"
+                    linhas.append(
+                        f'<p class="instrumento__guias"><strong>{escape(nome_voz)}:</strong> '
+                        f'{lista(com, f"#guias-{chave}")}</p>'
+                    )
+            com_guia = "".join(linhas) or "<p><strong>Com guia no manual:</strong> —</p>"
+        else:
+            com_guia = (
+                f'<p class="instrumento__guias"><strong>Com guia no manual:</strong> '
+                f'{lista(no_manual, f"#guias-{slug}")}</p>'
+            )
         blocos.append(
             f'<details class="instrumento"><summary>{escape(nome)} '
             f'<span class="contagem">{len(no_manual)} no manual, {len(so_drive)} só na Drive</span>'
             "</summary>"
-            f'<p class="instrumento__guias"><strong>Com guia no manual:</strong> {lista(no_manual, f"#guias-{slug}")}</p>'
+            f"{com_guia}"
             f"<p><strong>Com guia só na Drive:</strong> {lista(so_drive)}</p>"
             f"<p><strong>Sem guia:</strong> {lista(em_falta)}</p>"
             "</details>"
         )
     return "\n" + "\n".join(blocos) + "\n"
-
 
 def estado_biblioteca(cat: Catalogo, ctx: Contexto) -> str:
     musicas = _ordenadas(cat)
