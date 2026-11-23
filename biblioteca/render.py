@@ -8,6 +8,7 @@ escapado.
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from dataclasses import dataclass, field
 from html import escape
@@ -101,8 +102,10 @@ _SO_MAIUSCULAS = re.compile(r"\b[A-ZÀ-Ý]{3,}\b")
 
 def titulo_legivel(titulo: str) -> str:
     """Arruma os títulos que são nomes de ficheiro: 'nem-as-paredes-confesso-3',
-    '[BAIXOS] Flor e o Espinho', 'DESEJO Viola 1'. Os outros ficam como estão."""
-    t = titulo.strip().rstrip(".")
+    '[BAIXOS] Flor e o Espinho', 'DESEJO Viola 1'. Os outros ficam como estão.
+    Os acentos vêm compostos (NFC): os nomes de ficheiro do macOS trazem-nos
+    decompostos, e "Médios" deixava de ser igual a "Médios"."""
+    t = unicodedata.normalize("NFC", titulo).strip().rstrip(".")
     if " " not in t and re.search(r"[-_]", t):
         t = re.sub(r"[-_]+", " ", t)  # nome de ficheiro com hífenes em vez de espaços
     t = re.sub(r"^\[([^\]]+)\]\s*", lambda m: m.group(1).strip() + " · ", t)
@@ -111,9 +114,18 @@ def titulo_legivel(titulo: str) -> str:
     return (t[:1].upper() + t[1:]) if t else titulo
 
 
-def _item(cat: Catalogo, f: Ficheiro) -> str:
+def _sem_prefixo(titulo: str, prefixo: str) -> str:
+    """'Médios Baixos · Flor e o Espinho' por baixo do título "Médios baixos" fica
+    'Flor e o Espinho': o naipe já está no título por cima."""
+    if prefixo and titulo.casefold().startswith(prefixo.casefold() + " · "):
+        resto = titulo[len(prefixo) + 3 :].strip()
+        return resto or titulo
+    return titulo
+
+
+def _item(cat: Catalogo, f: Ficheiro, tirar: str = "") -> str:
     url = escape(url_ficheiro(cat.config, f.caminho), quote=True)
-    titulo = escape(titulo_legivel(f.titulo))
+    titulo = escape(_sem_prefixo(titulo_legivel(f.titulo), tirar))
     ext = f.extensao
     descarregar = (
         f'<a class="ficheiro__descarregar" href="{url}" download '
@@ -147,8 +159,8 @@ def _item(cat: Catalogo, f: Ficheiro) -> str:
     return f'<p class="ficheiro ficheiro--outro"><span>{titulo}</span> {descarregar}</p>'
 
 
-def _itens(cat: Catalogo, ficheiros: list[Ficheiro]) -> str:
-    return "\n".join(_item(cat, f) for f in ficheiros)
+def _itens(cat: Catalogo, ficheiros: list[Ficheiro], tirar: str = "") -> str:
+    return "\n".join(_item(cat, f, tirar) for f in ficheiros)
 
 
 def _por_instrumento(cat: Catalogo, ficheiros: list[Ficheiro]) -> list[tuple[str, list[Ficheiro]]]:
@@ -299,6 +311,8 @@ def material_por_instrumento(cat: Catalogo, slug: str, extras: dict[str, list[tu
     O biblioteca.js mostra um painel de cada vez: o do instrumento que a pessoa
     toca (escolhido na página inicial), e os outros a um toque. Sem JS vêem-se
     todos. Cada painel tem id ``guias-<chave>`` (ligações da página Instrumentos).
+    As vozes ficam todas no painel "vozes", um naipe por baixo do outro, cada
+    um com id ``guias-vozes-<naipe>``.
 
     ``extras``: blocos que não vêm do catálogo, por chave, como
     ``{"bandolim": [("Tablatura {#tablatura}", markdown)]}``; vêm antes das guias.
@@ -314,8 +328,22 @@ def material_por_instrumento(cat: Catalogo, slug: str, extras: dict[str, list[tu
     for chave, blocos in (extras or {}).items():
         painel(chave, cat.instrumentos.get(chave, chave))["blocos"].extend(blocos)
     guias = [f for f in m.ficheiros if f.tipo == "guia"]
+    naipes = []
     for chave, nome, fs in _grupos_de_guias(cat, guias):
-        painel(chave, nome)["blocos"].append(("Guias", _itens(cat, fs)))
+        if chave == "vozes" or chave.startswith("vozes-"):
+            naipes.append((chave, nome, fs))
+        else:
+            painel(chave, nome)["blocos"].append(("Guias", _itens(cat, fs)))
+    if naipes:
+        # As vozes num só painel, um naipe por baixo do outro, para se ouvirem
+        # todos sem trocar de botão; cada naipe tem a sua âncora (#guias-vozes-baixo).
+        # "Outras vozes" fica em #guias-vozes-outras: #guias-vozes é o painel.
+        conteudo = "\n\n".join(
+            f'#### {nome} {{#guias-{"vozes-outras" if chave == "vozes" else chave} .naipe data-naipe="{chave}"}}'
+            f"\n\n{_itens(cat, fs, tirar=nome)}"
+            for chave, nome, fs in naipes
+        )
+        painel("vozes", cat.instrumentos.get("vozes", "Vozes"))["blocos"].append(("Guias", conteudo))
     titulos = {"partitura": "Partituras", "tablatura": "Tablaturas"}
     for tipo, titulo in titulos.items():
         fs = [f for f in m.ficheiros if f.tipo == tipo and f.instrumento]
@@ -324,14 +352,10 @@ def material_por_instrumento(cat: Catalogo, slug: str, extras: dict[str, list[tu
     if not paineis:
         return ""
 
-    ordem_vozes = list(VOZ_NOME)
     ordem_instr = list(cat.instrumentos)
 
     def posicao(chave: str) -> tuple:
-        if chave == "vozes" or chave.startswith("vozes-"):
-            voz = chave[len("vozes-"):] if chave.startswith("vozes-") else ""
-            return (0, ordem_vozes.index(voz) if voz in ordem_vozes else len(ordem_vozes))
-        return (1, ordem_instr.index(chave) if chave in ordem_instr else len(ordem_instr), chave)
+        return (ordem_instr.index(chave) if chave in ordem_instr else len(ordem_instr), chave)
 
     chaves = sorted(paineis, key=posicao)
     escolha = ""

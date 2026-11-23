@@ -2124,6 +2124,15 @@ figure.cartaz img {
   font-size: 0.85em;
   opacity: 0.75;
 }
+/* As vozes: os naipes um por baixo do outro, no mesmo painel */
+.md-typeset .por-instrumento h4.naipe {
+  margin: 1.2rem 0 0.4rem;
+}
+.md-typeset .por-instrumento .naipe__meu {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.85em;
+  font-weight: 400;
+}
 
 /* "O instrumento que tocas" (página inicial e Instrumentos) */
 .md-typeset .meu-instrumento {

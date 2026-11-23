@@ -60,13 +60,14 @@ def test_material_agrupa_guias_pela_ordem_do_vocabulario():
     assert "### Guias" not in geral and "GUIAS/Braguesa/Essência" in geral
     html = render.material_por_instrumento(cat, "essencia")
     assert html.startswith("## Por instrumento {#por-instrumento}")
-    # as vozes vêm por naipe (aqui só há baixos), antes dos outros instrumentos
-    assert html.index('id="guias-vozes-baixo"') < html.index('id="guias-bandolim"') < html.index('id="guias-trompete"')
-    # escolha: um botão por instrumento (ou naipe), sem "Todos"; o primeiro vem escolhido
+    # as vozes num só painel (aqui só há baixos), antes dos outros instrumentos
+    assert html.index('id="guias-vozes"') < html.index('id="guias-bandolim"') < html.index('id="guias-trompete"')
+    assert "#### Baixos {#guias-vozes-baixo .naipe" in html
+    # escolha: um botão por instrumento (as vozes num só), sem "Todos"; o primeiro vem escolhido
     escolha = html[html.index('class="escolha-instrumento"'):html.index("</div>", html.index('class="escolha-instrumento"'))]
-    assert ">Todos<" not in escolha
-    assert escolha.index(">Baixos<") < escolha.index(">Bandolim<") < escolha.index(">Trompete<")
-    assert 'data-instrumento="vozes-baixo" aria-pressed="true">Baixos<' in escolha
+    assert ">Todos<" not in escolha and ">Baixos<" not in escolha
+    assert escolha.index(">Vozes<") < escolha.index(">Bandolim<") < escolha.index(">Trompete<")
+    assert 'data-instrumento="vozes" aria-pressed="true">Vozes<' in escolha
     assert 'data-instrumento="bandolim" aria-pressed="false">Bandolim<' in escolha
     assert '<div class="por-instrumento" id="guias-bandolim" data-instrumento="bandolim" data-nome="Bandolim" markdown>' in html
 
@@ -108,9 +109,19 @@ def test_vozes_separadas_por_naipe():
     fs.append(Ficheiro("guia", "Médios altos", "musicas/essencia/guias/vozes/ma.mp3", "vozes", "medio-alto"))
     fs.append(Ficheiro("guia", "Solista", "musicas/essencia/guias/vozes/solo.mp3", "vozes"))
     html = render.material_por_instrumento(cat, "essencia")
-    # do mais agudo ao mais grave; as guias sem naipe ficam em "Outras vozes"
-    assert html.index('id="guias-vozes-medio-alto"') < html.index('id="guias-vozes-baixo"') < html.index('id="guias-vozes"')
-    assert ">Outras vozes<" in html
+    # todos os naipes no mesmo painel, do mais agudo ao mais grave, para se
+    # ouvirem sem trocar de botão; as guias sem naipe ficam em "Outras vozes"
+    vozes = html[html.index('id="guias-vozes"'):html.index("</div>", html.index('id="guias-vozes"'))]
+    assert vozes.index("{#guias-vozes-medio-alto") < vozes.index("{#guias-vozes-baixo") < vozes.index("{#guias-vozes-outras")
+    assert "#### Outras vozes" in vozes and "ma.mp3" in vozes and "solo.mp3" in vozes
+    assert html.count('class="por-instrumento"') == 3  # vozes, bandolim, trompete
+    # o naipe já está no título por cima: sai do título de cada guia
+    fs.append(Ficheiro("guia", "[MÉDIOS ALTOS] Essência", "musicas/essencia/guias/vozes/ma2.mp3", "vozes", "medio-alto"))
+    html = render.material_por_instrumento(cat, "essencia")
+    assert "<figcaption>Essência</figcaption>" in html and "Médios altos · Essência" not in html
+    # também com os acentos decompostos (nomes de ficheiro do macOS)
+    fs.append(Ficheiro("guia", "[Me\u0301dios Altos] Fim", "musicas/essencia/guias/vozes/ma3.mp3", "vozes", "medio-alto"))
+    assert "<figcaption>Fim</figcaption>" in render.material_por_instrumento(cat, "essencia")
     ctx = Contexto(raiz_site="/sub", paginas={"musicas/essencia/index.md"})
     inst = render.por_instrumento(cat, ctx)
     vozes = inst[inst.index("<summary>Vozes"):inst.index("</details>", inst.index("<summary>Vozes"))]

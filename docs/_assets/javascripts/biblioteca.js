@@ -80,12 +80,25 @@
       (PERCUSSAO.includes(pedido) && chaves.find((c) => PERCUSSAO.includes(c))) ||
       chaves[0];
 
+    // Os naipes estão todos no painel das vozes: quem canta nos médios baixos
+    // tem o botão Vozes marcado e o seu naipe marcado dentro do painel.
+    const meuBotao = meu.startsWith("vozes-") ? "vozes" : meu;
     botoes.forEach((b) => {
-      if (meu && b.dataset.instrumento === meu) {
+      if (meu && b.dataset.instrumento === meuBotao) {
         b.classList.add("escolha-instrumento__meu");
-        b.title = "O instrumento que tocas";
+        b.title = meu.startsWith("vozes-") ? "O teu naipe está aqui" : "O instrumento que tocas";
       }
     });
+    const meuNaipe = meu.startsWith("vozes-") ? document.getElementById(`guias-${meu}`) : null;
+    if (meuNaipe) {
+      // logo a seguir ao nome, antes do "¶" do título
+      const marca = document.createElement("span");
+      marca.className = "naipe__meu";
+      marca.textContent = " · o teu";
+      meuNaipe.firstChild ? meuNaipe.firstChild.after(marca) : meuNaipe.append(marca);
+    }
+    // a música tem o que a pessoa toca? (o painel do instrumento, ou o naipe)
+    const temOMeu = !meu || chaves.includes(meu) || Boolean(meuNaipe);
 
     // Por baixo dos botões: o convite para escolher o instrumento, ou o aviso
     // de que esta música não tem o da pessoa.
@@ -97,7 +110,7 @@
       a.href = inicio.replace(/#.*$/, "") + "#o-meu-instrumento";
       a.textContent = "Escolhe o instrumento que tocas";
       nota.append(a, " e é o material dele que aparece aqui primeiro.");
-    } else if (escolher(meu) !== meu && nomeMeu) {
+    } else if (!temOMeu && nomeMeu) {
       nota.textContent = `Esta música não tem material de ${nomeMeu}.`;
     }
     if (nota.childNodes.length) grupo.after(nota);
