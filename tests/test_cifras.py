@@ -26,14 +26,26 @@ PAGINA = """# Sonho
 """
 
 
+# A mesma cifra, corrigida à mão (sem a marca do Cancioneiro).
+CIFRA_MAO = CIFRA.replace("Gerada a partir do Cancioneiro. Se corrigires esta cifra à mão, apaga esta linha.", "Revista no ensaio.")
+
+
 def test_seccao_sem_titulo_nem_marca():
-    s = cifras.seccao(CIFRA, "https://github.com/x/edit/main/docs/musicas/sonho/cifra.md")
+    s = cifras.seccao(CIFRA_MAO, "https://github.com/x/edit/main/docs/musicas/sonho/cifra.md")
     assert s.startswith("## Cifra {#cifra}\n")
     assert s.index("[Em]Vieste") < s.index("Corrigir a cifra")  # a correcção fica no fim
     assert "# Sonho - Cifra" not in s and "<!--" not in s
     assert '<a href="https://github.com/x/edit/main/docs/musicas/sonho/cifra.md"' in s
     assert "[Em]Vieste" in s
-    assert "Corrigir a cifra" not in cifras.seccao(CIFRA)  # sem endereço, sem ligação
+    assert "Corrigir a cifra" not in cifras.seccao(CIFRA_MAO)  # sem endereço, sem ligação
+
+
+def test_cifra_do_cancioneiro_corrige_se_no_cancioneiro():
+    # uma correcção no ficheiro perdia-se na importação seguinte: sem ligação para o editar
+    s = cifras.seccao(CIFRA, "https://github.com/x/edit/main/docs/musicas/sonho/cifra.md")
+    assert cifras.do_cancioneiro(CIFRA) and not cifras.do_cancioneiro(CIFRA_MAO)
+    assert "Corrigir a cifra" not in s and "github.com" not in s
+    assert "vem do Cancioneiro da Tuna" in s
 
 
 def test_cifra_antes_da_ficha_e_depois_do_spotify():

@@ -2710,6 +2710,40 @@ html.leitor-pdf-aberto {
   color: var(--md-typeset-a-color);
 }
 
+/* "Encontraste um erro?" no fim das músicas e dos festivais (navegacao.py) */
+.md-typeset .onde-corrigir {
+  margin: 2rem 0 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 0.5rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+}
+.md-typeset .onde-corrigir p {
+  margin: 0;
+}
+.md-typeset .onde-corrigir__titulo {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+.md-typeset .onde-corrigir ul {
+  margin: 0.4rem 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .onde-corrigir li {
+  margin: 0.35rem 0;
+}
+/* o caminho do ficheiro numa linha própria, a partir nas barras se preciso */
+.md-typeset .onde-corrigir code {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.1rem;
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
 /* Página da música: o título numa faixa vermelha com corte diagonal.
    A faixa é o próprio título mais a lista de pílulas que vem a seguir. */
 .md-typeset h1.musica-capa__titulo {

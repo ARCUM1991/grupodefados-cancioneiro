@@ -29,6 +29,19 @@ _FESTIVAIS: dict = {}
 _CATALOGO: dict = {}
 
 
+def _no_repositorio(conf: dict, caminho: str, novo: str | None = None) -> str | None:
+    """Endereço para editar um ficheiro do repositório no GitHub (caminho a partir da
+    raiz, ex. catalogo/musicas/sonho.yaml); com ``novo``, para criar esse ficheiro
+    na pasta ``caminho``."""
+    repo, edit = conf.get("repo_url"), conf.get("edit_uri")
+    if not (repo and edit):
+        return None
+    ramo = edit.strip("/").rsplit("/docs", 1)[0]  # "edit/main"
+    if novo:
+        return f"{repo.rstrip('/')}/{ramo.replace('edit/', 'new/', 1)}/{caminho}?filename={novo}"
+    return f"{repo.rstrip('/')}/{ramo}/{caminho}"
+
+
 def define_env(env):
     """
     This is the hook for the macros plugin.
@@ -234,6 +247,32 @@ def on_post_page_macros(env):
             viz(lista[i + 1]) if i + 1 < len(lista) else None, viz(lista[i - 1]) if i > 0 else None,
             ("Festival anterior", "Festival seguinte"),
         ) + _fim_da_pagina
+
+    # Encontraste um erro? Onde se corrige cada coisa (antes do anterior/seguinte).
+    _contribuir = f"{raiz}/como-contribuir/#encontrei-um-erro"
+    if _mus:
+        _slug = _mus.slug
+        _cifra = _cifras.ficheiro(Path(env.conf["docs_dir"]), _slug)
+        _itens = [("Título, ficha, classificação e guias", f"catalogo/musicas/{_slug}.yaml",
+                   _no_repositorio(env.conf, f"catalogo/musicas/{_slug}.yaml"))]
+        if not _cifra.exists():
+            _itens.append(("Acrescentar a cifra", f"docs/musicas/{_slug}/cifra.md",
+                           _no_repositorio(env.conf, f"docs/musicas/{_slug}", novo="cifra.md")))
+        elif _cifras.do_cancioneiro(_cifra.read_text(encoding="utf-8")):
+            _itens.append(("Cifra", "no Cancioneiro da Tuna (o manual actualiza-se a partir dele)", None))
+        else:
+            _itens.append(("Cifra", f"docs/musicas/{_slug}/cifra.md",
+                           _no_repositorio(env.conf, f"docs/musicas/{_slug}/cifra.md")))
+        _itens.append(("Notas e texto da página", f"docs/{_mus.pagina}",
+                       _no_repositorio(env.conf, f"docs/{_mus.pagina}")))
+        _fim_da_pagina = _navegacao.onde_corrigir(_itens, _contribuir) + _fim_da_pagina
+    elif _fest is not None:
+        _itens = [
+            ("Datas, ensaiador, alinhamento, vídeos e prémios (no bloco festival: do topo)",
+             f"docs/{_fest.pagina}", _no_repositorio(env.conf, f"docs/{_fest.pagina}")),
+            ("Nomes dos prémios", "catalogo/premios.yaml", _no_repositorio(env.conf, "catalogo/premios.yaml")),
+        ]
+        _fim_da_pagina = _navegacao.onde_corrigir(_itens, _contribuir) + _fim_da_pagina
 
     # Página de um ano de festivais: resumo (festivais, prémios, músicas tocadas).
     _ano = re.match(r"^actuacoes/festivais/(\d{4})/index\.md$", caminho)

@@ -41,7 +41,6 @@ theme:
     - toc.follow # o índice da página acompanha a leitura
     - content.tabs.link
     - content.code.copy
-    - content.action.view # ver o ficheiro fonte da página
     - search.suggest
     - search.highlight
     - search.share # partilhar uma pesquisa por link

@@ -198,3 +198,20 @@ def test_titulos_das_guias_legiveis():
     assert t("DESEJO Viola 1, Viola 2") == "Desejo Viola 1, Viola 2"
     assert t("Una-Furtiva-Lagrima-bandolim-1-part.") == "Una Furtiva Lagrima bandolim 1 part"
     assert t("1ª Parte") == "1ª Parte" and t("Médios altos") == "Médios altos"
+
+
+def test_onde_corrigir():
+    from biblioteca import navegacao
+
+    assert navegacao.onde_corrigir([], "/c/") == ""
+    html = navegacao.onde_corrigir(
+        [
+            ("Ficha", "catalogo/musicas/sonho.yaml", "https://github.com/x/edit/main/catalogo/musicas/sonho.yaml"),
+            ("Cifra", "no Cancioneiro da Tuna", None),
+        ],
+        "/raiz/como-contribuir/#encontrei-um-erro",
+    )
+    assert '<a href="https://github.com/x/edit/main/catalogo/musicas/sonho.yaml">Ficha</a>' in html
+    assert "<code>catalogo/musicas/sonho.yaml</code>" in html
+    assert "<li>Cifra: no Cancioneiro da Tuna</li>" in html  # sem ligação
+    assert 'href="/raiz/como-contribuir/#encontrei-um-erro"' in html

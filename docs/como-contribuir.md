@@ -43,6 +43,23 @@ click D "https://github.com/ARCUM1991/tum-manual-ensaiador/discussions"
 
 Respostas a questões frequentes.
 
+### Encontrei um erro numa página: onde se corrige? { #encontrei-um-erro }
+
+No fim de cada música e de cada festival há uma caixa "Encontraste um erro?" com as ligações para o ficheiro certo. Em resumo:
+
+| O que está errado | Onde se corrige |
+| --- | --- |
+| Título, outros nomes, classificação (original, arranjo…), ficha (tom, tempo, letra, arranjo) e guias de uma música | `catalogo/musicas/<música>.yaml` |
+| Cifra de uma música | `docs/musicas/<música>/cifra.md`; se a cifra veio do Cancioneiro, corrige-se no Cancioneiro e corre-se a importação (ver [Como actualizo as cifras a partir do Cancioneiro?](#como-actualizo-as-cifras-a-partir-do-cancioneiro)) |
+| Notas do autor e recursos de uma música | `docs/musicas/<música>/index.md` |
+| Datas, cidade, ensaiador, noites, alinhamento, vídeos e prémios de um festival | o bloco `festival:` no topo de `docs/actuacoes/festivais/<ano>/<festival>.md` |
+| Nome de um prémio | `catalogo/premios.yaml` |
+| Cartaz de um festival | `docs/_assets/images/posters/<ano>/` (ver [Como acrescento um cartaz de festival?](#como-acrescento-um-cartaz-de-festival)) |
+| Discografia | `catalogo/discografia.yaml` |
+| Percussão de uma música | `catalogo/percussao.yaml` |
+
+Para editar precisas de acesso ao repositório da Tuna no GitHub. Se não tens, abre um *Issue* ou fala com quem mantém o manual.
+
 ### Como proponho uma alteração ao Manual?
 
 **Caso tenhas encontrado algo de errado no Manual e sabes como corrigir**

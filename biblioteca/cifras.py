@@ -29,11 +29,22 @@ def tem_cifra(docs: Path, slug: str) -> bool:
     return ficheiro(docs, slug).exists()
 
 
+def do_cancioneiro(texto_cifra: str) -> bool:
+    """A cifra foi gerada do Cancioneiro (python -m biblioteca.cancioneiro)? Então
+    corrige-se no Cancioneiro: uma correcção no ficheiro perde-se na importação seguinte."""
+    return "Gerada a partir do Cancioneiro" in texto_cifra
+
+
 def seccao(texto_cifra: str, editar_url: str | None = None) -> str:
     """O conteúdo de cifra.md como secção '## Cifra' (sem o título nem comentários)."""
     corpo = _MARCA.sub("", _H1.sub("", texto_cifra, count=1)).strip()
     editar = ""
-    if editar_url:
+    if do_cancioneiro(texto_cifra):
+        editar = (
+            '<p class="cifra-editar">Esta cifra vem do Cancioneiro da Tuna: '
+            "as correcções fazem-se lá.</p>\n\n"
+        )
+    elif editar_url:
         editar = (
             f'<p class="cifra-editar"><a href="{escape(editar_url, quote=True)}" '
             'title="Corrigir a cifra no GitHub">Corrigir a cifra</a></p>\n\n'

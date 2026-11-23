@@ -1,5 +1,6 @@
 """Encontrar e orientar: o localizador da página inicial, as palavras sem
-acentos para a pesquisa do site, o caminho de regresso e o anterior/seguinte."""
+acentos para a pesquisa do site, o caminho de regresso, o anterior/seguinte e
+"onde se corrige isto"."""
 
 from __future__ import annotations
 
@@ -45,6 +46,33 @@ def vizinhas(anterior: tuple[str, str] | None, seguinte: tuple[str, str] | None,
             f"<small>{rotulos[1]} →</small>{escape(seguinte[0])}</a>"
         )
     return f'\n\n<nav class="vizinhas" aria-label="Páginas vizinhas">{"".join(partes)}</nav>\n'
+
+
+def onde_corrigir(itens: list[tuple[str, str, str | None]], contribuir_url: str) -> str:
+    """Caixa "Encontraste um erro?" no fim das páginas de músicas e festivais.
+
+    Cada item: (o que se corrige, onde está, endereço para o editar ou None
+    quando não se corrige no repositório, como as cifras do Cancioneiro).
+    """
+    if not itens:
+        return ""
+    linhas = []
+    for oque, onde, url in itens:
+        if url:
+            linhas.append(
+                f'<li><a href="{escape(url, quote=True)}">{escape(oque)}</a> '
+                f"<code>{escape(onde)}</code></li>"
+            )
+        else:
+            linhas.append(f"<li>{escape(oque)}: {escape(onde)}</li>")
+    return (
+        '\n\n<aside class="onde-corrigir" aria-label="Onde se corrige esta página">'
+        '<p class="onde-corrigir__titulo">Encontraste um erro? Corrige-se aqui:</p>'
+        f'<ul>{"".join(linhas)}</ul>'
+        '<p class="onde-corrigir__nota">As ligações abrem o ficheiro no GitHub e pedem acesso ao '
+        f'repositório da Tuna. <a href="{escape(contribuir_url, quote=True)}">Como contribuir</a></p>'
+        "</aside>\n"
+    )
 
 
 def localizador(entradas: list[dict]) -> str:
