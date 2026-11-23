@@ -17,5 +17,5 @@ festival:
 # Portus Calle '12 (2012)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2012/xii-portuscalle.jpg){width=500}
+![Cartaz do Portus Calle '12 (2012)]({{ image_poster_dir }}/2012/xii-portuscalle.jpg){width=500}
 </figure>

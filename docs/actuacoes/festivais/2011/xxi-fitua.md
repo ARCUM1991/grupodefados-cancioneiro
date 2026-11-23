@@ -18,5 +18,5 @@ festival:
 # XXI FITUA - Festival Internacional de Tunas Universitárias de Aveiro (2011)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2011/xxi-fitua.jpg){width=500}
+![Cartaz do XXI FITUA (2011)]({{ image_poster_dir }}/2011/xxi-fitua.jpg){width=500}
 </figure>

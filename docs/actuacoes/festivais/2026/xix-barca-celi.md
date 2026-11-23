@@ -17,7 +17,7 @@ festival:
 # XIX Barca Celi (2026)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2026/xix-barca-celi.jpg){width=500}
+![Cartaz do XIX Barca Celi (2026)]({{ image_poster_dir }}/2026/xix-barca-celi.jpg){width=500}
 </figure>
 
 ## Notas

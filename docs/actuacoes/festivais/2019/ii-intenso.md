@@ -31,5 +31,5 @@ festival:
 # II Intenso - Festival de Tunas de Elite (2019)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2019/ii-intenso.jpg){width=500}
+![Cartaz do II Intenso (2019)]({{ image_poster_dir }}/2019/ii-intenso.jpg){width=500}
 </figure>

@@ -16,5 +16,5 @@ festival:
 # VII FITU "Cidade do Porto" (1993)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1993/vii-fitu-porto.jpg){width=500}
+![Cartaz do VII FITU "Cidade do Porto" (1993)]({{ image_poster_dir }}/1993/vii-fitu-porto.jpg){width=500}
 </figure>

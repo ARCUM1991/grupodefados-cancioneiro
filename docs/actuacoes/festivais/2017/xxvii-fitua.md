@@ -35,5 +35,5 @@ festival:
 # XXVII FITUA - Festival Internacional de Tunas da Universidade de Aveiro (2017)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2017/xxvii-fitua.jpg){width=500}
+![Cartaz do XXVII FITUA (2017)]({{ image_poster_dir }}/2017/xxvii-fitua.jpg){width=500}
 </figure>

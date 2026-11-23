@@ -17,5 +17,5 @@ festival:
 # I Momentmum - Festival de Tunas Mistas (2014)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2014/i-momentmum.jpg){width=500}
+![Cartaz do I Momentmum (2014)]({{ image_poster_dir }}/2014/i-momentmum.jpg){width=500}
 </figure>

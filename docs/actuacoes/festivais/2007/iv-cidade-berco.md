@@ -15,5 +15,5 @@ festival:
 # IV Cidade do Berço - Festival de Tunas Académicas (2007)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2007/iv-cidade-berco.jpg){width=500}
+![Cartaz do IV Cidade do Berço (2007)]({{ image_poster_dir }}/2007/iv-cidade-berco.jpg){width=500}
 </figure>

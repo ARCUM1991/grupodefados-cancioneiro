@@ -15,5 +15,5 @@ festival:
 # I Cidade Berço - Festival de Tunas Académicas (1999)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1999/i-cidade-berco.jpg){width=500}
+![Cartaz do I Cidade Berço (1999)]({{ image_poster_dir }}/1999/i-cidade-berco.jpg){width=500}
 </figure>

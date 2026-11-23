@@ -39,7 +39,7 @@ festival:
 # XXX Tágides - Festival Internacional de Tunas Universitárias (2024)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2024/xxx-tagides.jpg){width=500}
+![Cartaz do XXX Tágides (2024)]({{ image_poster_dir }}/2024/xxx-tagides.jpg){width=500}
 </figure>
 
 ](https://www.facebook.com/anTUNiA)

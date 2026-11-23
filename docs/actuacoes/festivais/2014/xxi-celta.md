@@ -24,5 +24,5 @@ festival:
 # XXI Celta - Certame Lusitano de Tunas Académicas (2014)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2014/xxi-celta.jpg){width=500}
+![Cartaz do XXI Celta (2014)]({{ image_poster_dir }}/2014/xxi-celta.jpg){width=500}
 </figure>

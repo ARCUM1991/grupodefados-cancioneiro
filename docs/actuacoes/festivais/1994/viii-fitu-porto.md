@@ -17,5 +17,5 @@ festival:
 # VIII FITU "Cidade do Porto" (1994)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1994/viii-fitu-porto.jpg){width=500}
+![Cartaz do VIII FITU "Cidade do Porto" (1994)]({{ image_poster_dir }}/1994/viii-fitu-porto.jpg){width=500}
 </figure>

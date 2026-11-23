@@ -16,5 +16,5 @@ festival:
 # Tágides '96 – Festival Internacional de Tunas Universitárias (1996)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1996/tagides-96.jpg){width=500}
+![Cartaz do Tágides '96 (1996)]({{ image_poster_dir }}/1996/tagides-96.jpg){width=500}
 </figure>

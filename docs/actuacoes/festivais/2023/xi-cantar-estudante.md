@@ -40,5 +40,5 @@ festival:
 # XI Cantar de Estudante - Festival de Tunas da TMUC (2023)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2023/xi-cantar-estudante.jpg){width=500}
+![Cartaz do XI Cantar de Estudante (2023)]({{ image_poster_dir }}/2023/xi-cantar-estudante.jpg){width=500}
 </figure>

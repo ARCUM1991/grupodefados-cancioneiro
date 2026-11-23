@@ -31,5 +31,5 @@ festival:
 # XV Cidade Berço - Festival de Tunas Académicas (2020)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2020/xv-cidade-berco.jpg){width=500}
+![Cartaz do XV Cidade Berço (2020)]({{ image_poster_dir }}/2020/xv-cidade-berco.jpg){width=500}
 </figure>

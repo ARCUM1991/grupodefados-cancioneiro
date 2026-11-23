@@ -43,5 +43,5 @@ festival:
 # 6º Noites de Ronda (2024)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2024/6-noites-de-ronda.jpg){width=500}
+![Cartaz do 6º Noites de Ronda (2024)]({{ image_poster_dir }}/2024/6-noites-de-ronda.jpg){width=500}
 </figure>

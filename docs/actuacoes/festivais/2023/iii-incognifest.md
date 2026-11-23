@@ -23,5 +23,5 @@ festival:
 # III Incognifest - Festival de Tunas de Vila Nova de Famalicão (2023)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2023/iii-incognifest.jpg){width=500}
+![Cartaz do III Incognifest (2023)]({{ image_poster_dir }}/2023/iii-incognifest.jpg){width=500}
 </figure>

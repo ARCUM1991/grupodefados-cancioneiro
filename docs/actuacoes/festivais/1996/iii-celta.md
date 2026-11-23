@@ -14,5 +14,5 @@ festival:
 # III Celta – Certame Internacional de Tunas Académicas (1996)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1996/iii-celta.jpg){width=500}
+![Cartaz do III Celta (1996)]({{ image_poster_dir }}/1996/iii-celta.jpg){width=500}
 </figure>

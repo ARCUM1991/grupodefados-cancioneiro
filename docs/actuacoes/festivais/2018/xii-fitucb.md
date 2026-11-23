@@ -36,5 +36,5 @@ festival:
 # XII FITUCB - Festival Internacional de Tunas Universitárias de Castelo Branco (2018)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2018/xii-fitucb.jpg){width=500}
+![Cartaz do XII FITUCB (2018)]({{ image_poster_dir }}/2018/xii-fitucb.jpg){width=500}
 </figure>

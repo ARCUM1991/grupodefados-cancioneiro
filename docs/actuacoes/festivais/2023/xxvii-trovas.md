@@ -37,5 +37,5 @@ festival:
 # XXVII Trovas - Festival de Tunas Femininas (2023)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2023/xxvii-trovas.jpg){width=500}
+![Cartaz do XXVII Trovas (2023)]({{ image_poster_dir }}/2023/xxvii-trovas.jpg){width=500}
 </figure>

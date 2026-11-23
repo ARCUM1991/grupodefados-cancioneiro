@@ -18,5 +18,5 @@ festival:
 # III LETHES – Festival Internacional de Tunas de Viana do Castelo (2003)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2003/iii-lethes.jpg){width=500}
+![Cartaz do III LETHES (2003)]({{ image_poster_dir }}/2003/iii-lethes.jpg){width=500}
 </figure>

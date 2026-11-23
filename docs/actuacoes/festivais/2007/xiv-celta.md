@@ -15,5 +15,5 @@ festival:
 # XIV Celta - Certame Internacional de Tunas Académicas (2007)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2007/xiv-celta.jpg){width=500}
+![Cartaz do XIV Celta (2007)]({{ image_poster_dir }}/2007/xiv-celta.jpg){width=500}
 </figure>

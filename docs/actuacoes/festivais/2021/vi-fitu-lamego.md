@@ -38,5 +38,5 @@ festival:
 # VI FITU Cidade Lamego - Festival Intermacional de Tunas Universitárias "Cidade de Lamego" (2021)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}2021/vi-fitu-lamego.jpg){width=500}
+![Cartaz do VI FITU Cidade Lamego (2021)]({{ image_poster_dir }}/2021/vi-fitu-lamego.jpg){width=500}
 </figure>

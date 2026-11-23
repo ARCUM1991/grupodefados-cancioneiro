@@ -34,5 +34,5 @@ festival:
 # XV Citadão - Certame Internacional de Tunas Académicas do Dão (2019)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2019/xv-citadao.jpg){width=500}
+![Cartaz do XV Citadão (2019)]({{ image_poster_dir }}/2019/xv-citadao.jpg){width=500}
 </figure>

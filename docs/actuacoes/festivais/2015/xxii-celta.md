@@ -36,5 +36,5 @@ festival:
 # XXII Celta - Certame Lusitano de Tunas Académicas (2015)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2015/xxii-celta.jpg){width=500}
+![Cartaz do XXII Celta (2015)]({{ image_poster_dir }}/2015/xxii-celta.jpg){width=500}
 </figure>

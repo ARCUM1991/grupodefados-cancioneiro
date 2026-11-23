@@ -33,5 +33,5 @@ festival:
 # III Noites de Ronda (2016)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2016/iii-noites-ronda.jpg){width=500}
+![Cartaz do III Noites de Ronda (2016)]({{ image_poster_dir }}/2016/iii-noites-ronda.jpg){width=500}
 </figure>

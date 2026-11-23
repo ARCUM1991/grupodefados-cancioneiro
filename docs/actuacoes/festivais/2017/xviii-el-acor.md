@@ -17,5 +17,5 @@ festival:
 # XVIII El Açor - Festival Internacional de Tunas (2017)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2017/xviii-el-acor.jpg){width=500}
+![Cartaz do XVIII El Açor (2017)]({{ image_poster_dir }}/2017/xviii-el-acor.jpg){width=500}
 </figure>

@@ -19,5 +19,5 @@ festival:
 # II LETHES – Festival Internacional de Tunas de Viana do Castelo (2002)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2002/ii-lethes.jpg){width=500}
+![Cartaz do II LETHES (2002)]({{ image_poster_dir }}/2002/ii-lethes.jpg){width=500}
 </figure>

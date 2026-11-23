@@ -15,5 +15,5 @@ festival:
 # VIII Celta - Certame Internacional de Tunas Académicas (2001)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2001/viii-celta.jpg){width=500}
+![Cartaz do VIII Celta (2001)]({{ image_poster_dir }}/2001/viii-celta.jpg){width=500}
 </figure>

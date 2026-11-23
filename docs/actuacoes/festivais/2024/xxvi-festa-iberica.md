@@ -42,7 +42,7 @@ festival:
 # XXVI Festa Ibérica (2024)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2024/xxvi-festa-iberica.jpg){width=500}
+![Cartaz do XXVI Festa Ibérica (2024)]({{ image_poster_dir }}/2024/xxvi-festa-iberica.jpg){width=500}
 </figure>
 
 ## Notas

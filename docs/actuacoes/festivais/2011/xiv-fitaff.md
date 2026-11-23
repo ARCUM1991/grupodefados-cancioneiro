@@ -18,5 +18,5 @@ festival:
 # XIV FITAFF – Festival Internacional de Tunas Académicas da Figueira da Foz (2011)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2011/xiv-fitaff.jpg){width=500}
+![Cartaz do XIV FITAFF (2011)]({{ image_poster_dir }}/2011/xiv-fitaff.jpg){width=500}
 </figure>

@@ -21,5 +21,5 @@ festival:
 # XXII FITUA - Festival Internacional de Tunas Universitárias de Aveiro (2012)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2012/xxii-fitua.jpg){width=500}
+![Cartaz do XXII FITUA (2012)]({{ image_poster_dir }}/2012/xxii-fitua.jpg){width=500}
 </figure>

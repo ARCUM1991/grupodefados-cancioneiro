@@ -22,5 +22,5 @@ festival:
 # II Cantar de Estudante – Festival de Tunas da TMUC (2010)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2010/ii-cantar-estudante.jpg){width=500}
+![Cartaz do II Cantar de Estudante (2010)]({{ image_poster_dir }}/2010/ii-cantar-estudante.jpg){width=500}
 </figure>

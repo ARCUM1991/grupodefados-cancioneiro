@@ -17,5 +17,5 @@ festival:
 # XIX Celta - Certame Internacional de Tunas Académicas (2012)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2012/xix-celta.jpg){width=500}
+![Cartaz do XIX Celta (2012)]({{ image_poster_dir }}/2012/xix-celta.jpg){width=500}
 </figure>

@@ -15,5 +15,5 @@ festival:
 # IV Celta – Certame Internacional de Tunas Académicas (1997)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1997/iv-celta.jpg){width=500}
+![Cartaz do IV Celta (1997)]({{ image_poster_dir }}/1997/iv-celta.jpg){width=500}
 </figure>

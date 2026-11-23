@@ -34,5 +34,5 @@ festival:
 # II Noites de Ronda (2014)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2014/ii-noites-ronda.jpg){width=500}
+![Cartaz do II Noites de Ronda (2014)]({{ image_poster_dir }}/2014/ii-noites-ronda.jpg){width=500}
 </figure>

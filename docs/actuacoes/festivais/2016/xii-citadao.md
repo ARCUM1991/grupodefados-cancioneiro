@@ -38,5 +38,5 @@ festival:
 # XII Citadão - Certame Internacional de Tunas Académicas do Dão (2016)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2016/xii-citadao.jpg){width=500}
+![Cartaz do XII Citadão (2016)]({{ image_poster_dir }}/2016/xii-citadao.jpg){width=500}
 </figure>

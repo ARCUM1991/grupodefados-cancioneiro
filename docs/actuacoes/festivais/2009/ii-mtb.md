@@ -17,5 +17,5 @@ festival:
 # II MTB – Música, Tunas e Boémia (2009)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2009/ii-mtb.jpg){width=500}
+![Cartaz do II MTB (2009)]({{ image_poster_dir }}/2009/ii-mtb.jpg){width=500}
 </figure>

@@ -19,5 +19,5 @@ festival:
 # Padrecos 2012 - VIII Festival de Tunas (2012)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2012/viii-padrecos.jpg){width=500}
+![Cartaz do Padrecos 2012 (2012)]({{ image_poster_dir }}/2012/viii-padrecos.jpg){width=500}
 </figure>

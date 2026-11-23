@@ -27,5 +27,5 @@ festival:
 # VIII Oppidana – Festival de Tunas Cidade da Guarda (2009)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2009/viii-oppidana.jpg){width=500}
+![Cartaz do VIII Oppidana (2009)]({{ image_poster_dir }}/2009/viii-oppidana.jpg){width=500}
 </figure>

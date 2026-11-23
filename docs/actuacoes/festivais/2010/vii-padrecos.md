@@ -25,5 +25,5 @@ festival:
 # PADRECOS 2010 - VII Festival de Tunas (2010)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2010/vii-padrecos.jpg){width=500}
+![Cartaz do PADRECOS 2010 (2010)]({{ image_poster_dir }}/2010/vii-padrecos.jpg){width=500}
 </figure>

@@ -26,5 +26,5 @@ festival:
 # XVIII Tágides - Festival Internacional de Tunas Universitárias (2010)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2010/xviii-tagides.jpg){width=500}
+![Cartaz do XVIII Tágides (2010)]({{ image_poster_dir }}/2010/xviii-tagides.jpg){width=500}
 </figure>

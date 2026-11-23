@@ -22,5 +22,5 @@ festival:
 # IX Citadão - Certame Internacional de Tunas Académicas do Dão (2013)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2013/ix-citadao.jpg){width=500}
+![Cartaz do IX Citadão (2013)]({{ image_poster_dir }}/2013/ix-citadao.jpg){width=500}
 </figure>

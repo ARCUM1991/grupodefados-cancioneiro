@@ -21,5 +21,5 @@ festival:
 # XIII Oppidana - Festival de Tunas Cidade da Guarda (2014)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2014/xiii-oppidana.jpg){width=500}
+![Cartaz do XIII Oppidana (2014)]({{ image_poster_dir }}/2014/xiii-oppidana.jpg){width=500}
 </figure>

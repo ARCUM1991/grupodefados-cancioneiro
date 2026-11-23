@@ -16,5 +16,5 @@ festival:
 # VIII El Açor (2007)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2007/viii-el-acor.jpg){width=500}
+![Cartaz do VIII El Açor (2007)]({{ image_poster_dir }}/2007/viii-el-acor.jpg){width=500}
 </figure>

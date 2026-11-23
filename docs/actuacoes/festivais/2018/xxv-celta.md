@@ -34,5 +34,5 @@ festival:
 # XXV Celta - Certame Lusitano de Tunas Académicas (2018)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2018/xxv-celta.jpg){width=500}
+![Cartaz do XXV Celta (2018)]({{ image_poster_dir }}/2018/xxv-celta.jpg){width=500}
 </figure>

@@ -44,5 +44,5 @@ festival:
 # XVII CITADÃO - Certame Internacional de Tunas Académicas do Dão (2023)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2023/xvii-citadao.jpg){width=500}
+![Cartaz do XVII CITADÃO (2023)]({{ image_poster_dir }}/2023/xvii-citadao.jpg){width=500}
 </figure>

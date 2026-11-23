@@ -14,5 +14,5 @@ festival:
 # PADRECOS 2008 - VI Festival de Tunas (2008)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2008/vi-padrecos.jpg){width=500}
+![Cartaz do PADRECOS 2008 (2008)]({{ image_poster_dir }}/2008/vi-padrecos.jpg){width=500}
 </figure>

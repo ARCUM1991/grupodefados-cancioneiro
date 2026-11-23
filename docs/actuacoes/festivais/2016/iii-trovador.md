@@ -40,5 +40,5 @@ festival:
 # III Trovador - Festival Internacional de Tunas da Fan-Farra Académica de Coimbra (2016)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2016/iii-trovador.jpg){width=500}
+![Cartaz do III Trovador (2016)]({{ image_poster_dir }}/2016/iii-trovador.jpg){width=500}
 </figure>

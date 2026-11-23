@@ -8,5 +8,5 @@ festival:
 # XIX Cidade Berço - Festival de Tunas Académicas (2025)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2025/xix-cidade-berco.jpg){width=500}
+![Cartaz do XIX Cidade Berço (2025)]({{ image_poster_dir }}/2025/xix-cidade-berco.jpg){width=500}
 </figure>

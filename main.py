@@ -19,6 +19,7 @@ from biblioteca import pagina_musica as _pagina_musica  # noqa: E402
 from biblioteca import percussao as _percussao  # noqa: E402
 from biblioteca import render as _render  # noqa: E402
 from biblioteca import tablaturas as _tablaturas  # noqa: E402
+from biblioteca import urls as _urls  # noqa: E402
 
 _PAGINA_MUSICA = re.compile(r"^(?:labs/)?musicas/([^/]+)/")
 _PAGINA_INDICE_MUSICA = re.compile(r"^musicas/([^/]+)/index\.md$")
@@ -220,7 +221,8 @@ def on_post_page_macros(env):
     if _mus:
         ordem = sorted(_CATALOGO["cat"].musicas.values(), key=lambda x: _navegacao.sem_acentos(x.titulo))
         i = ordem.index(_mus)
-        viz = lambda x: (x.titulo, f"{raiz}/musicas/{x.slug}/")  # noqa: E731
+        # x.pagina e não musicas/<slug>/: as músicas do Labs vivem em labs/musicas/
+        viz = lambda x: (x.titulo, _urls.url_pagina(raiz, x.pagina))  # noqa: E731
         _fim_da_pagina = _navegacao.vizinhas(
             viz(ordem[i - 1]) if i > 0 else None, viz(ordem[i + 1]) if i + 1 < len(ordem) else None
         ) + _fim_da_pagina

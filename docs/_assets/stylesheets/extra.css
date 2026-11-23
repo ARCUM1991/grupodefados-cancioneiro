@@ -584,7 +584,10 @@ body.palco .md-typeset .chords {
   border-radius: 999px;
   font-weight: 700;
   line-height: 1.5;
-  white-space: nowrap;
+  /* nomes longos ("Tuna Mais Tuna (Grande Prémio XXII Lethes)") partem em vez
+     de sair da caixa no telemóvel */
+  max-width: 100%;
+  white-space: normal;
 }
 .md-typeset .premio--maior {
   background: var(--md-primary-fg-color);

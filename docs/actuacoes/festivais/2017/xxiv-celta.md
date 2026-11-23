@@ -17,5 +17,5 @@ festival:
 # XXIV Celta - Certame Lusitano de Tunas Académicas (2017)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2017/xxiv-celta.jpg){width=500}
+![Cartaz do XXIV Celta (2017)]({{ image_poster_dir }}/2017/xxiv-celta.jpg){width=500}
 </figure>

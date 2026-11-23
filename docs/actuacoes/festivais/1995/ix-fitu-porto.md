@@ -17,5 +17,5 @@ festival:
 # IX FITU "Cidade do Porto" (1995)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1995/ix-fitu-porto.jpg){width=500}
+![Cartaz do IX FITU "Cidade do Porto" (1995)]({{ image_poster_dir }}/1995/ix-fitu-porto.jpg){width=500}
 </figure>

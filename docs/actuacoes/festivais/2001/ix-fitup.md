@@ -17,5 +17,5 @@ festival:
 # IX FITUP – Festival Internacional de Tunas da Universidade Portucalense – Infante D. Henrique (2001)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2001/ix-fitup.jpg){width=500}
+![Cartaz do IX FITUP (2001)]({{ image_poster_dir }}/2001/ix-fitup.jpg){width=500}
 </figure>

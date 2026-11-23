@@ -15,5 +15,5 @@ festival:
 # II Tunão - Festival de Tunas Femininas (2017)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2017/ii-tunao.jpg){width=500}
+![Cartaz do II Tunão (2017)]({{ image_poster_dir }}/2017/ii-tunao.jpg){width=500}
 </figure>

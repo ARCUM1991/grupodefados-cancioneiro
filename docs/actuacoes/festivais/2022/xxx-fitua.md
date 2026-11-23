@@ -38,5 +38,5 @@ festival:
 # XXX FITUA - Festival Internacional de Tunas da Universidade de Aveiro (2022)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2022/xxx-fitua.jpg){width=500}
+![Cartaz do XXX FITUA (2022)]({{ image_poster_dir }}/2022/xxx-fitua.jpg){width=500}
 </figure>

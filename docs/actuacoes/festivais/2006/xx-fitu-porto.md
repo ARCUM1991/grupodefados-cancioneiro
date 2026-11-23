@@ -31,5 +31,5 @@ festival:
 # XX FITU “Cidade do Porto” (2006)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2006/xx-fitu-porto.jpg){width=500}
+![Cartaz do XX FITU “Cidade do Porto” (2006)]({{ image_poster_dir }}/2006/xx-fitu-porto.jpg){width=500}
 </figure>

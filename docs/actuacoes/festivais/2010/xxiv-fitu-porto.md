@@ -25,7 +25,7 @@ festival:
 # XXIV FITU “Cidade do Porto” (2010)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2010/xxiv-fitu-porto.jpg){width=500}
+![Cartaz do XXIV FITU “Cidade do Porto” (2010)]({{ image_poster_dir }}/2010/xxiv-fitu-porto.jpg){width=500}
 </figure>
 
 ## Notas

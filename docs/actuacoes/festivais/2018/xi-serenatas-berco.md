@@ -14,5 +14,5 @@ festival:
 # XI Serenatas ao Berço - Festival de Tunas Femininas (2018)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2018/xi-serenatas-berco.jpg){width=500}
+![Cartaz do XI Serenatas ao Berço (2018)]({{ image_poster_dir }}/2018/xi-serenatas-berco.jpg){width=500}
 </figure>

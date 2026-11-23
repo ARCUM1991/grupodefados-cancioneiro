@@ -19,7 +19,7 @@ festival:
 # XXXIV FESTUNA - Festival Internacional de Tunas de Coimbra (2026)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2026/xxxiv-festuna.jpg){width=500}
+![Cartaz do XXXIV FESTUNA (2026)]({{ image_poster_dir }}/2026/xxxiv-festuna.jpg){width=500}
 </figure>
 
 ## Notas

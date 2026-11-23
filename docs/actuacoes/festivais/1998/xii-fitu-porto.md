@@ -17,5 +17,5 @@ festival:
 # XII FITU "Cidade do Porto" (1998)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1998/xii-fitu-porto.jpg){width=500}
+![Cartaz do XII FITU "Cidade do Porto" (1998)]({{ image_poster_dir }}/1998/xii-fitu-porto.jpg){width=500}
 </figure>

@@ -34,5 +34,5 @@ festival:
 # XVII Lethes - Festival de Tunas de Viana do Castelo (2017)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2017/xvii-lethes.jpg){width=500}
+![Cartaz do XVII Lethes (2017)]({{ image_poster_dir }}/2017/xvii-lethes.jpg){width=500}
 </figure>

@@ -39,5 +39,5 @@ festival:
 # 25º Certamen Internacional de Tunas "Barrio del Carmen" (2021)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2021/xxv-barrio-del-carmen.jpg){width=500}
+![Cartaz do 25º Certamen Internacional de Tunas "Barrio del Carmen" (2021)]({{ image_poster_dir }}/2021/xxv-barrio-del-carmen.jpg){width=500}
 </figure>

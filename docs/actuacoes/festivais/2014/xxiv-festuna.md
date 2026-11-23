@@ -35,5 +35,5 @@ festival:
 # XXIV Festuna - Festival Internacional de Tunas de Coimbra (2014)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2014/xxiv-festuna.jpg){width=500}
+![Cartaz do XXIV Festuna (2014)]({{ image_poster_dir }}/2014/xxiv-festuna.jpg){width=500}
 </figure>

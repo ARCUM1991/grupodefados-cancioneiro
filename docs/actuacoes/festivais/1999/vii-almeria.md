@@ -18,5 +18,5 @@ festival:
 # VII Certamen Internacional de Tunas "Ciudad de Almeria" (1999)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1999/vii-almeria.jpg){width=500}
+![Cartaz do VII Certamen Internacional de Tunas "Ciudad de Almeria" (1999)]({{ image_poster_dir }}/1999/vii-almeria.jpg){width=500}
 </figure>

@@ -14,5 +14,5 @@ festival:
 # I Celta - Certame Internacional de Tunas Académicas (1994)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1994/i-celta.jpg){width=500}
+![Cartaz do I Celta (1994)]({{ image_poster_dir }}/1994/i-celta.jpg){width=500}
 </figure>

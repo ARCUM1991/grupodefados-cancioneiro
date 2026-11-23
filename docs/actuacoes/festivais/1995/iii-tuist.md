@@ -20,5 +20,5 @@ festival:
 # III TUIST - Festival de Tunas do Instituto Superior Técnico (1995)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1995/iii-tuist.jpg){width=500}
+![Cartaz do III TUIST (1995)]({{ image_poster_dir }}/1995/iii-tuist.jpg){width=500}
 </figure>

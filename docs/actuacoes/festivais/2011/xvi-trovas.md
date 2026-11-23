@@ -17,5 +17,5 @@ festival:
 # XVI Trovas - Festival de Tunas Femininas (2011)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2011/xvi-trovas.jpg){width=500}
+![Cartaz do XVI Trovas (2011)]({{ image_poster_dir }}/2011/xvi-trovas.jpg){width=500}
 </figure>

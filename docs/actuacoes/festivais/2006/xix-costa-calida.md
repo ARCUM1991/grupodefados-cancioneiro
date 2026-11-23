@@ -24,5 +24,5 @@ festival:
 # XIX Certamen Internacional de Tunas “Costa Cálida” (2006)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2006/xix-costa-calida.jpg){width=500}
+![Cartaz do XIX Certamen Internacional de Tunas “Costa Cálida” (2006)]({{ image_poster_dir }}/2006/xix-costa-calida.jpg){width=500}
 </figure>

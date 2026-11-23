@@ -42,5 +42,5 @@ festival:
 # XVI FITUCB - Festival de Tunas Universitárias de Castelo Branco (2024)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2024/xvi-fitucb.jpg){width=500}
+![Cartaz do XVI FITUCB (2024)]({{ image_poster_dir }}/2024/xvi-fitucb.jpg){width=500}
 </figure>

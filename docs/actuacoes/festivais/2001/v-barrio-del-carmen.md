@@ -16,5 +16,5 @@ festival:
 # V Certamen Internacional de Tunas "Barrio del Carmen" (2001)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2001/v-barrio-del-carmen.jpg){width=500}
+![Cartaz do V Certamen Internacional de Tunas "Barrio del Carmen" (2001)]({{ image_poster_dir }}/2001/v-barrio-del-carmen.jpg){width=500}
 </figure>

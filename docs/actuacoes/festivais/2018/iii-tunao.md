@@ -32,5 +32,5 @@ festival:
 # III Tunão - Festival de Tunas Femininas (2018)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2018/iii-tunao.jpg){width=500}
+![Cartaz do III Tunão (2018)]({{ image_poster_dir }}/2018/iii-tunao.jpg){width=500}
 </figure>

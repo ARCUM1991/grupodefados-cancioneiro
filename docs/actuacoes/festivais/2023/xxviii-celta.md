@@ -40,5 +40,5 @@ festival:
 # XXVIII Celta - Certame Lusitano de Tunas Académicas (2023)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2023/xxviii-celta.jpg){width=500}
+![Cartaz do XXVIII Celta (2023)]({{ image_poster_dir }}/2023/xxviii-celta.jpg){width=500}
 </figure>

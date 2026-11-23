@@ -19,5 +19,5 @@ festival:
 # V Certamen Internacional de Tunas "Ciudad de Almeria" (1997)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1997/v-almeria.jpg){width=500}
+![Cartaz do V Certamen Internacional de Tunas "Ciudad de Almeria" (1997)]({{ image_poster_dir }}/1997/v-almeria.jpg){width=500}
 </figure>

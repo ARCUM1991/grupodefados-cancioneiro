@@ -44,6 +44,8 @@ def _docs(tmp_path: Path) -> Path:
 def test_nome_curto_e_url():
     assert festivais.nome_curto("XVI Ciclone - Festival Internacional (2024)") == ("XVI Ciclone", "2024")
     assert festivais.nome_curto("6º Noites de Ronda (2024)") == ("6º Noites de Ronda", "2024")
+    assert festivais.nome_curto("XXVI - Festa Ibérica") == ("XXVI Festa Ibérica", "")
+    assert festivais.nome_curto("XI - Padrecos (2024)") == ("XI Padrecos", "2024")
     assert festivais.url_de("./xvi-ciclone.md") == "xvi-ciclone/"
     assert festivais.url_de("./2024/xvi-ciclone.md") == "2024/xvi-ciclone/"
     assert festivais.url_de("./2023/index.md") == "2023/"
@@ -83,3 +85,20 @@ def test_texto_escapado(tmp_path: Path):
         '#### [<b>X</b> - "Y" (2024)](./xvi-ciclone.md)\n', "actuacoes/festivais/2024/index.md", docs, ""
     )
     assert "<b>X</b>" not in md and "&lt;b&gt;X&lt;/b&gt;" in md
+
+
+def test_cartazes_das_paginas_de_festival():
+    """O caminho do cartaz leva '/' depois da macro e a imagem tem texto alternativo."""
+    import re
+
+    raiz = Path(__file__).resolve().parents[1] / "docs"
+    paginas = [*(raiz / "actuacoes" / "festivais").glob("*/*.md"), raiz / "como-contribuir.md"]
+    sem_barra, sem_alt = [], []
+    for p in paginas:
+        texto = p.read_text(encoding="utf-8")
+        if re.search(r"\{\{\s*image_poster_dir\s*\}\}[^/\s]", texto):
+            sem_barra.append(p.name)
+        if re.search(r"!\[(?:Icon)?\]\(\{\{\s*image_poster_dir", texto):
+            sem_alt.append(p.name)
+    assert not sem_barra, f"caminho do cartaz sem '/': {sem_barra}"
+    assert not sem_alt, f"cartaz sem texto alternativo: {sem_alt}"

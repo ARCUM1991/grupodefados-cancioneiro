@@ -16,5 +16,5 @@ festival:
 # XXIII Celta - Certame Internacional de Tunas Académicas (2016)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2016/xxiii-celta.jpg){width=500}
+![Cartaz do XXIII Celta (2016)]({{ image_poster_dir }}/2016/xxiii-celta.jpg){width=500}
 </figure>

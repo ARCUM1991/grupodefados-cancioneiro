@@ -42,7 +42,7 @@ festival:
 # VI Cantar de Estudante - Festival de Tunas da TMUC (2014)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2014/vi-cantar-estudante.jpg){width=500}
+![Cartaz do VI Cantar de Estudante (2014)]({{ image_poster_dir }}/2014/vi-cantar-estudante.jpg){width=500}
 </figure>
 
 ## Notas

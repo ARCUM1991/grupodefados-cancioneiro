@@ -39,7 +39,7 @@ festival:
 # XXIII TUIST - Festival de Tunas "Cidade de Lisboa" (2024)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2024/xxiii-tuist.jpg){width=500}
+![Cartaz do XXIII TUIST (2024)]({{ image_poster_dir }}/2024/xxiii-tuist.jpg){width=500}
 </figure>
 
 ## Retrospectiva do Ensaiador

@@ -28,5 +28,5 @@ festival:
 # XIII Cidade Berço - Festival de Tunas Académicas (2018)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2018/xiii-cidade-berco.jpg){width=500}
+![Cartaz do XIII Cidade Berço (2018)]({{ image_poster_dir }}/2018/xiii-cidade-berco.jpg){width=500}
 </figure>

@@ -31,5 +31,5 @@ festival:
 # XIV Cidade Berço - Festival de Tunas Académicas (2019)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2019/xiv-cidade-berco.jpg){width=500}
+![Cartaz do XIV Cidade Berço (2019)]({{ image_poster_dir }}/2019/xiv-cidade-berco.jpg){width=500}
 </figure>

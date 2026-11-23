@@ -15,5 +15,5 @@ festival:
 # VII Celta – Certame Internacional de Tunas Académicas (2000)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2000/vii-celta.jpg){width=500}
+![Cartaz do VII Celta (2000)]({{ image_poster_dir }}/2000/vii-celta.jpg){width=500}
 </figure>

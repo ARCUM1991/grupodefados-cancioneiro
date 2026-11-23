@@ -36,5 +36,5 @@ festival:
 # XXVII Tágides - Festival Internacional de Tunas Universitárias (2019)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2019/xxvii-tagides.jpg){width=500}
+![Cartaz do XXVII Tágides (2019)]({{ image_poster_dir }}/2019/xxvii-tagides.jpg){width=500}
 </figure>

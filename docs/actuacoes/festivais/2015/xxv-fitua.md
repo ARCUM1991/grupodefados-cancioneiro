@@ -38,5 +38,5 @@ festival:
 # XXV FITUA - Festival Internacional de Tunas da Universidade de Aveiro (2015)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2015/xxv-fitua.jpg){width=500}
+![Cartaz do XXV FITUA (2015)]({{ image_poster_dir }}/2015/xxv-fitua.jpg){width=500}
 </figure>

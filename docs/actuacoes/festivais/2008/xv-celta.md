@@ -21,5 +21,5 @@ festival:
 # XV Celta - Certame Internacional de Tunas Académicas (2008)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2008/xv-celta.jpg){width=500}
+![Cartaz do XV Celta (2008)]({{ image_poster_dir }}/2008/xv-celta.jpg){width=500}
 </figure>

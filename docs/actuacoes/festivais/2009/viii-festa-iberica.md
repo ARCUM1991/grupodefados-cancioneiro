@@ -18,5 +18,5 @@ festival:
 # VIII Festa Ibérica – Festival Internacional de Tunas de Trás-os-Montes e Alto Douro (2009)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2009/viii-festa-iberica.jpg){width=500}
+![Cartaz do VIII Festa Ibérica (2009)]({{ image_poster_dir }}/2009/viii-festa-iberica.jpg){width=500}
 </figure>

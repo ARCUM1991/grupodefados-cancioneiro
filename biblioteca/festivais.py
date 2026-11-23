@@ -41,7 +41,11 @@ def nome_curto(titulo: str) -> tuple[str, str]:
     if m:
         ano = m.group(1)
         titulo = titulo[: m.start()].strip()
-    curto = re.split(r"\s+[-–—]\s+", titulo, maxsplit=1)[0].strip()
+    partes = re.split(r"\s+[-–—]\s+", titulo)
+    curto = partes[0].strip()
+    # "XXVI - Festa Ibérica": o número sozinho não chega (como em Festival.curto)
+    if len(partes) > 1 and re.fullmatch(r"[IVXLC]+|\d+º?", curto):
+        curto = f"{curto} {partes[1].strip()}"
     return curto or titulo, ano
 
 

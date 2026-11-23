@@ -15,5 +15,5 @@ festival:
 # X Celta - Certame Internacional de Tunas Académicas (2003)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2003/x-celta.jpg){width=500}
+![Cartaz do X Celta (2003)]({{ image_poster_dir }}/2003/x-celta.jpg){width=500}
 </figure>

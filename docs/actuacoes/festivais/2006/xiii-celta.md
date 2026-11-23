@@ -15,5 +15,5 @@ festival:
 # XIII Celta - Certame Internacional de Tunas Académicas (2006)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2006/xiii-celta.jpg){width=500}
+![Cartaz do XIII Celta (2006)]({{ image_poster_dir }}/2006/xiii-celta.jpg){width=500}
 </figure>

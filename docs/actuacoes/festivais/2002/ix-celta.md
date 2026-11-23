@@ -15,5 +15,5 @@ festival:
 # IX Celta - Certame Internacional de Tunas Académicas (2002)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2002/ix-celta.jpg){width=500}
+![Cartaz do IX Celta (2002)]({{ image_poster_dir }}/2002/ix-celta.jpg){width=500}
 </figure>

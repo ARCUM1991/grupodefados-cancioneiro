@@ -8,7 +8,7 @@ festival:
 # FITUA - Festival Internacional de Tunas Universitárias de Aveiro (2025)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2025/fitua.jpg){width=500}
+![Cartaz do FITUA (2025)]({{ image_poster_dir }}/2025/fitua.jpg){width=500}
 </figure>
 
 ## Notas

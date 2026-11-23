@@ -15,5 +15,5 @@ festival:
 # XII Celta - Certame Internacional de Tunas Académicas (2005)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2005/xii-celta.jpg){width=500}
+![Cartaz do XII Celta (2005)]({{ image_poster_dir }}/2005/xii-celta.jpg){width=500}
 </figure>

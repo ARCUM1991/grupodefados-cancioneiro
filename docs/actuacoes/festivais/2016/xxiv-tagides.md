@@ -39,5 +39,5 @@ festival:
 # XXIV Tágides - Festival Internacional de Tunas Universitárias (2016)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2016/xxiv-tagides.jpg){width=500}
+![Cartaz do XXIV Tágides (2016)]({{ image_poster_dir }}/2016/xxiv-tagides.jpg){width=500}
 </figure>

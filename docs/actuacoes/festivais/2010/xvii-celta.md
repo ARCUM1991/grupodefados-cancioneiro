@@ -24,5 +24,5 @@ festival:
 # XVII Celta – Certame Internacional de Tunas Académicas (2010)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2010/xvii-celta.jpg){width=500}
+![Cartaz do XVII Celta (2010)]({{ image_poster_dir }}/2010/xvii-celta.jpg){width=500}
 </figure>

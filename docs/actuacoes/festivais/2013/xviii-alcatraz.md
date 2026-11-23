@@ -20,5 +20,5 @@ festival:
 # XVIII Alcatraz - Festival Internacional Dos Gatunos (2013)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2013/xviii-alcatraz.jpg){width=500}
+![Cartaz do XVIII Alcatraz (2013)]({{ image_poster_dir }}/2013/xviii-alcatraz.jpg){width=500}
 </figure>

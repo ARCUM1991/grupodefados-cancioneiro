@@ -14,5 +14,5 @@ festival:
 # V Celta - Certame Internacional de Tunas Académicas (1998)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1998/v-celta.jpg){width=500}
+![Cartaz do V Celta (1998)]({{ image_poster_dir }}/1998/v-celta.jpg){width=500}
 </figure>

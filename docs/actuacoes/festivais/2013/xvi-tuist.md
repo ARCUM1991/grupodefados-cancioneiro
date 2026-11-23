@@ -32,7 +32,7 @@ festival:
 # XVI TUIST - Festival de Tunas "Cidade de Lisboa" (2013)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2013/xvi-tuist.jpg){width=500}
+![Cartaz do XVI TUIST (2013)]({{ image_poster_dir }}/2013/xvi-tuist.jpg){width=500}
 </figure>
 
 !!! info

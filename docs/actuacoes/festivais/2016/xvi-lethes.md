@@ -19,5 +19,5 @@ festival:
 # XVI Lethes - Festival de Tunas de Viana do Castelo (2016)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2016/xvi-lethes.jpg){width=500}
+![Cartaz do XVI Lethes (2016)]({{ image_poster_dir }}/2016/xvi-lethes.jpg){width=500}
 </figure>

@@ -23,5 +23,5 @@ festival:
 # X FESTUBI - Festival de Tunas da Universidade da Beira Interior (2012)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2012/x-festubi.jpg){width=500}
+![Cartaz do X FESTUBI (2012)]({{ image_poster_dir }}/2012/x-festubi.jpg){width=500}
 </figure>

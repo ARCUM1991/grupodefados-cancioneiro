@@ -16,5 +16,5 @@ festival:
 # III Fernandinho – Festival Internacional de Tunas de Ponte de Lima (2006)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2006/iii-fernandinho.jpg){width=500}
+![Cartaz do III Fernandinho (2006)]({{ image_poster_dir }}/2006/iii-fernandinho.jpg){width=500}
 </figure>

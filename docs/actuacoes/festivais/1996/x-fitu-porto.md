@@ -16,5 +16,5 @@ festival:
 # X FITU "Cidade do Porto" (1996)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1996/x-fitu-porto.jpg){width=500}
+![Cartaz do X FITU "Cidade do Porto" (1996)]({{ image_poster_dir }}/1996/x-fitu-porto.jpg){width=500}
 </figure>

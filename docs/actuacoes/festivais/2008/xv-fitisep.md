@@ -16,5 +16,5 @@ festival:
 # XV FITISEP - Festival Internacional de Tunas do Instituto Superior de Engenharia do Porto (2008)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2008/xv-fitisep.jpg){width=500}
+![Cartaz do XV FITISEP (2008)]({{ image_poster_dir }}/2008/xv-fitisep.jpg){width=500}
 </figure>

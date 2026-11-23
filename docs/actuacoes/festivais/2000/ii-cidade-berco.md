@@ -15,5 +15,5 @@ festival:
 # II Cidade Berço – Festival Internacional de Tunas Universitárias (2000)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2000/ii-cidade-berco.jpg){width=500}
+![Cartaz do II Cidade Berço (2000)]({{ image_poster_dir }}/2000/ii-cidade-berco.jpg){width=500}
 </figure>

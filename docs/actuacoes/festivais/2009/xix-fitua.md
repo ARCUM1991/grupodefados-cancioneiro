@@ -26,5 +26,5 @@ festival:
 # XIX Fitua – Festival Internacional de Tunas da Universidade de Aveiro (2009)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2009/xix-fitua.jpg){width=500}
+![Cartaz do XIX Fitua (2009)]({{ image_poster_dir }}/2009/xix-fitua.jpg){width=500}
 </figure>

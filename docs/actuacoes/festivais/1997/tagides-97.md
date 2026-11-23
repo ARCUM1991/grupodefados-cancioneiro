@@ -16,5 +16,5 @@ festival:
 # Tágides '97 – Festival Internacional de Tunas Universitárias (1997)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1997/tagides-97.jpg){width=500}
+![Cartaz do Tágides '97 (1997)]({{ image_poster_dir }}/1997/tagides-97.jpg){width=500}
 </figure>

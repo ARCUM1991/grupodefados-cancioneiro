@@ -16,5 +16,5 @@ festival:
 # V TUIST – Festival Internacional de Tunas do Instituto Superior Técnico (1997)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1997/v-tuist.jpg){width=500}
+![Cartaz do V TUIST (1997)]({{ image_poster_dir }}/1997/v-tuist.jpg){width=500}
 </figure>

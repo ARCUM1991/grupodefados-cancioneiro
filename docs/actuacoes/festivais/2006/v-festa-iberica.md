@@ -17,5 +17,5 @@ festival:
 # V Festa Ibérica – Festival Ibérico de Tunas da Universidade de Trás-os-Montes e Alto Douro (2006)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2006/v-festa-iberica.jpg){width=500}
+![Cartaz do V Festa Ibérica (2006)]({{ image_poster_dir }}/2006/v-festa-iberica.jpg){width=500}
 </figure>

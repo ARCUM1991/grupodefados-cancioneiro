@@ -15,5 +15,5 @@ festival:
 # II Celta - Certame Internacional de Tunas Académicas (1995)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1995/ii-celta.jpg){width=500}
+![Cartaz do II Celta (1995)]({{ image_poster_dir }}/1995/ii-celta.jpg){width=500}
 </figure>

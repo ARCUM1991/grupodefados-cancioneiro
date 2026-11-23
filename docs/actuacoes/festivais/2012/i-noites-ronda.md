@@ -37,5 +37,5 @@ festival:
 # I Noites de Ronda (2012)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2012/i-noites-ronda.jpg){width=500}
+![Cartaz do I Noites de Ronda (2012)]({{ image_poster_dir }}/2012/i-noites-ronda.jpg){width=500}
 </figure>

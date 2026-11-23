@@ -16,5 +16,5 @@ festival:
 # V FITU "Cidade do Porto" (1991)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/1991/v-fitu-porto.jpg){width=500}
+![Cartaz do V FITU "Cidade do Porto" (1991)]({{ image_poster_dir }}/1991/v-fitu-porto.jpg){width=500}
 </figure>

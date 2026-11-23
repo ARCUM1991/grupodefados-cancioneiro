@@ -15,5 +15,5 @@ festival:
 # XI Celta – Certame Internacional de Tunas Académicas (2004)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2004/xi-celta.jpg){width=500}
+![Cartaz do XI Celta (2004)]({{ image_poster_dir }}/2004/xi-celta.jpg){width=500}
 </figure>

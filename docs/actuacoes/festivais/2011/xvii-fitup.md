@@ -18,5 +18,5 @@ festival:
 # XVII FITUP - Festival Internacional de Tunas da Universidade Portucalense (2011)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2011/xvii-fitup.jpg){width=500}
+![Cartaz do XVII FITUP (2011)]({{ image_poster_dir }}/2011/xvii-fitup.jpg){width=500}
 </figure>

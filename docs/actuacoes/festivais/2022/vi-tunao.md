@@ -34,5 +34,5 @@ festival:
 # VI Tunão - Festival de Tunas Femininas (2022)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2022/vi-tunao.jpg){width=500}
+![Cartaz do VI Tunão (2022)]({{ image_poster_dir }}/2022/vi-tunao.jpg){width=500}
 </figure>

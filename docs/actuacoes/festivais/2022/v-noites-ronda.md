@@ -38,5 +38,5 @@ festival:
 # V Noites de Ronda (2022)
 
 <figure markdown class="cartaz">
-![Icon]({{ image_poster_dir }}/2022/v-noites-ronda.jpg){width=500}
+![Cartaz do V Noites de Ronda (2022)]({{ image_poster_dir }}/2022/v-noites-ronda.jpg){width=500}
 </figure>
