@@ -4,6 +4,7 @@
  *
  *  - páginas, CSS, JavaScript e índice de pesquisa: primeiro a rede (para
  *    estarem sempre actuais), e a cópia guardada se a rede falhar ou demorar;
+ *    sem rede e sem cópia, uma página "Sem rede" que leva à página inicial;
  *  - imagens e letras: primeiro a cópia guardada;
  *  - o que vem de fora (áudios e partituras no Azure, Spotify, YouTube) não é
  *    guardado: é grande e precisa de rede.
@@ -34,27 +35,41 @@ const guardar = async (pedido, resposta) => {
   return resposta;
 };
 
+// Página para quando não há rede nem cópia guardada. Não se usa a página
+// inicial guardada no lugar da pedida: os caminhos relativos dela partem-se
+// noutro endereço e a página aparecia sem estilos.
+const semRede = () =>
+  new Response(
+    '<!doctype html><html lang="pt"><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+      "<title>Sem rede - Manual do Ensaiador</title>" +
+      "<style>body{font:17px/1.5 system-ui,sans-serif;margin:0;padding:2rem 1.25rem;" +
+      "background:#fff;color:#1d1d1f}main{max-width:32rem;margin:auto}" +
+      "a{display:inline-block;margin-top:1rem;padding:.75rem 1.1rem;border-radius:2rem;" +
+      "background:#a50d26;color:#fff;text-decoration:none}" +
+      "@media (prefers-color-scheme:dark){body{background:#17181c;color:#e8e8ea}}</style>" +
+      "<main><h1>Sem rede</h1>" +
+      "<p>Esta página ainda não foi guardada neste telemóvel. Volta a tentar quando tiveres rede.</p>" +
+      "<p>As cifras das músicas que já abriste, as tuas favoritas e as recentes abrem sem rede " +
+      "a partir da página inicial. As guias e as partituras precisam de rede.</p>" +
+      `<a href="${self.registration.scope}">Ir para a página inicial</a></main>`,
+    { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
+  );
+
 const redePrimeiro = async (pedido) => {
+  const guardada = await caches.match(pedido, { ignoreSearch: true });
+  // Só se desiste de uma rede lenta quando há uma cópia para mostrar; sem
+  // cópia, espera-se pela rede, que é melhor do que dizer "sem rede".
   const controlo = new AbortController();
-  const relogio = setTimeout(() => controlo.abort(), ESPERA_MS);
+  const relogio = guardada ? setTimeout(() => controlo.abort(), ESPERA_MS) : null;
   try {
     const resposta = await fetch(pedido, { signal: controlo.signal });
     clearTimeout(relogio);
     return await guardar(pedido, resposta);
   } catch (erro) {
     clearTimeout(relogio);
-    const guardada = await caches.match(pedido, { ignoreSearch: true });
     if (guardada) return guardada;
-    if (pedido.mode === "navigate") {
-      const inicio = await caches.match(self.registration.scope);
-      if (inicio) return inicio;
-      return new Response(
-        '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">' +
-          "<title>Sem rede</title><body style=\"font:16px system-ui;padding:2rem\">" +
-          "<h1>Sem rede</h1><p>Esta página ainda não foi guardada neste telemóvel. Volta a tentar quando tiveres rede.</p>",
-        { headers: { "Content-Type": "text/html; charset=utf-8" } }
-      );
-    }
+    if (pedido.mode === "navigate") return semRede();
     throw erro;
   }
 };
