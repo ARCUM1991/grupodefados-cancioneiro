@@ -1,3 +1,4 @@
+import json
 import logging
 import re
 import sys
@@ -27,6 +28,8 @@ log = logging.getLogger("mkdocs.plugins.festivais")
 # Dados dos festivais lidos em define_env e usados em on_post_page_macros.
 _FESTIVAIS: dict = {}
 _CATALOGO: dict = {}
+# Por página (endereço): os nomes sem acentos que on_post_build junta ao índice de pesquisa.
+_PESQUISA_NOMES: dict[str, list[str]] = {}
 
 
 def _no_repositorio(conf: dict, caminho: str, novo: str | None = None) -> str | None:
@@ -219,8 +222,8 @@ def on_post_page_macros(env):
         env.markdown, caminho, Path(env.conf["docs_dir"]), raiz
     )
 
-    # Pesquisa do site sem acentos: o título (e os outros nomes da música) sem
-    # acentos, num parágrafo escondido no fim da página.
+    # Pesquisa do site sem acentos: o título (e os outros nomes da música ou do
+    # festival) sem acentos, guardados para o índice de pesquisa.
     _m = _PAGINA_INDICE_MUSICA.match(caminho)
     _mus = _CATALOGO["cat"].musicas.get(_m.group(1)) if _m and "cat" in _CATALOGO else None
     _fest = _FESTIVAIS.get("por_pagina", {}).get(caminho)
@@ -229,7 +232,9 @@ def on_post_page_macros(env):
         _nomes += [_mus.titulo, *_mus.nomes_alternativos]
     if _fest is not None:
         _nomes.append(_fest.nome)
-    _fim_da_pagina = _navegacao.palavras_de_pesquisa(*_nomes)
+    # Pesquisa sem acentos: os nomes entram no índice no fim do build (on_post_build).
+    _PESQUISA_NOMES[getattr(pagina, "url", "") or ""] = _navegacao.nomes_sem_acentos(*_nomes)
+    _fim_da_pagina = ""
     # Anterior / seguinte: músicas por ordem alfabética, festivais por data.
     if _mus:
         ordem = sorted(_CATALOGO["cat"].musicas.values(), key=lambda x: _navegacao.sem_acentos(x.titulo))
@@ -352,5 +357,12 @@ def on_post_page_macros(env):
 
 
 def on_post_build(env):
-    """As cifras deixaram de ser páginas: os endereços antigos reencaminham para a música."""
+    """Depois do build: os endereços antigos das cifras reencaminham para a música,
+    e o índice de pesquisa ganha as palavras sem acentos."""
     _cifras.redirecionar(Path(env.conf["site_dir"]), Path(env.conf["docs_dir"]))
+    indice = Path(env.conf["site_dir"]) / "search" / "search_index.json"
+    if indice.exists():
+        dados = json.loads(indice.read_text(encoding="utf-8"))
+        n = _navegacao.indice_sem_acentos(dados, _PESQUISA_NOMES)
+        indice.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        log.info("Pesquisa sem acentos: %d entradas do índice com palavras sem acentos", n)

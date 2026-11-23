@@ -215,3 +215,30 @@ def test_onde_corrigir():
     assert "<code>catalogo/musicas/sonho.yaml</code>" in html
     assert "<li>Cifra: no Cancioneiro da Tuna</li>" in html  # sem ligação
     assert 'href="/raiz/como-contribuir/#encontrei-um-erro"' in html
+
+
+def test_indice_de_pesquisa_sem_acentos():
+    from biblioteca import navegacao
+
+    indice = {
+        "docs": [
+            {"location": "musicas/ai-coracao/", "title": "Ai Coração", "text": "<p>Médios baixos e acordeão, 1ª voz</p>"},
+            {"location": "x/", "title": "Sonho", "text": "<p>sem acentos aqui</p>"},
+        ]
+    }
+    assert navegacao.indice_sem_acentos(indice) == 1
+    texto = indice["docs"][0]["text"]
+    assert texto.startswith("<p>Médios baixos e acordeão, 1ª voz</p>")  # o original fica igual
+    assert texto.endswith('<p class="pesquisa-sem-acentos">coracao medios acordeao</p>')
+    assert indice["docs"][1]["text"] == "<p>sem acentos aqui</p>"  # nada a acrescentar
+    # os nomes de cada página (ex.: nomes alternativos) entram na entrada da página
+    outro = {"docs": [{"location": "musicas/sonho/", "title": "Sonho", "text": "<p>x</p>"}]}
+    assert navegacao.indice_sem_acentos(outro, {"musicas/sonho/": ["o sonho"]}) == 1
+    assert outro["docs"][0]["text"].endswith('<p class="pesquisa-sem-acentos">o sonho</p>')
+
+
+def test_caixas_fora_do_indice_de_pesquisa():
+    from biblioteca import navegacao
+
+    assert "data-search-exclude" in navegacao.vizinhas(("A", "/a/"), None)
+    assert "data-search-exclude" in navegacao.onde_corrigir([("Ficha", "f.yaml", "https://x")], "/c/")

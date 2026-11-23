@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from html import escape
+from html import escape, unescape
 
 
 def sem_acentos(texto: str) -> str:
@@ -15,18 +15,45 @@ def sem_acentos(texto: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", " ", t.lower())).strip()
 
 
-def palavras_de_pesquisa(*textos: str) -> str:
-    """Parágrafo escondido com os títulos sem acentos, para a pesquisa do site
-    encontrar "boemia" ou "palmares". Vazio se nada mudar ao tirar os acentos."""
+def nomes_sem_acentos(*textos: str) -> list[str]:
+    """Os títulos (e outros nomes) sem acentos, para a pesquisa do site encontrar
+    "boemia" ou "palmares". Só os que mudam ao tirar os acentos, sem repetir."""
     vistos, out = set(), []
     for t in textos:
         s = sem_acentos(t or "")
         if s and s != re.sub(r"\s+", " ", (t or "").lower()).strip() and s not in vistos:
             vistos.add(s)
             out.append(s)
-    if not out:
-        return ""
-    return f'\n\n<p class="pesquisa-sem-acentos" aria-hidden="true">{escape(" · ".join(out))}</p>\n'
+    return out
+
+
+_PALAVRA = re.compile(r"[^\W\d_]+")
+_ETIQUETA = re.compile(r"<[^>]+>")
+
+
+def indice_sem_acentos(indice: dict, nomes: dict[str, list[str]] | None = None) -> int:
+    """Acrescenta a cada entrada do índice de pesquisa (search_index.json do
+    Material) as suas palavras acentuadas escritas sem acentos, num parágrafo
+    escondido. Assim "coracao" encontra o mesmo que "coração" no texto todo, e
+    não só nos títulos; os resultados continuam a mostrar o texto original.
+
+    ``nomes``: por página (endereço, ex. "musicas/sonho/"), outros nomes sem
+    acentos (títulos, nomes alternativos), que entram na entrada da página.
+    Devolve quantas entradas mudaram."""
+    nomes = nomes or {}
+    mudadas = 0
+    for doc in indice.get("docs", []):
+        texto = doc.get("text") or ""
+        limpo = unescape(_ETIQUETA.sub(" ", f"{doc.get('title') or ''} {texto}"))
+        novas: dict[str, None] = dict.fromkeys(nomes.get(doc.get("location", ""), []))
+        for palavra in _PALAVRA.findall(limpo):
+            sem = sem_acentos(palavra)
+            if len(sem) > 2 and sem != palavra.lower():
+                novas.setdefault(sem, None)
+        if novas:
+            doc["text"] = f'{texto}<p class="pesquisa-sem-acentos">{" ".join(novas)}</p>'
+            mudadas += 1
+    return mudadas
 
 
 def vizinhas(anterior: tuple[str, str] | None, seguinte: tuple[str, str] | None,
@@ -45,7 +72,8 @@ def vizinhas(anterior: tuple[str, str] | None, seguinte: tuple[str, str] | None,
             f'<a class="vizinhas__seguinte" href="{escape(seguinte[1], quote=True)}">'
             f"<small>{rotulos[1]} →</small>{escape(seguinte[0])}</a>"
         )
-    return f'\n\n<nav class="vizinhas" aria-label="Páginas vizinhas">{"".join(partes)}</nav>\n'
+    # data-search-exclude: fora do índice de pesquisa (aparecia no texto dos resultados)
+    return f'\n\n<nav class="vizinhas" data-search-exclude aria-label="Páginas vizinhas">{"".join(partes)}</nav>\n'
 
 
 def onde_corrigir(itens: list[tuple[str, str, str | None]], contribuir_url: str) -> str:
@@ -66,7 +94,7 @@ def onde_corrigir(itens: list[tuple[str, str, str | None]], contribuir_url: str)
         else:
             linhas.append(f"<li>{escape(oque)}: {escape(onde)}</li>")
     return (
-        '\n\n<aside class="onde-corrigir" aria-label="Onde se corrige esta página">'
+        '\n\n<aside class="onde-corrigir" data-search-exclude aria-label="Onde se corrige esta página">'
         '<p class="onde-corrigir__titulo">Encontraste um erro? Corrige-se aqui:</p>'
         f'<ul>{"".join(linhas)}</ul>'
         '<p class="onde-corrigir__nota">As ligações abrem o ficheiro no GitHub e pedem acesso ao '
