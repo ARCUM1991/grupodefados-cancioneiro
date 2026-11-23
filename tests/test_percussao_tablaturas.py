@@ -115,12 +115,12 @@ def test_pagina_de_musica_arrumada():
     md = (
         "# Sonho { .musica-capa__titulo }\n\n"
         '<ul class="musica-capa__pilulas"><li>Em</li></ul>\n\n'
-        "## Cifra {#cifra}\n\n[Em]x\n\n## Material\n\n### Guias\n\nz\n\n"
+        "## Cifra {#cifra}\n\n[Em]x\n\n## Por instrumento {#por-instrumento}\n\nz\n\n"
         "## Recursos\n\n\n## Letra\n\n<!-- por escrever -->\n\n## Notas\n\nUma nota.\n"
     )
     out = pm.sem_seccoes_vazias(md)
     assert "## Recursos" not in out and "## Letra" not in out and "## Notas\n\nUma nota." in out
     out = pm.com_atalhos(out)
     assert out.index("musica-capa__pilulas") < out.index('<nav class="saltos"') < out.index("## Cifra")
-    assert '<a href="#cifra">Cifra</a><a href="#guias">Guias</a>' in out
+    assert '<a href="#cifra">Cifra</a><a href="#por-instrumento">Por instrumento</a>' in out
     assert pm.atalhos("# T\n\n## Cifra\n") == ""  # um só destino não precisa de atalhos

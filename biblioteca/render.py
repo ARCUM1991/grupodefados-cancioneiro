@@ -234,34 +234,14 @@ def material(cat: Catalogo, slug: str | None) -> str:
     for f in m.ficheiros:
         por_tipo.setdefault(f.tipo, []).append(f)
 
+    # O que é de um instrumento (guias, e partituras ou tablaturas com instrumento)
+    # vai para "Por instrumento" (material_por_instrumento); aqui fica o material geral.
     if por_tipo.get("partitura"):
-        seccao("Partitura", _itens(cat, por_tipo["partitura"]))
+        gerais = [f for f in por_tipo["partitura"] if not _e_de_um_instrumento(f)]
+        if gerais:
+            seccao("Partitura", _itens(cat, gerais))
     if por_tipo.get("audio"):
         seccao("Áudio", _itens(cat, por_tipo["audio"]))
-    if por_tipo.get("guia"):
-        # Uma guia de cada vez: escolhe-se o instrumento (ou o naipe das vozes)
-        # e só essa fica à vista (biblioteca.js); sem JS vêem-se todas.
-        grupos = _grupos_de_guias(cat, por_tipo["guia"])
-        blocos = [
-            f'<section class="guias-instrumento" data-instrumento="{escape(chave)}">'
-            f'<h4 id="guias-{escape(chave)}">'
-            f"{escape(nome)}</h4>\n{_itens(cat, fs)}\n</section>"
-            for chave, nome, fs in grupos
-        ]
-        escolha = ""
-        if len(grupos) > 1:
-            botoes = "".join(
-                f'<button type="button" data-instrumento="{escape(chave)}" aria-pressed="{"true" if i == 0 else "false"}">'
-                f"{escape(nome)}</button>"
-                for i, (chave, nome, _) in enumerate(grupos)
-            )
-            escolha = (
-                '<div class="escolha-instrumento" role="group" '
-                f'aria-label="Mostrar as guias de">{botoes}</div>\n'
-            )
-        seccao("Guias", escolha + "\n".join(blocos))
-    if por_tipo.get("tablatura"):
-        seccao("Tablaturas", _itens(cat, por_tipo["tablatura"]))
     if por_tipo.get("outro"):
         seccao("Outros ficheiros", _itens(cat, por_tipo["outro"]))
 
@@ -274,7 +254,105 @@ def material(cat: Catalogo, slug: str | None) -> str:
             "    Estas pastas da Drive ainda não foram passadas para o manual:\n\n"
             f"{itens}\n"
         )
+    if not partes:
+        return ""  # só há material de instrumentos: fica todo em "Por instrumento"
     return "\n## Material\n" + "".join(partes)
+
+
+def escolha_do_meu_instrumento(cat: Catalogo) -> str:
+    """"O instrumento que tocas": escolhe-se uma vez (página inicial e página
+    Instrumentos) e fica guardado no telemóvel (biblioteca.js). Nas músicas,
+    vem escolhido o material desse instrumento."""
+    vozes = "".join(
+        f'<option value="vozes-{escape(v)}">{escape(n)}</option>' for v, n in VOZ_NOME.items() if v
+    )
+    instrumentos = "".join(
+        f'<option value="{escape(s)}">{escape(n)}</option>' for s, n in cat.instrumentos.items() if s != "vozes"
+    )
+    return (
+        '<div class="meu-instrumento" id="o-meu-instrumento">'
+        '<label class="meu-instrumento__rotulo" for="meu-instrumento-escolha">O instrumento que tocas</label>'
+        '<select id="meu-instrumento-escolha" class="meu-instrumento__escolha">'
+        '<option value="">Ainda não escolhi</option>'
+        f'<optgroup label="Vozes">{vozes}</optgroup>'
+        f'<optgroup label="Instrumentos">{instrumentos}</optgroup>'
+        "</select>"
+        '<p class="meu-instrumento__nota" role="status">Nas músicas, vem escolhido o material deste '
+        "instrumento; os outros ficam a um toque. Fica guardado neste telemóvel.</p>"
+        "</div>"
+    )
+
+
+# Instrumentos de percussão: a tabela "o que leva" da música vai para o painel
+# "percussao"; quem toca cajón ou pandeireta cai lá se a música não tiver o seu.
+PERCUSSAO_FAMILIA = ("percussao", "cajon", "pandeiretas")
+
+
+def _e_de_um_instrumento(f: Ficheiro) -> bool:
+    return f.tipo == "guia" or (f.tipo in ("partitura", "tablatura") and bool(f.instrumento))
+
+
+def material_por_instrumento(cat: Catalogo, slug: str, extras: dict[str, list[tuple[str, str]]] | None = None) -> str:
+    """'## Por instrumento': um painel por instrumento (ou naipe das vozes) com o
+    que é só dele (guias, tablatura, percussão, partituras desse instrumento).
+
+    O biblioteca.js mostra um painel de cada vez: o do instrumento que a pessoa
+    toca (escolhido na página inicial), e os outros a um toque. Sem JS vêem-se
+    todos. Cada painel tem id ``guias-<chave>`` (ligações da página Instrumentos).
+
+    ``extras``: blocos que não vêm do catálogo, por chave, como
+    ``{"bandolim": [("Tablatura {#tablatura}", markdown)]}``; vêm antes das guias.
+    """
+    m = cat.musicas.get(slug)
+    if m is None:
+        return ""
+    paineis: dict[str, dict] = {}
+
+    def painel(chave: str, nome: str) -> dict:
+        return paineis.setdefault(chave, {"nome": nome, "blocos": []})
+
+    for chave, blocos in (extras or {}).items():
+        painel(chave, cat.instrumentos.get(chave, chave))["blocos"].extend(blocos)
+    guias = [f for f in m.ficheiros if f.tipo == "guia"]
+    for chave, nome, fs in _grupos_de_guias(cat, guias):
+        painel(chave, nome)["blocos"].append(("Guias", _itens(cat, fs)))
+    titulos = {"partitura": "Partituras", "tablatura": "Tablaturas"}
+    for tipo, titulo in titulos.items():
+        fs = [f for f in m.ficheiros if f.tipo == tipo and f.instrumento]
+        for instr, doinstr in _por_instrumento(cat, fs):
+            painel(instr, cat.instrumentos.get(instr, instr))["blocos"].append((titulo, _itens(cat, doinstr)))
+    if not paineis:
+        return ""
+
+    ordem_vozes = list(VOZ_NOME)
+    ordem_instr = list(cat.instrumentos)
+
+    def posicao(chave: str) -> tuple:
+        if chave == "vozes" or chave.startswith("vozes-"):
+            voz = chave[len("vozes-"):] if chave.startswith("vozes-") else ""
+            return (0, ordem_vozes.index(voz) if voz in ordem_vozes else len(ordem_vozes))
+        return (1, ordem_instr.index(chave) if chave in ordem_instr else len(ordem_instr), chave)
+
+    chaves = sorted(paineis, key=posicao)
+    escolha = ""
+    if len(chaves) > 1:
+        botoes = "".join(
+            f'<button type="button" data-instrumento="{escape(c)}" aria-pressed="{"true" if i == 0 else "false"}">'
+            f"{escape(paineis[c]['nome'])}</button>"
+            for i, c in enumerate(chaves)
+        )
+        escolha = (
+            '<div class="escolha-instrumento" role="group" '
+            f'aria-label="Mostrar o material de">{botoes}</div>\n'
+        )
+    blocos = []
+    for c in chaves:
+        conteudo = "".join(f"\n### {titulo}\n\n{html}\n" for titulo, html in paineis[c]["blocos"])
+        blocos.append(
+            f'<div class="por-instrumento" id="guias-{escape(c)}" data-instrumento="{escape(c)}" '
+            f'data-nome="{escape(paineis[c]["nome"], quote=True)}" markdown>\n{conteudo}\n</div>'
+        )
+    return "## Por instrumento {#por-instrumento}\n\n" + escolha + "\n" + "\n\n".join(blocos) + "\n"
 
 
 # ------------------------------------------------------------------- vistas

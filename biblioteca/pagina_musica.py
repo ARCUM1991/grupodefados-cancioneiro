@@ -13,11 +13,9 @@ _SECCAO = re.compile(r"^## (?P<titulo>[^\n{]+?)\s*(?:\{[^}]*\})?\n(?P<corpo>.*?)
 # (texto do atalho, âncora, marca que diz que a secção existe)
 _ATALHOS = [
     ("Cifra", "cifra", "## Cifra"),
-    ("Tablatura", "tablatura", "## Tablatura"),
-    ("Guias", "guias", "### Guias"),
+    ("Por instrumento", "por-instrumento", "## Por instrumento"),
     ("Partitura", "partitura", "### Partitura"),
     ("Áudio", "audio", "### Áudio"),
-    ("Percussão", "percussao", "## Percussão"),
     ("Onde a tocámos", "onde-a-tocamos", "## Onde a tocámos"),
 ]
 _FIM_DA_CAPA = re.compile(r'^(<ul class="musica-capa__pilulas">.*</ul>|<div class="musica-capa__fim"></div>)\n', re.M)

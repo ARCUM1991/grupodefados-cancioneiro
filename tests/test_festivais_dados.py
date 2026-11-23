@@ -143,6 +143,8 @@ def test_palmares_tabela_e_onde_tocamos(tmp_path: Path):
     assert "2024 · [XVI Ciclone](/raiz/actuacoes/festivais/2024/xvi-ciclone/)" in onde
     assert "[vídeo em 1:59](https://www.youtube.com/watch?v=abcdefghijk&t=119s)" in onde
     assert "2023 · [XI Padrecos]" in onde
+    # sempre recolhida, mesmo com poucas actuações
+    assert '<details class="recolhida" markdown><summary>2 actuações</summary>' in onde
     assert fd.onde_tocamos("nada", festivais, CTX) == ""
 
 

@@ -1,5 +1,7 @@
 # Instrumentos
 
+{{ meu_instrumento() }}
+
 ## Guias por instrumento
 
 Para cada instrumento: as músicas que já têm guia no manual, as que têm guia

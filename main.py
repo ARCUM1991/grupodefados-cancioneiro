@@ -121,6 +121,10 @@ def define_env(env):
         return _render.por_instrumento(cat, ctx)
 
     @env.macro
+    def meu_instrumento():
+        return _render.escolha_do_meu_instrumento(cat)
+
+    @env.macro
     def estado_biblioteca():
         return _render.estado_biblioteca(cat, ctx)
 
@@ -321,14 +325,21 @@ def on_post_page_macros(env):
         if _cifras.tem_cifra(docs, m.group(1)):
             texto = _cifras.ficheiro(docs, m.group(1)).read_text(encoding="utf-8")
             env.markdown = _cifras.inserir(env.markdown, _cifras.seccao(texto, _editar("cifra.md")))
-        # A tablatura de bandolim logo a seguir à cifra (também antes da ficha).
+        # O que é de um instrumento (guias, tablatura de bandolim, percussão) fica
+        # num painel por instrumento, depois da ficha e antes do material geral.
+        sem_titulo = lambda bloco: re.sub(r"^## [^\n]*\n", "", bloco, count=1).strip()  # noqa: E731
+        extras: dict[str, list[tuple[str, str]]] = {}
         if _tablaturas.tem_tablatura(docs, m.group(1)):
             texto = _tablaturas.ficheiro(docs, m.group(1)).read_text(encoding="utf-8")
-            env.markdown = _cifras.inserir(env.markdown, _tablaturas.seccao(texto, _editar("tablatura.md")))
-        # A percussão antes do material.
+            bloco = _tablaturas.seccao(texto, _editar("tablatura.md"))
+            extras.setdefault("bandolim", []).append(("Tablatura {#tablatura}", sem_titulo(bloco)))
         if "percussao" in _CATALOGO:
+            bloco = _percussao.seccao(_CATALOGO["percussao"], m.group(1), raiz)
+            if bloco:
+                extras.setdefault("percussao", []).append(("Percussão {#percussao}", sem_titulo(bloco)))
+        if "cat" in _CATALOGO:
             env.markdown = _percussao.inserir(
-                env.markdown, _percussao.seccao(_CATALOGO["percussao"], m.group(1), raiz)
+                env.markdown, _render.material_por_instrumento(_CATALOGO["cat"], m.group(1), extras)
             )
 
     # Página de uma música: em que álbuns foi gravada.

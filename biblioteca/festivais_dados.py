@@ -462,12 +462,9 @@ def onde_tocamos(slug: str, festivais: list[Festival], ctx: Contexto) -> str:
     if not linhas:
         return ""
     lista = "\n".join(linhas)
-    if len(linhas) > 6:
-        # consulta ocasional: fica recolhida para não alongar a página
-        lista = (
-            f'<details class="recolhida" markdown><summary>{len(linhas)} actuações</summary>\n\n'
-            f"{lista}\n\n</details>"
-        )
+    # consulta ocasional: fica sempre recolhida, para não alongar a página
+    resumo = f'{len(linhas)} {"actuação" if len(linhas) == 1 else "actuações"}'
+    lista = f'<details class="recolhida" markdown><summary>{resumo}</summary>\n\n{lista}\n\n</details>'
     return "## Onde a tocámos\n\n" + lista + "\n"
 
 

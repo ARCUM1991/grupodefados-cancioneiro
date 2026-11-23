@@ -53,18 +53,53 @@ def test_material_leitores_por_extensao():
 
 
 def test_material_agrupa_guias_pela_ordem_do_vocabulario():
-    html = render.material(_cat(), "essencia")
+    cat = _cat()
+    geral = render.material(cat, "essencia")
+    # o material geral fica em "Material"; as guias vão para "Por instrumento"
+    assert geral.index("### Partitura") < geral.index("### Áudio")
+    assert "### Guias" not in geral and "GUIAS/Braguesa/Essência" in geral
+    html = render.material_por_instrumento(cat, "essencia")
+    assert html.startswith("## Por instrumento {#por-instrumento}")
     # as vozes vêm por naipe (aqui só há baixos), antes dos outros instrumentos
     assert html.index('id="guias-vozes-baixo"') < html.index('id="guias-bandolim"') < html.index('id="guias-trompete"')
-    assert html.index("### Partitura") < html.index("### Áudio") < html.index("### Guias")
-    assert "GUIAS/Braguesa/Essência" in html
     # escolha: um botão por instrumento (ou naipe), sem "Todos"; o primeiro vem escolhido
     escolha = html[html.index('class="escolha-instrumento"'):html.index("</div>", html.index('class="escolha-instrumento"'))]
     assert ">Todos<" not in escolha
     assert escolha.index(">Baixos<") < escolha.index(">Bandolim<") < escolha.index(">Trompete<")
     assert 'data-instrumento="vozes-baixo" aria-pressed="true">Baixos<' in escolha
     assert 'data-instrumento="bandolim" aria-pressed="false">Bandolim<' in escolha
-    assert '<section class="guias-instrumento" data-instrumento="bandolim">' in html
+    assert '<div class="por-instrumento" id="guias-bandolim" data-instrumento="bandolim" data-nome="Bandolim" markdown>' in html
+
+
+def test_por_instrumento_com_tablatura_e_percussao():
+    cat = _cat()
+    cat.instrumentos["percussao"] = "Percussão"
+    extras = {
+        "bandolim": [("Tablatura {#tablatura}", "TAB")],
+        "percussao": [("Percussão {#percussao}", "TABELA")],
+    }
+    html = render.material_por_instrumento(cat, "essencia", extras)
+    bandolim = html[html.index('id="guias-bandolim"'):html.index("</div>", html.index('id="guias-bandolim"'))]
+    # a tablatura vem antes das guias, no painel do bandolim
+    assert bandolim.index("### Tablatura {#tablatura}") < bandolim.index("### Guias")
+    # a percussão tem painel (e botão) mesmo sem guias de percussão
+    assert 'data-instrumento="percussao" aria-pressed="false">Percussão<' in html
+    assert '<div class="por-instrumento" id="guias-percussao"' in html and "TABELA" in html
+    # só material de instrumentos: não há secção "Material"
+    cat.musicas["fim"] = Musica(slug="fim", titulo="Fim", ficheiros=[Ficheiro("guia", "B", "musicas/fim/b.mp3", "bandolim")])
+    assert render.material(cat, "fim") == ""
+    # um só instrumento: sem botões
+    so_um = render.material_por_instrumento(cat, "fim")
+    assert "escolha-instrumento" not in so_um and 'id="guias-bandolim"' in so_um
+    assert render.material_por_instrumento(cat, "sonho") == ""  # sem nada de instrumentos
+
+
+def test_escolha_do_meu_instrumento():
+    html = render.escolha_do_meu_instrumento(_cat())
+    assert 'id="o-meu-instrumento"' in html and '<option value="">Ainda não escolhi</option>' in html
+    assert '<option value="vozes-medio-baixo">Médios baixos</option>' in html
+    assert '<option value="bandolim">Bandolim</option>' in html
+    assert 'value="vozes"' not in html  # "Outras vozes" não é um naipe que se escolha
 
 
 def test_vozes_separadas_por_naipe():
@@ -72,7 +107,7 @@ def test_vozes_separadas_por_naipe():
     fs = cat.musicas["essencia"].ficheiros
     fs.append(Ficheiro("guia", "Médios altos", "musicas/essencia/guias/vozes/ma.mp3", "vozes", "medio-alto"))
     fs.append(Ficheiro("guia", "Solista", "musicas/essencia/guias/vozes/solo.mp3", "vozes"))
-    html = render.material(cat, "essencia")
+    html = render.material_por_instrumento(cat, "essencia")
     # do mais agudo ao mais grave; as guias sem naipe ficam em "Outras vozes"
     assert html.index('id="guias-vozes-medio-alto"') < html.index('id="guias-vozes-baixo"') < html.index('id="guias-vozes"')
     assert ">Outras vozes<" in html
@@ -176,7 +211,7 @@ def test_video_tocavel_e_nao_tocavel():
         Ficheiro("guia", "Guia", "musicas/fim/guias/bandolim/guia.mp4", "bandolim"),
         Ficheiro("guia", "Antigo", "musicas/fim/guias/bandolim/antigo.avi", "bandolim"),
     ]
-    html = render.material(cat, "fim")
+    html = render.material_por_instrumento(cat, "fim")
     assert '<video controls preload="none" playsinline src="https://exemplo.test/material/musicas/fim/guias/bandolim/guia.mp4"' in html
     linha = next(l for l in html.splitlines() if "antigo.avi" in l)
     assert "<video" not in linha and "Descarregar AVI" in linha

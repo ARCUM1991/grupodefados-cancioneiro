@@ -21,15 +21,17 @@
       return "";
     }
   };
-  // Guarda o instrumento (ou naipe) e o nome que se mostra, para o aviso
-  // "esta música não tem guia de …" nas músicas que não o têm.
+  // O instrumento que a pessoa toca (ou o naipe das vozes) e o nome que se
+  // mostra. Escolhe-se em "O instrumento que tocas" (página inicial e página
+  // Instrumentos); nas músicas vem escolhido o material dele.
   const guardar = (valor, nome) => {
     try {
       if (valor) localStorage.setItem(CHAVE, valor);
       else localStorage.removeItem(CHAVE);
-      if (nome) localStorage.setItem(CHAVE_NOME, nome);
+      if (valor && nome) localStorage.setItem(CHAVE_NOME, nome);
+      else localStorage.removeItem(CHAVE_NOME);
     } catch (e) {
-      /* sem armazenamento (modo privado): a escolha vale só nesta página */
+      /* sem armazenamento (modo privado): não fica guardado */
     }
   };
   const semAcentos = (texto) =>
@@ -39,61 +41,91 @@
       .toLowerCase()
       .trim();
 
+  // Quem toca cajón ou pandeireta cai na percussão, se a música não tiver o seu.
+  const PERCUSSAO = ["percussao", "cajon", "pandeiretas"];
+
+  // "O instrumento que tocas": a escolha que fica guardada.
+  function meuInstrumento(el) {
+    const escolha = el.querySelector("select");
+    const nota = el.querySelector(".meu-instrumento__nota");
+    if (!escolha) return;
+    escolha.value = ler();
+    if (escolha.value !== ler()) escolha.value = ""; // guardado de uma versão antiga
+    escolha.addEventListener("change", () => {
+      const opcao = escolha.selectedOptions[0];
+      guardar(escolha.value, opcao ? opcao.textContent : "");
+      if (nota) {
+        nota.textContent = escolha.value
+          ? `Guardado: nas músicas vem escolhido ${opcao.textContent}.`
+          : "Sem instrumento: nas músicas vem escolhido o primeiro.";
+      }
+    });
+  }
+
+  // Página da música, "Por instrumento": um painel por instrumento (ou naipe)
+  // e só um à vista. Vem escolhido o que a pessoa toca; trocar aqui vale só
+  // para esta visita (a escolha guardada muda em "O instrumento que tocas").
   function escolhaDeInstrumento(grupo) {
     const botoes = [...grupo.querySelectorAll("button")];
-    const seccoes = [...grupo.parentElement.querySelectorAll(".guias-instrumento")];
+    const paineis = [...grupo.parentElement.querySelectorAll(".por-instrumento")];
     const chaves = botoes.map((b) => b.dataset.instrumento);
+    const meu = ler();
+    const nomeMeu = ler(CHAVE_NOME);
 
-    // Uma guia de cada vez. Se o pedido não existe nesta música, tenta o mesmo
-    // instrumento (ex.: "vozes" guardado de antes → o primeiro naipe das
-    // vozes); senão fica a primeira guia.
+    // O pedido; senão o mesmo instrumento (outro naipe das vozes, outra
+    // percussão); senão o primeiro.
     const escolher = (pedido) =>
       chaves.find((c) => c === pedido) ||
       (pedido && chaves.find((c) => c.split("-")[0] === pedido.split("-")[0])) ||
+      (PERCUSSAO.includes(pedido) && chaves.find((c) => PERCUSSAO.includes(c))) ||
       chaves[0];
 
-    // Quando a escolha guardada não existe nesta música, diz-se qual falta em
-    // vez de mostrar outra guia sem aviso (ex.: Baixos no lugar de Médios baixos).
-    const aviso = document.createElement("p");
-    aviso.className = "escolha-instrumento__aviso";
-    aviso.setAttribute("role", "status");
-    aviso.hidden = true;
-    grupo.after(aviso);
+    botoes.forEach((b) => {
+      if (meu && b.dataset.instrumento === meu) {
+        b.classList.add("escolha-instrumento__meu");
+        b.title = "O instrumento que tocas";
+      }
+    });
 
-    const aplicar = (instrumento, avisar = false) => {
+    // Por baixo dos botões: o convite para escolher o instrumento, ou o aviso
+    // de que esta música não tem o da pessoa.
+    const nota = document.createElement("p");
+    nota.className = "escolha-instrumento__aviso";
+    if (!meu) {
+      const inicio = document.querySelector("a.md-logo")?.href || "/";
+      const a = document.createElement("a");
+      a.href = inicio.replace(/#.*$/, "") + "#o-meu-instrumento";
+      a.textContent = "Escolhe o instrumento que tocas";
+      nota.append(a, " e é o material dele que aparece aqui primeiro.");
+    } else if (escolher(meu) !== meu && nomeMeu) {
+      nota.textContent = `Esta música não tem material de ${nomeMeu}.`;
+    }
+    if (nota.childNodes.length) grupo.after(nota);
+
+    const aplicar = (instrumento) => {
       const activo = escolher(instrumento);
       botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.instrumento === activo)));
-      seccoes.forEach((s) => {
-        s.hidden = s.dataset.instrumento !== activo;
+      paineis.forEach((p) => {
+        p.hidden = p.dataset.instrumento !== activo;
       });
-      const nome = ler(CHAVE_NOME);
-      aviso.hidden = !(avisar && instrumento && activo !== instrumento && nome);
-      if (!aviso.hidden) aviso.textContent = `Esta música não tem guia de ${nome}.`;
       return activo;
     };
 
-    const nomeDe = (chave) => botoes.find((b) => b.dataset.instrumento === chave)?.textContent.trim() || "";
-
-    // Uma ligação para #guias-<instrumento> (vinda da página Instrumentos)
-    // abre essa guia, leva até ela e fica a ser a escolha para as músicas
-    // seguintes, como se se tivesse tocado no botão.
+    // Uma ligação para dentro de um painel (#guias-bandolim da página
+    // Instrumentos, #percussao, #tablatura) abre esse painel e leva até lá.
     const daLigacao = () => {
-      const m = decodeURIComponent(location.hash).match(/^#guias-(.+)$/);
-      if (!m || !chaves.includes(m[1])) return false;
-      guardar(m[1], nomeDe(m[1]));
-      aplicar(m[1]);
-      document.getElementById(`guias-${m[1]}`)?.scrollIntoView({ block: "start" });
+      const id = decodeURIComponent(location.hash.slice(1));
+      const alvo = id ? document.getElementById(id) : null;
+      const painel = alvo?.closest(".por-instrumento");
+      if (!painel) return false;
+      aplicar(painel.dataset.instrumento);
+      alvo.scrollIntoView({ block: "start" });
       return true;
     };
 
-    botoes.forEach((b) =>
-      b.addEventListener("click", () => {
-        guardar(b.dataset.instrumento, nomeDe(b.dataset.instrumento));
-        aplicar(b.dataset.instrumento);
-      })
-    );
+    botoes.forEach((b) => b.addEventListener("click", () => aplicar(b.dataset.instrumento)));
     window.addEventListener("hashchange", daLigacao);
-    if (!daLigacao()) aplicar(ler(), true);
+    if (!daLigacao()) aplicar(meu);
   }
 
   // Filtro das listas (músicas e festivais): procura pelo nome sem ligar a
@@ -641,6 +673,10 @@
     document.querySelectorAll(".localizador:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
       localizador(el);
+    });
+    document.querySelectorAll(".meu-instrumento:not([data-ligado])").forEach((el) => {
+      el.dataset.ligado = "1";
+      meuInstrumento(el);
     });
     document.querySelectorAll(".escolha-instrumento:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";

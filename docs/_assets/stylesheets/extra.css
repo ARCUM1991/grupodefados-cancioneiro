@@ -2118,6 +2118,43 @@ figure.cartaz img {
   color: var(--md-default-fg-color--light);
   font-size: 0.75rem;
 }
+/* o instrumento que a pessoa toca, entre os botões */
+.escolha-instrumento button.escolha-instrumento__meu::after {
+  content: " · o teu";
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+/* "O instrumento que tocas" (página inicial e Instrumentos) */
+.md-typeset .meu-instrumento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin: 1.2rem 0 1.6rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 0.6rem;
+}
+.md-typeset .meu-instrumento__rotulo {
+  font-weight: 600;
+}
+.md-typeset .meu-instrumento__escolha {
+  min-height: 2.75rem; /* 44 px */
+  padding: 0 0.8rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 2rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit;
+  font-size: 0.85rem;
+}
+.md-typeset .meu-instrumento__nota {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+}
 
 /* Filtro do índice de músicas */
 .filtro-musicas {
@@ -2237,11 +2274,12 @@ figure.cartaz img {
   font-size: 0.8rem;
   white-space: nowrap;
 }
-.md-typeset .guias-instrumento h4 {
-  margin: 1.4rem 0 0.4rem;
-}
-.md-typeset .guias-instrumento[hidden] {
+/* Página da música, "Por instrumento": um painel de cada vez (biblioteca.js) */
+.md-typeset .por-instrumento[hidden] {
   display: none;
+}
+.md-typeset .por-instrumento > h3:first-child {
+  margin-top: 0.6rem;
 }
 .md-typeset details.instrumento .contagem {
   margin-left: auto;
