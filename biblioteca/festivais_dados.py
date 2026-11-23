@@ -314,10 +314,13 @@ def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
     )
 
     def anos(fs: list[Festival]) -> str:
-        # Um ano por festival: o mesmo ano pode repetir-se (festivais diferentes).
+        # Um festival por pastilha, com o ano e o nome curto: o mesmo ano pode
+        # repetir-se e, no telemóvel, o "title" (nome completo) não se vê.
         itens = "".join(
-            f'<li><a href="{escape(ctx.url(f.pagina), quote=True)}" title="{escape(f.nome, quote=True)}">{f.ano}</a></li>'
-            for f in sorted(fs, key=lambda x: x.ano)
+            f'<li><a href="{escape(ctx.url(f.pagina), quote=True)}" title="{escape(f.nome, quote=True)}">'
+            f'<span class="palmares-anos__ano">{f.ano}</span> '
+            f'<span class="palmares-anos__nome">{escape(f.curto)}</span></a></li>'
+            for f in sorted(fs, key=lambda x: (x.ano, _primeira_data(x)))
         )
         return f'<ul class="palmares-anos">{itens}</ul>'
 

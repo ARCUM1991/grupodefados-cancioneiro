@@ -126,6 +126,8 @@ def test_palmares_tabela_e_onde_tocamos(tmp_path: Path):
         '<span class="palmares-vezes"><strong>1</strong> vez</span></header>'
     ) in pal
     assert '<ul class="palmares-anos"><li><a href="/raiz/actuacoes/festivais/2024/xvi-ciclone/"' in pal
+    # o ano e o nome curto do festival à vista (o "title" não se vê no telemóvel)
+    assert '<span class="palmares-anos__ano">2024</span> <span class="palmares-anos__nome">XVI Ciclone</span>' in pal
     assert "<table" not in pal.split("## Por ano")[0]
     assert "**2024**" in pal and '<details class="recolhida" markdown open>' in pal
     assert "<strong>2</strong> prémios" in pal
