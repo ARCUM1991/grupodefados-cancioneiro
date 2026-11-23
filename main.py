@@ -344,7 +344,11 @@ def on_post_page_macros(env):
 
     # Página de uma música: em que álbuns foi gravada.
     if m and _CATALOGO.get("discografia"):
-        seccao = _discografia.seccao(_CATALOGO["discografia"], m.group(1), raiz)
+        _da_musica = _CATALOGO["cat"].musicas.get(m.group(1)) if "cat" in _CATALOGO else None
+        seccao = _discografia.seccao(
+            _CATALOGO["discografia"], m.group(1), raiz,
+            [_da_musica.titulo, *_da_musica.nomes_alternativos] if _da_musica else [],
+        )
         if seccao:
             if "\n## Notas" in env.markdown:
                 env.markdown = env.markdown.replace("\n## Notas", "\n" + seccao + "\n## Notas", 1)
@@ -369,8 +373,10 @@ def on_post_page_macros(env):
 
 def on_post_build(env):
     """Depois do build: os endereços antigos das cifras reencaminham para a música,
-    e o índice de pesquisa ganha as palavras sem acentos."""
+    os scripts e estilos levam a versão no endereço, e o índice de pesquisa
+    ganha as palavras sem acentos."""
     _cifras.redirecionar(Path(env.conf["site_dir"]), Path(env.conf["docs_dir"]))
+    _urls.versionar_recursos(Path(env.conf["site_dir"]))
     indice = Path(env.conf["site_dir"]) / "search" / "search_index.json"
     if indice.exists():
         dados = json.loads(indice.read_text(encoding="utf-8"))

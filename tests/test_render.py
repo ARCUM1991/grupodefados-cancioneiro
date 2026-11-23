@@ -62,7 +62,7 @@ def test_material_agrupa_guias_pela_ordem_do_vocabulario():
     assert html.startswith("## Por instrumento {#por-instrumento}")
     # as vozes num só painel (aqui só há baixos), antes dos outros instrumentos
     assert html.index('id="guias-vozes"') < html.index('id="guias-bandolim"') < html.index('id="guias-trompete"')
-    assert "#### Baixos {#guias-vozes-baixo .naipe" in html
+    assert "### Baixos {#guias-vozes-baixo .naipe" in html
     # escolha: um botão por instrumento (as vozes num só), sem "Todos"; o primeiro vem escolhido
     escolha = html[html.index('class="escolha-instrumento"'):html.index("</div>", html.index('class="escolha-instrumento"'))]
     assert ">Todos<" not in escolha and ">Baixos<" not in escolha
@@ -113,12 +113,12 @@ def test_vozes_separadas_por_naipe():
     # ouvirem sem trocar de botão; as guias sem naipe ficam em "Outras vozes"
     vozes = html[html.index('id="guias-vozes"'):html.index("</div>", html.index('id="guias-vozes"'))]
     assert vozes.index("{#guias-vozes-medio-alto") < vozes.index("{#guias-vozes-baixo") < vozes.index("{#guias-vozes-outras")
-    assert "#### Outras vozes" in vozes and "ma.mp3" in vozes and "solo.mp3" in vozes
+    assert "### Outras vozes" in vozes and "ma.mp3" in vozes and "solo.mp3" in vozes
     assert html.count('class="por-instrumento"') == 3  # vozes, bandolim, trompete
-    # o naipe já está no título por cima: sai do título de cada guia
+    # o naipe e a música já estão escritos por cima: saem do título de cada guia
     fs.append(Ficheiro("guia", "[MÉDIOS ALTOS] Essência", "musicas/essencia/guias/vozes/ma2.mp3", "vozes", "medio-alto"))
     html = render.material_por_instrumento(cat, "essencia")
-    assert "<figcaption>Essência</figcaption>" in html and "Médios altos · Essência" not in html
+    assert "<figcaption>Guia</figcaption>" in html and "Médios altos · Essência" not in html
     # também com os acentos decompostos (nomes de ficheiro do macOS)
     fs.append(Ficheiro("guia", "[Me\u0301dios Altos] Fim", "musicas/essencia/guias/vozes/ma3.mp3", "vozes", "medio-alto"))
     assert "<figcaption>Fim</figcaption>" in render.material_por_instrumento(cat, "essencia")
@@ -288,3 +288,65 @@ def test_caixas_fora_do_indice_de_pesquisa():
 
     assert "data-search-exclude" in navegacao.vizinhas(("A", "/a/"), None)
     assert "data-search-exclude" in navegacao.onde_corrigir([("Ficha", "f.yaml", "https://x")], "/c/")
+
+
+def test_titulos_sem_repetir_a_musica_nem_o_instrumento():
+    curto = render.titulo_curto
+    flor = ["A Flor e o Espinho"]
+    assert curto("Flor e o Espinho - Bandolim", [*flor, "Bandolim"], "Guia") == "Guia"
+    assert curto("Amor a Portugal bandolim 2", ["Amor a Portugal", "Bandolim"], "Guia") == "Guia 2"
+    assert curto("Amor a Portugal Bandolim 1 part", ["Amor a Portugal", "Bandolim"], "Guia") == "Guia 1"
+    assert curto("Contrabaixo", ["Amor a Portugal", "Contra-baixo"], "Guia") == "Guia"
+    assert curto("Boémia Altos", ["Boémia", "Altos"], "Guia") == "Guia"
+    # o que diz alguma coisa fica
+    assert curto("1ª Parte", ["Sonho", "Pandeiretas"], "Guia") == "1ª Parte"
+    assert curto("Acordeao com cifras", ["Amor a Portugal", "Acordeão"], "Guia") == "Com cifras"
+    assert curto("Diz me se és meu - MB", ["Ai Coração", "Médios baixos"], "Guia") == "Diz me se és meu - MB"
+
+
+def test_material_com_um_so_tipo_tem_um_so_titulo():
+    cat = _cat()
+    cat.musicas["fim"] = Musica(
+        slug="fim", titulo="Fim", ficheiros=[Ficheiro("partitura", "Fim", "musicas/fim/fim.pdf")]
+    )
+    html = render.material(cat, "fim")
+    assert html.startswith("\n## Partitura {#partitura}") and "## Material" not in html
+    assert "<summary>Partitura completa" in html  # o título era o nome da música
+    # dois tipos: "Material" com subtítulos
+    assert "\n## Material\n" in render.material(cat, "essencia")
+    # sem ficheiros: o aviso continua debaixo de "Material"
+    assert render.material(cat, "sonho").startswith("\n## Material\n")
+
+
+def test_painel_com_um_so_tipo_sem_titulo_repetido():
+    cat = _cat()
+    cat.instrumentos["percussao"] = "Percussão"
+    html = render.material_por_instrumento(cat, "essencia", {"percussao": [("Percussão {#percussao}", "TABELA")]})
+    trompete = html[html.index('id="guias-trompete"'):html.index("</div>", html.index('id="guias-trompete"'))]
+    assert "### Guias" not in trompete  # o botão já diz Trompete
+    assert "<summary>Partitura 1" in trompete  # "Trompete 1" em PDF: é uma pauta
+    percussao = html[html.index('id="guias-percussao"'):html.index("</div>", html.index('id="guias-percussao"'))]
+    assert '<span id="percussao"></span>' in percussao and "### Percussão" not in percussao
+    # com dois tipos (tablatura + guias) ficam os subtítulos
+    html = render.material_por_instrumento(cat, "essencia", {"bandolim": [("Tablatura {#tablatura}", "TAB")]})
+    bandolim = html[html.index('id="guias-bandolim"'):html.index("</div>", html.index('id="guias-bandolim"'))]
+    assert "### Tablatura {#tablatura}" in bandolim and "### Guias" in bandolim
+
+
+def test_versao_nos_enderecos_dos_scripts(tmp_path):
+    from biblioteca.urls import versionar_recursos
+
+    (tmp_path / "_assets/javascripts").mkdir(parents=True)
+    (tmp_path / "_assets/javascripts/biblioteca.js").write_text("um", encoding="utf-8")
+    (tmp_path / "musicas/sonho").mkdir(parents=True)
+    pagina = tmp_path / "musicas/sonho/index.html"
+    pagina.write_text('<script src="../../_assets/javascripts/biblioteca.js"></script><a href="x.css">', encoding="utf-8")
+    assert versionar_recursos(tmp_path) == 1
+    html = pagina.read_text(encoding="utf-8")
+    assert 'src="../../_assets/javascripts/biblioteca.js?v=' in html and 'href="x.css"' in html
+    # outro conteúdo, outra versão
+    v1 = html.split("?v=")[1][:10]
+    (tmp_path / "_assets/javascripts/biblioteca.js").write_text("dois", encoding="utf-8")
+    pagina.write_text('<script src="../../_assets/javascripts/biblioteca.js"></script>', encoding="utf-8")
+    versionar_recursos(tmp_path)
+    assert pagina.read_text(encoding="utf-8").split("?v=")[1][:10] != v1

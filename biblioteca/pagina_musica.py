@@ -14,8 +14,8 @@ _SECCAO = re.compile(r"^## (?P<titulo>[^\n{]+?)\s*(?:\{[^}]*\})?\n(?P<corpo>.*?)
 _ATALHOS = [
     ("Cifra", "cifra", "## Cifra"),
     ("Por instrumento", "por-instrumento", "## Por instrumento"),
-    ("Partitura", "partitura", "### Partitura"),
-    ("Áudio", "audio", "### Áudio"),
+    ("Partitura", "partitura", "# Partitura {#partitura}"),
+    ("Áudio", "audio", "# Áudio {#audio}"),
     ("Onde a tocámos", "onde-a-tocamos", "## Onde a tocámos"),
 ]
 _FIM_DA_CAPA = re.compile(r'^(<ul class="musica-capa__pilulas">.*</ul>|<div class="musica-capa__fim"></div>)\n', re.M)
@@ -32,7 +32,8 @@ def sem_seccoes_vazias(markdown: str) -> str:
 
 def atalhos(markdown: str) -> str:
     """A fila de atalhos, ou '' se a página tiver menos de duas secções para saltar."""
-    itens = [(t, a) for t, a, marca in _ATALHOS if f"\n{marca}" in markdown]
+    # "## Partitura" (só um tipo de material) ou "### Partitura" (dentro de Material)
+    itens = [(t, a) for t, a, marca in _ATALHOS if marca in markdown]
     if len(itens) < 2:
         return ""
     links = "".join(f'<a href="#{a}">{t}</a>' for t, a in itens)

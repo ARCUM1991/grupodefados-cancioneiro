@@ -97,6 +97,9 @@ def test_discografia(tmp_path):
     s = discografia.seccao(albuns, "sonho")
     assert s.index("Novo (2014)") < s.index("Velho (2000)")
     assert discografia.seccao(albuns, "fim") == ""
+    # a faixa com o nome da música: só o álbum e o ano
+    s = discografia.seccao(albuns, "sonho", nomes=["Sonho", "O Sonho"])
+    assert '<a href="https://open.spotify.com/track/DDDDDDDDDDDD">Novo (2014)</a>' in s and "Sonho</a>" not in s
 
 
 def test_pesquisa_sem_acentos_e_localizador():

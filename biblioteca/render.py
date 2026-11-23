@@ -16,6 +16,7 @@ from html import escape
 import markdown as _markdown
 
 from .catalogo import CAMPOS_FICHA, Catalogo, Ficheiro, Musica
+from .navegacao import sem_acentos
 from .nomes import slugificar
 from .urls import url_ficheiro, url_pagina
 
@@ -114,18 +115,62 @@ def titulo_legivel(titulo: str) -> str:
     return (t[:1].upper() + t[1:]) if t else titulo
 
 
-def _sem_prefixo(titulo: str, prefixo: str) -> str:
-    """'Médios Baixos · Flor e o Espinho' por baixo do título "Médios baixos" fica
-    'Flor e o Espinho': o naipe já está no título por cima."""
-    if prefixo and titulo.casefold().startswith(prefixo.casefold() + " · "):
-        resto = titulo[len(prefixo) + 3 :].strip()
-        return resto or titulo
-    return titulo
+_ARTIGO = re.compile(r"^(?:a|o|as|os)\s+", re.I)
+_SEPARADORES = re.compile(r"\s*[·\-–—_:,()\[\]]+\s*")
+# palavras que, sozinhas, não dizem nada sobre o ficheiro
+_ENCHIMENTO = {"part", "tab", "guia", "guias", "geral", "completa", "pauta", "vozes", "voz"}
 
 
-def _item(cat: Catalogo, f: Ficheiro, tirar: str = "") -> str:
+def _chave(palavra: str) -> str:
+    """'Médios' -> 'medio': sem acentos, minúsculas e sem plural, para comparar."""
+    k = sem_acentos(palavra).replace(" ", "")
+    return k[:-1] if len(k) > 3 and k.endswith("s") else k
+
+
+def titulo_curto(titulo: str, tirar: list[str] | tuple[str, ...] = (), quando_vazio: str = "") -> str:
+    """O título de um ficheiro sem o que já está escrito por cima: o nome da
+    música, o do instrumento, o do naipe. "Flor e o Espinho - Bandolim" no
+    painel do bandolim de "A Flor e o Espinho" fica vazio, e passa a
+    ``quando_vazio`` ("Guia"); "Amor a Portugal bandolim 2" fica "Guia 2".
+    Sem ``tirar``, é o título legível de sempre."""
+    legivel = titulo_legivel(titulo)
+    if not tirar:
+        return legivel
+    palavras = [p for p in _SEPARADORES.sub(" ", legivel).split() if p]
+    chaves = [_chave(p) for p in palavras]
+    frases = set()
+    for nome in tirar:
+        for variante in (nome, _ARTIGO.sub("", nome)):
+            ks = tuple(_chave(p) for p in _SEPARADORES.sub(" ", variante).split() if _chave(p))
+            if ks:
+                frases.add(ks)
+                frases.add(("".join(ks),))  # "Contra-baixo" também como "Contrabaixo"
+    fora = [False] * len(palavras)
+    for frase in sorted(frases, key=len, reverse=True):
+        n = len(frase)
+        for i in range(len(chaves) - n + 1):
+            if not any(fora[i : i + n]) and tuple(chaves[i : i + n]) == frase:
+                fora[i : i + n] = [True] * n
+    if not any(fora):
+        return legivel  # nada repetido: fica como está, com a pontuação
+    resto = [p for p, f in zip(palavras, fora) if not f]
+    # sem o que se tirou, "part" ou "tab" sozinhos não dizem nada: "Guia 1"
+    essencial = [p for p in resto if _chave(p) not in _ENCHIMENTO]
+    if all(re.fullmatch(r"\d+", p) for p in essencial):
+        if not quando_vazio:
+            return legivel
+        return f"{quando_vazio} {' '.join(essencial)}".strip()
+    texto = " ".join(resto)
+    return texto[:1].upper() + texto[1:]
+
+
+def _item(cat: Catalogo, f: Ficheiro, tirar: list[str] | tuple[str, ...] = (), quando_vazio: str = "") -> str:
     url = escape(url_ficheiro(cat.config, f.caminho), quote=True)
-    titulo = escape(_sem_prefixo(titulo_legivel(f.titulo), tirar))
+    if quando_vazio == "Guia" and f.extensao in EXT_PDF:
+        quando_vazio = "Partitura"  # uma "guia" em PDF é uma pauta: não confundir com o áudio
+    elif quando_vazio == "Guia" and f.extensao in EXT_IMAGEM:
+        quando_vazio = "Imagem"
+    titulo = escape(titulo_curto(f.titulo, tirar, quando_vazio))
     ext = f.extensao
     descarregar = (
         f'<a class="ficheiro__descarregar" href="{url}" download '
@@ -159,8 +204,10 @@ def _item(cat: Catalogo, f: Ficheiro, tirar: str = "") -> str:
     return f'<p class="ficheiro ficheiro--outro"><span>{titulo}</span> {descarregar}</p>'
 
 
-def _itens(cat: Catalogo, ficheiros: list[Ficheiro], tirar: str = "") -> str:
-    return "\n".join(_item(cat, f, tirar) for f in ficheiros)
+def _itens(
+    cat: Catalogo, ficheiros: list[Ficheiro], tirar: list[str] | tuple[str, ...] = (), quando_vazio: str = ""
+) -> str:
+    return "\n".join(_item(cat, f, tirar, quando_vazio) for f in ficheiros)
 
 
 def _por_instrumento(cat: Catalogo, ficheiros: list[Ficheiro]) -> list[tuple[str, list[Ficheiro]]]:
@@ -237,10 +284,9 @@ def material(cat: Catalogo, slug: str | None) -> str:
     m = _musica(cat, slug)
     if isinstance(m, str):
         return m
-    partes: list[str] = []
-
-    def seccao(titulo: str, html: str) -> None:
-        partes.append(f"\n### {titulo}\n\n{html}\n")
+    seccoes: list[tuple[str, str, str]] = []  # (título, âncora, html)
+    notas: list[str] = []
+    da_musica = [m.titulo, *m.nomes_alternativos]  # já está no título da página
 
     por_tipo: dict[str, list[Ficheiro]] = {}
     for f in m.ficheiros:
@@ -251,24 +297,31 @@ def material(cat: Catalogo, slug: str | None) -> str:
     if por_tipo.get("partitura"):
         gerais = [f for f in por_tipo["partitura"] if not _e_de_um_instrumento(f)]
         if gerais:
-            seccao("Partitura", _itens(cat, gerais))
+            seccoes.append(("Partitura", "partitura", _itens(cat, gerais, da_musica, "Partitura completa")))
     if por_tipo.get("audio"):
-        seccao("Áudio", _itens(cat, por_tipo["audio"]))
+        seccoes.append(("Áudio", "audio", _itens(cat, por_tipo["audio"], da_musica, "Gravação")))
     if por_tipo.get("outro"):
-        seccao("Outros ficheiros", _itens(cat, por_tipo["outro"]))
+        seccoes.append(("Outros ficheiros", "outros-ficheiros", _itens(cat, por_tipo["outro"])))
 
     if not m.ficheiros:
-        partes.append('\n!!! info "Ainda sem material no manual"\n')
+        notas.append('\n!!! info "Ainda sem material no manual"\n')
     if m.drive:
         itens = "\n".join(f"    - `{d}`" for d in m.drive)
-        partes.append(
+        notas.append(
             '\n??? note "Há mais material na Drive"\n'
             "    Estas pastas da Drive ainda não foram passadas para o manual:\n\n"
             f"{itens}\n"
         )
-    if not partes:
+    if not seccoes and not notas:
         return ""  # só há material de instrumentos: fica todo em "Por instrumento"
-    return "\n## Material\n" + "".join(partes)
+    if not seccoes:
+        return "\n## Material\n" + "".join(notas)
+    if len(seccoes) == 1:
+        # um só tipo: "Partitura" em vez de "Material" › "Partitura"
+        titulo, ancora, html = seccoes[0]
+        return f"\n## {titulo} {{#{ancora}}}\n\n{html}\n" + "".join(notas)
+    corpo = "".join(f"\n### {titulo} {{#{ancora}}}\n\n{html}\n" for titulo, ancora, html in seccoes)
+    return "\n## Material\n" + corpo + "".join(notas)
 
 
 def escolha_do_meu_instrumento(cat: Catalogo) -> str:
@@ -327,28 +380,31 @@ def material_por_instrumento(cat: Catalogo, slug: str, extras: dict[str, list[tu
 
     for chave, blocos in (extras or {}).items():
         painel(chave, cat.instrumentos.get(chave, chave))["blocos"].extend(blocos)
+    # o nome da música e o do instrumento já estão por cima: saem dos títulos
+    da_musica = [m.titulo, *m.nomes_alternativos]
     guias = [f for f in m.ficheiros if f.tipo == "guia"]
     naipes = []
     for chave, nome, fs in _grupos_de_guias(cat, guias):
         if chave == "vozes" or chave.startswith("vozes-"):
             naipes.append((chave, nome, fs))
         else:
-            painel(chave, nome)["blocos"].append(("Guias", _itens(cat, fs)))
+            painel(chave, nome)["blocos"].append(("Guias", _itens(cat, fs, [*da_musica, nome], "Guia")))
     if naipes:
         # As vozes num só painel, um naipe por baixo do outro, para se ouvirem
         # todos sem trocar de botão; cada naipe tem a sua âncora (#guias-vozes-baixo).
         # "Outras vozes" fica em #guias-vozes-outras: #guias-vozes é o painel.
         conteudo = "\n\n".join(
-            f'#### {nome} {{#guias-{"vozes-outras" if chave == "vozes" else chave} .naipe data-naipe="{chave}"}}'
-            f"\n\n{_itens(cat, fs, tirar=nome)}"
+            f'### {nome} {{#guias-{"vozes-outras" if chave == "vozes" else chave} .naipe data-naipe="{chave}"}}'
+            f"\n\n{_itens(cat, fs, [*da_musica, nome], 'Guia')}"
             for chave, nome, fs in naipes
         )
         painel("vozes", cat.instrumentos.get("vozes", "Vozes"))["blocos"].append(("Guias", conteudo))
-    titulos = {"partitura": "Partituras", "tablatura": "Tablaturas"}
-    for tipo, titulo in titulos.items():
+    titulos = {"partitura": ("Partituras", "Partitura"), "tablatura": ("Tablaturas", "Tablatura")}
+    for tipo, (titulo, um) in titulos.items():
         fs = [f for f in m.ficheiros if f.tipo == tipo and f.instrumento]
         for instr, doinstr in _por_instrumento(cat, fs):
-            painel(instr, cat.instrumentos.get(instr, instr))["blocos"].append((titulo, _itens(cat, doinstr)))
+            nome = cat.instrumentos.get(instr, instr)
+            painel(instr, nome)["blocos"].append((titulo, _itens(cat, doinstr, [*da_musica, nome], um)))
     if not paineis:
         return ""
 
@@ -371,7 +427,16 @@ def material_por_instrumento(cat: Catalogo, slug: str, extras: dict[str, list[tu
         )
     blocos = []
     for c in chaves:
-        conteudo = "".join(f"\n### {titulo}\n\n{html}\n" for titulo, html in paineis[c]["blocos"])
+        do_painel = paineis[c]["blocos"]
+        if len(do_painel) == 1:
+            # um só tipo de material: o botão já diz o que é, o título ("Guias",
+            # "Percussão") só repetia. A âncora fica (#percussao, #tablatura).
+            titulo, html = do_painel[0]
+            ancora = re.search(r"\{#([\w-]+)\}", titulo)
+            marca = f'<span id="{ancora.group(1)}"></span>\n' if ancora else ""
+            conteudo = f"\n{marca}\n{html}\n"
+        else:
+            conteudo = "".join(f"\n### {titulo}\n\n{html}\n" for titulo, html in do_painel)
         blocos.append(
             f'<div class="por-instrumento" id="guias-{escape(c)}" data-instrumento="{escape(c)}" '
             f'data-nome="{escape(paineis[c]["nome"], quote=True)}" markdown>\n{conteudo}\n</div>'

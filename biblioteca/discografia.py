@@ -14,6 +14,8 @@ from pathlib import Path
 
 import yaml
 
+from .navegacao import sem_acentos
+
 _ID = re.compile(r"^[A-Za-z0-9]{10,}$")
 
 
@@ -93,15 +95,23 @@ def gravacoes(albuns: list[Album], slug: str) -> list[tuple[Album, Faixa]]:
     return [(a, f) for a in albuns for f in a.faixas if f.slug == slug]
 
 
-def seccao(albuns: list[Album], slug: str, raiz: str = "") -> str:
+def seccao(albuns: list[Album], slug: str, raiz: str = "", nomes: tuple[str, ...] | list[str] = ()) -> str:
+    """'## Gravações' da música. Quando a faixa tem o nome da música (``nomes``:
+    o título e os outros nomes), mostra-se só o álbum e o ano; o nome da faixa
+    fica quando é outro ("Essência (RMz remix)")."""
     g = gravacoes(albuns, slug)
     if not g:
         return ""
-    itens = "".join(
-        f'<li><a href="https://open.spotify.com/track/{f.spotify}">{escape(f.titulo)}</a>'
-        f' — {escape(a.titulo)} ({a.ano})</li>'
-        for a, f in g
-    )
+    iguais = {sem_acentos(n) for n in nomes if n}
+
+    def item(a: Album, f) -> str:
+        album = f"{escape(a.titulo)} ({a.ano})"
+        url = f"https://open.spotify.com/track/{f.spotify}"
+        if sem_acentos(f.titulo) in iguais:
+            return f'<li><a href="{url}">{album}</a></li>'
+        return f'<li><a href="{url}">{escape(f.titulo)}</a> — {album}</li>'
+
+    itens = "".join(item(a, f) for a, f in g)
     return (
         "## Gravações {#gravacoes}\n\n"
         f'<ul class="gravacoes">{itens}</ul>\n\n'

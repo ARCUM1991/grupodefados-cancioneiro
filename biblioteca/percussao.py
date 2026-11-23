@@ -65,7 +65,8 @@ def inserir(markdown: str, bloco: str) -> str:
     """Põe a percussão antes do material (ou dos recursos, ou das notas)."""
     if not bloco:
         return markdown
-    for marca in ("\n## Material", "\n## Recursos", "\n## Notas"):
+    # o material geral pode vir só como "Partitura" ou "Áudio" (render.material)
+    for marca in ("\n## Material", "\n## Partitura", "\n## Áudio", "\n## Outros ficheiros", "\n## Recursos", "\n## Notas"):
         i = markdown.find(marca)
         if i >= 0:
             return markdown[: i + 1] + bloco + "\n" + markdown[i + 1 :]
