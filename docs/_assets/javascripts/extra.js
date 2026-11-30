@@ -362,8 +362,13 @@ function barraDaCifra(cifra, md) {
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => afastarAcordes(cifra));
 
-    cifra.before(lista);
-    cifra.after(barra);
+    // A lista de acordes, a cifra e a barra ficam num bloco só: a barra é
+    // "sticky" dentro dele e só aparece enquanto a cifra está no ecrã (antes,
+    // presa ao artigo inteiro, tapava o topo da página nos telemóveis pequenos).
+    const bloco = document.createElement("div");
+    bloco.className = "cifra-bloco";
+    cifra.before(bloco);
+    bloco.append(lista, cifra, barra);
     if ((cifra.dataset.fonte.match(/\n\s*\n/g) || []).length > 24) cifra.classList.add("cifra--longa");
     actualizarTamanho();
     actualizar();

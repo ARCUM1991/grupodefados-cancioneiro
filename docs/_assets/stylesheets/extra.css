@@ -21,6 +21,14 @@
   --chord-diagram-font-size: 13px;
 }
 
+/* No conteúdo das páginas, o atributo hidden esconde sempre. Sem isto, regras
+   com display (os cartões da lista de músicas têm display: flex) ganhavam-lhe
+   e os filtros não escondiam nada. Só dentro de .md-typeset: o tema usa
+   hidden no menu lateral e mostra-o na mesma no telemóvel. */
+.md-typeset [hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
 [data-md-color-scheme="default"] {
   --md-primary-fg-color: var(--tum-vermelho);
   --md-primary-fg-color--light: #e0566b;
@@ -144,7 +152,8 @@ input,
   font-weight: 500;
 }
 .md-typeset h1 {
-  font-size: 2.6em;
+  /* em ecrãs estreitos encolhe com a largura: «Instrumentos» partia a meio a 320 px */
+  font-size: min(2.6em, 11.5vw);
   line-height: 1;
   letter-spacing: -0.035em;
   margin-bottom: 0.6em;
@@ -176,14 +185,21 @@ input,
   text-decoration-thickness: 2px;
 }
 
-/* Foco visível para quem navega por teclado */
+/* Foco visível para quem navega por teclado. O contorno segue a forma de
+   cada elemento: não se muda o border-radius, senão os campos e as pílulas
+   arredondados ficavam quadrados ao receber o foco (num telemóvel, um campo
+   de texto tem sempre foco visível ao tocar-lhe). */
 .md-typeset a:focus-visible,
 .md-typeset button:focus-visible,
 .md-typeset summary:focus-visible,
 .md-typeset input:focus-visible {
   outline: 2px solid var(--md-accent-fg-color);
   outline-offset: 2px;
-  border-radius: 0.2rem;
+}
+/* A caixa de procura tem o seu próprio anel (:focus-within); o campo lá
+   dentro não desenha outro. */
+.md-typeset .localizador__texto:focus-visible {
+  outline: none;
 }
 
 /* Tabelas sem moldura pesada */
@@ -255,7 +271,7 @@ input,
 
 /* Discografia: faixas numeradas com a duração à direita */
 .md-typeset ol.discografia {
-  margin-left: 1.4em;
+  margin-left: 2em; /* cabe o «31.» sem sair da margem */
 }
 .md-typeset ol.discografia li {
   margin: 0;
@@ -264,6 +280,7 @@ input,
 }
 .md-typeset ol.discografia li::marker {
   color: var(--md-default-fg-color--light);
+  font-variant-numeric: normal; /* com algarismos tabulares saía «1 .» */
 }
 .md-typeset .discografia__duracao {
   float: right;
@@ -424,7 +441,7 @@ body.palco .md-tabs,
 body.palco .md-footer,
 body.palco .md-sidebar,
 body.palco .md-top,
-body.palco .md-content__inner > :not(.chords, .cifra-acordes, .cifra-barra) {
+body.palco .md-content__inner > :not(.cifra-bloco, .chords, .cifra-acordes, .cifra-barra) {
   display: none !important;
 }
 body.palco {
@@ -486,11 +503,10 @@ body.palco .md-typeset .chords {
 /* Página da música: atalhos para as secções, logo abaixo da capa */
 .md-typeset .saltos {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
   margin: 0.9rem 0 0;
   padding-bottom: 0.2rem;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 .md-typeset .saltos a {
   flex: none;
@@ -627,7 +643,7 @@ body.palco .md-typeset .chords {
 /* Palmarés: cartões para os dois prémios principais, lista para os outros */
 .md-typeset .palmares-destaques {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   gap: 1rem;
   margin: 1rem 0 2rem;
 }
@@ -1623,7 +1639,10 @@ html:has(.inicio__capa) body {
 }
 @media screen and (max-width: 34em) {
   .programa__nome {
+    min-width: 0;
     font-size: 1.4rem;
+    white-space: normal;
+    text-wrap: balance;
   }
   .programa__nota {
     display: none;
@@ -2531,7 +2550,6 @@ html.leitor-pdf-aberto {
   color: var(--md-default-fg-color);
   font: inherit;
   font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
 .md-typeset .estudo button[aria-pressed="true"] {
@@ -2643,11 +2661,13 @@ html.leitor-pdf-aberto {
   display: grid;
   margin-left: 0;
 }
-.md-typeset ul.programa:not([hidden]) {
+.md-typeset ul.programa:not([hidden]),
+.md-typeset .tocadas ul:not([hidden]) {
   margin-left: 0;
 }
 [dir] .md-typeset ul.cartazes > li,
-[dir] .md-typeset ul.programa > li {
+[dir] .md-typeset ul.programa > li,
+[dir] .md-typeset .tocadas li {
   margin-left: 0;
 }
 
@@ -2798,8 +2818,13 @@ html.leitor-pdf-aberto {
   color: #fff;
   margin: 0 -0.8rem;
   padding: 1.3rem 1.2rem 0.7rem;
-  font-size: clamp(2.4rem, 10vw, 3.6rem);
+  /* a 390 px fica como antes (48 px); abaixo encolhe, para «Hermanamiento»
+     ou «Ingobernable» não partirem a meio num ecrã de 320 px */
+  font-size: clamp(1.8rem, 12.3vw, 3.6rem);
   line-height: 0.95;
+  /* só as palavras muito compridas (12 letras ou mais) levam hífen quando não cabem */
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
   letter-spacing: -0.04em;
 }
 .md-typeset h1.musica-capa__titulo .headerlink {
@@ -2991,4 +3016,41 @@ html.leitor-pdf-aberto {
     .filtro-musicas__vista button, .localizador__resultados a, .localizador__resultados button):focus-visible {
   outline: 2px solid var(--tum-vermelho);
   outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------
+   Telemóvel: ajustes vindos dos testes em ecrãs de 320 a 430 px
+   --------------------------------------------------------------------- */
+
+/* A seta das linhas que abrem (ficheiros, instrumentos) fica a meio da
+   altura, mesmo quando o texto ocupa duas linhas. */
+.md-typeset details.ficheiro > summary::after,
+.md-typeset details.instrumento > summary::after {
+  top: calc(50% - 0.5rem);
+}
+
+/* O caminho no topo (Início › Actuações): alvos de toque com 24 px ou mais,
+   também nos tablets */
+.md-path__link {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+@media screen and (max-width: 44.99em) {
+  /* Instrumentos: o nome numa linha e a contagem por baixo, em vez de três
+     colunas apertadas que partiam «Contra-baixo» e a contagem a meio. */
+  .md-typeset details.instrumento > summary {
+    flex-wrap: wrap;
+    row-gap: 0.1rem;
+  }
+  .md-typeset details.instrumento .contagem {
+    flex-basis: 100%;
+    margin-left: 0;
+    font-size: 0.75rem;
+  }
+
+  /* Palmarés: os nomes dos festivais podem ir até três linhas antes de cortar */
+  .md-typeset .palmares-anos__nome {
+    -webkit-line-clamp: 3;
+  }
 }

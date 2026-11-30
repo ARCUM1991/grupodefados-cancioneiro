@@ -422,7 +422,7 @@ def tabela(festivais: list[Festival], ctx: Contexto, miniatura: Optional[Callabl
         )
     filtro = (
         '<div class="filtro-musicas">'
-        '<input type="search" class="filtro-musicas__texto" placeholder="Procurar por ano, festival, cidade ou prémio" '
+        '<input type="search" class="filtro-musicas__texto" placeholder="Ano, festival, cidade ou prémio" '
         'aria-label="Procurar festivais" autocomplete="off">'
         '<div class="filtro-musicas__estados" role="group" aria-label="Década">'
         f'<button type="button" data-estado="" aria-pressed="true">Todos<small>{len(festivais)}</small></button>'

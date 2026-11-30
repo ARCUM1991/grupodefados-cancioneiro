@@ -542,8 +542,10 @@ def indice_musicas(cat: Catalogo, ctx: Contexto, gravadas: frozenset[str] | set[
         "</div>"
     )
     # Uma só lista, por ordem alfabética; os botões escondem os outros tipos.
+    # Fora do índice de pesquisa: cada música tem a sua página, e aqui o texto
+    # dos cartões saía todo colado nos resultados («EspinhoPartitura6 guias…»).
     return (
-        f'\n{filtro}\n<div class="estante"><section class="estante__grupo"><div class="estante__grelha">'
+        f'\n{filtro}\n<div class="estante" data-search-exclude><section class="estante__grupo"><div class="estante__grelha">'
         + "".join(cartao(m) for m in musicas)
         + "</div></section></div>\n"
     )
