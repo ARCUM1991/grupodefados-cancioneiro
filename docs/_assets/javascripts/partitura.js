@@ -4,21 +4,25 @@
  * alphaTab (_assets/vendor/alphatab-<versão>/).
  *
  * A partitura ocupa a página. À volta dela:
- *  - a barra de transporte, presa em baixo: início, tocar, compasso e tempo,
- *    velocidade (− / +), repetir, metrónomo e contagem de entrada;
- *  - um painel com três separadores (ao lado; no telemóvel, uma gaveta):
- *     · Pistas: o misturador. O olho junta a pista à vista, o nome mostra só
- *       essa, S ouve-a sozinha, M tira-a, e cada uma tem o seu volume. Por
- *       cima, três maneiras de ouvir: tudo, só o que vejo, sem o que vejo.
+ *  - ao lado, as Pistas (o misturador), que se podem esconder: o olho junta a
+ *    pista à vista, o nome mostra só essa, S ouve-a sozinha, M tira-a, e cada
+ *    uma tem o seu volume. Por cima, três maneiras de ouvir: tudo, só o que
+ *    vejo, sem o que vejo;
+ *  - por cima, duas barras sempre à mão:
  *     · Estudar: velocidade, trecho a repetir (por números de compasso ou
- *       arrastando na partitura), metrónomo, contagem de entrada.
- *     · Vista: cordas em partitura, tablatura ou as duas; página ou linha
- *       contínua; tamanho; imprimir; descarregar.
+ *       arrastando na partitura), repetir, metrónomo, contagem de entrada;
+ *     · Vista: cordas em partitura, tablatura ou as duas (por omissão, as
+ *       duas, nas pistas que têm tablatura); página ou linha contínua;
+ *       tamanho; imprimir; descarregar;
+ *  - em baixo, a barra de transporte: início, tocar, compasso e tempo.
  *  - "Partilhar": uma ligação que abre a página tal como está (pistas, mistura,
  *    volumes, velocidade, trecho): ?ver=bandolim&ouvir=sem&vel=80&compassos=12-16
  *
- * O que é de cada aparelho (tamanho, disposição, separador aberto) fica guardado
- * no próprio aparelho e não vai na ligação.
+ * No telemóvel não cabem barras: Pistas, Estudar e Vista são três botões por
+ * baixo do título, e cada um abre a sua gaveta.
+ *
+ * O que é de cada aparelho (tamanho, disposição, cordas, pistas escondidas)
+ * fica guardado no próprio aparelho e não vai na ligação.
  */
 (() => {
   if (window.__partituraIniciada) return;
@@ -33,6 +37,7 @@
     ["tab", "Tablatura"],
     ["ambas", "As duas"],
   ];
+  const MODO_OMISSAO = "ambas";
   const OUVIR = [
     ["tudo", "Tudo"],
     ["so", "Só o que vejo"],
@@ -42,10 +47,11 @@
     ["pagina", "Página"],
     ["linha", "Linha contínua"],
   ];
-  const SEPARADORES = [
-    ["pistas", "Pistas"],
-    ["estudar", "Estudar"],
-    ["vista", "Vista"],
+  // As três partes dos comandos, com o ícone do botão que abre cada uma.
+  const PARTES = [
+    ["pistas", "Pistas", "opcoes"],
+    ["estudar", "Estudar", "metronomo"],
+    ["vista", "Vista", "vista"],
   ];
   const VEL_MIN = 30;
   const VEL_MAX = 150;
@@ -76,6 +82,8 @@
     fechar: "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
     foco: "M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zm3 9h2v5h-5v-2h3zm-7 3v2H5v-5h2v3z",
     focoSair: "M14 14h5v2h-3v3h-2zm-9 0h5v5H8v-3H5zm3-9h2v5H5V8h3zm11 3v2h-5V5h2v3z",
+    vista:
+      "m15.5 14 5 5-1.5 1.5-5-5v-.79l-.27-.28A6.47 6.47 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3 6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.57 4.23l.28.27zm-6 0C12 14 14 12 14 9.5S12 5 9.5 5 5 7 5 9.5 7 14 9.5 14m2.5-4h-2v2H9v-2H7V9h2V7h1v2h2z",
   };
 
   // ------------------------------------------------------------------ utilitários
@@ -232,7 +240,8 @@
     const trechoPedido = /^(\d+)-(\d+)$/.exec(params.get("compassos") || "");
     const st = {
       ver: new Set(), // slugs das pistas à vista
-      modo: umDe(params.get("modo") || prefs.modo, MODOS, "partitura"),
+      // por omissão, partitura e tablatura juntas (nas pistas que a têm)
+      modo: umDe(params.get("modo") || prefs.modo, MODOS, MODO_OMISSAO),
       ouvir: umDe(params.get("ouvir"), OUVIR, params.has("solo") || params.has("mudo") ? "manual" : "tudo"),
       solo: new Set(lista(params.get("solo"))),
       mudo: new Set(lista(params.get("mudo"))),
@@ -244,24 +253,29 @@
       contagem: params.get("contagem") === "1",
       disposicao: umDe(prefs.disposicao, DISPOSICOES, "pagina"),
       zoom: entre(Number(prefs.zoom) || (window.innerWidth < 600 ? 80 : 100), 50, 160),
-      separador: umDe(prefs.separador, SEPARADORES, "pistas"),
+      pistasFechadas: Boolean(prefs.pistasFechadas), // no computador: o painel do lado recolhido
+      parte: "pistas", // no telemóvel: o que a gaveta mostra
+      gaveta: false, // no telemóvel: a gaveta está aberta?
       foco: false,
     };
+    // O modo que fica guardado é o que a pessoa escolheu aqui, não o de uma ligação
+    // que abriu: sem isto, mudar o tamanho gravava o modo da ligação por cima do dela.
+    let modoEscolhido = umDe(prefs.modo, MODOS, undefined);
     const guardarPrefs = () =>
       gravar(
         "tum-partitura",
         JSON.stringify({
-          modo: st.modo,
+          modo: modoEscolhido,
           disposicao: st.disposicao,
           zoom: st.zoom,
-          separador: st.separador,
+          pistasFechadas: st.pistasFechadas,
         })
       );
     let pistas = [];
     let api = null;
     let AT = null;
     let bpm = 0; // andamento escrito na partitura
-    let aAcompanhar = false; // a página já anda atrás do cursor?
+    let aTocar = false;
     let compassos = 0;
     const comApi = (f) => (...args) => api && f(...args);
 
@@ -269,7 +283,7 @@
     const estado = el("p", { class: "pi__estado", role: "status", texto: "A carregar o leitor…" });
     const idPainel = `pi-painel-${numero}`;
 
-    // Separador "Pistas"
+    // Pistas: o misturador, ao lado
     const ouvirGrupo = segmentos("pi__ouvir", "Ouvir", OUVIR, (v) => {
       st.ouvir = v;
       aplicarSom();
@@ -279,14 +293,19 @@
     const verTodas = botao("pi__ver-todas", { texto: "Ver todas as pistas" });
     const secPistas = el(
       "section",
-      { class: "pi__seccao", "data-sep": "pistas" },
+      { class: "pi__seccao", "data-parte": "pistas" },
       campo("Ouvir", ouvirGrupo, misturaNota),
       el("p", { class: "pi__nota", texto: "O olho junta a pista à vista; o nome mostra só essa. S: só esta. M: sem esta." }),
       listaPistas,
-      verTodas
+      verTodas,
+      el(
+        "p",
+        { class: "pi__nota pi__teclas" },
+        "Teclado: espaço toca e pára; ← → saltam um compasso; + − mudam a velocidade; R repete; M metrónomo; T troca partitura e tablatura; P esconde as pistas; F ecrã inteiro."
+      )
     );
 
-    // Separador "Estudar"
+    // Estudar: numa barra por cima (no telemóvel, numa gaveta)
     const velCursor = el("input", { type: "range", class: "pi__vel-cursor", min: VEL_MIN, max: VEL_MAX, step: 5, "aria-label": "Velocidade" });
     const velTexto = el("output", { class: "pi__vel-texto" });
     const velAtalhos = el("div", { class: "pi__atalhos-vel" });
@@ -297,37 +316,35 @@
     });
     const trechoDe = el("input", { type: "number", class: "pi__compasso-campo", min: 1, inputmode: "numeric", "aria-label": "Do compasso" });
     const trechoAte = el("input", { type: "number", class: "pi__compasso-campo", min: 1, inputmode: "numeric", "aria-label": "Ao compasso" });
-    const trechoLimpar = botao("pb--pequeno", { texto: "Limpar", disabled: true });
-    const interruptor = (classe, ic, texto) => botao(`pi__interruptor ${classe}`, { icone: ic, texto, "aria-pressed": "false" });
+    const trechoLimpar = botao("pb--icone pb--fantasma pi__trecho-limpar", { icone: "fechar", rotulo: "Limpar o trecho", disabled: true });
+    const interruptor = (classe, ic, texto, rotulo) => botao(`pi__interruptor ${classe}`, { icone: ic, texto, rotulo, "aria-pressed": "false" });
     const repetirP = interruptor("pi__repetir", "repetir", "Repetir");
     const metronomoP = interruptor("pi__metronomo", "metronomo", "Metrónomo");
-    const contagemP = interruptor("pi__contagem", "contagem", "Contagem de entrada");
+    const contagemP = interruptor("pi__contagem", "contagem", "Contagem", "Contagem de entrada");
+    const campoTrecho = campo(
+      "Trecho a repetir",
+      el(
+        "div",
+        { class: "pi__trecho" },
+        el("label", {}, "Do compasso ", trechoDe),
+        el("label", {}, "ao ", trechoAte),
+        trechoLimpar
+      ),
+      el("p", { class: "pi__nota", texto: "Também podes arrastar sobre a partitura para escolher o trecho." })
+    );
+    campoTrecho.classList.add("pi__campo--trecho");
     const secEstudar = el(
       "section",
-      { class: "pi__seccao", "data-sep": "estudar", hidden: true },
+      { class: "pi__seccao", "data-parte": "estudar", role: "group", "aria-label": "Estudar" },
       campo("Velocidade", el("div", { class: "pi__vel-linha" }, velCursor, velTexto), velAtalhos),
-      campo(
-        "Trecho a repetir",
-        el(
-          "div",
-          { class: "pi__trecho" },
-          el("label", {}, "Do compasso ", trechoDe),
-          el("label", {}, "ao ", trechoAte),
-          trechoLimpar
-        ),
-        el("p", { class: "pi__nota", texto: "Também podes arrastar sobre a partitura para escolher o trecho." })
-      ),
-      el("div", { class: "pi__interruptores" }, repetirP, metronomoP, contagemP),
-      el(
-        "p",
-        { class: "pi__nota pi__teclas" },
-        "Teclado: espaço toca e pára; ← → saltam um compasso; + − mudam a velocidade; R repete; M metrónomo."
-      )
+      campoTrecho,
+      el("div", { class: "pi__interruptores" }, repetirP, metronomoP, contagemP)
     );
 
-    // Separador "Vista"
+    // Vista: noutra barra por cima (no telemóvel, numa gaveta)
     const modoGrupo = segmentos("pi__modo", "Cordas em", MODOS, (v) => {
       st.modo = v;
+      modoEscolhido = v;
       guardarPrefs();
       aplicarVista();
     });
@@ -340,45 +357,42 @@
     const zoomMenos = botao("pb--icone", { icone: "menos", rotulo: "Mais pequena" });
     const zoomMais = botao("pb--icone", { icone: "mais", rotulo: "Maior" });
     const zoomTexto = botao("pi__zoom-valor", { texto: "100%", rotulo: "Voltar ao tamanho normal" });
-    const imprimir = botao("pi__accao", { icone: "imprimir", texto: "Imprimir o que está à vista" });
+    const imprimir = botao("pi__accao", { icone: "imprimir", texto: "Imprimir", rotulo: "Imprimir o que está à vista" });
     const descarregar = el(
       "a",
       { class: "pb pi__accao", href: url, download: true },
       icone("descarregar"),
-      el("span", { class: "pb__texto", texto: "Descarregar a partitura" })
+      el("span", { class: "pb__texto", texto: "Descarregar" })
     );
+    descarregar.title = "Descarregar a partitura";
     const secVista = el(
       "section",
-      { class: "pi__seccao", "data-sep": "vista", hidden: true },
+      { class: "pi__seccao", "data-parte": "vista", role: "group", "aria-label": "Vista" },
       campo("Cordas em", modoGrupo, modoNota),
       campo("Disposição", disposicaoGrupo),
       campo("Tamanho", el("div", { class: "pi__passo" }, zoomMenos, zoomTexto, zoomMais)),
       el("div", { class: "pi__accoes" }, imprimir, descarregar)
     );
 
-    const separadores = el("div", { class: "pi__separadores", role: "tablist", "aria-label": "Opções" });
-    SEPARADORES.forEach(([v, nome]) => {
-      const b = el("button", { type: "button", class: "pi__separador", role: "tab", "data-sep": v, id: `${idPainel}-${v}`, texto: nome });
-      b.addEventListener("click", () => {
-        st.separador = v;
-        guardarPrefs();
-        pintar();
-      });
-      separadores.append(b);
+    // Os botões que abrem cada parte. No computador só se vê o das pistas, que
+    // esconde e mostra o painel do lado; no telemóvel os três, cada um com a sua gaveta.
+    const abrir = el("div", { class: "pi__abrir", role: "group", "aria-label": "Pistas e opções" });
+    PARTES.forEach(([parte, nome, ic]) => {
+      const b = botao(`pi__abrir-${parte}`, { icone: ic, texto: nome, "data-parte": parte, "aria-expanded": "false", "aria-controls": idPainel });
+      b.addEventListener("click", () => abrirParte(parte));
+      abrir.append(b);
     });
-    [secPistas, secEstudar, secVista].forEach((s) => {
-      s.setAttribute("role", "tabpanel");
-      s.setAttribute("aria-labelledby", `${idPainel}-${s.dataset.sep}`);
-    });
-    const fecharPainel = botao("pb--icone pi__fechar", { icone: "fechar", rotulo: "Fechar" });
+    const tituloPainel = el("h2", { class: "pi__painel-titulo", texto: "Pistas" });
+    const fecharPainel = botao("pb--icone pb--fantasma pi__fechar", { icone: "fechar", rotulo: "Esconder as pistas" });
     const painel = el(
       "aside",
-      { class: "pi__painel", id: idPainel, "aria-label": "Pistas e opções" },
-      el("div", { class: "pi__painel-topo" }, separadores, fecharPainel),
-      secPistas,
-      secEstudar,
-      secVista
+      { class: "pi__painel", id: idPainel, "aria-label": "Pistas" },
+      el("div", { class: "pi__painel-topo" }, tituloPainel, fecharPainel),
+      secPistas
     );
+    // em ecrã inteiro o título (e o botão que lá está) fica para trás ao deslizar
+    const sairFoco = botao("pb--icone pi__sair-foco", { icone: "focoSair", rotulo: "Sair do ecrã inteiro" });
+    const barras = el("div", { class: "pi__barras" }, abrir, sairFoco, secEstudar, secVista);
     const alvo = el("div", { class: "pi__at" });
     const folha = el("div", { class: "pi__folha" }, alvo);
     const corpo = el("div", { class: "pi__corpo" }, painel, folha);
@@ -396,17 +410,15 @@
     const repetirB = botao("pb--icone pi__repetir", { icone: "repetir", rotulo: "Repetir", "aria-pressed": "false" });
     const metronomoB = botao("pb--icone pi__metronomo", { icone: "metronomo", rotulo: "Metrónomo", "aria-pressed": "false" });
     const contagemB = botao("pb--icone pi__contagem", { icone: "contagem", rotulo: "Contagem de entrada", "aria-pressed": "false" });
-    const abrirPainel = botao("pi__abrir-painel", { icone: "opcoes", texto: "Pistas", "aria-controls": idPainel, "aria-expanded": "false" });
     const barra = el(
       "div",
       { class: "pi__barra", role: "toolbar", "aria-label": "Leitor" },
       el("div", { class: "pi__transporte" }, inicio, tocar, compassoTexto),
       el("div", { class: "pi__linha-tempo" }, agora, posicao, fim),
       el("div", { class: "pi__tempo", role: "group", "aria-label": "Velocidade" }, velMenos, velValor, velMais),
-      el("div", { class: "pi__alternar" }, repetirB, metronomoB, contagemB),
-      abrirPainel
+      el("div", { class: "pi__alternar" }, repetirB, metronomoB, contagemB)
     );
-    raiz.append(estado, corpo, barra);
+    raiz.append(barras, estado, corpo, barra);
 
     // Acções da página, ao lado do título
     const focoB = botao("pi__foco", { icone: "foco", texto: "Ecrã inteiro" });
@@ -419,13 +431,37 @@
       topo.append(accoes);
     } else raiz.prepend(accoes);
 
-    const mostrarPainel = (sim) => {
-      raiz.classList.toggle("pi--painel-aberto", sim);
-      abrirPainel.setAttribute("aria-expanded", sim ? "true" : "false");
+    // o mesmo ponto em que o tema passa do menu lateral para o de hambúrguer (extra.css)
+    const ecraEstreito = window.matchMedia("(max-width: 76.24em)");
+    const estreito = () => ecraEstreito.matches;
+    // A gaveta do telemóvel: abre numa parte, ou fecha.
+    const mostrarPainel = (sim, parte) => {
+      if (parte) st.parte = parte;
+      st.gaveta = sim;
+      pintar();
     };
-    const estreito = () => window.matchMedia("(max-width: 59.99em)").matches;
-    abrirPainel.addEventListener("click", () => mostrarPainel(!raiz.classList.contains("pi--painel-aberto")));
-    fecharPainel.addEventListener("click", () => mostrarPainel(false));
+    function abrirParte(parte) {
+      if (!estreito()) {
+        // no computador o botão das pistas recolhe e mostra o painel do lado
+        st.pistasFechadas = !st.pistasFechadas;
+        guardarPrefs();
+        return pintar();
+      }
+      mostrarPainel(!(st.gaveta && st.parte === parte), parte);
+    }
+    fecharPainel.addEventListener("click", () => {
+      if (estreito()) return mostrarPainel(false);
+      st.pistasFechadas = true;
+      guardarPrefs();
+      pintar();
+    });
+    // Estudar e Vista: no computador são barras por cima; no telemóvel vão para a gaveta.
+    const arrumar = () => {
+      (estreito() ? painel : barras).append(secEstudar, secVista);
+      if (!estreito()) st.gaveta = false;
+      pintar();
+    };
+    ecraEstreito.addEventListener("change", arrumar);
 
     // ------------------------------------------------------- do estado ao ecrã
     const caladas = () => {
@@ -436,9 +472,19 @@
     };
     function pintar() {
       const { solo, mudo } = caladas();
-      // separadores
-      separadores.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.sep === st.separador ? "true" : "false"));
-      [secPistas, secEstudar, secVista].forEach((s) => (s.hidden = s.dataset.sep !== st.separador));
+      // o que está aberto: no computador, o painel das pistas; no telemóvel, uma gaveta
+      const largo = !estreito();
+      raiz.classList.toggle("pi--painel-aberto", !largo && st.gaveta);
+      raiz.classList.toggle("pi--sem-pistas", largo && st.pistasFechadas);
+      [secPistas, secEstudar, secVista].forEach((s) => (s.hidden = !largo && s.dataset.parte !== st.parte));
+      tituloPainel.textContent = largo ? "Pistas" : PARTES.find(([p]) => p === st.parte)[1];
+      const rotuloFechar = largo ? "Esconder as pistas" : "Fechar";
+      fecharPainel.title = rotuloFechar;
+      fecharPainel.setAttribute("aria-label", rotuloFechar);
+      abrir.querySelectorAll("button").forEach((b) => {
+        const aberta = largo ? b.dataset.parte === "pistas" && !st.pistasFechadas : st.gaveta && b.dataset.parte === st.parte;
+        b.setAttribute("aria-expanded", aberta ? "true" : "false");
+      });
       // pistas
       marcarSegmento(ouvirGrupo, st.ouvir);
       misturaNota.hidden = st.ouvir !== "manual";
@@ -455,8 +501,6 @@
         li.querySelector(".pi__vol").value = st.volume.has(s) ? st.volume.get(s) : 100;
       });
       verTodas.disabled = pistas.length > 0 && st.ver.size === pistas.length;
-      const nomes = pistas.filter((p) => st.ver.has(p.slug)).map((p) => p.nome);
-      abrirPainel.title = nomes.length ? `Pistas e opções (à vista: ${nomes.join(", ")})` : "Pistas e opções";
       // estudar
       velCursor.value = st.vel;
       const andamento = bpm ? ` (${Math.round((bpm * st.vel) / 100)} bpm)` : "";
@@ -545,25 +589,42 @@
       pintar();
     });
 
-    const alturaDoTopo = () => {
-      const cabecalho = document.querySelector(".md-header");
-      return st.foco || !cabecalho ? 0 : cabecalho.offsetHeight;
+    /*
+     * A página acompanha o cursor enquanto toca. Não se usa o deslize do alphaTab:
+     * ele conta que a partitura começa no topo do que desliza, e aqui há o
+     * cabeçalho do site, as barras de cima e a de baixo por cima dela (os sistemas
+     * ficavam meio escondidos atrás da barra de baixo). Mede-se o que se vê.
+     * Só se mexe quando o cursor muda de sítio (de sistema, ou de compasso em
+     * linha) e ficou fora da vista, para não lutar com quem desliza à mão.
+     */
+    let ultimoSitio = "";
+    const suave = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+    const acompanhar = () => {
+      const cursor = alvo.querySelector(".at-cursor-bar");
+      const c = cursor && cursor.getBoundingClientRect();
+      if (!c || !c.width || !c.height) return;
+      if (st.disposicao === "linha") {
+        const f = folha.getBoundingClientRect();
+        const sitio = `x${Math.round(c.left - f.left + folha.scrollLeft)}`;
+        if (sitio === ultimoSitio) return;
+        ultimoSitio = sitio;
+        if (c.right > f.right - 8 || c.left < f.left + 8) folha.scrollTo({ left: folha.scrollLeft + c.left - f.left - 24, behavior: suave() });
+        return;
+      }
+      const cima = barras.getBoundingClientRect().bottom;
+      const baixo = barra.getBoundingClientRect().top;
+      const sitio = `y${Math.round(c.top + window.scrollY)}`;
+      if (sitio === ultimoSitio) return;
+      ultimoSitio = sitio;
+      if (c.bottom > baixo - 8 || c.top < cima + 8) window.scrollTo({ top: window.scrollY + c.top - cima - 16, behavior: suave() });
     };
+
     const aplicarDisposicao = comApi((desenhar = true) => {
       const linha = st.disposicao === "linha";
       api.settings.display.layoutMode = linha ? AT.LayoutMode.Horizontal : AT.LayoutMode.Page;
       api.settings.display.scale = st.zoom / 100;
-      // em linha, é a folha que desliza para os lados; em página, a janela para baixo
-      api.settings.player.scrollElement = linha ? folha : "html,body";
-      // O alphaTab 1.8 guarda o elemento que desliza na primeira vez que o usa;
-      // sem o esquecer aqui, a troca de disposição não mudava quem acompanha o cursor.
-      if (api.uiFacade) api.uiFacade._scrollContainer = null;
-      api.settings.player.scrollOffsetY = -alturaDoTopo() - 24;
-      api.settings.player.scrollOffsetX = -24;
-      // A página só acompanha o cursor depois de se carregar em Tocar. Em linha,
-      // o cursor fica sempre à esquerda; em página, desliza-se quando ele sai do ecrã.
-      api.settings.player.scrollMode = !aAcompanhar ? AT.ScrollMode.Off : linha ? AT.ScrollMode.Continuous : AT.ScrollMode.OffScreen;
       api.updateSettings();
+      ultimoSitio = "";
       pintar();
       if (desenhar) {
         estado.textContent = "A desenhar…";
@@ -645,7 +706,7 @@
       const raizDoc = document.documentElement;
       if (sim && raizDoc.requestFullscreen) raizDoc.requestFullscreen().catch(() => {});
       else if (!sim && document.fullscreenElement) document.exitFullscreen().catch(() => {});
-      aplicarDisposicao(false);
+      medir();
       pintar();
     };
 
@@ -658,11 +719,9 @@
     velMenos.addEventListener("click", () => mudarVelocidade(st.vel - 5));
     velMais.addEventListener("click", () => mudarVelocidade(st.vel + 5));
     velValor.addEventListener("click", () => {
-      // no telemóvel não há − e + na barra: o valor abre o separador Estudar, com o cursor
+      // no telemóvel não há − e + na barra: o valor abre a gaveta Estudar, com o cursor
       if (!estreito()) return mudarVelocidade(100);
-      st.separador = "estudar";
-      mostrarPainel(true);
-      pintar();
+      mostrarPainel(true, "estudar");
     });
     [trechoDe, trechoAte].forEach((c) =>
       c.addEventListener("change", () => {
@@ -687,6 +746,7 @@
       }
     }));
     focoB.addEventListener("click", () => focar(!st.foco));
+    sairFoco.addEventListener("click", () => focar(false));
 
     const linhaDaPista = (p) => {
       const li = el("li", { class: "pi__pista", "data-pista": p.slug });
@@ -739,7 +799,18 @@
       return li;
     };
 
-    pintar();
+    // As barras de cima mudam de altura (quebram de linha): o painel do lado e o
+    // acompanhar do cursor contam com ela.
+    // O cabeçalho do site também: em ecrãs largos traz os separadores do site agarrados.
+    const cabecalhoDoSite = document.querySelector(".md-header");
+    const medir = () => {
+      raiz.style.setProperty("--pi-topo", `${st.foco || !cabecalhoDoSite ? 0 : cabecalhoDoSite.offsetHeight}px`);
+      raiz.style.setProperty("--pi-barras", `${barras.offsetHeight}px`);
+    };
+    const medidor = new ResizeObserver(medir);
+    medidor.observe(barras);
+    if (cabecalhoDoSite) medidor.observe(cabecalhoDoSite);
+    arrumar();
 
     // ---------------------------------------------------------------- alphaTab
     try {
@@ -762,11 +833,7 @@
         soundFont: `${BASE}soundfont/sonivox.sf3`,
         enableCursor: true,
         enableUserInteraction: true,
-        scrollElement: st.disposicao === "linha" ? folha : "html,body",
-        scrollOffsetY: -alturaDoTopo() - 24,
-        scrollOffsetX: -24,
-        // ao abrir, o alphaTab saltava para o primeiro compasso, por baixo do
-        // cabeçalho: só se acompanha o cursor depois de Tocar (aplicarDisposicao)
+        // quem acompanha o cursor é o acompanhar(), mais acima
         scrollMode: "Off",
       },
     });
@@ -779,7 +846,21 @@
         velocidade: (d) => mudarVelocidade(st.vel + d),
         repetir: () => alternar("repetir"),
         metronomo: () => alternar("metronomo"),
+        pistas: () => abrirParte("pistas"),
+        modo: () => {
+          // partitura -> tablatura -> as duas, se alguma pista à vista tiver tablatura
+          if (!pistas.some((p) => p.tab && st.ver.has(p.slug))) return;
+          const i = MODOS.findIndex(([m]) => m === st.modo);
+          st.modo = modoEscolhido = MODOS[(i + 1) % MODOS.length][0];
+          guardarPrefs();
+          aplicarVista();
+        },
+        foco: () => focar(!st.foco),
         sairDoFoco: () => st.foco && focar(false),
+      },
+      limpar: () => {
+        ecraEstreito.removeEventListener("change", arrumar);
+        medidor.disconnect();
       },
     };
     instancias.push(instancia);
@@ -847,11 +928,8 @@
       pintar();
     });
     api.playerStateChanged.on((e) => {
-      const aTocar = e.state === 1;
-      if (aTocar && !aAcompanhar) {
-        aAcompanhar = true;
-        aplicarDisposicao(false);
-      }
+      aTocar = e.state === 1;
+      if (aTocar) ultimoSitio = ""; // ao começar, traz o cursor para a vista
       mudarIcone(tocar, aTocar ? "pausa" : "tocar");
       tocar.querySelector(".pb__texto").textContent = aTocar ? "Pausa" : "Tocar";
       tocar.classList.toggle("pi__tocar--a-tocar", aTocar);
@@ -866,6 +944,7 @@
       }
       const c = compassoDoTick(e.currentTick);
       compassoTexto.textContent = c ? `Compasso ${c} de ${compassos}` : "";
+      if (aTocar) acompanhar();
     });
     posicao.addEventListener("input", () => {
       aArrastar = true;
@@ -884,7 +963,7 @@
       [...u.searchParams.keys()].forEach((k) => u.searchParams.delete(k));
       const p = u.searchParams;
       p.set("ver", st.ver.size === pistas.length && pistas.length > 1 ? "todos" : [...st.ver].join(","));
-      if (st.modo !== "partitura") p.set("modo", st.modo);
+      if (st.modo !== MODO_OMISSAO) p.set("modo", st.modo);
       if (st.ouvir === "so" || st.ouvir === "sem") p.set("ouvir", st.ouvir);
       if (st.ouvir === "manual") {
         if (st.solo.size) p.set("solo", [...st.solo].join(","));
@@ -932,6 +1011,10 @@
     else if (e.key === "-") c.velocidade(-5);
     else if (e.key === "r" || e.key === "R") c.repetir();
     else if (e.key === "m" || e.key === "M") c.metronomo();
+    else if (e.key === "t" || e.key === "T") c.modo();
+    else if (e.key === "p" || e.key === "P") c.pistas();
+    else if (e.key === "f" || e.key === "F") c.foco();
+    else if (e.key === "Escape" && document.body.classList.contains("pi-foco")) c.sairDoFoco();
     else return;
     e.preventDefault();
   });
@@ -946,6 +1029,7 @@
     for (let i = instancias.length - 1; i >= 0; i--) {
       if (!instancias[i].raiz.isConnected) {
         try {
+          instancias[i].limpar();
           instancias[i].api.destroy();
         } catch (e) {
           /* já estava desligado */

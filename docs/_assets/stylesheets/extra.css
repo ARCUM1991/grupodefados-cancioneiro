@@ -3066,9 +3066,9 @@ html.leitor-pdf-aberto {
 /* =====================================================================
    Partitura interactiva (biblioteca/interactiva.py, partitura.js)
    Na página da música, um cartão que leva à página da partitura. Nessa
-   página a partitura ocupa tudo: um painel com três separadores ao lado
-   (Pistas, Estudar, Vista; no telemóvel, uma gaveta) e a barra de
-   transporte presa em baixo.
+   página a partitura ocupa tudo: as pistas ao lado (podem esconder-se),
+   as barras Estudar e Vista por cima e a barra de transporte em baixo.
+   No telemóvel, Pistas, Estudar e Vista são três botões com gaveta.
    ===================================================================== */
 .md-typeset .pp__cartao {
   display: flex;
@@ -3166,7 +3166,7 @@ html.leitor-pdf-aberto {
   cursor: default;
 }
 .partitura-pagina .pb:focus-visible,
-.partitura-pagina :is(.pi__nome, .pi__separador):focus-visible {
+.partitura-pagina .pi__nome:focus-visible {
   outline: 2px solid var(--md-accent-fg-color);
   outline-offset: 2px;
 }
@@ -3229,61 +3229,128 @@ html.leitor-pdf-aberto {
 }
 
 .md-typeset .pi__estado {
-  min-height: 1.1rem;
   margin: 0 0 0.3rem;
   color: var(--pi-suave);
   font-size: 0.75rem;
 }
+/* sem nada para dizer não ocupa lugar: no telemóvel cada linha conta */
+.md-typeset .pi__estado:empty {
+  display: none;
+}
+/* --- as barras de cima: o botão das pistas, Estudar e Vista --- */
+.pi__barras {
+  position: sticky;
+  top: var(--pi-topo, 2.4rem);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.8rem;
+  margin: 0 -0.8rem 0.6rem;
+  padding: 0.3rem 0.8rem;
+  border-bottom: 1px solid var(--pi-linha);
+  background: var(--md-default-bg-color);
+  font-size: 0.75rem;
+}
+.pi__abrir {
+  display: flex;
+  gap: 0.35rem;
+}
+.partitura-pagina .pi__abrir .pb[aria-expanded="true"] {
+  border-color: var(--md-default-fg-color);
+  background: var(--md-default-fg-color);
+  color: var(--md-default-bg-color);
+}
+.partitura-pagina .pi__sair-foco {
+  display: none;
+  order: 99;
+  margin-left: auto;
+}
+.pi-foco .partitura-pagina .pi__sair-foco {
+  display: inline-flex;
+}
+/* no computador só há o botão das pistas: Estudar e Vista estão sempre à vista */
+.partitura-pagina :is(.pi__abrir-estudar, .pi__abrir-vista) {
+  display: none;
+}
+/* os grupos de Estudar e Vista arrumam-se todos na mesma fila e quebram onde
+   for preciso: duas linhas num portátil, uma num ecrã grande */
+.pi__barras .pi__seccao {
+  display: contents;
+}
+.pi__barras :is(.pi__campo, .pi__interruptores, .pi__accoes) {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+/* nas barras fica só o essencial: sem notas, sem os atalhos 50/75/100 (há o
+   cursor) e com Imprimir e Descarregar só em ícone */
+.pi__barras :is(.pi__nota, .pi__atalhos-vel, .pi__campo--trecho .pi__campo-titulo, .pi__accao .pb__texto) {
+  display: none;
+}
+.partitura-pagina .pi__barras :is(.pi__accao, .pb--icone) {
+  width: 1.8rem;
+  padding: 0;
+}
+.pi__barras .pi__vel-cursor {
+  flex: none;
+  width: 4.5rem;
+}
+.pi__barras .pi__compasso-campo {
+  width: 3rem;
+  min-height: 1.8rem;
+}
+.pi__barras .pi__vel-texto {
+  min-width: 5.8rem;
+  text-align: left;
+}
+.partitura-pagina .pi__barras .pi__interruptor {
+  padding: 0 0.6rem;
+}
+.partitura-pagina .pi__barras .pb {
+  min-height: 1.8rem;
+}
+.partitura-pagina .pi__barras .pseg .pb {
+  flex: none;
+  min-height: 1.7rem;
+}
+.partitura-pagina .pi__barras :is(.pi__interruptor, .pi__accao) {
+  border-radius: 2rem;
+}
+
 .pi__corpo {
   display: grid;
-  grid-template-columns: 18rem minmax(0, 1fr);
+  grid-template-columns: 17rem minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
 }
+.pi--sem-pistas .pi__corpo {
+  grid-template-columns: minmax(0, 1fr);
+}
 
-/* --- o painel: separadores e o que cada um tem --- */
+/* --- as pistas, ao lado --- */
 .pi__painel {
   position: sticky;
-  top: calc(2.4rem + 0.8rem);
-  max-height: calc(100vh - 2.4rem - 6.5rem);
+  top: calc(var(--pi-topo, 2.4rem) + var(--pi-barras, 3rem) + 0.2rem);
+  max-height: calc(100vh - var(--pi-topo, 2.4rem) - var(--pi-barras, 3rem) - 5.2rem);
   overflow-y: auto;
   padding: 0 0.3rem 0.4rem 0;
   font-size: 0.75rem;
 }
-.pi-foco .pi__painel {
-  top: 0.8rem;
-  max-height: calc(100vh - 6rem);
+.pi--sem-pistas .pi__painel {
+  display: none;
 }
 .pi__painel-topo {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.7rem;
-  border-bottom: 1px solid var(--pi-linha);
-  background: var(--md-default-bg-color);
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
 }
-.pi__separadores {
-  display: flex;
-  flex: 1;
-}
-.pi__separador {
-  flex: 1;
-  min-height: 2.4rem;
-  margin-bottom: -1px;
-  padding: 0 0.3rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: var(--pi-suave);
-  font: inherit;
-  cursor: pointer;
-}
-.pi__separador[aria-selected="true"] {
-  border-bottom-color: var(--md-primary-fg-color);
-  color: var(--md-default-fg-color);
+.md-typeset .pi__painel-titulo {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 .pi__campo {
   display: grid;
@@ -3301,6 +3368,9 @@ html.leitor-pdf-aberto {
 }
 .pi__campo .pi__nota {
   margin: 0;
+}
+.md-typeset .pi__teclas {
+  margin-top: 0.8rem;
 }
 
 /* Pistas: o misturador */
@@ -3423,10 +3493,6 @@ html.leitor-pdf-aberto {
   min-width: 4rem;
   font-variant-numeric: tabular-nums;
 }
-.partitura-pagina .pi__fechar,
-.partitura-pagina .pi__abrir-painel {
-  display: none;
-}
 
 /* --- a partitura, em papel branco também no modo escuro --- */
 .pi__folha {
@@ -3512,24 +3578,43 @@ html.leitor-pdf-aberto {
   border-color: var(--md-primary-fg-color);
   color: var(--md-primary-fg-color);
 }
+/* no computador a velocidade e os interruptores estão na barra Estudar, em cima */
+@media screen and (min-width: 76.25em) {
+  .pi__barra :is(.pi__tempo, .pi__alternar) {
+    display: none;
+  }
+}
 
 /* --- ecrã inteiro: só a partitura e os comandos --- */
 .pi-foco :is(.md-header, .md-tabs, .md-footer, .md-top) {
   display: none;
 }
 
-@media screen and (max-width: 59.99em) {
+@media screen and (max-width: 76.24em) {
   .pi__corpo {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* o painel numa gaveta que sobe de baixo, por cima da barra */
+  /* em cima, só os três botões: Pistas, Estudar, Vista */
+  .pi__barras {
+    padding: 0.35rem 0.8rem;
+  }
+  .pi__abrir {
+    flex: 1;
+  }
+  .partitura-pagina .pi__abrir .pb {
+    display: inline-flex;
+    flex: 1;
+    min-height: 2.2rem; /* alvo de toque */
+    padding: 0 0.4rem;
+  }
+  /* cada um abre uma gaveta que sobe de baixo, por cima da barra de transporte */
   .pi__painel {
     position: fixed;
     inset: auto 0 0 0;
     top: auto;
     z-index: 5;
-    max-height: 78vh;
-    padding: 0 0.8rem calc(0.8rem + env(safe-area-inset-bottom));
+    max-height: 72vh;
+    padding: 0.6rem 0.8rem calc(0.8rem + env(safe-area-inset-bottom));
     border-radius: 0.8rem 0.8rem 0 0;
     background: var(--md-default-bg-color);
     box-shadow: 0 -0.4rem 1.6rem rgb(0 0 0 / 25%);
@@ -3537,27 +3622,17 @@ html.leitor-pdf-aberto {
     transition: transform 0.2s ease;
     visibility: hidden;
   }
-  .pi-foco .pi__painel {
-    top: auto;
-    max-height: 78vh;
-  }
   .pi--painel-aberto .pi__painel {
     transform: none;
     visibility: visible;
   }
-  .pi__painel-topo {
-    padding-top: 0.3rem;
-  }
-  .partitura-pagina .pi__fechar,
-  .partitura-pagina .pi__abrir-painel {
-    display: inline-flex;
-  }
   .pi__teclas {
     display: none;
   }
-  /* a barra em duas linhas: o tempo por cima, os comandos por baixo */
+  /* a barra de baixo em duas linhas: o tempo por cima, os comandos por baixo */
   .pi__barra {
     flex-wrap: wrap;
+    justify-content: space-between;
     gap: 0.35rem 0.4rem;
   }
   .pi__linha-tempo {
@@ -3584,19 +3659,46 @@ html.leitor-pdf-aberto {
     min-width: 3.2rem;
     padding: 0 0.3rem;
   }
-  /* a velocidade muda-se no separador Estudar: na barra fica só o valor, que o abre */
+  /* a velocidade muda-se na gaveta Estudar: na barra fica só o valor, que a abre */
   .pi__tempo .pb--icone {
     display: none;
   }
-  .partitura-pagina .pi__abrir-painel {
-    padding: 0 0.6rem;
-  }
-  .pi__barra {
-    justify-content: space-between;
-    gap: 0.35rem 0.3rem;
-  }
   .md-typeset h1.pp__titulo span {
     display: none;
+  }
+}
+/* tablets e telemóveis deitados: há largura para a barra de baixo numa só linha */
+@media screen and (min-width: 35em) and (max-width: 76.24em) {
+  .pi__barra {
+    flex-wrap: nowrap;
+  }
+  .pi__linha-tempo {
+    order: 0;
+    flex-basis: 8rem;
+  }
+}
+/* telemóvel deitado: pouca altura. A gaveta abre do lado direito, em vez de
+   tapar a partitura por baixo, e o que fica preso ocupa o mínimo. */
+@media screen and (max-width: 76.24em) and (max-height: 32em) and (min-width: 35em) {
+  .pi__painel {
+    inset: 0 0 0 auto;
+    width: min(21rem, 62vw);
+    max-height: none;
+    padding-top: 0.6rem;
+    border-radius: 0.8rem 0 0 0.8rem;
+    box-shadow: -0.4rem 0 1.6rem rgb(0 0 0 / 25%);
+    transform: translateX(105%);
+  }
+  .pi__barras {
+    margin-bottom: 0.4rem;
+    padding-block: 0.25rem;
+  }
+  .pi__barra {
+    margin-top: 0.3rem;
+    padding-block: 0.3rem;
+  }
+  .md-typeset .pp__topo {
+    margin-bottom: 0.2rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

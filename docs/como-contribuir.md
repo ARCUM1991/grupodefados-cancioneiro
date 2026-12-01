@@ -275,7 +275,7 @@ Sem `classificacao`, a música aparece como «Por classificar».
 
 ### Como ponho uma partitura interactiva numa música? { #partitura-interactiva }
 
-A partitura interactiva é uma página da música (`musicas/<música>/partitura/`) onde a partitura toca no browser. Cada instrumento é uma pista: vê-se sozinha ou com outras, ouve-se sozinha, com todas ou tira-se (para tocar por cima), e as cordas podem passar para tablatura. Dá para abrandar, repetir um trecho, ligar o metrónomo e a contagem de entrada, e imprimir só a parte que está à vista.
+A partitura interactiva é uma página da música (`musicas/<música>/partitura/`) onde a partitura toca no browser. Cada instrumento é uma pista: vê-se sozinha ou com outras, ouve-se sozinha, com todas ou tira-se (para tocar por cima), e as cordas aparecem em partitura e tablatura (ou só numa delas). Dá para abrandar, repetir um trecho, ligar o metrónomo e a contagem de entrada, e imprimir só a parte que está à vista.
 
 «Partilhar» copia uma ligação que abre a página tal como está. Um ensaiador pode mandar, por exemplo, «bandolins, compassos 12 a 16, a 80%»:
 
@@ -286,7 +286,7 @@ A partitura interactiva é uma página da música (`musicas/<música>/partitura/
 | Na ligação | O que faz |
 |---|---|
 | `ver=bandolim,violino` ou `ver=todos` | pistas à vista |
-| `modo=tab` ou `modo=ambas` | cordas em tablatura, ou partitura e tablatura |
+| `modo=partitura` ou `modo=tab` | cordas só em partitura, ou só em tablatura (sem isto, as duas) |
 | `ouvir=so` ou `ouvir=sem` | ouvir só o que se vê, ou tudo menos o que se vê |
 | `solo=…`, `mudo=…`, `vol=guitarra:40` | mistura feita à mão e volumes |
 | `vel=80` | velocidade, em percentagem |
