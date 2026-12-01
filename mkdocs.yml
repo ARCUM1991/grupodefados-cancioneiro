@@ -87,6 +87,10 @@ extra_javascript:
   - _assets/javascripts/leitor.js
   - _assets/javascripts/biblioteca.js
 
+# Corrige uma corrida no plugin optimize que partia builds com cache (ver o ficheiro).
+hooks:
+  - hooks/optimize_sem_corrida.py
+
 # Plugins & Extensions
 plugins:
   - search:
