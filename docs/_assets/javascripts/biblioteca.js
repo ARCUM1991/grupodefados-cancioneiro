@@ -62,6 +62,14 @@
     });
   }
 
+  // Uma ligação para um painel inteiro (#guias-acordeao) mostra-o a partir dos
+  // botões dos instrumentos, para se ver qual ficou escolhido; uma ligação para
+  // dentro do painel (um naipe, #tablatura) vai direita ao sítio.
+  const destinoDaAncora = (alvo) =>
+    (alvo?.matches(".por-instrumento") &&
+      alvo.parentElement.querySelector(".escolha-instrumento")) ||
+    alvo;
+
   // Página da música, "Por instrumento": um painel por instrumento (ou naipe)
   // e só um à vista. Vem escolhido o que a pessoa toca; trocar aqui vale só
   // para esta visita (a escolha guardada muda em "O instrumento que tocas").
@@ -132,7 +140,7 @@
       const painel = alvo?.closest(".por-instrumento");
       if (!painel) return false;
       aplicar(painel.dataset.instrumento);
-      alvo.scrollIntoView({ block: "start" });
+      destinoDaAncora(alvo).scrollIntoView({ block: "start" });
       return true;
     };
 
@@ -669,7 +677,35 @@
     }
   }
 
+  // Ligação de outra página para uma âncora (em Instrumentos, «Braguesa» de
+  // uma música → /musicas/x/#guias-braguesa): com a navegação instantânea, o
+  // tema troca a âncora do endereço por uma da página de onde se veio antes de
+  // este código correr, e a música abria no topo com o painel errado. Guarda-se
+  // a âncora pedida no toque e repõe-se quando a página nova se monta.
+  let ancoraPedida = null;
+  document.addEventListener(
+    "click",
+    (e) => {
+      const a = e.target.closest?.("a[href]");
+      if (!a) return;
+      const u = new URL(a.href, location.href);
+      ancoraPedida =
+        u.origin === location.origin && u.hash && u.pathname !== location.pathname
+          ? { caminho: u.pathname, ancora: u.hash }
+          : null;
+    },
+    true,
+  );
+  function reporAncora() {
+    const pedida = ancoraPedida;
+    ancoraPedida = null;
+    if (pedida && pedida.caminho === location.pathname && location.hash !== pedida.ancora) {
+      history.replaceState(history.state, "", pedida.ancora);
+    }
+  }
+
   function preparar() {
+    reporAncora();
     nomesAcessiveis();
     capaAnimada();
     musicaAberta();
@@ -707,6 +743,34 @@
       el.dataset.ligado = "1";
       filtroDeMusicas(el);
     });
+    manterAncora();
+  }
+
+  // Quem chega a uma página por um endereço com âncora (#partitura,
+  // #por-instrumento...) deve ficar nesse sítio. Mas o browser salta para lá
+  // antes de a página acabar de se montar: a cifra é desenhada logo a seguir e
+  // fica mais alta, o painel do instrumento guardado troca de lugar. O Chrome
+  // corrige isto sozinho; o Safari (iPhone) não, e a âncora ia parar ao meio
+  // da cifra. Por isso, nos primeiros segundos e enquanto a pessoa não mexer
+  // na página, sempre que a altura muda volta-se a pôr a âncora no topo.
+  let largarAncora = null;
+  function manterAncora() {
+    largarAncora?.();
+    const id = decodeURIComponent(location.hash.slice(1));
+    const alvo = id ? destinoDaAncora(document.getElementById(id)) : null;
+    if (!alvo || !("ResizeObserver" in window)) return;
+    const gestos = ["touchstart", "wheel", "keydown", "mousedown"];
+    const observador = new ResizeObserver(() => alvo.scrollIntoView({ block: "start" }));
+    const largar = () => {
+      observador.disconnect();
+      gestos.forEach((g) => removeEventListener(g, largar));
+      clearTimeout(prazo);
+      largarAncora = null;
+    };
+    const prazo = setTimeout(largar, 3000);
+    gestos.forEach((g) => addEventListener(g, largar, { passive: true }));
+    observador.observe(document.body);
+    largarAncora = largar;
   }
 
   if (typeof document$ !== "undefined") document$.subscribe(preparar);

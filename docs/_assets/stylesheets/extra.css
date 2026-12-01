@@ -524,7 +524,8 @@ body.palco .md-typeset .chords {
   border-color: var(--md-default-fg-color);
 }
 /* O destino de um atalho não fica tapado pelo cabeçalho fixo */
-.md-typeset :is(h2, h3, h4)[id] {
+.md-typeset :is(h2, h3, h4)[id],
+.md-typeset .escolha-instrumento {
   scroll-margin-top: 4rem;
 }
 /* Listas longas de consulta, recolhidas */
@@ -752,10 +753,13 @@ body.palco .md-typeset .chords {
   background: var(--md-default-fg-color--lightest);
 }
 
-/* Instrumentos: as ligações ficam com tamanho de dedo */
+/* Instrumentos: as ligações ficam com tamanho de dedo. Em linha (não
+   inline-block): a vírgula fica colada ao nome e não começa a linha seguinte. */
 .md-typeset .instrumento p a {
-  display: inline-block;
-  padding: 0.3rem 0.15rem;
+  padding: 0.25rem 0;
+}
+.md-typeset .instrumento p {
+  line-height: 2;
 }
 
 /* Linha do tempo vertical (ensaiadores) */
@@ -2826,13 +2830,15 @@ html.leitor-pdf-aberto {
   color: #fff;
   margin: 0 -0.8rem;
   padding: 1.3rem 1.2rem 0.7rem;
-  /* a 390 px fica como antes (48 px); abaixo encolhe, para «Hermanamiento»
-     ou «Ingobernable» não partirem a meio num ecrã de 320 px */
-  font-size: clamp(1.8rem, 12.3vw, 3.6rem);
+  /* Encolhe com o ecrã para a palavra mais comprida dos títulos
+     («Hermanamiento») caber inteira numa linha mesmo a 320 px (46 px a 390).
+     Sem hífenes: o Safari ignora hyphenate-limit-chars e partia palavras
+     curtas («Portu-gal», «Espi-nho») no iPhone. Se um título novo tiver uma
+     palavra que não caiba, parte-se sem hífen em vez de sair da faixa. */
+  font-size: clamp(1.8rem, 11.8vw, 3.6rem);
   line-height: 0.95;
-  /* só as palavras muito compridas (12 letras ou mais) levam hífen quando não cabem */
-  hyphens: auto;
-  hyphenate-limit-chars: 12 5 5;
+  hyphens: manual;
+  overflow-wrap: break-word;
   letter-spacing: -0.04em;
 }
 .md-typeset h1.musica-capa__titulo .headerlink {
@@ -3453,6 +3459,9 @@ html.leitor-pdf-aberto {
 .pi__posicao {
   flex: 1;
   min-width: 0;
+  /* a barra fica do mesmo tamanho; a altura é a área onde o dedo a apanha */
+  min-height: 1.6rem;
+  margin: 0;
   accent-color: var(--md-primary-fg-color);
 }
 .pi__vel-texto {
