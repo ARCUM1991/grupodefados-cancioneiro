@@ -1,3 +1,17 @@
+// Imagens que abrem ampliadas (cartazes, partituras): o plugin glightbox só
+// lhes põe o endereço no primeiro carregamento. Com a navegação instantânea do
+// tema, as páginas seguintes ficavam com <a class="glightbox"> sem href: tocar
+// no cartaz abria o visualizador a carregar para sempre e dava erros. Esta
+// subscrição corre antes do lightbox.reload() do plugin (este ficheiro carrega
+// antes do script dele), por isso o reload já encontra os endereços.
+document$.subscribe(() => {
+    document.querySelectorAll("a.glightbox:not([href])").forEach((a) => {
+        const img = a.querySelector("img");
+        const src = img && (img.dataset.src || img.getAttribute("src"));
+        if (src) a.href = new URL(src, location.href).href;
+    });
+});
+
 document$.subscribe(() => {
     // MarkdownItChords processing
     setTimeout(() => {

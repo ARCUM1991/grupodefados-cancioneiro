@@ -768,10 +768,17 @@ body.palco .md-typeset .chords {
 .md-typeset .linha-do-tempo li {
   position: relative;
   display: grid;
-  grid-template-columns: 5.6rem 1fr;
+  /* minmax(0, 1fr): um nome comprido parte linha em vez de alargar a página
+     (a 320 px, «Ensaiadores» ficava 2 px mais larga que o ecrã) */
+  grid-template-columns: 5.6rem minmax(0, 1fr);
   gap: 0 0.8rem;
   margin: 0;
   padding: 0.55rem 0 0.55rem 1.1rem;
+}
+@media screen and (max-width: 30em) {
+  .md-typeset .linha-do-tempo li {
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+  }
 }
 .md-typeset .linha-do-tempo li::before {
   content: "";
@@ -798,6 +805,7 @@ body.palco .md-typeset .chords {
 }
 .md-typeset .linha-do-tempo__quem {
   font-size: 1.05rem;
+  overflow-wrap: break-word;
 }
 .md-typeset .linha-do-tempo__nota {
   grid-column: 2;
