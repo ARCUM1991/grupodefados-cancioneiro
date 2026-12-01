@@ -181,16 +181,28 @@
     return carregamento;
   };
 
-  // Os pitches das notas, por ordem: duas pistas com a mesma sequência são a
-  // mesma música (a pauta e a tablatura do mesmo bandolim, que o MuseScore
-  // exporta como dois instrumentos).
+  // As alturas das notas, por ordem: duas pistas com a mesma sequência são a
+  // mesma música (a pauta e a tablatura do mesmo bandolim, que o MuseScore e o
+  // Sibelius exportam como dois instrumentos).
   const assinatura = (track) => {
     const notas = [];
     for (const staff of track.staves)
       for (const bar of staff.bars)
         for (const voice of bar.voices)
           for (const beat of voice.beats) for (const n of beat.notes) notas.push(n.realValue);
-    return notas.join(",");
+    return notas;
+  };
+  // A mesma música: as mesmas notas, pela mesma ordem. Aceita-se que algumas
+  // estejam à oitava (uma passagem em 8va na pauta que a tablatura não tem),
+  // desde que nove em cada dez sejam exactamente iguais.
+  const mesmaMusica = (a, b) => {
+    if (!a.length || a.length !== b.length) return false;
+    let iguais = 0;
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] === b[i]) iguais++;
+      else if ((a[i] - b[i]) % 12 !== 0) return false;
+    }
+    return iguais >= a.length * 0.9;
   };
   const temTab = (track) => track.staves.some((s) => s.isStringed && !s.isPercussion);
 
@@ -205,23 +217,151 @@
     const gemea = new Map(); // índice da pauta -> track de tablatura
     const usadas = new Set();
     tracks.forEach((t, i) => {
-      if (!temTab(t) || !assin[i]) return;
-      const j = tracks.findIndex((u, k) => k !== i && !gemea.has(k) && !temTab(u) && assin[k] === assin[i]);
+      if (!temTab(t) || !assin[i].length) return;
+      const j = tracks.findIndex((u, k) => k !== i && !gemea.has(k) && !temTab(u) && mesmaMusica(assin[k], assin[i]));
       if (j >= 0) {
         gemea.set(j, t);
         usadas.add(i);
       }
     });
+    const lista = tracks
+      .map((t, i) => ({ track: t, tab: gemea.get(i) || (temTab(t) ? t : null), i, nome: t.name.trim() || `Pista ${i + 1}` }))
+      .filter((p) => !usadas.has(p.i));
+    // Duas pistas com o mesmo nome (dois "Bandolim", dois "Trompete") ganham número.
+    const quantas = {};
+    lista.forEach((p) => (quantas[p.nome] = (quantas[p.nome] || 0) + 1));
+    const ordem = {};
+    lista.forEach((p) => {
+      if (quantas[p.nome] < 2) return;
+      ordem[p.nome] = (ordem[p.nome] || 0) + 1;
+      p.nome = `${p.nome} ${ordem[p.nome]}`;
+    });
     const vistos = {};
-    return tracks
-      .map((t, i) => ({ track: t, tab: gemea.get(i) || (temTab(t) ? t : null), i }))
-      .filter((p) => !usadas.has(p.i))
-      .map((p) => {
-        let s = slug(p.track.name);
-        vistos[s] = (vistos[s] || 0) + 1;
-        if (vistos[s] > 1) s = `${s}-${vistos[s]}`;
-        return { ...p, slug: s, nome: p.track.name.trim() || `Pista ${p.i + 1}` };
+    return lista.map((p) => {
+      let s = slug(p.nome);
+      vistos[s] = (vistos[s] || 0) + 1;
+      if (vistos[s] > 1) s = `${s}-${vistos[s]}`;
+      return { ...p, slug: s };
+    });
+  }
+
+  /*
+   * MusicXML exportado do Sibelius: o alphaTab 1.8 lê-o mal de duas maneiras.
+   *  - Cada nota traz <instrument id="…"/>. O alphaTab trata qualquer nota com
+   *    essa referência como percussão, e a nota sai sem altura: vê-se na pauta
+   *    mas toca a tecla MIDI 0, que não se ouve.
+   *  - As partes não dizem que som MIDI usam: tocava tudo como piano, e a
+   *    percussão sem som nenhum.
+   * Aqui tira-se a referência das notas com altura e dá-se a cada parte um som,
+   * pelo nome do instrumento. Os ficheiros do MuseScore já vêm bem e passam
+   * sem alterações (devolve o mesmo texto).
+   */
+  // [o que procurar no som/nome da parte, programa General MIDI (a contar de 1)]
+  const SONS_MIDI = [
+    [/guitarron/, 26], // o Sibelius chama "guitarrón" à guitarra que acompanha
+    [/pluck\.bass|acoustic bass|baixo ac|contrabaixo el|baixo el/, 33],
+    [/strings\.contrabass|contrabaixo|contrabass|double bass/, 44],
+    [/strings\.cello|violoncel|cello/, 43],
+    [/strings\.viola\b|^viola$/, 42],
+    [/strings\.violin|violino|violin/, 41],
+    [/pluck\.harp|harpa|harp/, 47],
+    [/guitar\.nylon|classical guitar|guitarra cl/, 25],
+    [/pluck\.|bandolim|mandolin|cavaquinho|braguesa|guitarra|guitar|viola/, 26],
+    [/accordion|acorde[aã]o/, 22],
+    [/keyboard\.organ|[oó]rg[aã]o|organ/, 20],
+    [/wind\.flutes|flauta|flute|piccolo/, 74],
+    [/clarinet/, 72],
+    [/sax/, 66],
+    [/oboe|obo[eé]/, 69],
+    [/trumpet|trompete/, 57],
+    [/french-horn|horn in|trompa/, 61],
+    [/euphonium|euf[oô]nio|bombardino/, 58],
+    [/trombone/, 58],
+    [/tuba/, 59],
+    [/timpani|t[ií]mpanos/, 48],
+    [/voice|vocal|ensemble|coro|choir|voz|sopran|alto|tenor|bar[ií]ton|bass|baixo|solista|m[eé]dio/, 53],
+    [/piano/, 1],
+  ];
+  // percussão sem altura: [nome, tecla General MIDI de percussão (a contar de 1)]
+  const PERCUSSAO_MIDI = [
+    [/bumbo|bombo|bass drum|kick/, 37],
+    [/prato|cymbal/, 50],
+    [/tri[aâ]ngulo|triangle/, 82],
+    [/bell|cowbell|chocalho/, 57],
+    [/pandeir|tambourine/, 55],
+    [/caj[oó]n|bongo|conga/, 61],
+    [/caixa|tarola|snare/, 39],
+  ];
+  function corrigirMusicXml(texto) {
+    const notasComInstrumento = texto.includes("<instrument ");
+    const semSomMidi = texto.includes("<score-part") && !texto.includes("<midi-instrument");
+    if (!notasComInstrumento && !semSomMidi) return texto;
+    const doc = new DOMParser().parseFromString(texto, "application/xml");
+    if (doc.querySelector("parsererror") || !doc.querySelector("score-partwise")) return texto;
+    let mudou = false;
+    const filho = (pai, nome) => [...pai.children].find((c) => c.localName === nome);
+    const novo = (nome, conteudo, attrs = {}) => {
+      const e = doc.createElement(nome);
+      if (conteudo != null) e.textContent = conteudo;
+      Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+      return e;
+    };
+    // que partes são percussão sem altura (só notas <unpitched>)
+    const soPercussao = new Set();
+    doc.querySelectorAll("score-partwise > part").forEach((parte) => {
+      let comAltura = false;
+      let semAltura = false;
+      parte.querySelectorAll("note").forEach((nota) => {
+        if (filho(nota, "pitch")) {
+          comAltura = true;
+          const ref = filho(nota, "instrument");
+          if (ref) {
+            ref.remove();
+            mudou = true;
+          }
+        } else if (filho(nota, "unpitched")) semAltura = true;
       });
+      if (semAltura && !comAltura) soPercussao.add(parte.getAttribute("id"));
+    });
+    doc.querySelectorAll("part-list > score-part").forEach((sp) => {
+      if (filho(sp, "midi-instrument")) return;
+      const id = sp.getAttribute("id");
+      let si = filho(sp, "score-instrument");
+      if (!si) {
+        si = novo("score-instrument", null, { id: `${id}-I1` });
+        si.append(novo("instrument-name", (filho(sp, "part-name") || {}).textContent || ""));
+        sp.append(si);
+      }
+      const pista = semAcentos(
+        [...si.querySelectorAll("instrument-sound, virtual-name, instrument-name")].map((e) => e.textContent).join(" ") +
+          " " +
+          ((filho(sp, "part-name") || {}).textContent || "")
+      );
+      const mi = novo("midi-instrument", null, { id: si.getAttribute("id") });
+      if (soPercussao.has(id)) {
+        const tecla = (PERCUSSAO_MIDI.find(([re]) => re.test(pista)) || [null, 39])[1];
+        mi.append(novo("midi-channel", "10"), novo("midi-unpitched", String(tecla)));
+      } else {
+        const programa = (SONS_MIDI.find(([re]) => re.test(pista)) || [null, 1])[1];
+        mi.append(novo("midi-program", String(programa)));
+      }
+      sp.append(mi);
+      mudou = true;
+    });
+    return mudou ? new XMLSerializer().serializeToString(doc) : texto;
+  }
+
+  // Vai buscar a partitura e, se for MusicXML que precise, corrige-a antes de a dar ao alphaTab.
+  async function buscarPartitura(url) {
+    const resposta = await fetch(url);
+    if (!resposta.ok) throw new Error(`o ficheiro respondeu ${resposta.status}`);
+    const dados = new Uint8Array(await resposta.arrayBuffer());
+    // texto XML começa por "<" (com ou sem a marca de ordem dos bytes); o resto (Guitar Pro, .mxl) passa como está
+    const inicio = dados[0] === 0xef ? 3 : 0;
+    if (dados[inicio] !== 0x3c) return dados;
+    const texto = new TextDecoder("utf-8").decode(dados);
+    const corrigido = corrigirMusicXml(texto);
+    return corrigido === texto ? dados : new TextEncoder().encode(corrigido);
   }
 
   const lista = (texto) => (texto || "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -813,6 +953,8 @@
     arrumar();
 
     // ---------------------------------------------------------------- alphaTab
+    // a partitura vem ao mesmo tempo que o leitor
+    const aPartitura = buscarPartitura(url).catch((e) => e);
     try {
       AT = await alphaTabPronto();
     } catch (e) {
@@ -822,7 +964,7 @@
     if (!raiz.isConnected) return; // a pessoa já saiu da página
     estado.textContent = "A carregar a partitura…";
     api = new AT.AlphaTabApi(alvo, {
-      core: { file: url, fontDirectory: `${BASE}font/`, scriptFile: `${BASE}alphaTab.min.js`, tracks: [0] },
+      core: { fontDirectory: `${BASE}font/`, scriptFile: `${BASE}alphaTab.min.js`, tracks: [0] },
       display: {
         layoutMode: st.disposicao === "linha" ? "Horizontal" : "Page",
         scale: st.zoom / 100,
@@ -991,6 +1133,15 @@
       }
       setTimeout(() => (textoPartilhar.textContent = "Partilhar"), 2500);
     });
+
+    // Com tudo à escuta, a partitura entra (já corrigida, se for do Sibelius).
+    const dados = await aPartitura;
+    if (!raiz.isConnected) return;
+    if (dados instanceof Error) {
+      estado.textContent = `Não foi possível ir buscar a partitura (${dados.message}). Tenta outra vez mais tarde.`;
+      return;
+    }
+    api.load(dados);
   }
 
   // ------------------------------------------------------------------- teclado

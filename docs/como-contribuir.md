@@ -301,7 +301,7 @@ A partitura interactiva é uma página da música (`musicas/<música>/partitura/
     partitura_interactiva: musicas/porque/outros/porque.musicxml
     ```
 
-A página é gerada no build; não se cria nenhum ficheiro em `docs/`. Servem MusicXML (`.musicxml`, `.xml`, `.mxl`) e Guitar Pro. O som é sintetizado (sons MIDI genéricos): serve para estudar as notas e as entradas, não substitui as guias gravadas.
+A página é gerada no build; não se cria nenhum ficheiro em `docs/`. Servem MusicXML (`.musicxml`, `.xml`, `.mxl`) e Guitar Pro. Tanto faz se o MusicXML vem do MuseScore ou do Sibelius: os do Sibelius vêm sem o som de cada instrumento, e o leitor dá-lho pelo nome da parte (por isso convém que as partes tenham nomes de instrumentos). O som é sintetizado (sons MIDI genéricos): serve para estudar as notas e as entradas, não substitui as guias gravadas.
 
 ### Como ingiro o material de uma música?
 

@@ -121,3 +121,12 @@ def test_o_que_vai_na_ligacao_esta_documentado():
         assert f'params.get("{parametro}")' in js, f"o leitor não lê «{parametro}»"
         assert f'p.set("{parametro}"' in js, f"«Partilhar» não escreve «{parametro}»"
         assert f"`{parametro}=" in guia, f"o guia não explica «{parametro}»"
+
+
+def test_musicas_ligadas_apontam_para_ficheiros_que_o_leitor_le():
+    cat = catalogo.carregar("catalogo")
+    ligadas = {s for s, m in cat.musicas.items() if m.partitura_interactiva}
+    assert {"porque", "dona-ubenza", "bacchanalia", "a-formiga-no-carreiro", "venham-mais-cinco"} <= ligadas
+    for slug in ligadas:
+        assert interactiva.ficheiro(cat, slug).extensao in catalogo.EXTENSOES_INTERACTIVA
+        assert "partitura-interactiva" in interactiva.pagina(cat, slug)
