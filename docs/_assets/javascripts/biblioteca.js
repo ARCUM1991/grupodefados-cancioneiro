@@ -346,20 +346,28 @@
     botao.className = "video-youtube__capa";
     botao.setAttribute("aria-label", `Ver o vídeo${nome ? ": " + nome : ""}`);
     const img = document.createElement("img");
-    // Imagem servida pelo próprio site (tools/capas_youtube.sh); se faltar, a do YouTube.
-    img.src = window.__capasVideos ? `${window.__capasVideos}${id}.jpg` : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    // Imagem servida pelo próprio site (tools/capas_youtube.py), em 640 e 1280 de largura:
+    // o browser escolhe a que o ecrã precisa. Se faltar, a do YouTube.
+    const doYoutube = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    const base = window.__capasVideos;
+    if (base) {
+      img.srcset = `${base}${id}.jpg 640w, ${base}${id}-1280.jpg 1280w`;
+      img.sizes = "(min-width: 76.25em) 47rem, 100vw";
+    }
+    img.src = base ? `${base}${id}.jpg` : doYoutube;
     img.addEventListener(
       "error",
       () => {
-        if (!img.src.includes("i.ytimg.com")) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+        img.removeAttribute("srcset");
+        if (!img.src.includes("i.ytimg.com")) img.src = doYoutube;
       },
       { once: true }
     );
     img.alt = "";
     img.loading = "lazy";
     img.decoding = "async";
-    img.width = 480;
-    img.height = 360;
+    img.width = 1280;
+    img.height = 720;
     botao.append(img);
     botao.insertAdjacentHTML("beforeend", ICONE_PLAY);
 

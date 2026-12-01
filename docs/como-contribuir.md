@@ -176,7 +176,7 @@ Em vez de colar o código de incorporação do YouTube, usa:
 <div class="video-youtube" data-id="IDENTIFICADOR"><a href="https://www.youtube.com/watch?v=IDENTIFICADOR">Ver o vídeo no YouTube</a></div>
 ```
 
-O identificador é a parte depois de `watch?v=` no endereço do vídeo. A página mostra a imagem do vídeo e só carrega o leitor do YouTube quando alguém carrega em reproduzir. Depois corre `tools/capas_youtube.sh`, que guarda a imagem do vídeo no próprio site.
+O identificador é a parte depois de `watch?v=` no endereço do vídeo. A página mostra a imagem do vídeo e só carrega o leitor do YouTube quando alguém carrega em reproduzir. Depois corre `python tools/capas_youtube.py`, que guarda a imagem do vídeo no próprio site, em duas larguras.
 
 ### Como ponho uma música do Spotify numa página?
 

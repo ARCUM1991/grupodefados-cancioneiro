@@ -115,6 +115,9 @@ plugins:
   # As JPG usam o Pillow; as PNG precisam do pngquant, que só existe no CI.
   - optimize:
       optimize_jpg_quality: 75
+      # As capas dos vídeos já vêm comprimidas (tools/capas_youtube.py); outra vez só as estraga.
+      optimize_exclude:
+        - _assets/images/videos/*
       optimize_png: !ENV [OPTIMIZE_PNG, false]
   # Abre as imagens (cartazes, páginas de partitura) em ecrã inteiro, com zoom.
   - glightbox:
