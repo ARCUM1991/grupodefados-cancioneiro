@@ -3062,3 +3062,545 @@ html.leitor-pdf-aberto {
     -webkit-line-clamp: 3;
   }
 }
+
+/* =====================================================================
+   Partitura interactiva (biblioteca/interactiva.py, partitura.js)
+   Na página da música, um cartão que leva à página da partitura. Nessa
+   página a partitura ocupa tudo: um painel com três separadores ao lado
+   (Pistas, Estudar, Vista; no telemóvel, uma gaveta) e a barra de
+   transporte presa em baixo.
+   ===================================================================== */
+.md-typeset .pp__cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0.6rem 0 1.4rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.6rem;
+  background: var(--md-primary-fg-color);
+  color: #fff;
+  text-decoration: none;
+}
+.md-typeset .pp__cartao:hover,
+.md-typeset .pp__cartao:focus-visible {
+  background: var(--md-primary-fg-color--dark);
+  color: #fff;
+}
+.pp__cartao-titulo {
+  font-size: 0.95rem;
+}
+.pp__cartao-texto {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+/* A página da partitura usa a largura toda do ecrã. */
+.md-main__inner.md-grid:has(.partitura-pagina) {
+  max-width: none;
+  margin-top: 0;
+}
+.md-content__inner:has(.partitura-pagina) {
+  margin: 0 0.8rem;
+  padding-top: 0.4rem;
+}
+.md-content__inner:has(.partitura-pagina)::before {
+  display: none;
+}
+.partitura-pagina {
+  --pi-linha: var(--tum-linha);
+  --pi-suave: var(--md-default-fg-color--light);
+  --pi-raio: 0.5rem;
+}
+.md-typeset .pp__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
+  margin-bottom: 0.5rem;
+}
+.md-typeset .pp__voltar {
+  font-size: 0.75rem;
+  color: var(--pi-suave);
+}
+.md-typeset .pp__voltar::before {
+  content: "← ";
+}
+.md-typeset h1.pp__titulo {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.md-typeset h1.pp__titulo span {
+  color: var(--pi-suave);
+  font-size: 0.75rem;
+}
+.pp__accoes {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+/* --- botões --- */
+.partitura-pagina .pb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.2rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--pi-linha);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--md-default-fg-color);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.partitura-pagina .pb:hover:not(:disabled) {
+  border-color: var(--pi-suave);
+}
+.partitura-pagina .pb:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.partitura-pagina .pb:focus-visible,
+.partitura-pagina :is(.pi__nome, .pi__separador):focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+.partitura-pagina .pb[aria-pressed="true"] {
+  border-color: var(--md-default-fg-color);
+  background: var(--md-default-fg-color);
+  color: var(--md-default-bg-color);
+}
+.partitura-pagina .pb--icone {
+  width: 2.2rem;
+  padding: 0;
+}
+.partitura-pagina .pb--pequeno {
+  min-height: 1.8rem;
+  padding: 0 0.7rem;
+}
+.partitura-pagina .pb--fantasma {
+  width: 2.2rem;
+  padding: 0;
+  border-color: transparent;
+  color: var(--pi-suave);
+}
+.partitura-pagina .pb--fantasma[aria-pressed="true"] {
+  border-color: transparent;
+  background: transparent;
+  color: var(--md-default-fg-color);
+}
+.partitura-pagina .pb--forte {
+  border-color: var(--md-primary-fg-color);
+  background: var(--md-primary-fg-color);
+  color: #fff;
+}
+.partitura-pagina .pb--forte:hover:not(:disabled) {
+  border-color: var(--md-primary-fg-color--dark);
+  background: var(--md-primary-fg-color--dark);
+}
+.pi__svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  fill: currentcolor;
+}
+/* segmentos: uma escolha entre poucas */
+.pseg {
+  display: flex;
+  padding: 0.15rem;
+  border-radius: 2rem;
+  background: var(--md-default-fg-color--lightest);
+}
+.partitura-pagina .pseg .pb {
+  flex: 1;
+  min-height: 1.9rem;
+  padding: 0 0.6rem;
+  border-color: transparent;
+}
+.partitura-pagina .pseg .pb[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--md-default-fg-color);
+  color: var(--md-default-bg-color);
+}
+
+.md-typeset .pi__estado {
+  min-height: 1.1rem;
+  margin: 0 0 0.3rem;
+  color: var(--pi-suave);
+  font-size: 0.75rem;
+}
+.pi__corpo {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+/* --- o painel: separadores e o que cada um tem --- */
+.pi__painel {
+  position: sticky;
+  top: calc(2.4rem + 0.8rem);
+  max-height: calc(100vh - 2.4rem - 6.5rem);
+  overflow-y: auto;
+  padding: 0 0.3rem 0.4rem 0;
+  font-size: 0.75rem;
+}
+.pi-foco .pi__painel {
+  top: 0.8rem;
+  max-height: calc(100vh - 6rem);
+}
+.pi__painel-topo {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--pi-linha);
+  background: var(--md-default-bg-color);
+}
+.pi__separadores {
+  display: flex;
+  flex: 1;
+}
+.pi__separador {
+  flex: 1;
+  min-height: 2.4rem;
+  margin-bottom: -1px;
+  padding: 0 0.3rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--pi-suave);
+  font: inherit;
+  cursor: pointer;
+}
+.pi__separador[aria-selected="true"] {
+  border-bottom-color: var(--md-primary-fg-color);
+  color: var(--md-default-fg-color);
+}
+.pi__campo {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+.pi__campo-titulo {
+  color: var(--pi-suave);
+}
+.md-typeset .pi__nota {
+  margin: 0 0 0.6rem;
+  color: var(--pi-suave);
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+.pi__campo .pi__nota {
+  margin: 0;
+}
+
+/* Pistas: o misturador */
+.md-typeset ul.pi__lista {
+  margin: 0 0 0.6rem;
+  padding: 0;
+  border-top: 1px solid var(--pi-linha);
+  list-style: none;
+}
+.md-typeset ul.pi__lista li.pi__pista {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.2rem 0;
+  border-bottom: 1px solid var(--pi-linha);
+}
+.pi__pista-meio {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 0.1rem;
+}
+.pi__nome {
+  overflow: hidden;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  color: var(--pi-suave);
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pi__pista--a-vista .pi__nome {
+  color: var(--md-default-fg-color);
+  font-weight: 500;
+}
+.pi__pista--calada .pi__nome {
+  text-decoration: line-through;
+  text-decoration-color: var(--pi-suave);
+}
+.pi__pista--calada .pi__vol {
+  opacity: 0.35;
+}
+.pi__vol {
+  width: 100%;
+  height: 0.9rem;
+  margin: 0;
+  accent-color: var(--pi-suave);
+}
+.pi__pista--a-vista .pi__vol {
+  accent-color: var(--md-primary-fg-color);
+}
+.partitura-pagina :is(.pi__solo, .pi__mudo) {
+  width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  border-radius: 0.4rem;
+  font-weight: 500;
+}
+.partitura-pagina .pi__solo[aria-pressed="true"] {
+  border-color: var(--md-primary-fg-color);
+  background: var(--md-primary-fg-color);
+  color: #fff;
+}
+.partitura-pagina .pi__ver-todas {
+  width: 100%;
+}
+
+/* Estudar */
+.pi__vel-linha {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.pi__vel-cursor,
+.pi__posicao {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--md-primary-fg-color);
+}
+.pi__vel-texto {
+  min-width: 6.6rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.pi__atalhos-vel,
+.pi__trecho,
+.pi__passo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.pi__compasso-campo {
+  width: 3.6rem;
+  min-height: 2rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--pi-linha);
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--md-default-fg-color);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.pi__interruptores,
+.pi__accoes {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+.partitura-pagina :is(.pi__interruptor, .pi__accao) {
+  justify-content: flex-start;
+  border-radius: var(--pi-raio);
+}
+.partitura-pagina .pi__zoom-valor {
+  min-width: 4rem;
+  font-variant-numeric: tabular-nums;
+}
+.partitura-pagina .pi__fechar,
+.partitura-pagina .pi__abrir-painel {
+  display: none;
+}
+
+/* --- a partitura, em papel branco também no modo escuro --- */
+.pi__folha {
+  /* camada própria: o cursor do alphaTab não passa por cima da gaveta nem da barra */
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  min-height: 60vh;
+  padding: 0.6rem 0;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 0 0 1px var(--pi-linha);
+  overflow: hidden;
+}
+.pi__folha--linha {
+  min-height: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.pi__at {
+  position: relative;
+}
+.pi__at .at-cursor-bar {
+  background: rgb(200 16 46 / 8%);
+}
+.pi__at .at-cursor-beat {
+  width: 3px;
+  background: var(--tum-vermelho);
+}
+.pi__at .at-selection div {
+  background: rgb(200 16 46 / 15%);
+}
+.pi__at .at-highlight * {
+  fill: var(--tum-vermelho);
+  stroke: var(--tum-vermelho);
+}
+
+/* --- a barra de transporte, presa em baixo --- */
+.pi__barra {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0.6rem -0.8rem 0;
+  padding: 0.55rem 0.8rem calc(0.55rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--pi-linha);
+  background: var(--md-default-bg-color);
+}
+.pi__transporte,
+.pi__tempo,
+.pi__alternar {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.partitura-pagina .pi__tocar {
+  min-width: 5.6rem;
+}
+.pi__compasso {
+  min-width: 9.2rem;
+  margin-left: 0.5rem;
+  color: var(--pi-suave);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.pi__linha-tempo {
+  display: flex;
+  flex: 1 1 12rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.partitura-pagina .pi__vel-valor {
+  min-width: 3.6rem;
+  padding: 0 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.partitura-pagina .pi__vel-valor--mudada {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-fg-color);
+}
+
+/* --- ecrã inteiro: só a partitura e os comandos --- */
+.pi-foco :is(.md-header, .md-tabs, .md-footer, .md-top) {
+  display: none;
+}
+
+@media screen and (max-width: 59.99em) {
+  .pi__corpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* o painel numa gaveta que sobe de baixo, por cima da barra */
+  .pi__painel {
+    position: fixed;
+    inset: auto 0 0 0;
+    top: auto;
+    z-index: 5;
+    max-height: 78vh;
+    padding: 0 0.8rem calc(0.8rem + env(safe-area-inset-bottom));
+    border-radius: 0.8rem 0.8rem 0 0;
+    background: var(--md-default-bg-color);
+    box-shadow: 0 -0.4rem 1.6rem rgb(0 0 0 / 25%);
+    transform: translateY(105%);
+    transition: transform 0.2s ease;
+    visibility: hidden;
+  }
+  .pi-foco .pi__painel {
+    top: auto;
+    max-height: 78vh;
+  }
+  .pi--painel-aberto .pi__painel {
+    transform: none;
+    visibility: visible;
+  }
+  .pi__painel-topo {
+    padding-top: 0.3rem;
+  }
+  .partitura-pagina .pi__fechar,
+  .partitura-pagina .pi__abrir-painel {
+    display: inline-flex;
+  }
+  .pi__teclas {
+    display: none;
+  }
+  /* a barra em duas linhas: o tempo por cima, os comandos por baixo */
+  .pi__barra {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.4rem;
+  }
+  .pi__linha-tempo {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .pi__compasso {
+    display: none;
+  }
+  .pi__tocar .pb__texto,
+  .pi__barra .pi__metronomo,
+  .pi__barra .pi__contagem,
+  .pp__accoes .pb__texto {
+    display: none;
+  }
+  .partitura-pagina .pi__tocar {
+    min-width: 3.4rem;
+  }
+  .partitura-pagina .pp__accoes .pb {
+    width: 2.2rem;
+    padding: 0;
+  }
+  .partitura-pagina .pi__vel-valor {
+    min-width: 3.2rem;
+    padding: 0 0.3rem;
+  }
+  /* a velocidade muda-se no separador Estudar: na barra fica só o valor, que o abre */
+  .pi__tempo .pb--icone {
+    display: none;
+  }
+  .partitura-pagina .pi__abrir-painel {
+    padding: 0 0.6rem;
+  }
+  .pi__barra {
+    justify-content: space-between;
+    gap: 0.35rem 0.3rem;
+  }
+  .md-typeset h1.pp__titulo span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pi__painel {
+    transition: none;
+  }
+}

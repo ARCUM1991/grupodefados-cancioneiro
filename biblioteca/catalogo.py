@@ -24,9 +24,12 @@ ESTADOS = ("repertorio", "arquivo", "labs", "por-classificar")
 CLASSIFICACOES = ("original", "arranjo", "versao", "terceira-parte", "lab")
 VOZES = ("baixo", "medio-baixo", "medio-alto", "alto")
 CAMPOS_FICHA = ("tonalidade", "tempo", "musica", "letra", "arranjo", "estreia")
+# Formatos que a partitura interactiva (alphaTab) sabe ler: MusicXML e Guitar Pro.
+EXTENSOES_INTERACTIVA = ("musicxml", "xml", "mxl", "gp", "gpx", "gp3", "gp4", "gp5")
 
 _CAMPOS_MUSICA = {
     "slug", "titulo", "estado", "classificacao", "nomes_alternativos", "pagina", "ficha", "ficheiros", "drive",
+    "partitura_interactiva",
 }  # fmt: skip
 _SEGMENTO = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _FICHEIRO = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]{1,8})?$")
@@ -67,6 +70,8 @@ class Musica:
     ficheiros: list[Ficheiro] = field(default_factory=list)
     drive: list[str] = field(default_factory=list)
     pagina: str = ""
+    # caminho de um dos ficheiros, mostrado como partitura interactiva (biblioteca/interactiva.py)
+    partitura_interactiva: str = ""
 
     def __post_init__(self) -> None:
         if not self.pagina:
@@ -152,6 +157,7 @@ def _musica(dados, caminho: Path) -> Musica:
         ficheiros=[_ficheiro(f, str(caminho)) for f in dados.get("ficheiros") or []],
         drive=[str(d) for d in dados.get("drive") or []],
         pagina=str(dados.get("pagina") or ""),
+        partitura_interactiva=str(dados.get("partitura_interactiva") or ""),
     )
 
 
@@ -237,6 +243,18 @@ def _validar_ficheiro(f: Ficheiro, onde: str, cat: Catalogo, prefixo: str) -> li
     return erros
 
 
+def _validar_interactiva(m: Musica, onde: str) -> list[str]:
+    alvo = next((f for f in m.ficheiros if f.caminho == m.partitura_interactiva), None)
+    if alvo is None:
+        return [f"{onde}: partitura_interactiva '{m.partitura_interactiva}' não é nenhum dos ficheiros da música"]
+    if alvo.extensao not in EXTENSOES_INTERACTIVA:
+        return [
+            f"{onde}: partitura_interactiva tem de ser {', '.join(EXTENSOES_INTERACTIVA)} "
+            f"(é .{alvo.extensao}; um .mscz exporta-se para MusicXML no MuseScore)"
+        ]
+    return []
+
+
 def validar(cat: Catalogo) -> list[str]:
     """Devolve a lista de erros; vazia se o catálogo estiver válido."""
     erros: list[str] = []
@@ -273,6 +291,8 @@ def validar(cat: Catalogo) -> list[str]:
                     f"{onde}: caminho '{f.caminho}' repetido (também em {vistos[f.caminho]})"
                 )
             vistos[f.caminho] = onde
+        if m.partitura_interactiva:
+            erros += _validar_interactiva(m, onde)
 
     for slug, c in cat.colecoes.items():
         onde = f"colecoes.yaml [{slug}]"
@@ -320,6 +340,8 @@ def musica_para_dict(m: Musica) -> dict:
         d["ficheiros"] = [_ficheiro_para_dict(f) for f in m.ficheiros]
     if m.drive:
         d["drive"] = list(m.drive)
+    if m.partitura_interactiva:
+        d["partitura_interactiva"] = m.partitura_interactiva
     return d
 
 

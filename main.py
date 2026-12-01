@@ -15,6 +15,7 @@ from biblioteca import catalogo as _catalogo  # noqa: E402
 from biblioteca import cifras as _cifras  # noqa: E402
 from biblioteca import discografia as _discografia  # noqa: E402
 from biblioteca import festivais_dados as _festivais_dados  # noqa: E402
+from biblioteca import interactiva as _interactiva  # noqa: E402
 from biblioteca import navegacao as _navegacao  # noqa: E402
 from biblioteca import pagina_musica as _pagina_musica  # noqa: E402
 from biblioteca import percussao as _percussao  # noqa: E402
@@ -325,6 +326,11 @@ def on_post_page_macros(env):
         if _cifras.tem_cifra(docs, m.group(1)):
             texto = _cifras.ficheiro(docs, m.group(1)).read_text(encoding="utf-8")
             env.markdown = _cifras.inserir(env.markdown, _cifras.seccao(texto, _editar("cifra.md")))
+        # A partitura interactiva logo a seguir à cifra (antes da ficha).
+        if "cat" in _CATALOGO:
+            interactiva = _interactiva.seccao(_CATALOGO["cat"], m.group(1))
+            if interactiva:
+                env.markdown = _cifras.inserir(env.markdown, interactiva)
         # O que é de um instrumento (guias, tablatura de bandolim, percussão) fica
         # num painel por instrumento, depois da ficha e antes do material geral.
         sem_titulo = lambda bloco: re.sub(r"^## [^\n]*\n", "", bloco, count=1).strip()  # noqa: E731

@@ -273,6 +273,36 @@ A **classificação** (`classificacao:` no ficheiro da música) diz de onde vem 
 
 Sem `classificacao`, a música aparece como «Por classificar».
 
+### Como ponho uma partitura interactiva numa música? { #partitura-interactiva }
+
+A partitura interactiva é uma página da música (`musicas/<música>/partitura/`) onde a partitura toca no browser. Cada instrumento é uma pista: vê-se sozinha ou com outras, ouve-se sozinha, com todas ou tira-se (para tocar por cima), e as cordas podem passar para tablatura. Dá para abrandar, repetir um trecho, ligar o metrónomo e a contagem de entrada, e imprimir só a parte que está à vista.
+
+«Partilhar» copia uma ligação que abre a página tal como está. Um ensaiador pode mandar, por exemplo, «bandolins, compassos 12 a 16, a 80%»:
+
+```text
+…/musicas/porque/partitura/?ver=bandolim,bandolim-2&vel=80&compassos=12-16
+```
+
+| Na ligação | O que faz |
+|---|---|
+| `ver=bandolim,violino` ou `ver=todos` | pistas à vista |
+| `modo=tab` ou `modo=ambas` | cordas em tablatura, ou partitura e tablatura |
+| `ouvir=so` ou `ouvir=sem` | ouvir só o que se vê, ou tudo menos o que se vê |
+| `solo=…`, `mudo=…`, `vol=guitarra:40` | mistura feita à mão e volumes |
+| `vel=80` | velocidade, em percentagem |
+| `compassos=12-16` | trecho a repetir |
+| `metro=1`, `contagem=1` | metrónomo e contagem de entrada |
+
+1. No MuseScore, exporta a partitura completa para MusicXML (*Ficheiro › Exportar › MusicXML*), com **uma pauta por instrumento**. Para um instrumento ter tablatura, acrescenta-lhe no MuseScore uma pauta de tablatura ligada, com a afinação certa.
+2. Ingere o ficheiro como qualquer outro material (pergunta seguinte).
+3. No ficheiro da música no catálogo, aponta `partitura_interactiva` para esse ficheiro:
+
+    ```yaml
+    partitura_interactiva: musicas/porque/outros/porque.musicxml
+    ```
+
+A página é gerada no build; não se cria nenhum ficheiro em `docs/`. Servem MusicXML (`.musicxml`, `.xml`, `.mxl`) e Guitar Pro. O som é sintetizado (sons MIDI genéricos): serve para estudar as notas e as entradas, não substitui as guias gravadas.
+
 ### Como ingiro o material de uma música?
 
 A ingestão traz os ficheiros da Drive para o armazenamento e regista-os no catálogo. Faz-se no computador de quem tem acesso de escrita ao armazenamento (sessão iniciada com `az login`), a partir da raiz do repositório:

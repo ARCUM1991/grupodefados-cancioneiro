@@ -32,6 +32,12 @@ em [Como contribuir](docs/como-contribuir.md).
 - Ver o site com ficheiros de uma pasta local, sem Azure: ingerir com
   `BIBLIOTECA_ARMAZENAMENTO_LOCAL=.biblioteca-local`, servir essa pasta por HTTP
   e construir com `BIBLIOTECA_BASE_URL` a apontar para ela.
+- Partitura interactiva (`musicas/<música>/partitura/`): liga-se com
+  `partitura_interactiva:` no catálogo da música; a página é gerada por
+  `hooks/partituras_interactivas.py` e o leitor é o
+  [alphaTab](https://alphatab.net/), copiado para
+  `docs/_assets/vendor/alphatab-<versão>/` (ver o `LEIA-ME.md` dessa pasta para
+  actualizar).
 - Desenho e plano: `specs/`.
 
 ### Plugins e versões

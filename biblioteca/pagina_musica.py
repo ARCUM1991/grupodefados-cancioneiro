@@ -13,6 +13,7 @@ _SECCAO = re.compile(r"^## (?P<titulo>[^\n{]+?)\s*(?:\{[^}]*\})?\n(?P<corpo>.*?)
 # (texto do atalho, âncora, marca que diz que a secção existe)
 _ATALHOS = [
     ("Cifra", "cifra", "## Cifra"),
+    ("Partitura interactiva", "tocar", "## Partitura interactiva"),
     ("Por instrumento", "por-instrumento", "## Por instrumento"),
     ("Partitura", "partitura", "# Partitura {#partitura}"),
     ("Áudio", "audio", "# Áudio {#audio}"),

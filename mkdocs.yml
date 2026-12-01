@@ -16,6 +16,7 @@ edit_uri: edit/main/docs/
 exclude_docs: |
   musicas/*/cifra.md
   musicas/*/tablatura.md
+  _assets/vendor/**/*.md
 
 # Configuration
 theme:
@@ -86,10 +87,13 @@ extra_javascript:
   - _assets/javascripts/extra.js
   - _assets/javascripts/leitor.js
   - _assets/javascripts/biblioteca.js
+  - _assets/javascripts/partitura.js
 
 # Corrige uma corrida no plugin optimize que partia builds com cache (ver o ficheiro).
 hooks:
   - hooks/optimize_sem_corrida.py
+  # A página da partitura interactiva de cada música (musicas/<música>/partitura/).
+  - hooks/partituras_interactivas.py
 
 # Plugins & Extensions
 plugins:
@@ -137,6 +141,7 @@ plugins:
         - musicas/index.md
         - musicas/estado.md
         - instrumentos/index.md
+        - musicas/*/partitura.md # geradas (hooks/partituras_interactivas.py)
 
 markdown_extensions:
   - admonition

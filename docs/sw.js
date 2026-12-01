@@ -5,7 +5,9 @@
  *  - páginas, CSS, JavaScript e índice de pesquisa: primeiro a rede (para
  *    estarem sempre actuais), e a cópia guardada se a rede falhar ou demorar;
  *    sem rede e sem cópia, uma página "Sem rede" que leva à página inicial;
- *  - imagens e letras: primeiro a cópia guardada;
+ *  - imagens, letras e o alphaTab com os sons da partitura interactiva
+ *    (_assets/vendor/alphatab-<versão>/, com a versão no nome da pasta):
+ *    primeiro a cópia guardada;
  *  - o que vem de fora (áudios e partituras no Azure, Spotify, YouTube) não é
  *    guardado: é grande e precisa de rede.
  *
@@ -85,7 +87,8 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(pedido.url);
   if (url.origin !== self.location.origin) return; // Azure, Spotify, YouTube: sem cache
   if (pedido.headers.has("range")) return; // áudio e vídeo aos bocados: directo à rede
-  const estatico = /\.(?:png|jpe?g|webp|svg|gif|ico|woff2?)$/i.test(url.pathname);
+  const estatico =
+    /\.(?:png|jpe?g|webp|svg|gif|ico|woff2?)$/i.test(url.pathname) || url.pathname.includes("/_assets/vendor/alphatab-");
   e.respondWith(estatico ? cachePrimeiro(pedido) : redePrimeiro(pedido));
 });
 
