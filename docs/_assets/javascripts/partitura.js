@@ -9,14 +9,15 @@
  *    uma tem o seu volume. Por cima, três maneiras de ouvir: tudo, só o que
  *    vejo, sem o que vejo;
  *  - por cima, duas barras sempre à mão:
- *     · Estudar: velocidade, trecho a repetir (por números de compasso ou
+ *     · Estudar: velocidade, tom (meio tom de cada vez: notas, armação, acordes
+ *       e som; a tablatura fica com os trastes do original), trecho a repetir (por números de compasso ou
  *       arrastando na partitura), repetir, metrónomo, contagem de entrada;
  *     · Vista: cordas em partitura, tablatura ou as duas (por omissão, as
  *       duas, nas pistas que têm tablatura); página ou linha contínua;
  *       tamanho; imprimir; descarregar;
  *  - em baixo, a barra de transporte: início, tocar, compasso e tempo.
  *  - "Partilhar": uma ligação que abre a página tal como está (pistas, mistura,
- *    volumes, velocidade, trecho): ?ver=bandolim&ouvir=sem&vel=80&compassos=12-16
+ *    volumes, velocidade, tom, trecho): ?ver=bandolim&ouvir=sem&vel=80&tom=2&compassos=12-16
  *
  * No telemóvel não cabem barras: Pistas, Estudar e Vista são três botões por
  * baixo do título, e cada um abre a sua gaveta.
@@ -55,6 +56,27 @@
   ];
   const VEL_MIN = 30;
   const VEL_MAX = 150;
+  // Tom: até meia oitava para cima ou para baixo, em meios-tons.
+  const TOM_MAX = 6;
+  // Nome do tom pela armação de clave (-7 = sete bemóis ... 7 = sete sustenidos).
+  const TOM_MAIOR = ["C♭", "G♭", "D♭", "A♭", "E♭", "B♭", "F", "C", "G", "D", "A", "E", "B", "F♯", "C♯"];
+  const TOM_MENOR = ["A♭m", "E♭m", "B♭m", "Fm", "Cm", "Gm", "Dm", "Am", "Em", "Bm", "F♯m", "C♯m", "G♯m", "D♯m", "A♯m"];
+  // Os dois tons com esta armação: as partituras raramente dizem se é maior ou menor.
+  const nomeDoTom = (armacao) => (TOM_MAIOR[armacao + 7] ? `${TOM_MAIOR[armacao + 7]} / ${TOM_MENOR[armacao + 7]}` : "");
+  // Uma sílaba de "letra" que é, toda ela, o nome de um acorde ("Em", "B7", "D/F#").
+  const SO_ACORDE = /^[A-G][#b♯♭]?(?:maj|min|m|dim|aug|sus|add|°|º|\+)?\d*(?:\([^)]*\))?(?:\/[A-G][#b♯♭]?)?$/;
+  // Subir s meios-tons anda 7·s quintas no ciclo; fica entre seis bemóis e cinco sustenidos.
+  const transporArmacao = (armacao, s) => (s ? ((((armacao + 7 * s) % 12) + 18) % 12) - 6 : armacao);
+  const NOTAS_SUST = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+  const NOTAS_BEM = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
+  // O nome de um acorde noutro tom: a nota de base e o baixo ("Am7/G" +2 -> "Bm7/A").
+  const transporAcorde = (nome, s, bemois) =>
+    !s || !nome
+      ? nome
+      : nome.replace(/(^|\/)([A-G])([#b♯♭]?)/g, (_, antes, letra, acid) => {
+          const i = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[letra] + (/[#♯]/.test(acid) ? 1 : /[b♭]/.test(acid) ? -1 : 0);
+          return antes + (bemois ? NOTAS_BEM : NOTAS_SUST)[(((i + s) % 12) + 12) % 12];
+        });
   // "O instrumento que tocas" (biblioteca.js) -> palavra a procurar no nome da pista
   const PALAVRA = { vozes: "voz", guitarras: "guitarra", "contra-baixo": "baixo", pandeiretas: "pandeireta" };
   // Ícones do Material Design (os mesmos do tema), 24 × 24.
@@ -387,6 +409,7 @@
       mudo: new Set(lista(params.get("mudo"))),
       volume: new Map(lista(params.get("vol")).map((v) => v.split(":")).map(([s, n]) => [s, entre(Number(n) || 0, 0, 100)])),
       vel: entre(Math.round(Number(params.get("vel")) || 100), VEL_MIN, VEL_MAX),
+      tom: entre(Math.round(Number(params.get("tom")) || 0), -TOM_MAX, TOM_MAX),
       trecho: trechoPedido ? { de: Number(trechoPedido[1]), ate: Number(trechoPedido[2]) } : null,
       repetir: Boolean(trechoPedido) || params.get("repetir") === "1",
       metronomo: params.get("metro") === "1",
@@ -415,6 +438,7 @@
     let api = null;
     let AT = null;
     let bpm = 0; // andamento escrito na partitura
+    let tomOriginal = null; // { armacao, menor } da partitura, para dizer o tom
     let aTocar = false;
     let compassos = 0;
     const comApi = (f) => (...args) => api && f(...args);
@@ -454,6 +478,10 @@
       b.addEventListener("click", () => mudarVelocidade(v));
       velAtalhos.append(b);
     });
+    const tomMenos = botao("pb--icone", { icone: "menos", rotulo: "Meio tom abaixo" });
+    const tomValor = botao("pi__tom-valor", { texto: "Original", rotulo: "Voltar ao tom original" });
+    const tomMais = botao("pb--icone", { icone: "mais", rotulo: "Meio tom acima" });
+    const tomNota = el("p", { class: "pi__nota", hidden: true });
     const trechoDe = el("input", { type: "number", class: "pi__compasso-campo", min: 1, inputmode: "numeric", "aria-label": "Do compasso" });
     const trechoAte = el("input", { type: "number", class: "pi__compasso-campo", min: 1, inputmode: "numeric", "aria-label": "Ao compasso" });
     const trechoLimpar = botao("pb--icone pb--fantasma pi__trecho-limpar", { icone: "fechar", rotulo: "Limpar o trecho", disabled: true });
@@ -477,6 +505,7 @@
       "section",
       { class: "pi__seccao", "data-parte": "estudar", role: "group", "aria-label": "Estudar" },
       campo("Velocidade", el("div", { class: "pi__vel-linha" }, velCursor, velTexto), velAtalhos),
+      campo("Tom", el("div", { class: "pi__tom", role: "group", "aria-label": "Tom" }, tomMenos, tomValor, tomMais), tomNota),
       campoTrecho,
       el("div", { class: "pi__interruptores" }, repetirP, metronomoP, contagemP)
     );
@@ -650,6 +679,20 @@
       velAtalhos.querySelectorAll("button").forEach((b) => premido(b, Number(b.dataset.vel) === st.vel));
       velMenos.disabled = st.vel <= VEL_MIN;
       velMais.disabled = st.vel >= VEL_MAX;
+      tomValor.querySelector(".pb__texto").textContent = st.tom ? `${st.tom > 0 ? "+" : "−"}${Math.abs(st.tom)}` : "Original";
+      tomValor.classList.toggle("pi__tom-valor--mudado", st.tom !== 0);
+      tomValor.disabled = st.tom === 0;
+      tomMenos.disabled = st.tom <= -TOM_MAX;
+      tomMais.disabled = st.tom >= TOM_MAX;
+      tomNota.hidden = !st.tom || !tomOriginal;
+      if (tomOriginal) {
+        const de = nomeDoTom(tomOriginal.armacao);
+        const para = nomeDoTom(transporArmacao(tomOriginal.armacao, st.tom));
+        const tabs = pistas.some((p) => p.tab && st.ver.has(p.slug)) && st.modo !== "partitura";
+        tomNota.textContent = `Agora em ${para} (original: ${de}).` + (tabs ? " A tablatura fica com os trastes do original." : "");
+        // no computador as notas não cabem na barra: fica a dica no valor
+        tomValor.title = st.tom ? `${tomNota.textContent} Toca para voltar ao original.` : "Tom original";
+      }
       if (document.activeElement !== trechoDe) trechoDe.value = st.trecho ? st.trecho.de : "";
       if (document.activeElement !== trechoAte) trechoAte.value = st.trecho ? st.trecho.ate : "";
       trechoLimpar.disabled = !st.trecho;
@@ -726,6 +769,69 @@
       api.isLooping = st.repetir;
       api.metronomeVolume = st.metronomo ? 1 : 0;
       api.countInVolume = st.contagem ? 1 : 0;
+      pintar();
+    });
+
+    /*
+     * Tom: as notas desenhadas, a armação de clave e os nomes dos acordes mudam
+     * na partitura (o modelo do alphaTab guarda o original, que se repõe a 0); o
+     * som muda no sintetizador. A tablatura fica com os trastes do original, e os
+     * diagramas de acordes escondem-se (as posições dos dedos já não servem).
+     * Depois disto é preciso voltar a desenhar.
+     */
+    const originais = new Map(); // pauta -> o que se muda, como veio na partitura
+    const guardarOriginais = (score) => {
+      originais.clear();
+      tomOriginal = null;
+      score.tracks.forEach((t) =>
+        t.staves.forEach((pauta) => {
+          if (pauta.isPercussion) return;
+          const acordes = new Map();
+          if (pauta.chords) pauta.chords.forEach((c, id) => acordes.set(id, { nome: c.name, diagrama: c.showDiagram }));
+          // Há quem escreva os acordes como "letra" da pauta (Em, Am, B7): se toda a
+          // letra da pauta são nomes de acordes, mudam com o tom. Letra a sério
+          // (com palavras como "E" ou "A" pelo meio) não se toca.
+          const silabas = [];
+          pauta.bars.forEach((b) =>
+            b.voices.forEach((v) =>
+              v.beats.forEach((bt) => (bt.lyrics || []).forEach((l, i) => l && l.trim() && silabas.push({ bt, i, nome: l.trim() })))
+            )
+          );
+          const letraDeAcordes = silabas.length > 0 && silabas.every((x) => SO_ACORDE.test(x.nome)) ? silabas : [];
+          originais.set(pauta, {
+            mostrar: pauta.displayTranspositionPitch,
+            armacoes: pauta.bars.map((b) => b.keySignature),
+            acordes,
+            letraDeAcordes,
+          });
+          if (!tomOriginal && pauta.bars.length) tomOriginal = { armacao: pauta.bars[0].keySignature };
+        })
+      );
+    };
+    const somDoTom = comApi(() => {
+      if (api.score) api.changeTrackTranspositionPitch(api.score.tracks, st.tom);
+    });
+    const desenhoDoTom = () => {
+      const s = st.tom;
+      originais.forEach((o, pauta) => {
+        pauta.displayTranspositionPitch = o.mostrar - s;
+        pauta.bars.forEach((b, i) => (b.keySignature = transporArmacao(o.armacoes[i], s)));
+        const bemois = transporArmacao(o.armacoes[0] || 0, s) < 0;
+        if (pauta.chords) pauta.chords.forEach((c, id) => {
+          const a = o.acordes.get(id);
+          if (!a) return;
+          c.name = transporAcorde(a.nome, s, bemois);
+          c.showDiagram = s ? false : a.diagrama;
+        });
+        o.letraDeAcordes.forEach((x) => (x.bt.lyrics[x.i] = transporAcorde(x.nome, s, bemois)));
+      });
+    };
+    const mudarTom = comApi((s) => {
+      st.tom = entre(s, -TOM_MAX, TOM_MAX);
+      desenhoDoTom();
+      somDoTom();
+      estado.textContent = "A desenhar…";
+      api.render();
       pintar();
     });
 
@@ -856,6 +962,9 @@
       aplicarVista();
     });
     velCursor.addEventListener("input", () => mudarVelocidade(Number(velCursor.value)));
+    tomMenos.addEventListener("click", () => mudarTom(st.tom - 1));
+    tomMais.addEventListener("click", () => mudarTom(st.tom + 1));
+    tomValor.addEventListener("click", () => mudarTom(0));
     velMenos.addEventListener("click", () => mudarVelocidade(st.vel - 5));
     velMais.addEventListener("click", () => mudarVelocidade(st.vel + 5));
     velValor.addEventListener("click", () => {
@@ -1033,6 +1142,8 @@
       if (st.ouvir === "manual" && !st.solo.size && !st.mudo.size) st.ouvir = "tudo";
 
       listaPistas.replaceChildren(...pistas.map(linhaDaPista));
+      guardarOriginais(score);
+      if (st.tom) desenhoDoTom(); // o tom da ligação
       aplicarVista();
       // Também aqui, e não só em playerReady: os sons podem chegar antes da partitura,
       // e sem isto a tablatura gémea soava por cima da pauta.
@@ -1043,17 +1154,23 @@
     let trechoPorAplicar = Boolean(st.trecho);
     api.postRenderFinished.on(() => {
       estado.textContent = api.isReadyForPlayback ? "" : "A carregar os sons…";
+      somDoTom();
       // um desenho novo apaga o realce do trecho
       if (st.trecho) realcarTrecho(trechoPorAplicar && api.isReadyForPlayback);
     });
     api.soundFontLoad.on((e) => {
       if (e.total) estado.textContent = `A carregar os sons… ${Math.round((e.loaded / e.total) * 100)}%`;
     });
+    // O sintetizador esquece a transposição de cada canal quando recebe a música
+    // (ou volta ao início): repõe-se ao ficar pronto, depois de cada desenho e ao
+    // começar a tocar. Não se usa o evento midiLoaded: no alphaTab 1.8.4, com o
+    // sintetizador num worker, ler o MIDI carregado entra num ciclo sem fim.
     api.playerReady.on(() => {
       [inicio, tocar, posicao].forEach((b) => (b.disabled = false));
       estado.textContent = "";
       aplicarSom();
       aplicarEstudo();
+      somDoTom();
       if (trechoPorAplicar) {
         realcarTrecho(true);
         trechoPorAplicar = false;
@@ -1071,7 +1188,10 @@
     });
     api.playerStateChanged.on((e) => {
       aTocar = e.state === 1;
-      if (aTocar) ultimoSitio = ""; // ao começar, traz o cursor para a vista
+      if (aTocar) {
+        ultimoSitio = ""; // ao começar, traz o cursor para a vista
+        somDoTom();
+      }
       mudarIcone(tocar, aTocar ? "pausa" : "tocar");
       tocar.querySelector(".pb__texto").textContent = aTocar ? "Pausa" : "Tocar";
       tocar.classList.toggle("pi__tocar--a-tocar", aTocar);
@@ -1113,6 +1233,7 @@
       }
       if (st.volume.size) p.set("vol", [...st.volume].map(([s, v]) => `${s}:${v}`).join(","));
       if (st.vel !== 100) p.set("vel", st.vel);
+      if (st.tom) p.set("tom", st.tom);
       if (st.trecho) p.set("compassos", `${st.trecho.de}-${st.trecho.ate}`);
       else if (st.repetir) p.set("repetir", "1");
       if (st.metronomo) p.set("metro", "1");
