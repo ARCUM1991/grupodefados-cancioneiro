@@ -1,9 +1,6 @@
 # Menina estás à Janela - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,24 +9,40 @@ INSTRUMENTAL
 
 <br>
 
-[G]
+(1)
 
-[A] [F#m]
+Menina estás à [G]janela
 
-[Bm] [Em]
+Com o [A]teu cabelo à lua [F#m]
 
-[A7] [D]
+Não me vou [Bm]daqui embora [Em]
 
-[D7] [G]
+Sem lev[A7]ar uma prenda [D]tua.
 
-[A] [F#m]
+Sem levar [D7]uma prenda [G]tua
 
-[Bm] [Em]
+Sem lev[A]ar uma prenda [F#m]dela
 
-[A] [A7] [D]
+Com o [Bm]teu cabelo à lua [Em]
+
+Menin[A]a estás à [A7]jane[D]la
 
 INSTRUMENTAL
 
+Os olhos requerem olhos
+
+E os corações corações
+
+E os meus requerem os teus
+
+Em todas ocasiões
+
+(1)
+
 INSTRUMENTAL
+
+<br>
+
+________________
 
 </div>

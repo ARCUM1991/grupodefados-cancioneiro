@@ -5,8 +5,9 @@ espaços numa letra proporcional. Aqui passam para o formato do manual
 (``[Am]letra``), na sílaba aproximada, e as grafias são acertadas para o que o
 markdown-it-chords reconhece.
 
-Músicas com letra da Tuna ou em domínio público ficam com a letra completa
-(``catalogo/cancioneiro.yaml``); as restantes ficam só com os acordes.
+Por omissão todas as músicas ficam com a letra completa, como no Cancioneiro
+(``letra_completa: todas`` em ``catalogo/cancioneiro.yaml``). Com uma lista em
+``letra_completa``, só essas a levam; as restantes ficam só com os acordes.
 
 Cada cifra gerada tem ``MARCA`` logo a seguir ao título. Uma cifra sem essa linha (escrita ou
 corrigida à mão) nunca é substituída.
@@ -49,6 +50,13 @@ _INDICE = re.compile(r"^(?P<titulo>\S.*?)\s{2,}\d+$")
 # medido nas ~950 linhas do Cancioneiro, o último acorde cai em média 1,04×
 # depois do fim da letra, quando devia cair perto dos 0,85.
 _ESCALA = 0.8
+# Músicas que no Cancioneiro só têm a letra (sem acordes) e ainda não têm cifra:
+# a letra vai para a secção "## Letra" da página, depois desta linha.
+MARCA_LETRA = (
+    "<!-- Letra do Cancioneiro (python -m biblioteca.cancioneiro). "
+    "Se a corrigires à mão, apaga esta linha para não ser substituída. -->"
+)
+_SECCAO_LETRA = re.compile(r"(^## Letra[ \t]*\n)(.*?)(?=^## |\Z)", re.M | re.S)
 NOTA_SO_ACORDES = (
     '!!! info "Só acordes"\n'
     "    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, "
@@ -201,6 +209,33 @@ def cifra(titulo: str, linhas: list[str], completa: bool) -> str:
     return f'# {titulo} - Cifra\n\n{nota}<div class="chords">\n\n{texto}\n\n</div>\n'
 
 
+def letra(linhas: list[str]) -> str:
+    """A letra tal como está no Cancioneiro, num bloco, com as estrofes separadas."""
+    out: list[str] = []
+    for l in linhas:
+        s = l.replace(" ", " ").strip()
+        if s:
+            out.append(s)
+        elif out and out[-1]:
+            out.append("")
+    texto = "\n".join(out).strip().replace("```", "'''")
+    return f"```\n{texto}\n```"
+
+
+def com_letra(pagina: str, bloco: str) -> str | None:
+    """A página com a letra na secção "## Letra"; None se a secção já tem uma letra
+    escrita à mão (ou não existe)."""
+    m = _SECCAO_LETRA.search(pagina)
+    if not m:
+        return None
+    resto = re.sub(r"<!--.*?-->", "", m.group(2), flags=re.S).strip()
+    if resto and MARCA_LETRA not in m.group(2):
+        return None
+    modelo = re.search(r"<!-- Letra da música\..*?-->\n", m.group(2))
+    novo = f"\n{modelo.group(0) if modelo else ''}{MARCA_LETRA}\n\n{bloco}\n\n"
+    return pagina[: m.start(2)] + novo + pagina[m.end(2) :]
+
+
 # --------------------------------------------------------------- documento
 
 
@@ -249,13 +284,16 @@ class Relatorio:
     escritas: list[str] = field(default_factory=list)
     protegidas: list[str] = field(default_factory=list)  # sem MARCA: não se toca
     sem_acordes: list[str] = field(default_factory=list)
+    letras: list[str] = field(default_factory=list)  # só letra: na secção "## Letra"
     sem_pagina: list[str] = field(default_factory=list)  # títulos sem música no manual
 
 
 def gerar(texto: str, config: dict, docs: Path, escrever: bool = True) -> Relatorio:
     linhas = texto.splitlines()
     musicas = config.get("musicas") or {}
-    completas = set(config.get("letra_completa") or [])
+    escolha = config.get("letra_completa", "todas")
+    todas = escolha == "todas"
+    completas = set() if todas else set(escolha or [])
     rel = Relatorio()
     for titulo, corpo in separar(linhas, config.get("variantes") or {}).items():
         slug = musicas.get(titulo) or _slug(titulo)
@@ -264,14 +302,25 @@ def gerar(texto: str, config: dict, docs: Path, escrever: bool = True) -> Relato
             rel.sem_pagina.append(titulo)
             continue
         if not any(tokens_acorde(l) for l in corpo):
-            rel.sem_acordes.append(slug)
+            # Só letra: vai para a página, se a música ainda não tem cifra (que a traria).
+            texto_pagina = pagina.read_text(encoding="utf-8")
+            nova = None
+            if (todas or slug in completas) and any(l.strip() for l in corpo):
+                if not pagina.with_name("cifra.md").exists():
+                    nova = com_letra(texto_pagina, letra(corpo))
+            if nova is None:
+                rel.sem_acordes.append(slug)
+                continue
+            if escrever and nova != texto_pagina:
+                pagina.write_text(nova, encoding="utf-8")
+            rel.letras.append(slug)
             continue
         destino = pagina.with_name("cifra.md")
         if destino.exists() and MARCA not in destino.read_text(encoding="utf-8"):
             rel.protegidas.append(slug)
             continue
         nome = pagina.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
-        titulo_md, resto = cifra(nome, corpo, slug in completas).split("\n", 1)
+        titulo_md, resto = cifra(nome, corpo, todas or slug in completas).split("\n", 1)
         md = f"{titulo_md}\n{MARCA}\n{resto}"  # o título tem de ser a 1.ª linha
         if escrever:
             destino.write_text(md, encoding="utf-8")
@@ -299,6 +348,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{'Escreveria' if a.ver else 'Escritas'}: {len(rel.escritas)} cifras")
     if rel.protegidas:
         print("Não tocadas (sem a linha de marca, corrigidas à mão):", ", ".join(rel.protegidas))
+    if rel.letras:
+        print(f"{'Poria' if a.ver else 'Posta'} a letra (sem acordes no Cancioneiro):", ", ".join(rel.letras))
     if rel.sem_acordes:
         print("Sem acordes no Cancioneiro:", ", ".join(rel.sem_acordes))
     if rel.sem_pagina:

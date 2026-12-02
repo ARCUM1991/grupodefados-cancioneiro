@@ -5,52 +5,10 @@
 # Documento partilhado por ligação; é descarregado em texto simples.
 documento: 1UN-HBAX_wRfcDW4Rd1ru-sJVScOgim1qB0-BpA6uqzw
 
-# Músicas cuja letra pode ir completa: letra da Tuna ou em domínio público.
-# As outras ficam só com os acordes, porque o site é público e a letra tem
-# autores de fora da Tuna ainda protegidos (Carlos Tê, Chico Buarque, …).
-letra_completa:
-  - essencia            # letra do Pélvis
-  - fim                 # letra do Pélvis
-  - o-abraco-acontece   # letra do Pélvis
-  - tunalmente-molhado  # da Tuna
-  - geres-tonico        # da Tuna
-  - boemia              # da Tuna
-  - luar-danado         # da Tuna
-  - pilinha-de-braga    # da Tuna
-  - funiculi-funicula   # 1880, domínio público
-  - una-furtiva-lagrima # Donizetti, 1832, domínio público
-  # A Tuna confirma que estas letras não são protegidas (Daniel, 2026-11-17):
-  - a-fonte-e-o-teu-nome
-  - a-meia-noite-ao-luar
-  - adeus-e-sempre-adeus
-  - beijinho
-  - brasileira
-  - capas-negras
-  - capuchinho
-  - clavelitos
-  - compostelana
-  - desejo
-  - despedida
-  - donzela-inesperada
-  - dos-palomitas
-  - es-tu
-  - hoy-estoy-aqui
-  - ilusoes
-  - influenza-judaica
-  - jovens
-  - la-banda
-  - madalena
-  - rapsodia
-  - rendilheira
-  - risos-de-estudante
-  - sevillanita
-  - silencio
-  - tango-a-cantina
-  - tango-do-covil
-  - terra-amada
-  - terras-de-portugal
-  - yo-sin-ti
-  - yolanda
+# Todas as músicas levam a letra completa, como no Cancioneiro (decisão da Tuna,
+# 2026-12-02). Para voltar a limitar, troca "todas" por uma lista de músicas:
+# as que não estiverem na lista ficam só com os acordes.
+letra_completa: todas
 
 # Título no Cancioneiro -> música do catálogo, quando o nome não chega.
 musicas:

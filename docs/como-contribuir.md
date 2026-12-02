@@ -164,7 +164,7 @@ python -m biblioteca.cancioneiro --ver   # mostra o que mudaria, sem escrever na
 python -m biblioteca.cancioneiro         # descarrega o Cancioneiro e reescreve as cifras
 ```
 
-- As músicas em `letra_completa` (`catalogo/cancioneiro.yaml`) ficam com a letra completa; as outras, só com os acordes. Fora da lista ficam só as letras protegidas de autores de fora da Tuna.
+- Todas as músicas ficam com a letra completa, como no Cancioneiro (`letra_completa: todas` em `catalogo/cancioneiro.yaml`). Para limitar, troca `todas` por uma lista de músicas: as que não estiverem na lista ficam só com os acordes.
 - Cada cifra gerada começa com uma linha `<!-- Gerada a partir do Cancioneiro … -->`. **Se corrigires uma cifra à mão, apaga essa linha**: a partir daí o comando deixa-a como está.
 - O comando avisa das músicas que estão no Cancioneiro mas ainda não têm página no manual, e das que não têm acordes.
 

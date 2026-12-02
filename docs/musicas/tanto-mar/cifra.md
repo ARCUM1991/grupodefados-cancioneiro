@@ -1,75 +1,78 @@
 # Tanto Mar - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 (SOLISTA)
 
-[C] [G]
+[C]Sei que estás em [G]festa, pá
 
-[B7] [Em]
+[B7]Fico [Em]contente
 
-[A] [D]
+E [A]enquanto esto[D]u ausente
 
-[C] [D7] [G]
-
-<br>
-
-[C] [G]
-
-[B7] [Em]
-
-[A] [D]
-
-[C] [D7] [G]
-
-[C] [G]
-
-[Bb] [F]
-
-[Fm] [Eb]
-
-[C] [D7]
+Guarda um [C]cravo [D7]par[G]a mim
 
 <br>
 
-[C] [G]
+[C]Eu queria estar [G]na festa, pá
 
-[B7] [Em]
+[B7]Com a [Em]tua gente
 
-[A] [D]
+E [A]colher [D]pessoalmente
 
-[C] [D7] [G]
+Uma flo[C]r no [D7]teu [G]jardim
+
+[C]Sei que há léguas a nos sepa[G]rar
+
+[Bb]Tanto mar, [F]tanto mar
+
+[Fm]Sei, também, que é [Eb]preciso, pá
+
+[C]Navegar, nave[D7]gar
+
+<br>
+
+[C]Lá faz primave[G]ra, pá
+
+[B7]Cá estou [Em]doente
+
+[A]Manda urgente[D]mente
+
+Algum che[C]irin[D7]ho [G]de alecrim
 
 INSTRUMENTAL
 
-[C] [G]
+[C]Foi bonita a [G]festa, pá
 
-[B7] [Em]
+[B7]Fiquei [Em]contente
 
-[A] [D]
+[A]'Inda guardo renit[D]ente,
 
-[C] [D7] [G]
+um velho [C]cravo [D7]para [G]mim
 
-[C] [G]
+[C]Já murcharam [G]tua festa, pá
 
-[B7] [Em]
+[B7]Mas, certa[Em]mente
 
-[A] [D]
+Esqu[A]eceram [D]uma semente
 
-[C] [D7] [G]
+Nalgu[C]m [D7]canto [G]de jardim
 
 REFRÃO
 
-[C] [G]
+(Vocal)
 
-[B7] [Em]
+[C]Canta a Primavera[G], pá
 
-[A] [D]
+[B7]Cá estou [Em]carente
 
-[C] [D7] [G]
+[A]Manda novamen[D]te
+
+Algum [C]che[D7]irinho de [G]alecrim
+
+<br>
+
+________________
 
 </div>

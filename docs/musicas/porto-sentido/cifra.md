@@ -1,37 +1,66 @@
 # Porto Sentido - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
-[D] [F#m] [G]
+[D]Quem vem [F#m]e atravessa [G]o rio
 
-[A] [D]
+[A]Junto à serra [D]do Pilar
 
-[D] [G]
+[D]Vê um velho [G]casario
 
-[A] [D]
-
-<br>
-
-[D] [G]
-
-[A]
-
-[F#m] [Bm]
-
-[G] [A] [D]
+[A]Que se estende [D]ate ao mar
 
 <br>
 
-[D] [G]
+Quem te vê ao vir da ponte
 
-[A] [D]
+És cascata, são-joanina
 
-[D] [G]
+Erigida sobre o monte
 
-[A] [D]
+No meio da neblina.
+
+[D]Por ruelas e [G]calçadas
+
+[A]Da Ribeira até à Foz
+
+[F#m]Por pedras sujas [Bm]e gastas
+
+[G]E lamp[A]iões triste[D]s e sós.
+
+<br>
+
+E esse teu ar grave e sério
+
+Dum rosto e cantaria
+
+Que nos oculta o mistério
+
+Dessa luz bela e sombria
+
+<br>
+
+[D]Ver-te assim aban[G]donada
+
+[A]Nesse timbre par[D]dacento
+
+[D]Nesse teu jeito [G]fechado
+
+[A]De quem mói um [D]sentimento
+
+<br>
+
+E é sempre a primeira vez
+
+Em cada regresso a casa
+
+Rever-te nessa altivez
+
+De milhafre ferido na asa
+
+<br>
+
+________________
 
 </div>

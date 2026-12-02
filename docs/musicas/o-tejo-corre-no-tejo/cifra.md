@@ -1,9 +1,6 @@
 # O Tejo Corre no Tejo - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,48 +9,54 @@ INSTRUMENTAL
 
 <br>
 
-[C]
+Tu que [C]passas por mim tão indiferente
 
-[G]
+No teu correr vazio de senti[G]do
 
-[C]
+Na mem[C]ória que sobes lentamente,
 
-[G#]
+Do mar para a nas[G#]cente,
 
-[G] [C]
+És [G]o curso do tempo já [C]vivido
 
-[Cm]
+[Cm]Não, Tejo,
 
-[Cm]
+[Cm]Não és tu que em mim te vês
 
-[Cm]
+[Cm]Não, Tejo
 
-[Cm]
+[Cm]Sou eu em ti que me vejo
+
+(2x)
 
 <br>
 
-[C]
+Por isso, [C]à tua beira se demora
 
-[G]
+Aquele que a saudade ainda [G]trespassa,
 
-[C]
+Repe[C]tindo a lição que não decora,
 
-[G#]
+De ser, aqui e [G#]agora,
 
-[G] [C]
+Só um [G]homem a olhar para o que [C]passa
 
 REFRÃO
 
 INSTRUMENTAL
 
-[C]
+Um [C]voo desferido é uma gaivota,
 
-[G]
+Não é voo da imaginaçã[G]o
 
-[C]
+Gritos [C]não são agoiros, são a lota…
 
-[G#]
+Vá não faças [G#]batota,
 
-[G] [C]
+Dei[G]xa ficar as coisas onde estã[C]o…
+
+<br>
+
+________________
 
 </div>

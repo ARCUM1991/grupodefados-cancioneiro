@@ -1,9 +1,6 @@
 # En mi viejo San Juan - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,20 +9,36 @@ INSTRUMENTAL
 
 <br>
 
-[E] [B7]
+[E]En mi viejo San Juan cuántos sueños forjé en mis años de [B7]infancia.
 
-[E]
+Mi primera ilusión y mis cuitas de amor son recuerdos [E]del alma.
 
-[A] [Am]
+Una tarde partí hacia extraña nación, pues lo quiso el [A]destino. [Am]
 
-[E] [F#m] [B7] [E] [F]
+Pero mi cora[E]zón se quedó junto [F#m]al mar en [B7]mi viejo San [E]Juan. [F]
 
-[F#m] [B7] [E]
+Adi[F#m]ós (adiós, adi[B7]ós), Borinquén queri[E]do, (tierra de mi amor),
 
-[F#m] [B7] [E]
+Adi[F#m]ós (adiós, adi[B7]ós), mi diosa del [E]mar, (la reina del palmar).
 
-[C#m] [F#m] [B7] [E]
+E7                                            ´ A Am                                        E
+
+Me voy (ya me voy), pero un día volveré a buscar mi querer,
+
+A [C#m]soñar otra [F#m]vez, en mi vie[B7]jo San Jua[E]n.
+
+Pero el tiempo pasó y el destino burló mi terrible nostalgia.
+
+Y no pude volver al San Juan que yo amé, pedacito de patria.
+
+Mi cabello blanqueó, ya mi vida se va, ya la muerte me llama,
+
+Y no quiero morir alejado de ti Puerto Rico del alma.
 
 REFRÃO
+
+<br>
+
+________________
 
 </div>

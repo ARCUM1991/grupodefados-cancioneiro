@@ -1,9 +1,6 @@
 # Pequena Dor - Cifra
 <!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
 
-!!! info "Só acordes"
-    A letra desta música não é da Tuna, por isso aqui ficam só os acordes, linha a linha e por secção. A letra completa está no Cancioneiro da Tuna.
-
 <div class="chords">
 
 INSTRUMENTAL
@@ -12,64 +9,68 @@ INSTRUMENTAL
 
 <br>
 
-[A] [Cm]
+A tua pequena [A]dor [Cm]
 
-[G]
+Quase nem se quer te [G]dói
 
-[A]
+É só um ligeiro [A]ardor
 
-[Cm]
+[Cm]Que não mata
 
-[G]
+Mas que [G]mói
 
-[A] [Cm]
+É uma dor pequenin[A]a [Cm]
 
-[G]
+Quase como se não [G]fosse
 
-[A] [Cm]
+É como uma tang[A]erina [Cm]
 
-[G]
+Tem um sumo agr[G]idoce
 
-[F] [C]
+De onde vem ess[F]a [C]dor
 
-[Cm] [G]
+Se a causa não se vê [G] [Cm]
 
-[F] [C]
+Se não é por desa[F]mor [C]
 
-[Cm] [G]
+Então é uma dor de [Cm]quê [G]
 
 <br>
 
-[A] [Cm]
+Não exponhas essa [A]dor [Cm]
 
-[G]
+É preciosa é só [G]tua
 
-[A]
+Não a mostres tem [A]pudor
 
-[Cm] [G]
+É um [Cm]lado oculto [G]da lua
 
-[A] [Cm]
+Não é vício nem cost[A]ume [Cm]
 
-[G]
+Deve ser inquieta[G]ção
 
-[A]
+Não há nada que a arru[A]me
 
-[Cm] [G]
+[Cm]Dentro do teu cora[G]ção
 
-[F] [C]
+Talvez seja a dor de [F]ser [C]
 
-[Cm] [G]
+Só a sente quem a [Cm]tem [G]
 
-[F] [C]
+Ou será a dor de [F]ver [C]
 
-[Cm] [G]
+A dor de ir mais [Cm]além [G]
 
-[A] [Cm]
+Certo é ser a dor de [A]quem [Cm]
 
-[G]
+Não se dá por sati[G]sfeito
 
-[A]
+Não a mates, guarda [A]bem
 
-[Cm] [D7] [G]
+Guar[Cm]dada [D7]no fundo do [G]peito
+
+<br>
+
+________________
 
 </div>

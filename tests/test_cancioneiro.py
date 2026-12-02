@@ -123,9 +123,64 @@ def test_gerar_sem_escrever(tmp_path: Path):
     assert not (docs / "musicas/fim/cifra.md").exists()
 
 
+def test_todas_as_letras(tmp_path: Path):
+    docs = _docs(tmp_path)
+    for config in ({**CONFIG, "letra_completa": "todas"}, {"musicas": {}, "variantes": {}}):
+        c.gerar(DOC, config, docs)
+        outra = (docs / "musicas/outra-do-mundo/cifra.md").read_text(encoding="utf-8")
+        assert "Só acordes" not in outra
+
+
 def test_configuracao_do_repositorio():
     import yaml
 
     cfg = yaml.safe_load(Path("catalogo/cancioneiro.yaml").read_text(encoding="utf-8"))
-    for slug in list(cfg["letra_completa"]) + list(cfg["musicas"].values()):
+    lista = [] if cfg["letra_completa"] == "todas" else list(cfg["letra_completa"])
+    for slug in lista + list(cfg["musicas"].values()):
         assert Path(f"docs/musicas/{slug}/index.md").exists(), slug
+
+
+PAGINA = (
+    "# Só Letra\n\n{{ ficha() }}\n\n## Letra\n\n"
+    "<!-- Letra da música. A cifra vai em cifra.md, ao lado deste ficheiro, e aparece no topo da página. -->\n\n"
+    "## Notas\n\n<!-- Histórias. -->\n"
+)
+DOC_LETRA = """\
+Índice
+Só Letra        3
+
+
+Só Letra
+Primeira linha
+Segunda linha
+
+Terceira linha
+"""
+
+
+def test_letra_sem_acordes_vai_para_a_pagina(tmp_path: Path):
+    pagina = tmp_path / "docs/musicas/so-letra/index.md"
+    pagina.parent.mkdir(parents=True)
+    pagina.write_text(PAGINA, encoding="utf-8")
+    rel = c.gerar(DOC_LETRA, {"musicas": {}}, tmp_path / "docs")
+    assert rel.letras == ["so-letra"] and not rel.sem_acordes
+    md = pagina.read_text(encoding="utf-8")
+    assert c.MARCA_LETRA in md
+    assert "```\nPrimeira linha\nSegunda linha\n\nTerceira linha\n```" in md
+    assert md.index("## Letra") < md.index("Primeira linha") < md.index("## Notas")
+    # segunda passagem: igual, sem duplicar
+    c.gerar(DOC_LETRA, {"musicas": {}}, tmp_path / "docs")
+    assert pagina.read_text(encoding="utf-8") == md
+    # corrigida à mão (sem a marca): não se toca
+    pagina.write_text(md.replace(c.MARCA_LETRA + "\n", "").replace("Primeira", "Corrigida"), encoding="utf-8")
+    rel = c.gerar(DOC_LETRA, {"musicas": {}}, tmp_path / "docs")
+    assert rel.sem_acordes == ["so-letra"] and "Corrigida" in pagina.read_text(encoding="utf-8")
+
+
+def test_letra_sem_acordes_com_cifra_fica(tmp_path: Path):
+    pagina = tmp_path / "docs/musicas/so-letra/index.md"
+    pagina.parent.mkdir(parents=True)
+    pagina.write_text(PAGINA, encoding="utf-8")
+    pagina.with_name("cifra.md").write_text("# Só Letra - Cifra\n\nletra feita à mão\n", encoding="utf-8")
+    rel = c.gerar(DOC_LETRA, {"musicas": {}}, tmp_path / "docs")
+    assert rel.sem_acordes == ["so-letra"] and pagina.read_text(encoding="utf-8") == PAGINA
