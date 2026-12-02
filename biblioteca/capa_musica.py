@@ -42,6 +42,7 @@ class Gravacao:
     ano: int
     faixa: int  # número da faixa no álbum, a contar de 1
     spotify: str  # identificador da faixa
+    capa: str = ""  # endereço da capa do álbum no site; sem ela, a capa é desenhada
 
 
 @dataclass
@@ -150,12 +151,21 @@ def factos(dados: DadosCapa) -> list[tuple[str, str]]:
 
 def _disco(g: Gravacao) -> str:
     ident = escape(g.spotify, quote=True)
-    # a capa desenhada tem 64 px: o nome do álbum só lá vai se couber (fica sempre na legenda)
-    album = escape(g.album, quote=True) if all(len(p) <= 9 for p in g.album.split()) else ""
+    if g.capa:
+        # a capa verdadeira (guardada no site: nada do Spotify carrega antes do toque)
+        abre = (
+            f'<div class="musica-capa__disco musica-capa__disco--com-capa" data-search-exclude data-id="{ident}">'
+            # sem-lightbox: não é uma fotografia para ampliar (ver glightbox no mkdocs.yml)
+            f'<img class="musica-capa__disco-capa sem-lightbox" src="{escape(g.capa, quote=True)}" alt="" width="64" height="64">'
+        )
+    else:
+        # a capa desenhada tem 64 px: o nome do álbum só lá vai se couber (fica sempre na legenda)
+        album = escape(g.album, quote=True) if all(len(p) <= 9 for p in g.album.split()) else ""
+        abre = f'<div class="musica-capa__disco" data-search-exclude data-id="{ident}" data-album="{album}" data-ano="{g.ano}">'
     return (
-        f'<div class="musica-capa__disco" data-search-exclude data-id="{ident}" data-album="{album}" data-ano="{g.ano}">'
-        f'<a href="https://open.spotify.com/track/{ident}">Ouvir no Spotify</a>'
-        f"<span>Faixa {g.faixa} de {escape(g.album)} ({g.ano})</span></div>"
+        abre
+        + f'<a href="https://open.spotify.com/track/{ident}">Ouvir no Spotify</a>'
+        + f"<span>Faixa {g.faixa} de {escape(g.album)} ({g.ano})</span></div>"
     )
 
 

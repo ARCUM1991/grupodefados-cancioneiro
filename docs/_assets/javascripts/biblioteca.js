@@ -538,7 +538,7 @@
     botao.setAttribute("aria-label", "Ouvir a gravação");
     botao.innerHTML = ICONE_TOCAR;
     botao.addEventListener("click", () => tocarGravacao(el, id), { once: true });
-    const ligacao = el.querySelector("a");
+    const ligacao = el.querySelector('a[href*="open.spotify.com"]');
     if (ligacao) ligacao.replaceWith(botao);
     else el.append(botao);
   }

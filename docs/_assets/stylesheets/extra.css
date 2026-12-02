@@ -2998,6 +2998,22 @@ html.leitor-pdf-aberto {
   line-height: 1;
   letter-spacing: 0.1em;
 }
+/* com a capa verdadeira do álbum: a imagem no lugar da capa desenhada */
+.md-typeset .musica-capa__disco--com-capa::before,
+.md-typeset .musica-capa__disco--com-capa::after {
+  display: none;
+}
+.md-typeset .musica-capa__disco-capa {
+  position: absolute;
+  top: calc(50% - 1.6rem);
+  left: 0;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 4px;
+  background: #16181d;
+  box-shadow: 4px 0 12px rgb(0 0 0 / 35%);
+  object-fit: cover;
+}
 /* álbum de nome comprido: a capa mostra só o ano, ao centro */
 .md-typeset .musica-capa__disco[data-album=""]::after {
   left: 0;
@@ -3052,7 +3068,7 @@ html.leitor-pdf-aberto {
 }
 .md-typeset .musica-capa__disco--a-tocar::before,
 .md-typeset .musica-capa__disco--a-tocar::after,
-.md-typeset .musica-capa__disco--a-tocar > :is(span, a, button) {
+.md-typeset .musica-capa__disco--a-tocar > :is(span, a, button, img) {
   display: none;
 }
 .md-typeset .musica-capa__a-carregar {

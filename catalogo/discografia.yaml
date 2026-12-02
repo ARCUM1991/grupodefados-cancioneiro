@@ -5,6 +5,7 @@ albuns:
   - titulo: "Essência"
     ano: 2014
     formato: CD
+    capa: discografia/essencia-2014.webp
     ficha:
       Conceito: Gago
       Direcção musical: Gago
@@ -29,6 +30,7 @@ albuns:
   - titulo: "Tuna Universitária do Minho"
     ano: 2000
     formato: CD duplo
+    capa: discografia/tum-2000.webp
     spotify: 1c2aNc566sm9uHNEVZpKbl
     faixas:
       - {titulo: "Gaudeamus Igitur", spotify: 5SkCtGVNEo9YhqEVq60AJq, duracao: "1:08", slug: gaudeamus-igitur}
@@ -65,6 +67,7 @@ albuns:
   - titulo: "Tuna Universitária do Minho, edição analógica"
     ano: 1992
     formato: Cassete (K7)
+    capa: discografia/tum-1992.webp
     spotify: 5IWatwXaX4MKFoCpJYl2Jq
     faixas:
       - {titulo: "Capas Negras", spotify: 47cdL9lnimNzmTnGzt36hn, duracao: "4:50", slug: capas-negras}

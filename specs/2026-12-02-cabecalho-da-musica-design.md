@@ -101,7 +101,7 @@ Só 2 músicas têm o tom no catálogo. Usa-se o tom do catálogo quando existe,
 - **Tom:** o cabeçalho mostra sempre o tom original. Transpor continua só na barra flutuante da cifra; não se acrescenta o − + ao lado do título «Cifra» que aparecia no quadro E.
 - **«Por classificar»** deixa de aparecer no cabeçalho (é informação de manutenção); as outras classificações aparecem no sobrescrito.
 - **Lápis de editar:** nas páginas de música sai do canto da faixa, onde passa a estar a estrela; a caixa «Encontraste um erro? Corrige-se aqui» no fim da página já leva aos ficheiros certos.
-- **Capa do disco:** desenhada (nome e ano do álbum), não a imagem verdadeira, que não está no repositório. A capa verdadeira aparece no leitor do Spotify depois do toque.
+- **Capa do disco:** a capa verdadeira do álbum (pedido do Daniel a 2 de dezembro), descarregada uma vez do Spotify e guardada no site em `docs/_assets/images/discografia/` (campo `capa:` em `catalogo/discografia.yaml`), para nada do Spotify carregar antes do toque. Um álbum sem `capa:` fica com a capa desenhada (nome e ano).
 - **Sem barra de acções flutuante** ao deslizar, pelas razões acima.
 
 ## Como se constrói (o que já está decidido)

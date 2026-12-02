@@ -314,7 +314,10 @@ def on_post_page_macros(env):
         _gravacao = None
         if _gravada:
             _album, _faixa = _gravada[0]  # do álbum mais recente
-            _gravacao = _capa_musica.Gravacao(_album.titulo, _album.ano, _album.faixas.index(_faixa) + 1, _faixa.spotify)
+            _gravacao = _capa_musica.Gravacao(
+                _album.titulo, _album.ano, _album.faixas.index(_faixa) + 1, _faixa.spotify,
+                capa=f"{raiz}/_assets/images/{_album.capa}" if _album.capa else "",
+            )
             env.markdown = _discografia.sem_cartao_da_faixa(env.markdown, _faixa.spotify)
         env.markdown = _capa_musica.capa(
             env.markdown,

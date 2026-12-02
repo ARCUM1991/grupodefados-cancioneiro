@@ -131,7 +131,7 @@ plugins:
       zoomable: true
       draggable: true
       skip_classes:
-        - sem-lightbox # miniaturas que já são ligações (grelha dos festivais)
+        - sem-lightbox # miniaturas que já são ligações (grelha dos festivais) e a capa do disco na página da música
   # "Última actualização" no fim de cada página, a partir do histórico do git.
   - git-revision-date-localized:
       type: date

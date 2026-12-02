@@ -125,3 +125,14 @@ def test_capa_passa_pelo_markdown_do_site():
     d = c.DadosCapa(classificacao="versao", tom="F♯m", rotulo_tom="Cifra em")
     html = markdown.markdown(c.capa("# Ai Coração\n\n## Cifra\n", d), extensions=["attr_list", "md_in_html"])
     assert html.startswith('<h1 class="musica-capa__titulo musica-capa__titulo--curto" data-sobre="Versão" data-tom="F♯m">Ai Coração</h1>')
+
+
+def test_disco_com_a_capa_verdadeira():
+    # com a capa do álbum no site, o disco mostra-a em vez da capa desenhada (sem o nome e o ano por cima)
+    g = c.Gravacao("Tuna Universitária do Minho", 2000, 3, "76qRWYAe6nreW0S7UVJ9A9",
+                   capa="/r/_assets/images/discografia/tum-2000.webp")
+    out = c.capa("# Capas Negras\n", c.DadosCapa(gravacao=g))
+    assert ('<div class="musica-capa__disco musica-capa__disco--com-capa" data-search-exclude data-id="76qRWYAe6nreW0S7UVJ9A9">'
+            '<img class="musica-capa__disco-capa sem-lightbox" src="/r/_assets/images/discografia/tum-2000.webp" alt="" width="64" height="64">') in out
+    assert "data-album" not in out and "data-ano" not in out
+    assert "<span>Faixa 3 de Tuna Universitária do Minho (2000)</span>" in out

@@ -79,11 +79,13 @@ def test_discografia(tmp_path):
     f.write_text(
         "albuns:\n"
         "  - {titulo: Velho, ano: 2000, spotify: AAAAAAAAAAAA, faixas: [{titulo: Sonho, spotify: BBBBBBBBBBBB, duracao: '2:51', slug: sonho}]}\n"
-        "  - {titulo: Novo, ano: 2014, formato: CD, ficha: {Estúdio: Alguém}, spotify: CCCCCCCCCCCC, faixas: [{titulo: Sonho, spotify: DDDDDDDDDDDD, slug: sonho}, {titulo: Outra, spotify: EEEEEEEEEEEE}]}\n",
+        "  - {titulo: Novo, ano: 2014, formato: CD, capa: discografia/novo.webp, ficha: {Estúdio: Alguém}, spotify: CCCCCCCCCCCC, faixas: [{titulo: Sonho, spotify: DDDDDDDDDDDD, slug: sonho}, {titulo: Outra, spotify: EEEEEEEEEEEE}]}\n",
         encoding="utf-8",
     )
     albuns = discografia.carregar(f)
     assert [a.titulo for a in albuns] == ["Novo", "Velho"]
+    # a capa: caminho dentro de _assets/images/ (descarregada para o site, não vem do Spotify)
+    assert [a.capa for a in albuns] == ["discografia/novo.webp", ""]
     html = discografia.pagina(albuns, "/r")
     assert html.index("## Novo (2014)") < html.index("## Velho (2000)")
     assert 'data-tipo="album" data-id="CCCCCCCCCCCC" data-titulo="Novo"' in html

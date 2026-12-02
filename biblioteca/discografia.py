@@ -35,6 +35,7 @@ class Album:
     faixas: list[Faixa] = field(default_factory=list)
     formato: str = ""
     ficha: dict[str, str] = field(default_factory=dict)
+    capa: str = ""  # a capa do álbum, dentro de docs/_assets/images/ (ex.: discografia/essencia-2014.webp)
 
 
 def carregar(caminho: Path) -> list[Album]:
@@ -51,6 +52,7 @@ def carregar(caminho: Path) -> list[Album]:
         albuns.append(Album(
             str(a["titulo"]), int(a["ano"]), str(a["spotify"]), faixas,
             formato=str(a.get("formato") or ""),
+            capa=str(a.get("capa") or ""),
             ficha={str(k): str(v) for k, v in (a.get("ficha") or {}).items()},
         ))
     return sorted(albuns, key=lambda a: -a.ano)
