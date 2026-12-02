@@ -128,20 +128,28 @@ function acordesDaFonte(fonte) {
     return vistos;
 }
 
+// Um nome de acorde escrito sem parênteses rectos, como palavra inteira ("Am",
+// "E7", "D/F#"). Só assim: palavras da letra que começam por A–G ("Fico", "E",
+// "Dança") não são acordes.
+const ACORDE_SOLTO = /(^|\s)[A-G][♭♯#b]?(?:maj|min|m|dim|aug|sus|add|°|º|\+)?\d*(?:\([^)]*\))?(?:\/[A-G][♭♯#b]?)?(?=\s|$)/g;
+
 // Marca secções ("INSTRUMENTAL", "REFRÃO") e linhas só de tempos ("-- -- --").
 function marcarEstrutura(cifra) {
     cifra.querySelectorAll("p").forEach((p) => {
         const texto = p.textContent.replace(/\s+/g, " ").trim();
         const temAcordes = p.querySelector(".chord");
+        // o texto da linha sem os acordes desenhados (no textContent o nome do
+        // acorde fica colado à palavra seguinte: "B7Fico")
+        const semAcordes = p.cloneNode(true);
+        semAcordes.querySelectorAll(".chord").forEach((c) => c.remove());
+        const resto = semAcordes.textContent.replace(/\s+/g, " ").trim();
         if (!temAcordes && texto && texto.length < 40 && texto === texto.toUpperCase() && /[A-ZÀ-Ú]/.test(texto)) {
             p.classList.add("cifra-seccao");
-        } else if (/^[-–—\s|.()x0-9]+$/i.test(texto.replace(/[A-G][♭♯]?\S*/g, ""))) {
+        } else if (texto && /^[-–—\s|.()x0-9]*$/i.test(resto.replace(ACORDE_SOLTO, "$1"))) {
             p.classList.add("cifra-tempos");
             // só acordes, sem tempos ("--") nem outro texto: cada acorde numa casa
             // da mesma largura
-            const semAcordes = p.cloneNode(true);
-            semAcordes.querySelectorAll(".chord").forEach((c) => c.remove());
-            if (temAcordes && !semAcordes.textContent.trim()) p.classList.add("cifra-so-acordes");
+            if (temAcordes && !resto) p.classList.add("cifra-so-acordes");
         }
     });
 }
