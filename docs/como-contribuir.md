@@ -257,7 +257,7 @@ Cada página de música começa sempre da mesma maneira:
 ```
 {% endraw %}
 
-- `ficha()` mostra o estado, a tonalidade, o tempo, os autores e a estreia, tal como estão no catálogo.
+- `ficha()` mostra o estado e a estreia, tal como estão no catálogo. A tonalidade, o tempo (os BPM) e os autores aparecem no cabeçalho da página, que é gerado a partir do catálogo: não se escrevem na página.
 - `material()` mostra a partitura, os áudios e as guias por instrumento, com leitor na própria página.
 - A letra, as notas e as histórias escrevem-se por baixo, à mão. A cifra fica num ficheiro `cifra.md` ao lado e aparece no topo da página da música, antes da ficha e do material (não é uma página à parte).
 

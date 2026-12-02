@@ -446,6 +446,158 @@
     el.prepend(botao);
   }
 
+  // ------------------------------------------------- o disco da capa
+  // Na capa da música, a gravação mais recente: um botão de ouvir. Até ao
+  // primeiro toque nada do Spotify é carregado; ao tocar, a linha do disco dá
+  // lugar ao leitor compacto do próprio Spotify (é ele que mostra a capa
+  // verdadeira e avisa quando só toca uma amostra), criado pela API de
+  // incorporação, que diz também em que ponto vai — para a pausa e a linha de
+  // avanço na barra do topo (capaNoTopo).
+  const ICONE_TOCAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  const ICONE_PAUSA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+  let apiSpotify = null; // a API, pedida uma vez por visita
+  let gravacao = null; // a gravação posta a tocar: { el, controlador, pausada, posicao, duracao }
+
+  const carregarApiSpotify = () => {
+    apiSpotify ||= new Promise((pronta, falhou) => {
+      window.onSpotifyIframeApiReady = pronta;
+      const s = document.createElement("script");
+      s.src = "https://open.spotify.com/embed/iframe-api/v1";
+      s.async = true;
+      s.onerror = falhou;
+      document.head.append(s);
+      setTimeout(falhou, 8000);
+    });
+    apiSpotify.catch(() => {
+      apiSpotify = null; // da próxima vez tenta-se outra vez
+    });
+    return apiSpotify;
+  };
+
+  const pausarGuias = () =>
+    document.querySelectorAll(".md-content audio, .md-content video").forEach((o) => {
+      if (!o.paused) o.pause();
+    });
+
+  function tocarGravacao(el, id) {
+    const titulo = (document.querySelector("h1.musica-capa__titulo")?.textContent || "").replace("¶", "").trim();
+    const nome = `Spotify${titulo ? ": " + titulo : ""}`;
+    const alvo = document.createElement("div");
+    const aviso = document.createElement("p");
+    aviso.className = "musica-capa__a-carregar";
+    aviso.setAttribute("role", "status");
+    aviso.textContent = "A carregar o leitor do Spotify…";
+    el.classList.add("musica-capa__disco--a-tocar");
+    el.append(aviso, alvo);
+    pausarGuias();
+    carregarApiSpotify().then(
+      (api) => {
+        if (!el.isConnected) return; // entretanto saiu-se da página
+        api.createController(alvo, { uri: `spotify:track:${id}`, width: "100%", height: 80 }, (controlador) => {
+          const estado = { el, controlador, pausada: true, posicao: 0, duracao: 0, comecou: false };
+          gravacao = estado;
+          aviso.remove();
+          const iframe = el.querySelector("iframe");
+          iframe?.setAttribute("title", nome);
+          iframe?.focus();
+          controlador.addListener("ready", () => controlador.play());
+          controlador.addListener("playback_update", (e) => {
+            if (gravacao !== estado) return;
+            const d = e.data || {};
+            // um leitor de cada vez: a gravação a começar pára as guias
+            if (estado.pausada && !d.isPaused) pausarGuias();
+            estado.pausada = Boolean(d.isPaused);
+            estado.posicao = d.position || 0;
+            estado.duracao = d.duration || 0;
+            estado.comecou ||= !estado.pausada;
+            pintarTopo();
+          });
+        });
+      },
+      () => {
+        // sem a API (bloqueada, sem rede): o leitor do Spotify na mesma, só
+        // sem a pausa na barra do topo
+        if (!el.isConnected) return;
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://open.spotify.com/embed/track/${id}?utm_source=generator&autoplay=1`;
+        iframe.title = nome;
+        iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+        aviso.remove();
+        alvo.replaceWith(iframe);
+        iframe.focus();
+      },
+    );
+  }
+
+  function discoDaCapa(el) {
+    const id = el.dataset.id;
+    if (!/^[A-Za-z0-9]{10,}$/.test(id)) return;
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "musica-capa__ouvir";
+    botao.setAttribute("aria-label", "Ouvir a gravação");
+    botao.innerHTML = ICONE_TOCAR;
+    botao.addEventListener("click", () => tocarGravacao(el, id), { once: true });
+    const ligacao = el.querySelector("a");
+    if (ligacao) ligacao.replaceWith(botao);
+    else el.append(botao);
+  }
+
+  // Na barra do site, ao lado do título (que aparece ao deslizar): o tom da
+  // música e, depois de a gravação ter sido posta a tocar, a pausa e uma linha
+  // fina com o avanço. A barra não muda com a navegação instantânea: ao mudar
+  // de página tira-se tudo e pára-se a gravação da página anterior.
+  function capaNoTopo() {
+    if (gravacao && !gravacao.el.isConnected) {
+      try {
+        gravacao.controlador.destroy();
+      } catch (e) {
+        /* o leitor já tinha saído com a página */
+      }
+      gravacao = null;
+    }
+    document.querySelectorAll(".capa-topo, .capa-topo__progresso").forEach((e) => e.remove());
+    const titulo = document.querySelector("h1.musica-capa__titulo");
+    const naBarra = document.querySelector(".md-header__title");
+    if (!titulo || !naBarra) return;
+    const topo = document.createElement("div");
+    topo.className = "capa-topo";
+    if (titulo.dataset.tom) {
+      const tom = document.createElement("span");
+      tom.className = "capa-topo__tom";
+      tom.textContent = titulo.dataset.tom;
+      // «Tom» ou «Cifra em», como está escrito nos factos
+      tom.title = document.querySelector(".musica-capa__factos dt")?.textContent || "Tom";
+      topo.append(tom);
+    }
+    naBarra.after(topo);
+    pintarTopo();
+  }
+
+  function pintarTopo() {
+    const topo = document.querySelector(".capa-topo");
+    if (!topo || !gravacao || !gravacao.comecou) return;
+    let botao = topo.querySelector(".capa-topo__tocar");
+    if (!botao) {
+      botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "capa-topo__tocar";
+      botao.addEventListener("click", () => gravacao?.controlador.togglePlay());
+      topo.append(botao);
+      const linha = document.createElement("div");
+      linha.className = "capa-topo__progresso";
+      document.querySelector(".md-header")?.append(linha);
+    }
+    if (botao.dataset.pausada !== String(gravacao.pausada)) {
+      botao.dataset.pausada = String(gravacao.pausada);
+      botao.innerHTML = gravacao.pausada ? ICONE_TOCAR : ICONE_PAUSA;
+      botao.setAttribute("aria-label", gravacao.pausada ? "Continuar a gravação" : "Pausar a gravação");
+    }
+    const linha = document.querySelector(".capa-topo__progresso");
+    const avanco = gravacao.duracao ? Math.min(1, gravacao.posicao / gravacao.duracao) : 0;
+    if (linha) linha.style.transform = `scaleX(${avanco})`;
+  }
+
   // --------------------------------------------- guias de áudio e vídeo
   // Para aprender uma guia: abrandar e repetir. A afinação mantém-se.
   const VELOCIDADES = [0.5, 0.75, 1];
@@ -484,11 +636,12 @@
 
   function prepararMedia(media) {
     controlosDeEstudo(media);
-    // Um leitor de cada vez: ao começar um, os outros param.
+    // Um leitor de cada vez: ao começar um, os outros param (e a gravação da capa).
     media.addEventListener("play", () => {
       document.querySelectorAll(".md-content audio, .md-content video").forEach((o) => {
         if (o !== media && !o.paused) o.pause();
       });
+      if (gravacao && !gravacao.pausada) gravacao.controlador.pause();
     });
     // Vídeos: ao abrir, carrega-se só o primeiro fotograma (mostra a imagem
     // em vez de uma caixa preta, e dá a proporção certa ao leitor).
@@ -524,7 +677,7 @@
     }
   };
   const ESTRELA =
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>';
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
 
   function musicaAberta() {
     const titulo = document.querySelector("h1.musica-capa__titulo");
@@ -536,16 +689,19 @@
     recentes.unshift({ t: nome, u: url });
     gravarLista("tum-recentes", recentes.slice(0, 8));
 
-    const pilulas = document.querySelector(".musica-capa__pilulas, .musica-capa__fim");
-    if (!pilulas || document.querySelector(".favorita")) return;
+    // a estrela fica na faixa, à direita de «← Músicas» (um botão redondo: o
+    // texto é só para quem usa leitor de ecrã)
+    const caminho = document.querySelector(".md-content__inner > nav.caminho");
+    if (!caminho || caminho.querySelector(".favorita")) return;
     const botao = document.createElement("button");
     botao.type = "button";
     botao.className = "favorita";
-    botao.innerHTML = ESTRELA + "<span></span>";
+    // nome fixo; o estado diz-se com aria-pressed (o leitor de ecrã lê «Favorita, premido»)
+    botao.innerHTML = ESTRELA + "<span>Favorita</span>";
     const pintar = () => {
       const e = lerLista("tum-favoritas").some((m) => m.u === url);
       botao.setAttribute("aria-pressed", String(e));
-      botao.querySelector("span").textContent = e ? "Favorita" : "Marcar como favorita";
+      botao.title = e ? "Tirar das favoritas" : "Marcar como favorita";
     };
     botao.addEventListener("click", () => {
       const lista = lerLista("tum-favoritas");
@@ -554,7 +710,32 @@
       pintar();
     });
     pintar();
-    pilulas.after(botao);
+    caminho.append(botao);
+  }
+
+  // Barra de acções da música: quem escolheu o instrumento que toca vê o nome
+  // dele em vez de «Por instrumento», e a acção leva direita ao painel dele
+  // (se a música o tiver).
+  function accaoDoNaipe() {
+    const accao = document.querySelector('.musica-accoes a[data-accao="por-instrumento"]');
+    if (!accao) return;
+    const meu = ler();
+    const nome = ler(CHAVE_NOME);
+    // o painel dele; quem toca uma percussão tem o material no painel da percussão
+    const painel =
+      meu && nome && [meu, PERCUSSAO.includes(meu) ? "percussao" : ""].find((c) => c && document.getElementById(`guias-${c}`));
+    accao.lastChild.textContent = painel ? nome : "Por instrumento";
+    accao.setAttribute("href", painel ? `#guias-${painel}` : "#por-instrumento");
+    if (painel && !accao.dataset.ligado) {
+      accao.dataset.ligado = "1";
+      // Com o endereço já em #guias-…, o browser não avisa a página: abre-se o
+      // painel à mão (a pessoa pode ter mudado de instrumento entretanto).
+      accao.addEventListener("click", (e) => {
+        if (location.hash !== accao.getAttribute("href")) return;
+        e.preventDefault();
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      });
+    }
   }
 
   let pedidoDeInstalar = null;
@@ -709,6 +890,12 @@
     nomesAcessiveis();
     capaAnimada();
     musicaAberta();
+    accaoDoNaipe();
+    capaNoTopo();
+    document.querySelectorAll(".musica-capa__disco:not([data-ligado])").forEach((el) => {
+      el.dataset.ligado = "1";
+      discoDaCapa(el);
+    });
     paginaInicialPessoal();
     guardarMusicasParaOffline();
     document.querySelectorAll(".video-youtube:not([data-ligado])").forEach((el) => {

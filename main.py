@@ -11,6 +11,7 @@ import yaml
 # `import biblioteca` falha e o plugin de macros ignora este módulo em silêncio.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from biblioteca import capa_musica as _capa_musica  # noqa: E402
 from biblioteca import catalogo as _catalogo  # noqa: E402
 from biblioteca import cifras as _cifras  # noqa: E402
 from biblioteca import discografia as _discografia  # noqa: E402
@@ -300,19 +301,32 @@ def on_post_page_macros(env):
 
     m = _PAGINA_INDICE_MUSICA.match(caminho)
 
-    # Página de uma música: o título numa faixa vermelha, com tom, tempo e letra.
-    if m and "cat" in _CATALOGO and m.group(1) in _CATALOGO["cat"].musicas:
-        mus = _CATALOGO["cat"].musicas[m.group(1)]
+    # Página de uma música: o cabeçalho (faixa vermelha com o tom, os créditos, a
+    # gravação mais recente e os factos). Ver biblioteca/capa_musica.py. Também
+    # nas músicas que vivem fora de musicas/ (as do Labs): a ficha delas deixou
+    # de mostrar os autores, que estão no cabeçalho.
+    mus = _catalogo.musica_da_pagina(_CATALOGO["cat"], caminho) if "cat" in _CATALOGO else None
+    if mus:
         f = mus.ficha or {}
-        pilulas = [
-            str(f.get("tonalidade") or ""),
-            str(f.get("tempo") or ""),
-            f"Letra: {f['letra']}" if f.get("letra") else "",
-            _render.CLASSIFICACAO_NOME.get(mus.classificacao, ""),
-        ]
-        env.markdown = _cifras.capa(env.markdown, pilulas)
-        # A gravação mais recente da Tuna, logo a seguir ao título.
-        env.markdown = _discografia.com_leitor(env.markdown, _CATALOGO.get("discografia", []), m.group(1))
+        _cifra_md = _cifras.ficheiro(Path(env.conf["docs_dir"]), mus.slug)
+        _tom, _rotulo = _capa_musica.tom(f, _cifra_md.read_text(encoding="utf-8") if _cifra_md.exists() else None)
+        _gravada = _discografia.gravacoes(_CATALOGO.get("discografia", []), mus.slug)
+        _gravacao = None
+        if _gravada:
+            _album, _faixa = _gravada[0]  # do álbum mais recente
+            _gravacao = _capa_musica.Gravacao(_album.titulo, _album.ano, _album.faixas.index(_faixa) + 1, _faixa.spotify)
+            env.markdown = _discografia.sem_cartao_da_faixa(env.markdown, _faixa.spotify)
+        env.markdown = _capa_musica.capa(
+            env.markdown,
+            _capa_musica.DadosCapa(
+                classificacao=mus.classificacao or "",
+                ficha=f,
+                tom=_tom,
+                rotulo_tom=_rotulo,
+                gravacao=_gravacao,
+                anos_em_palco=_festivais_dados.anos_em_palco(mus.slug, _FESTIVAIS["lista"]) if _FESTIVAIS else [],
+            ),
+        )
 
     # Página de uma música: a cifra primeiro (vem de cifra.md, ao lado).
     if m:

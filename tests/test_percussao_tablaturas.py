@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from biblioteca import cifras, percussao, tablaturas
@@ -89,17 +90,24 @@ def test_discografia(tmp_path):
     assert "<tr><th>Formato</th><td>CD</td></tr><tr><th>Estúdio</th><td>Alguém</td></tr>" in html
     assert html.count('class="ficha"') == 1  # o álbum sem ficha não tem tabela
     assert '<a href="/r/musicas/sonho/">Sonho</a>' in html and "<span class=\"discografia__faixa\">Outra</span>" in html
-    md = '# Sonho { .musica-capa__titulo }\n\n<ul class="musica-capa__pilulas"><li>Em</li></ul>\n\n## Cifra\n'
-    out = discografia.com_leitor(md, albuns, "sonho")
-    assert out.index("</ul>") < out.index('data-id="DDDDDDDDDDDD"') < out.index("## Cifra")
-    assert discografia.com_leitor(out, albuns, "sonho") == out  # não repete
-    assert discografia.com_leitor(md, albuns, "fim") == md
     s = discografia.seccao(albuns, "sonho")
     assert s.index("Novo (2014)") < s.index("Velho (2000)")
     assert discografia.seccao(albuns, "fim") == ""
     # a faixa com o nome da música: só o álbum e o ano
     s = discografia.seccao(albuns, "sonho", nomes=["Sonho", "O Sonho"])
     assert '<a href="https://open.spotify.com/track/DDDDDDDDDDDD">Novo (2014)</a>' in s and "Sonho</a>" not in s
+
+
+def test_sem_cartao_da_faixa_tira_so_o_da_mesma_faixa():
+    from biblioteca import discografia
+
+    cartao = '<div class="spotify" data-tipo="track" data-id="AAAAAAAAAAAAAAAAAAAAAA"><a href="https://open.spotify.com/track/AAAAAAAAAAAAAAAAAAAAAA">Ouvir no Spotify</a></div>\n'
+    outro = cartao.replace("AAAAAAAAAAAAAAAAAAAAAA", "BBBBBBBBBBBBBBBBBBBBBB")
+    md = "# T\n\n" + cartao + "\n" + outro + "\n## Cifra\n"
+    out = discografia.sem_cartao_da_faixa(md, "AAAAAAAAAAAAAAAAAAAAAA")
+    assert "AAAAAAAAAAAAAAAAAAAAAA" not in out and "BBBBBBBBBBBBBBBBBBBBBB" in out
+    assert out == "# T\n\n" + outro + "\n## Cifra\n"
+    assert discografia.sem_cartao_da_faixa(md, "") == md
 
 
 def test_pesquisa_sem_acentos_e_localizador():
@@ -117,13 +125,27 @@ def test_pagina_de_musica_arrumada():
 
     md = (
         "# Sonho { .musica-capa__titulo }\n\n"
-        '<ul class="musica-capa__pilulas"><li>Em</li></ul>\n\n'
+        '<div class="musica-capa__fim"></div>\n\n'
         "## Cifra {#cifra}\n\n[Em]x\n\n## Por instrumento {#por-instrumento}\n\nz\n\n"
         "## Recursos\n\n\n## Letra\n\n<!-- por escrever -->\n\n## Notas\n\nUma nota.\n"
     )
     out = pm.sem_seccoes_vazias(md)
     assert "## Recursos" not in out and "## Letra" not in out and "## Notas\n\nUma nota." in out
     out = pm.com_atalhos(out)
-    assert out.index("musica-capa__pilulas") < out.index('<nav class="saltos"') < out.index("## Cifra")
-    assert '<a href="#cifra">Cifra</a><a href="#por-instrumento">Por instrumento</a>' in out
-    assert pm.atalhos("# T\n\n## Cifra\n") == ""  # um só destino não precisa de atalhos
+    assert out.index("musica-capa__fim") < out.index('<nav class="musica-accoes"') < out.index("## Cifra")
+    assert pm.atalhos("# T\n\n## Cifra\n") == ""  # um só destino não precisa de acções
+
+
+def test_accoes_rotulos_e_numero():
+    from biblioteca import pagina_musica as pm
+
+    md = "# T\n\n## Cifra\n\n## Partitura interactiva\n\n## Por instrumento\n\n## Onde a tocámos\n"
+    out = pm.atalhos(md)
+    assert out.startswith('<nav class="musica-accoes" aria-label="Nesta página" data-n="4" data-search-exclude>')
+    assert re.findall(r'<a href="#([a-z-]+)" data-accao="([a-z-]+)">', out) == [
+        ("cifra", "cifra"), ("tocar", "tocar"), ("por-instrumento", "por-instrumento"), ("onde-a-tocamos", "onde-a-tocamos")]
+    assert ">Tocar</a>" in out and ">Tocámos</a>" in out and ">Por instrumento</a>" in out
+    assert out.count("<svg") == 4 and out.endswith("</nav>\n")
+    seis = md + "\n### Partitura {#partitura}\n\n### Áudio {#audio}\n"
+    assert 'data-n="6"' in pm.atalhos(seis) and 'data-n="5"' in pm.atalhos(seis.replace("### Áudio {#audio}", ""))
+    assert 'data-n="2"' in pm.atalhos("# T\n\n## Cifra\n\n## Onde a tocámos\n")

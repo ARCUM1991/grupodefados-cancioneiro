@@ -10,16 +10,25 @@ _VAZIAVEIS = ("Recursos", "Letra", "Notas", "Notas do autor")
 _COMENTARIO = re.compile(r"<!--.*?-->", re.S)
 _SECCAO = re.compile(r"^## (?P<titulo>[^\n{]+?)\s*(?:\{[^}]*\})?\n(?P<corpo>.*?)(?=^## |^<nav class=\"vizinhas\"|^<p class=\"pesquisa-sem-acentos\"|\Z)", re.M | re.S)
 
-# (texto do atalho, âncora, marca que diz que a secção existe)
+# (rótulo da acção, âncora, marca que diz que a secção existe)
 _ATALHOS = [
     ("Cifra", "cifra", "## Cifra"),
-    ("Partitura interactiva", "tocar", "## Partitura interactiva"),
+    ("Tocar", "tocar", "## Partitura interactiva"),
     ("Por instrumento", "por-instrumento", "## Por instrumento"),
     ("Partitura", "partitura", "# Partitura {#partitura}"),
     ("Áudio", "audio", "# Áudio {#audio}"),
-    ("Onde a tocámos", "onde-a-tocamos", "## Onde a tocámos"),
+    ("Tocámos", "onde-a-tocamos", "## Onde a tocámos"),
 ]
-_FIM_DA_CAPA = re.compile(r'^(<ul class="musica-capa__pilulas">.*</ul>|<div class="musica-capa__fim"></div>)\n', re.M)
+# um ícone de traço por acção (24×24, a cor vem do texto)
+_ICONES = {
+    "cifra": '<path d="M5 7h14M5 12h14M5 17h9"/>',
+    "tocar": '<path d="M8 5.5v13l10.5-6.5z"/>',
+    "por-instrumento": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+    "partitura": '<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+    "audio": '<path d="M4 10v4M8 6.5v11M12 3.5v17M16 7.5v9M20 10.5v3"/>',
+    "onde-a-tocamos": '<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/>',
+}
+_FIM_DA_CAPA = re.compile(r'^<div class="musica-capa__fim"></div>\n', re.M)
 
 
 def sem_seccoes_vazias(markdown: str) -> str:
@@ -32,13 +41,25 @@ def sem_seccoes_vazias(markdown: str) -> str:
 
 
 def atalhos(markdown: str) -> str:
-    """A fila de atalhos, ou '' se a página tiver menos de duas secções para saltar."""
+    """A barra de acções (um ícone e um rótulo por secção), ou '' se a página
+    tiver menos de duas secções para saltar."""
     # "## Partitura" (só um tipo de material) ou "### Partitura" (dentro de Material)
     itens = [(t, a) for t, a, marca in _ATALHOS if marca in markdown]
     if len(itens) < 2:
         return ""
-    links = "".join(f'<a href="#{a}">{t}</a>' for t, a in itens)
-    return f'<nav class="saltos" aria-label="Nesta página">{links}</nav>\n'
+
+    def accao(texto: str, ancora: str) -> str:
+        icone = (
+            '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{_ICONES[ancora]}</svg>'
+        )
+        return (
+            f'<a href="#{ancora}" data-accao="{ancora}">'
+            f'<span class="musica-accoes__icone" aria-hidden="true">{icone}</span>{texto}</a>'
+        )
+
+    links = "".join(accao(t, a) for t, a in itens)
+    return f'<nav class="musica-accoes" aria-label="Nesta página" data-n="{len(itens)}" data-search-exclude>{links}</nav>\n'
 
 
 def com_atalhos(markdown: str) -> str:

@@ -483,7 +483,6 @@ body.palco .md-typeset .chords {
   .md-footer,
   .md-sidebar,
   .caminho,
-  .saltos,
   .vizinhas,
   .spotify,
   .cifra-barra,
@@ -491,48 +490,12 @@ body.palco .md-typeset .chords {
   .md-content__button {
     display: none !important;
   }
-  .md-typeset h1.musica-capa__titulo,
-  .md-typeset ul.musica-capa__pilulas {
-    background: none !important;
-    color: #000 !important;
-    clip-path: none !important;
-    margin: 0;
-    padding: 0;
-  }
-  .md-typeset ul.musica-capa__pilulas li {
-    background: none;
-    color: #000;
-    border: 1px solid #999;
-  }
   .md-typeset .chords .chord .inner {
     color: #000;
     font-weight: 700;
   }
 }
 
-/* Página da música: atalhos para as secções, logo abaixo da capa */
-.md-typeset .saltos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.9rem 0 0;
-  padding-bottom: 0.2rem;
-}
-.md-typeset .saltos a {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.4rem; /* 48 px */
-  padding: 0 0.95rem;
-  border: 1px solid var(--tum-linha);
-  border-radius: 2rem;
-  color: var(--md-default-fg-color);
-  font-size: 0.78rem;
-  text-decoration: none;
-}
-.md-typeset .saltos a:hover {
-  border-color: var(--md-default-fg-color);
-}
 /* O destino de um atalho não fica tapado pelo cabeçalho fixo */
 .md-typeset :is(h2, h3, h4)[id],
 .md-typeset .escolha-instrumento {
@@ -950,43 +913,6 @@ body.palco .md-typeset .chords {
   color: var(--md-default-fg-color--light);
   padding: 0 0.4rem;
 }
-/* Estrela de favorita, na capa da música */
-.md-typeset .favorita {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.2rem;
-  margin: 0.7rem 0 0;
-  padding: 0 0.9rem 0 0.7rem;
-  border: 1px solid var(--tum-linha);
-  border-radius: 2rem;
-  background: none;
-  color: var(--md-default-fg-color--light);
-  font: inherit;
-  font-size: 0.74rem;
-  cursor: pointer;
-}
-.md-typeset .favorita svg {
-  width: 1rem;
-  height: 1rem;
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 1.6;
-}
-.md-typeset .favorita[aria-pressed="true"] {
-  border-color: var(--tum-vermelho);
-  color: var(--md-default-fg-color);
-}
-.md-typeset .favorita[aria-pressed="true"] svg {
-  fill: var(--tum-vermelho);
-  stroke: var(--tum-vermelho);
-}
-@media print {
-  .favorita {
-    display: none !important;
-  }
-}
-
 /* Lista de todos os festivais: a miniatura do cartaz ao lado do nome */
 .md-typeset .indice-festivais__linha {
   display: flex;
@@ -2843,13 +2769,99 @@ html.leitor-pdf-aberto {
   overflow-wrap: anywhere;
 }
 
-/* Página da música: o título numa faixa vermelha com corte diagonal.
-   A faixa é o próprio título mais a lista de pílulas que vem a seguir. */
-.md-typeset h1.musica-capa__titulo {
-  background: var(--tum-vermelho);
-  color: #fff;
+/* Página da música: o cabeçalho.
+   Uma faixa vermelha feita de quatro blocos seguidos (o caminho com a estrela,
+   o título, o resto — créditos, disco, factos — e o fim, com o corte na
+   diagonal), e a barra de acções pousada sobre o corte.
+   O título tem de ser o primeiro elemento do texto (é daí que o MkDocs tira o
+   nome da página): por isso o sobrescrito e o tom gigante vêm em atributos do
+   título e são desenhados aqui. Ver biblioteca/capa_musica.py. */
+.md-content__inner:has(.musica-capa__titulo) {
+  --tum-capa: var(--tum-vermelho);
+}
+[data-md-color-scheme="slate"] .md-content__inner:has(.musica-capa__titulo) {
+  --tum-capa: var(--tum-vermelho-escuro);
+}
+.md-content__inner:has(.musica-capa__titulo) > .caminho,
+.md-typeset h1.musica-capa__titulo,
+.md-typeset .musica-capa__resto,
+.md-typeset .musica-capa__fim {
   margin: 0 -0.8rem;
-  padding: 1.3rem 1.2rem 0.7rem;
+  padding: 0 1rem;
+  background: var(--tum-capa);
+  color: #fff;
+  /* sem fresta entre os blocos */
+  box-shadow: 0 1px 0 var(--tum-capa);
+}
+/* O lápis de editar sai da faixa: a caixa «Encontraste um erro?» no fim da
+   página já leva aos ficheiros certos. */
+.md-content__inner:has(.musica-capa__titulo) > .md-content__button {
+  display: none;
+}
+
+/* «← Músicas» à esquerda, a estrela à direita */
+.md-content__inner:has(.musica-capa__titulo) > .caminho {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  min-height: 2.5rem;
+  padding-top: 0.3rem;
+  font-size: 0.7rem;
+}
+/* por cima do tom gigante, que sobe até aqui */
+.md-content__inner:has(.musica-capa__titulo) > .caminho > * {
+  position: relative;
+  z-index: 1;
+}
+.md-content__inner:has(.musica-capa__titulo) > .caminho a {
+  min-height: 2.2rem; /* 44 px */
+  padding: 0 0.4rem 0 0;
+  color: rgb(255 255 255 / 92%);
+}
+.md-content__inner:has(.musica-capa__titulo) > .caminho a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.caminho .favorita {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+.caminho .favorita svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.caminho .favorita[aria-pressed="true"] svg {
+  fill: currentcolor;
+}
+.caminho .favorita span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.md-typeset h1.musica-capa__titulo {
+  position: relative;
+  /* o tom gigante sai pela direita e é cortado aqui; para cima e para baixo
+     continua, por trás do caminho e do resto */
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-top: 1.5rem;
   /* Encolhe com o ecrã para a palavra mais comprida dos títulos
      («Hermanamiento») caber inteira numa linha mesmo a 320 px (46 px a 390).
      Sem hífenes: o Safari ignora hyphenate-limit-chars e partia palavras
@@ -2861,54 +2873,362 @@ html.leitor-pdf-aberto {
   overflow-wrap: break-word;
   letter-spacing: -0.04em;
 }
+/* Títulos curtos (até 16 caracteres, nenhuma palavra com mais de 9 letras):
+   60 px a 390. A conta é feita em capa_musica.titulo_curto. */
+.md-typeset h1.musica-capa__titulo--curto {
+  font-size: clamp(2.2rem, 15.4vw, 4.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
 .md-typeset h1.musica-capa__titulo .headerlink {
   color: rgb(255 255 255 / 60%);
 }
-.md-typeset ul.musica-capa__pilulas,
-.md-typeset .musica-capa__fim {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 -0.8rem 1.2rem;
-  padding: 0 1.2rem 2.8rem;
-  list-style: none;
-  background: var(--tum-vermelho);
-  color: #fff;
-  clip-path: polygon(0 0, 100% 0, 100% 62%, 0 100%);
+/* A classificação, em sobrescrito */
+.md-typeset h1.musica-capa__titulo[data-sobre]::before {
+  content: attr(data-sobre);
+  display: block;
+  margin-bottom: 0.5rem;
+  color: rgb(255 255 255 / 92%);
+  font-size: 0.575rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-.md-typeset ul.musica-capa__pilulas li {
-  display: inline-block;
+/* O tom, em letras gigantes de contorno, ao fundo (decorativo: o tom está
+   escrito nos factos). Fica pintado por cima do título, mas contorno branco
+   sobre letra branca não se vê. */
+.md-typeset h1.musica-capa__titulo[data-tom]::after {
+  content: attr(data-tom);
+  position: absolute;
+  top: -2.2rem;
+  right: -1.1rem;
+  color: transparent;
+  font-size: 10.9rem;
+  /* o mesmo peso do título: um negrito sintetizado desenhava o contorno a dobrar */
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 26%);
+  pointer-events: none;
+  user-select: none;
+}
+@supports (content: "x" / "") {
+  .md-typeset h1.musica-capa__titulo[data-tom]::after {
+    content: attr(data-tom) / "";
+  }
+}
+@supports not (overflow: clip) {
+  .md-typeset h1.musica-capa__titulo[data-tom]::after {
+    right: 0;
+  }
+}
+
+/* Créditos, disco e factos: por cima do tom gigante */
+.md-typeset .musica-capa__resto {
+  display: flow-root; /* as margens dos filhos ficam cá dentro, no vermelho */
+}
+.md-typeset .musica-capa__resto > * {
+  position: relative;
+}
+.md-typeset .musica-capa__creditos {
   margin: 0;
-  padding: 0.25rem 0.7rem;
-  border-radius: 99rem;
-  background: rgb(255 255 255 / 16%);
+  padding-top: 0.7rem;
+  color: rgb(255 255 255 / 92%);
   font-size: 0.75rem;
-  line-height: 1.5;
+  line-height: 1.4;
+}
+.md-typeset .musica-capa__creditos a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* A gravação: a capa do disco desenhada (nome e ano do álbum) com o vinil a
+   sair, a legenda e o botão de ouvir. Sem JavaScript, o botão é uma ligação. */
+.md-typeset .musica-capa__disco {
+  display: flex;
+  flex-wrap: wrap; /* num ecrã estreito, a ligação (sem JavaScript) passa para baixo da legenda */
+  align-items: center;
+  gap: 0 0.7rem;
+  min-height: 3.2rem;
+  margin-top: 1rem;
+  padding-left: 5.5rem;
+  /* o vinil: um círculo de 64 px com a etiqueta branca ao centro */
+  background: radial-gradient(
+      circle closest-side,
+      #16181d 0 2px, #fff 2px 11px,
+      #0b0c0f 11px 15px, #1b1d24 15px 16px, #0b0c0f 16px 19px, #1b1d24 19px 20px,
+      #0b0c0f 20px 23px, #1b1d24 23px 24px, #0b0c0f 24px 27px, #1b1d24 27px 28px,
+      #0b0c0f 28px 31.5px, transparent 32px
+    )
+    1.6rem 50% / 3.2rem 3.2rem no-repeat;
+  font-size: 0.625rem;
+}
+.md-typeset .musica-capa__disco::before,
+.md-typeset .musica-capa__disco::after {
+  position: absolute;
+  left: 0;
+  color: #fff;
+}
+.md-typeset .musica-capa__disco::before {
+  content: attr(data-album);
+  top: calc(50% - 1.6rem);
+  box-sizing: border-box;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0.4rem 0.35rem;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #16181d;
+  box-shadow: 4px 0 12px rgb(0 0 0 / 35%);
+  font-size: 0.55rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.md-typeset .musica-capa__disco::after {
+  content: attr(data-ano);
+  left: 0.35rem;
+  bottom: calc(50% - 1.2rem);
+  font-size: 0.425rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+/* álbum de nome comprido: a capa mostra só o ano, ao centro */
+.md-typeset .musica-capa__disco[data-album=""]::after {
+  left: 0;
+  bottom: calc(50% - 0.35rem);
+  width: 3.2rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: center;
+}
+.md-typeset .musica-capa__disco > span {
+  flex: 1 1 5rem;
+  order: 1;
+  color: rgb(255 255 255 / 92%);
+  line-height: 1.35;
+}
+.md-typeset .musica-capa__disco > a {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  color: #fff;
+  font-size: 0.7rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.md-typeset .musica-capa__ouvir {
+  order: 2;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tum-vermelho);
+  cursor: pointer;
+}
+.md-typeset .musica-capa__ouvir svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentcolor;
+}
+/* Depois do toque em ouvir: só o leitor compacto do Spotify */
+.md-typeset .musica-capa__disco--a-tocar {
+  display: block;
+  min-height: 80px;
+  padding-left: 0;
+  background: none;
+}
+.md-typeset .musica-capa__disco--a-tocar::before,
+.md-typeset .musica-capa__disco--a-tocar::after,
+.md-typeset .musica-capa__disco--a-tocar > :is(span, a, button) {
+  display: none;
+}
+.md-typeset .musica-capa__a-carregar {
+  display: flex;
+  align-items: center;
+  min-height: 80px;
+  margin: 0;
+  padding: 0 1rem;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 18%);
+  color: rgb(255 255 255 / 92%);
+  font-size: 0.7rem;
+}
+.md-typeset .musica-capa__disco--a-tocar iframe {
+  display: block;
+  width: 100%;
+  height: 80px;
+  border: 0;
+  border-radius: 12px;
+}
+
+/* Os factos, em colunas iguais: até três, ou quatro quando a música tem os
+   BPM na ficha (no telemóvel, quatro ficam em duas filas de dois) */
+.md-typeset dl.musica-capa__factos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1.1rem 0 0;
+}
+.md-typeset dl.musica-capa__factos:has(> div:nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @media screen and (min-width: 45em) {
-  .md-typeset h1.musica-capa__titulo {
-    margin: 0;
-    padding: 1.8rem 2rem 0.8rem;
+  .md-typeset dl.musica-capa__factos:has(> div:nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.md-typeset .musica-capa__factos > div {
+  padding-top: 0.5rem;
+  border-top: 1px solid rgb(255 255 255 / 45%);
+}
+.md-typeset .musica-capa__factos dt {
+  margin: 0;
+  color: rgb(255 255 255 / 92%);
+  font-size: 0.525rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.md-typeset .musica-capa__factos dd {
+  margin: 0.1rem 0 0;
+  /* «34 vezes» cabe numa coluna a 320 px (25 px a 390) */
+  font-size: clamp(0.95rem, 6.4vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* O fim da faixa: o corte na diagonal, onde pousa a barra de acções */
+.md-typeset .musica-capa__fim {
+  height: 5.2rem;
+  margin-bottom: 1.2rem;
+  box-shadow: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.3rem), 0 100%);
+}
+.md-typeset .musica-capa__fim:not(:has(+ .musica-accoes)) {
+  height: 3.6rem;
+}
+
+/* Barra de acções: saltar para a cifra, para o naipe, para o resto */
+.md-typeset .musica-accoes {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: -4.9rem 0 1.2rem;
+  padding: 0.6rem 0.3rem;
+  border-radius: 1.2rem;
+  background: var(--md-default-bg-color);
+  box-shadow: 0 14px 36px rgb(22 24 29 / 18%);
+}
+.md-typeset .musica-accoes[data-n="6"] {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 0.4rem;
+}
+.md-typeset .musica-accoes a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0;
+  color: var(--md-default-fg-color);
+  font-size: 0.65rem;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+.md-typeset .musica-accoes a:first-child {
+  font-weight: 500;
+}
+.md-typeset .musica-accoes__icone {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--tum-fundo-suave);
+}
+.md-typeset .musica-accoes a:first-child .musica-accoes__icone {
+  background: var(--tum-tinta);
+  color: #fff;
+}
+.md-typeset .musica-accoes a:hover .musica-accoes__icone {
+  background: var(--tum-linha);
+}
+.md-typeset .musica-accoes a:first-child:hover .musica-accoes__icone {
+  background: #000;
+}
+[data-md-color-scheme="slate"] .md-typeset .musica-accoes {
+  background: var(--tum-fundo-suave);
+  box-shadow: 0 14px 36px rgb(0 0 0 / 45%);
+}
+[data-md-color-scheme="slate"] .md-typeset .musica-accoes__icone {
+  background: rgb(255 255 255 / 9%);
+}
+[data-md-color-scheme="slate"] .md-typeset .musica-accoes a:hover .musica-accoes__icone {
+  background: rgb(255 255 255 / 16%);
+}
+[data-md-color-scheme="slate"] .md-typeset .musica-accoes a:first-child .musica-accoes__icone {
+  background: #fff;
+  color: var(--tum-tinta);
+}
+/* Quatro ou cinco acções no telemóvel: letra um ponto mais pequena, para
+   «instrumento» caber inteiro na coluna */
+@media screen and (max-width: 44.99em) {
+  .md-typeset .musica-accoes:is([data-n="4"], [data-n="5"]) a {
+    font-size: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+}
+/* Cinco acções num ecrã estreito: nem assim cabe numa coluna de um quinto;
+   passam a duas filas (três e duas) */
+@media screen and (max-width: 23.4em) {
+  .md-typeset .musica-accoes[data-n="5"] {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0.4rem;
+  }
+}
+
+/* Tablet e computador: a faixa é um cartão dentro da coluna de texto */
+@media screen and (min-width: 45em) {
+  .md-content__inner:has(.musica-capa__titulo) > .caminho,
+  .md-typeset h1.musica-capa__titulo,
+  .md-typeset .musica-capa__resto,
+  .md-typeset .musica-capa__fim {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 1.6rem;
+    padding-right: 1.6rem;
+  }
+  .md-content__inner:has(.musica-capa__titulo) > .caminho {
+    padding-top: 0.6rem;
     border-radius: 1rem 1rem 0 0;
   }
-  .md-typeset ul.musica-capa__pilulas,
   .md-typeset .musica-capa__fim {
-    margin: 0 0 1.4rem;
-    padding: 0 2rem 3.4rem;
     border-radius: 0 0 1rem 1rem;
   }
-}
-[data-md-color-scheme="slate"] .md-typeset h1.musica-capa__titulo,
-[data-md-color-scheme="slate"] .md-typeset ul.musica-capa__pilulas,
-[data-md-color-scheme="slate"] .md-typeset .musica-capa__fim {
-  background: var(--tum-vermelho-escuro);
-}
-/* Os botões de editar ficam por cima da faixa: brancos */
-.md-content__inner:has(.musica-capa__titulo) > .md-content__button {
-  position: relative;
-  z-index: 1;
-  margin: 0.9rem 0.5rem 0 0;
-  color: #fff;
+  .md-typeset .musica-accoes {
+    max-width: 24rem;
+    margin-left: 1.6rem;
+    margin-right: 1.6rem;
+  }
 }
 
 /* Sem espaço branco entre o cabeçalho e os blocos vermelhos (no telemóvel) */
@@ -2918,16 +3238,128 @@ html.leitor-pdf-aberto {
     padding-top: 0;
     margin-top: 0;
   }
-  .md-content__inner:has(.musica-capa__titulo) > .md-content__button {
-    margin-top: 0.9rem;
+  .md-main__inner:has(.musica-capa__titulo) {
+    margin-top: 0;
+  }
+  .md-content__inner:has(.musica-capa__titulo)::before {
+    display: none;
   }
 }
-/* sem fresta entre o título e as pílulas */
-.md-typeset h1.musica-capa__titulo {
-  box-shadow: 0 1px 0 var(--tum-vermelho);
+
+/* Telemóvel e tablet: a barra do site fica vermelha, colada à faixa */
+@media screen and (max-width: 76.234375em) {
+  body:has(.musica-capa__titulo) .md-header {
+    background-color: var(--tum-vermelho);
+    color: #fff;
+    box-shadow: none;
+  }
+  body:has(.musica-capa__titulo) .md-header--shadow {
+    box-shadow: 0 6px 18px rgb(22 24 29 / 14%);
+  }
+  body[data-md-color-scheme="slate"]:has(.musica-capa__titulo) .md-header {
+    background-color: var(--tum-vermelho-escuro);
+  }
+  /* o anel de foco do tema é vermelho: sobre a barra vermelha não se via */
+  body:has(.musica-capa__titulo) .md-header :is(.md-header__button.focus-visible, .md-option.focus-visible + label, a:focus-visible, button:focus-visible) {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+  }
 }
-[data-md-color-scheme="slate"] .md-typeset h1.musica-capa__titulo {
-  box-shadow: 0 1px 0 var(--tum-vermelho-escuro);
+
+/* Na barra do site, ao deslizar: o tom e, se a gravação já foi posta a tocar,
+   a pausa e uma linha fina com o avanço (postos por biblioteca.js) */
+.capa-topo {
+  display: none;
+  flex: none;
+  align-items: center;
+  gap: 0.1rem;
+}
+.md-header__title--active ~ .capa-topo {
+  display: flex;
+}
+/* mais lugar para o nome da música, que divide a barra com o tom e a pausa */
+.md-header__title--active:has(~ .capa-topo) {
+  margin-right: 0.3rem;
+}
+.capa-topo__tom {
+  display: inline-flex;
+  align-items: center;
+  height: 1.4rem;
+  padding: 0 0.55rem;
+  border: 1px solid;
+  border-color: color-mix(in srgb, currentcolor 60%, transparent);
+  border-radius: 99rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.capa-topo__tocar {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.capa-topo__tocar svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentcolor;
+}
+.capa-topo__progresso {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background: var(--md-default-fg-color);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Foco sobre o vermelho: contorno branco */
+.md-content__inner:has(.musica-capa__titulo) > .caminho :is(a, button):focus-visible,
+.md-typeset .musica-capa__resto :is(a, button):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media print {
+  .musica-accoes,
+  .musica-capa__disco,
+  .capa-topo,
+  .capa-topo__progresso {
+    display: none !important;
+  }
+  .md-typeset h1.musica-capa__titulo,
+  .md-typeset .musica-capa__resto,
+  .md-typeset .musica-capa__fim {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    clip-path: none !important;
+  }
+  .md-typeset .musica-capa__fim {
+    height: 0.6rem !important;
+  }
+  .md-typeset h1.musica-capa__titulo::before,
+  .md-typeset .musica-capa__creditos,
+  .md-typeset .musica-capa__creditos a,
+  .md-typeset .musica-capa__factos dt {
+    color: #000 !important;
+  }
+  .md-typeset h1.musica-capa__titulo::after {
+    display: none !important;
+  }
+  .md-typeset .musica-capa__factos > div {
+    border-color: #999;
+  }
 }
 
 /* ------------------------------------------------- movimento e acabamento
@@ -2955,7 +3387,8 @@ html.leitor-pdf-aberto {
   /* Resposta ao toque: o que se carrega cede um pouco */
   .estante__cartao,
   .vizinhas a,
-  .saltos a,
+  .musica-accoes a,
+  .musica-accoes__icone,
   .programa a,
   .cartazes a,
   .tocadas li a,
@@ -2974,7 +3407,7 @@ html.leitor-pdf-aberto {
   :is(.estante__cartao, .vizinhas a, .programa a, .cartazes a, .spotify__capa):active {
     transform: scale(0.985);
   }
-  :is(.saltos a, .tocadas li a, .filtro-musicas__estados button, .filtro-musicas__vista button,
+  :is(.musica-accoes a, .tocadas li a, .filtro-musicas__estados button, .filtro-musicas__vista button,
       .escolha-instrumento button, .cifra-barra button):active {
     transform: scale(0.94);
   }
@@ -3036,6 +3469,16 @@ html.leitor-pdf-aberto {
       animation: tum-progresso linear both;
       animation-timeline: scroll(root block);
     }
+    /* sobre a barra vermelha (telemóvel e tablet) a linha é escura; e some-se
+       enquanto a barra mostra o avanço da gravação */
+    @media screen and (max-width: 76.234375em) {
+      body:has(.musica-capa__titulo) .md-header::after {
+        background: var(--md-default-fg-color);
+      }
+    }
+    .md-header:has(.capa-topo__progresso)::after {
+      display: none;
+    }
     @keyframes tum-progresso {
       to {
         transform: scaleX(1);
@@ -3045,7 +3488,7 @@ html.leitor-pdf-aberto {
 }
 
 /* Foco visível e consistente em tudo o que é clicável */
-:is(.estante__cartao, .vizinhas a, .saltos a, .programa a, .cartazes a, .tocadas li a, .caminho a,
+:is(.estante__cartao, .vizinhas a, .musica-accoes a, .programa a, .cartazes a, .tocadas li a, .caminho a,
     .filtro-musicas__estados button,
     .filtro-musicas__vista button, .localizador__resultados a, .localizador__resultados button):focus-visible {
   outline: 2px solid var(--tum-vermelho);

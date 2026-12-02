@@ -142,3 +142,15 @@ def test_carregar_yaml_invalido_indica_o_ficheiro(tmp_path: Path):
     with pytest.raises(catalogo.ErroCatalogo) as e:
         catalogo.carregar(tmp_path)
     assert "titulo" in str(e.value)
+
+
+def test_musica_da_pagina_tambem_fora_de_musicas():
+    # o cabeçalho da música vai para a página de cada música do catálogo, mesmo
+    # quando ela vive fora de musicas/ (as do Labs)
+    cat = Catalogo(config={}, instrumentos={})
+    cat.musicas["sonho"] = Musica(slug="sonho", titulo="Sonho", estado="repertorio")
+    cat.musicas["nova"] = Musica(slug="nova", titulo="Nova", estado="labs", pagina="labs/musicas/nova/index.md")
+    assert catalogo.musica_da_pagina(cat, "musicas/sonho/index.md").slug == "sonho"
+    assert catalogo.musica_da_pagina(cat, "labs/musicas/nova/index.md").slug == "nova"
+    assert catalogo.musica_da_pagina(cat, "musicas/nova/index.md") is None
+    assert catalogo.musica_da_pagina(cat, "musicas/sonho/partitura.md") is None

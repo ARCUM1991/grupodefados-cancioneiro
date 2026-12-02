@@ -443,6 +443,17 @@ def tabela(festivais: list[Festival], ctx: Contexto, miniatura: Optional[Callabl
     )
 
 
+def anos_em_palco(slug: str, festivais: list[Festival]) -> list[int]:
+    """O ano de cada actuação da música em festivais (um por actuação, pela ordem dos festivais)."""
+    return [
+        int(f.ano)
+        for f in festivais
+        for n in f.noites
+        for it in n.get("alinhamento") or []
+        if slug in musicas_de(it)
+    ]
+
+
 def onde_tocamos(slug: str, festivais: list[Festival], ctx: Contexto) -> str:
     """Lista de festivais em que a música foi tocada (vazio se nenhum)."""
     linhas = []

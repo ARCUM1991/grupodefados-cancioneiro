@@ -119,19 +119,12 @@ def seccao(albuns: list[Album], slug: str, raiz: str = "", nomes: tuple[str, ...
     )
 
 
-_DEPOIS_DA_CAPA = re.compile(r'^(<ul class="musica-capa__pilulas">.*</ul>|<div class="musica-capa__fim"></div>)\n', re.M)
-
-
-def com_leitor(markdown: str, albuns: list[Album], slug: str) -> str:
-    """Põe o cartão da gravação mais recente logo a seguir à capa, se a página não tiver um."""
-    g = gravacoes(albuns, slug)
-    if not g or 'class="spotify"' in markdown:
+def sem_cartao_da_faixa(markdown: str, spotify_id: str) -> str:
+    """Tira o cartão do Spotify escrito à mão para esta faixa: a capa da música já
+    a deixa ouvir, e dois leitores da mesma gravação na página não fazem sentido."""
+    if not spotify_id:
         return markdown
-    bloco = "\n" + cartao("track", g[0][1].spotify)
-    m = _DEPOIS_DA_CAPA.search(markdown)
-    if m:
-        return markdown[: m.end()] + bloco + markdown[m.end() :]
-    m = re.search(r"^# .*\n", markdown, re.M)
-    if m:
-        return markdown[: m.end()] + bloco + markdown[m.end() :]
-    return bloco + markdown
+    cartao = re.compile(
+        r'^<div class="spotify" data-tipo="track" data-id="' + re.escape(spotify_id) + r'".*</div>\n\n?', re.M
+    )
+    return cartao.sub("", markdown)

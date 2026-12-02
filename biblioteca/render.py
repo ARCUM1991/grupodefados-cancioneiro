@@ -261,12 +261,13 @@ def ficha(cat: Catalogo, slug: str | None) -> str:
     m = _musica(cat, slug)
     if isinstance(m, str):
         return m
-    # O tom, o tempo, a letra e a classificação já estão na capa da página.
+    # O tom, o tempo, os créditos (música, letra, arranjo) e a classificação já estão
+    # na capa da página. A estreia fica aqui por extenso: a capa só mostra o ano.
     linhas = []
     if m.estado != "por-classificar":
         linhas.append(f"<tr><th>Estado</th><td>{_estado(m)}</td></tr>")
     for campo in CAMPOS_FICHA:
-        if campo in ("tonalidade", "tempo", "letra"):
+        if campo in ("tonalidade", "tempo", "musica", "letra", "arranjo"):
             continue
         if campo in m.ficha:
             # o valor é Markdown de uma linha (pode ter links): converte-se aqui,

@@ -255,6 +255,12 @@ def _validar_interactiva(m: Musica, onde: str) -> list[str]:
     return []
 
 
+def musica_da_pagina(cat: Catalogo, caminho: str) -> Musica | None:
+    """A música cuja página é ``caminho`` (relativo a docs/): as de musicas/ e as
+    que vivem noutro sítio (``pagina:`` no catálogo, como as do Labs)."""
+    return next((m for m in cat.musicas.values() if m.pagina == caminho), None)
+
+
 def validar(cat: Catalogo) -> list[str]:
     """Devolve a lista de erros; vazia se o catálogo estiver válido."""
     erros: list[str] = []

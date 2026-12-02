@@ -154,10 +154,12 @@ def test_texto_do_catalogo_e_escapado():
 def test_ficha():
     cat = _cat()
     html = render.ficha(cat, "essencia")
-    # o tom, o tempo e a letra estão na capa; a ficha fica com o resto
+    # o tom, o tempo, a música, a letra e o arranjo estão na capa; a ficha fica com o resto
     assert "Em repertório" in html and "Tonalidade" not in html and "Letra" not in html
-    cat.musicas["essencia"].ficha["musica"] = "[Original](https://exemplo.test/x), de Alguém"
-    assert '<td><a href="https://exemplo.test/x">Original</a>, de Alguém</td>' in render.ficha(cat, "essencia")
+    cat.musicas["essencia"].ficha.update(musica="Alguém", arranjo="Outro", estreia="[2012](https://exemplo.test/x), numa ronda")
+    html = render.ficha(cat, "essencia")
+    assert '<tr><th>Estreia</th><td><a href="https://exemplo.test/x">2012</a>, numa ronda</td></tr>' in html
+    assert "Música" not in html and "Arranjo" not in html
     # sem nada para mostrar, não há tabela: só a marca do sítio
     assert render.ficha(cat, "sonho").strip() == "<!--ficha-->"
 

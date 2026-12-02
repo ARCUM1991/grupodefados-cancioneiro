@@ -67,13 +67,3 @@ def test_enderecos_antigos_reencaminham(tmp_path: Path):
     assert 'http-equiv="refresh" content="0; url=../#cifra"' in html
     assert not (site / "musicas/fim/cifra").exists()
     assert cifras.tem_cifra(docs, "sonho") and not cifras.tem_cifra(docs, "fim")
-
-
-def test_capa_mantem_o_titulo_como_primeiro_h1():
-    md = "# Sonho\n\n{{ ficha() }}\n"
-    out = cifras.capa(md, ["Em", "160bpm", "", "Por classificar"])
-    assert out.startswith("# Sonho { .musica-capa__titulo }\n")
-    assert '<ul class="musica-capa__pilulas"><li>Em</li><li>160bpm</li><li>Por classificar</li></ul>' in out
-    # sem pílulas, a faixa fecha na mesma; sem título, nada muda
-    assert '<div class="musica-capa__fim"></div>' in cifras.capa(md, [])
-    assert cifras.capa("Sem título\n", ["Em"]) == "Sem título\n"

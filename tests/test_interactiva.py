@@ -75,7 +75,8 @@ def test_guardar_mantem_a_partitura_interactiva(tmp_path: Path):
 
 def test_atalho_para_a_partitura_interactiva():
     pagina = "## Cifra {#cifra}\n\n…\n\n## Partitura interactiva {#tocar}\n\n…\n"
-    assert '<a href="#cifra">Cifra</a><a href="#tocar">Partitura interactiva</a>' in pagina_musica.atalhos(pagina)
+    out = pagina_musica.atalhos(pagina)
+    assert out.index('href="#cifra"') < out.index('href="#tocar"') and ">Tocar</a>" in out
 
 
 def test_catalogo_real_tem_o_piloto():

@@ -148,6 +148,13 @@ def test_palmares_tabela_e_onde_tocamos(tmp_path: Path):
     assert fd.onde_tocamos("nada", festivais, CTX) == ""
 
 
+def test_anos_em_palco_um_por_actuacao(tmp_path: Path):
+    festivais = fd.carregar(_docs(tmp_path))  # «sonho» no Ciclone de 2024 e nos Padrecos de 2023
+    assert fd.anos_em_palco("sonho", festivais) == [2024, 2023]
+    assert fd.anos_em_palco("adeus", festivais) == [2024]  # item com duas músicas seguidas
+    assert fd.anos_em_palco("nada", festivais) == []
+
+
 def test_avisos(tmp_path: Path):
     festivais = fd.carregar(_docs(tmp_path))
     av = fd.avisos(festivais, {"sonho", "nem-as-paredes", "adeus"}, {"Melhor Tuna", "Tuna Mais Tuna"})
