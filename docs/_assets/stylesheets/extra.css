@@ -239,6 +239,16 @@ input,
   background-color: transparent;
   padding-left: 1.1rem;
 }
+/* Nas páginas das músicas, um verso comprido passa para a linha de baixo:
+   no telemóvel ficava cortado e era preciso deslizar o bloco para o lado.
+   As tablaturas não, porque as cordas têm de continuar alinhadas; o código
+   (em Como contribuir, que não é página de música) também não. */
+.md-main:has(.musica-capa__titulo, .ficha) .md-typeset pre > code {
+  white-space: pre-wrap;
+}
+.md-main:has(.musica-capa__titulo, .ficha) .md-typeset .tablatura pre > code {
+  white-space: pre;
+}
 
 /* Tablaturas: as cordas têm de alinhar, por isso letra de largura fixa */
 .md-typeset .tablatura pre > code {
@@ -2348,6 +2358,16 @@ figure.cartaz img {
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+/* Num telemóvel de 390 pontos faltavam 2 px e o botão de ecrã inteiro
+   caía sozinho para uma segunda linha. Os botões ficam com 44 px. */
+@media screen and (max-width: 25em) {
+  .leitor-pdf__barra {
+    gap: 0.15em;
+  }
+  .leitor-pdf__contador {
+    min-width: 2.6em;
+  }
+}
 .leitor-pdf__botao {
   border-radius: 0.5rem !important;
   min-width: 2.2rem; /* 44px: alvo de toque confortável */
@@ -3729,5 +3749,21 @@ html.leitor-pdf-aberto {
 @media (prefers-reduced-motion: reduce) {
   .pi__painel {
     transition: none;
+  }
+}
+
+/* Safari (iOS 26) pinta a barra de baixo com a cor dos elementos fixos
+   que tocam o fundo do ecrã e não a repõe quando o véu do menu se fecha:
+   a barra ficava cinzenta até recarregar a página. O véu fechado passa a
+   ser transparente (em vez de só invisível) e é a cor que se esvai. */
+@media screen and (max-width: 76.234375em) {
+  .md-overlay {
+    background-color: transparent;
+    opacity: 1;
+    transition: width 0s 0.25s, height 0s 0.25s, background-color 0.25s;
+  }
+  [data-md-toggle="drawer"]:checked ~ .md-overlay {
+    background-color: #0000008a;
+    transition: width 0s, height 0s, background-color 0.25s;
   }
 }

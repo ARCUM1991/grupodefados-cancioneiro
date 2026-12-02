@@ -753,6 +753,12 @@
   // corrige isto sozinho; o Safari (iPhone) não, e a âncora ia parar ao meio
   // da cifra. Por isso, nos primeiros segundos e enquanto a pessoa não mexer
   // na página, sempre que a altura muda volta-se a pôr a âncora no topo.
+  //
+  // Nesses acertos a página às vezes sobe (o próprio Safari, ao voltar à
+  // âncora enquanto as imagens chegam, sobe 1 px) e o tema, que mostra
+  // «Voltar ao topo» sempre que a página sobe, julgava que era a pessoa: o
+  // botão ficava por cima do título a que se queria chegar. Enquanto a
+  // âncora está presa, o botão não aparece; depois volta ao normal.
   let largarAncora = null;
   function manterAncora() {
     largarAncora?.();
@@ -761,8 +767,16 @@
     if (!alvo || !("ResizeObserver" in window)) return;
     const gestos = ["touchstart", "wheel", "keydown", "mousedown"];
     const observador = new ResizeObserver(() => alvo.scrollIntoView({ block: "start" }));
+    const topo = document.querySelector(".md-top");
+    const esconderTopo = new MutationObserver(() => {
+      if (topo.hidden) return;
+      topo.hidden = true;
+      topo.setAttribute("tabindex", "-1");
+    });
+    if (topo) esconderTopo.observe(topo, { attributes: true, attributeFilter: ["hidden"] });
     const largar = () => {
       observador.disconnect();
+      esconderTopo.disconnect();
       gestos.forEach((g) => removeEventListener(g, largar));
       clearTimeout(prazo);
       largarAncora = null;
