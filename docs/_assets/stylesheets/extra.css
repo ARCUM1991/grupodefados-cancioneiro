@@ -3754,16 +3754,35 @@ html.leitor-pdf-aberto {
 
 /* Safari (iOS 26) pinta a barra de baixo com a cor dos elementos fixos
    que tocam o fundo do ecrã e não a repõe quando o véu do menu se fecha:
-   a barra ficava cinzenta até recarregar a página. O véu fechado passa a
-   ser transparente (em vez de só invisível) e é a cor que se esvai. */
+   a barra ficava cinzenta até recarregar a página. Transparente ou com
+   opacidade 0 não chega (o Safari guarda a última cor que viu); só larga a
+   cor quando o véu e a gaveta do menu deixam de ser desenhados. Por isso,
+   fechados, o véu desaparece e a gaveta fica escondida depois de deslizar
+   para fora (o que também tira as ligações do menu fechado do Tab). Ao
+   abrir, o véu continua a escurecer aos poucos. */
 @media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary {
+    visibility: hidden;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s, visibility 0s 0.25s;
+  }
+  [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    visibility: visible;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s, visibility 0s;
+  }
   .md-overlay {
-    background-color: transparent;
-    opacity: 1;
-    transition: width 0s 0.25s, height 0s 0.25s, background-color 0.25s;
+    display: none;
   }
   [data-md-toggle="drawer"]:checked ~ .md-overlay {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
     background-color: #0000008a;
-    transition: width 0s, height 0s, background-color 0.25s;
+    transition: background-color 0.25s;
+  }
+  @starting-style {
+    [data-md-toggle="drawer"]:checked ~ .md-overlay {
+      background-color: transparent;
+    }
   }
 }
