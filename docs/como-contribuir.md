@@ -261,6 +261,8 @@ Cada página de música começa sempre da mesma maneira:
 - `ficha()` mostra o estado e a estreia, tal como estão no catálogo. A tonalidade, o tempo (os BPM) e os autores aparecem no cabeçalho da página, que é gerado a partir do catálogo: não se escrevem na página.
 - `material()` mostra a partitura, os áudios e as guias por instrumento, com leitor na própria página.
 - A letra, as notas e as histórias escrevem-se por baixo, à mão. A cifra fica num ficheiro `cifra.md` ao lado e aparece no topo da página da música, antes da ficha e do material (não é uma página à parte).
+- Uma música sem letra no manual (nem na cifra, nem escrita em «Letra») mostra «Ainda não temos a letra desta música», com a ligação para a escrever, e aparece em «Letras em falta» no [Estado da biblioteca](musicas/estado.md). A letra escreve-se por baixo de `## Letra`, entre ` ``` `. Como nas cifras, a letra de autores de fora da Tuna só se publica com autorização de quem a escreveu.
+- As músicas sem letra (instrumentais) marcam-se com `instrumental: true` no ficheiro da música em `catalogo/musicas/`: deixam de pedir a letra e saem da lista.
 
 Para corrigir um título, a voz de uma guia ou o estado de uma música (`repertorio`, `arquivo`, `labs`, `por-classificar`), edita-se o ficheiro da música no catálogo e propõe-se a alteração, como em qualquer outra página.
 

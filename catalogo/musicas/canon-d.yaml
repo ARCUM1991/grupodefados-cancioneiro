@@ -2,6 +2,7 @@ slug: canon-d
 titulo: Canon D
 estado: por-classificar
 classificacao: versao
+instrumental: true
 ficheiros:
 - tipo: partitura
   titulo: Canon+em+Re+Maior+Pachelbel

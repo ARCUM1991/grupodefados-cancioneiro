@@ -2,6 +2,7 @@ slug: noites-cariocas
 titulo: "Noites Cariocas"
 estado: por-classificar
 classificacao: versao
+instrumental: true
 ficha:
   musica: "Jacob do Bandolim"
 ficheiros: []

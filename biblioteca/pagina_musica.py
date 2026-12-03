@@ -68,3 +68,31 @@ def com_atalhos(markdown: str) -> str:
     if not bloco or not m:
         return markdown
     return markdown[: m.end()] + "\n" + bloco + markdown[m.end() :]
+
+
+_LETRA = re.compile(r"^## Letra[^\n]*\n(?P<corpo>.*?)(?=^## |\Z)", re.M | re.S)
+
+
+def tem_letra(markdown: str, tem_cifra: bool) -> bool:
+    """A música tem a letra no manual: na cifra, ou escrita na secção «Letra»."""
+    if tem_cifra:
+        return True
+    m = _LETRA.search(markdown)
+    return bool(m and _COMENTARIO.sub("", m.group("corpo")).strip())
+
+
+def com_letra_em_falta(markdown: str, editar_url: str) -> str:
+    """Na secção «Letra» vazia, um aviso com a ligação para a escrever (em vez de a
+    secção desaparecer). Sem secção «Letra», ou com letra, nada muda."""
+    m = _LETRA.search(markdown)
+    if not m or _COMENTARIO.sub("", m.group("corpo")).strip():
+        return markdown
+    aviso = (
+        '<div class="letra-em-falta" data-search-exclude>'
+        "<p>Ainda não temos a letra desta música no manual.</p>"
+        f'<p><a href="{editar_url}">Escrever a letra</a> (abre a página no GitHub; '
+        "a letra vai entre <code>```</code>, por baixo de «Letra»). Se é instrumental, "
+        "marca-a com <code>instrumental: true</code> no catálogo.</p></div>"
+    )
+    return markdown[: m.start("corpo")] + "\n" + aviso + "\n\n" + markdown[m.end("corpo") :]
+

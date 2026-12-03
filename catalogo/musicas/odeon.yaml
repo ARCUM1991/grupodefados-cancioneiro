@@ -2,6 +2,7 @@ slug: odeon
 titulo: "Odeon"
 estado: por-classificar
 classificacao: versao
+instrumental: true
 ficha:
   musica: "Ernesto Nazareth"
 ficheiros: []

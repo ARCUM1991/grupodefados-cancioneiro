@@ -207,6 +207,16 @@ def test_estado_biblioteca():
     assert "<code>GUIAS/Bandolim/Sonho</code>" in html
 
 
+def test_estado_lista_as_letras_em_falta():
+    from biblioteca.render import Contexto
+
+    cat = _cat()
+    html = render.estado_biblioteca(cat, Contexto(), sem_letra=["sonho"])
+    assert "## Letras em falta" in html and "Sonho" in html
+    assert "instrumental: true" in html  # explica como se marca uma instrumental
+    assert "## Letras em falta" not in render.estado_biblioteca(cat, Contexto(), sem_letra=[])
+
+
 def test_colecao():
     cat = _cat()
     assert "Colecção em falta" in render.colecao(cat, "x")

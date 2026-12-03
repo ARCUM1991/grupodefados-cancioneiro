@@ -2,6 +2,7 @@ slug: tank
 titulo: Tank!
 estado: por-classificar
 classificacao: versao
+instrumental: true
 ficheiros:
 - tipo: guia
   instrumento: pandeiretas

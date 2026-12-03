@@ -29,7 +29,7 @@ EXTENSOES_INTERACTIVA = ("musicxml", "xml", "mxl", "gp", "gpx", "gp3", "gp4", "g
 
 _CAMPOS_MUSICA = {
     "slug", "titulo", "estado", "classificacao", "nomes_alternativos", "pagina", "ficha", "ficheiros", "drive",
-    "partitura_interactiva",
+    "partitura_interactiva", "instrumental",
 }  # fmt: skip
 _SEGMENTO = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _FICHEIRO = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]{1,8})?$")
@@ -72,6 +72,8 @@ class Musica:
     pagina: str = ""
     # caminho de um dos ficheiros, mostrado como partitura interactiva (biblioteca/interactiva.py)
     partitura_interactiva: str = ""
+    # sem letra: a página não pede a letra e a música não entra em «Letras em falta»
+    instrumental: bool = False
 
     def __post_init__(self) -> None:
         if not self.pagina:
@@ -158,6 +160,7 @@ def _musica(dados, caminho: Path) -> Musica:
         drive=[str(d) for d in dados.get("drive") or []],
         pagina=str(dados.get("pagina") or ""),
         partitura_interactiva=str(dados.get("partitura_interactiva") or ""),
+        instrumental=bool(dados.get("instrumental")),
     )
 
 
@@ -336,6 +339,8 @@ def musica_para_dict(m: Musica) -> dict:
     d: dict = {"slug": m.slug, "titulo": m.titulo, "estado": m.estado}
     if m.classificacao:
         d["classificacao"] = m.classificacao
+    if m.instrumental:
+        d["instrumental"] = True
     if m.nomes_alternativos:
         d["nomes_alternativos"] = list(m.nomes_alternativos)
     if m.pagina != f"musicas/{m.slug}/index.md":

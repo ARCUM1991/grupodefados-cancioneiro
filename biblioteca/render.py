@@ -602,7 +602,7 @@ def por_instrumento(cat: Catalogo, ctx: Contexto) -> str:
         )
     return "\n" + "\n".join(blocos) + "\n"
 
-def estado_biblioteca(cat: Catalogo, ctx: Contexto) -> str:
+def estado_biblioteca(cat: Catalogo, ctx: Contexto, sem_letra: list[str] | tuple = ()) -> str:
     musicas = _ordenadas(cat)
     com_material = [m for m in musicas if m.ficheiros]
     pendentes = [m for m in musicas if m.drive]
@@ -615,8 +615,19 @@ def estado_biblioteca(cat: Catalogo, ctx: Contexto) -> str:
         f"({total_ficheiros} ficheiros)\n"
         f"- **{len(pendentes)}** com pastas da Drive ainda por ingerir\n"
     )
+    letras = ""
+    faltam = [cat.musicas[s] for s in sem_letra if s in cat.musicas]
+    if faltam:
+        nomes = ", ".join(_link_musica(m, ctx) for m in sorted(faltam, key=lambda m: m.titulo.lower()))
+        letras = (
+            f"\n## Letras em falta\n\n**{len(faltam)}** músicas ainda não têm a letra no manual "
+            "(nem na cifra, nem escrita na página). Em cada uma, «Escrever a letra» abre a página "
+            "no GitHub. As instrumentais marcam-se com <code>instrumental: true</code> no ficheiro "
+            "da música em <code>catalogo/musicas/</code>, e saem desta lista.\n\n"
+            f'<p class="letras-em-falta">{nomes}</p>\n'
+        )
     if not pendentes:
-        return resumo
+        return resumo + letras
     linhas = []
     for m in pendentes:
         pastas = "<br>".join(f"<code>{escape(d)}</code>" for d in m.drive)
@@ -629,6 +640,7 @@ def estado_biblioteca(cat: Catalogo, ctx: Contexto) -> str:
         "<th>Ficheiros no manual</th><th>Pastas na Drive</th></tr></thead>\n<tbody>\n"
         + "\n".join(linhas)
         + "\n</tbody>\n</table></div></div>\n"
+        + letras
     )
 
 

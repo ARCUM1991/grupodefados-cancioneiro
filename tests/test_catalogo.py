@@ -154,3 +154,15 @@ def test_musica_da_pagina_tambem_fora_de_musicas():
     assert catalogo.musica_da_pagina(cat, "labs/musicas/nova/index.md").slug == "nova"
     assert catalogo.musica_da_pagina(cat, "musicas/nova/index.md") is None
     assert catalogo.musica_da_pagina(cat, "musicas/sonho/partitura.md") is None
+
+
+def test_instrumental_guardado_e_lido(tmp_path: Path):
+    (tmp_path / "config.yaml").write_text("base_url: https://exemplo.test/material\n")
+    (tmp_path / "instrumentos.yaml").write_text("bandolim: Bandolim\n")
+    m = Musica(slug="canon-d", titulo="Canon D", instrumental=True)
+    destino = catalogo.guardar_musica(tmp_path, m)
+    assert yaml.safe_load(destino.read_text(encoding="utf-8"))["instrumental"] is True
+    assert catalogo.carregar(tmp_path).musicas["canon-d"].instrumental is True
+    # por omissão não se escreve
+    sem = catalogo.guardar_musica(tmp_path, Musica(slug="sonho", titulo="Sonho"))
+    assert "instrumental" not in yaml.safe_load(sem.read_text(encoding="utf-8"))

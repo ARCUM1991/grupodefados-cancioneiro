@@ -128,7 +128,17 @@ def define_env(env):
 
     @env.macro
     def estado_biblioteca():
-        return _render.estado_biblioteca(cat, ctx)
+        # as músicas sem letra no manual (nem na cifra, nem na página), tirando as instrumentais
+        sem_letra = [
+            m.slug
+            for m in cat.musicas.values()
+            if not m.instrumental
+            and (docs / m.pagina).exists()
+            and not _pagina_musica.tem_letra(
+                (docs / m.pagina).read_text(encoding="utf-8"), _cifras.tem_cifra(docs, m.slug)
+            )
+        ]
+        return _render.estado_biblioteca(cat, ctx, sem_letra)
 
     @env.macro
     def colecao(slug):
@@ -391,6 +401,13 @@ def on_post_page_macros(env):
                 env.markdown = env.markdown.replace("\n## Notas", "\n" + seccao + "\n## Notas", 1)
             else:
                 env.markdown = env.markdown.rstrip() + "\n\n" + seccao
+
+    # Página de uma música: sem letra no manual, a secção «Letra» pede-a (com a
+    # ligação para a escrever); as instrumentais não a pedem.
+    if m and mus and not mus.instrumental and env.conf.get("repo_url") and env.conf.get("edit_uri"):
+        if not _pagina_musica.tem_letra(env.markdown, _cifras.tem_cifra(Path(env.conf["docs_dir"]), mus.slug)):
+            _url = f"{env.conf['repo_url'].rstrip('/')}/{env.conf['edit_uri'].strip('/')}/{mus.pagina}"
+            env.markdown = _pagina_musica.com_letra_em_falta(env.markdown, _url)
 
     # Página de uma música: sem secções vazias e com os atalhos no topo.
     if m:

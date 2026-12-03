@@ -151,3 +151,22 @@ def test_accoes_rotulos_e_numero():
     seis = md + "\n### Partitura {#partitura}\n\n### Áudio {#audio}\n"
     assert 'data-n="6"' in pm.atalhos(seis) and 'data-n="5"' in pm.atalhos(seis.replace("### Áudio {#audio}", ""))
     assert 'data-n="2"' in pm.atalhos("# T\n\n## Cifra\n\n## Onde a tocámos\n")
+
+
+def test_letra_em_falta():
+    from biblioteca import pagina_musica as pm
+
+    md = "# T\n\n## Cifra\n\nx\n\n## Letra\n\n<!-- por escrever -->\n\n## Notas\n\nUma nota.\n"
+    assert not pm.tem_letra(md, tem_cifra=False)
+    assert pm.tem_letra(md, tem_cifra=True)  # a letra vem na cifra
+    assert pm.tem_letra("# T\n\n## Letra\n\n```\nUma linha\n```\n", tem_cifra=False)
+    out = pm.com_letra_em_falta(md, "https://github.com/x/edit/main/docs/musicas/t/index.md")
+    letra = out.split("## Letra")[1].split("## Notas")[0]
+    assert '<div class="letra-em-falta" data-search-exclude>' in letra
+    assert "Ainda não temos a letra desta música" in letra
+    assert '<a href="https://github.com/x/edit/main/docs/musicas/t/index.md">Escrever a letra</a>' in letra
+    # a secção já não está vazia, por isso fica na página
+    assert "## Letra" in pm.sem_seccoes_vazias(out)
+    # com letra, ou sem secção «Letra», nada muda
+    assert pm.com_letra_em_falta("# T\n\n## Letra\n\nUma linha\n", "u") == "# T\n\n## Letra\n\nUma linha\n"
+    assert pm.com_letra_em_falta("# T\n\n## Notas\n", "u") == "# T\n\n## Notas\n"
