@@ -2058,7 +2058,8 @@ figure.cartaz img {
   margin: 0.8rem 0 1.2rem;
 }
 .escolha-instrumento button,
-.filtro-musicas__estados button {
+.filtro-musicas__estados button,
+.md-typeset .instrumento__guardar button {
   min-height: 2.2rem;
   padding: 0.25rem 0.9rem;
   border: 1px solid var(--tum-linha);
@@ -2070,7 +2071,8 @@ figure.cartaz img {
   cursor: pointer;
 }
 .escolha-instrumento button:hover,
-.filtro-musicas__estados button:hover {
+.filtro-musicas__estados button:hover,
+.md-typeset .instrumento__guardar button:hover {
   border-color: var(--md-default-fg-color--light);
 }
 .escolha-instrumento button[aria-pressed="true"],
@@ -2084,6 +2086,14 @@ figure.cartaz img {
   margin: 0 0 0.8rem;
   color: var(--md-default-fg-color--light);
   font-size: 0.75rem;
+}
+/* Página Instrumentos: guardar ali o instrumento que se abriu (biblioteca.js) */
+.md-typeset .instrumento__guardar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
 }
 /* "Esta música não tem guia de …" (biblioteca.js) */
 .md-typeset .escolha-instrumento__aviso {

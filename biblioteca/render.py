@@ -592,7 +592,7 @@ def por_instrumento(cat: Catalogo, ctx: Contexto) -> str:
                 f'{lista(no_manual, f"#guias-{slug}")}</p>'
             )
         blocos.append(
-            f'<details class="instrumento"><summary>{escape(nome)} '
+            f'<details class="instrumento" data-instrumento="{escape(slug)}"><summary>{escape(nome)} '
             f'<span class="contagem">{len(no_manual)} no manual, {len(so_drive)} só na Drive</span>'
             "</summary>"
             f"{com_guia}"

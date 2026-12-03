@@ -97,14 +97,7 @@
         b.title = meu.startsWith("vozes-") ? "O teu naipe está aqui" : "O instrumento que tocas";
       }
     });
-    const meuNaipe = meu.startsWith("vozes-") ? document.getElementById(`guias-${meu}`) : null;
-    if (meuNaipe) {
-      // logo a seguir ao nome, antes do "¶" do título
-      const marca = document.createElement("span");
-      marca.className = "naipe__meu";
-      marca.textContent = " · o teu";
-      meuNaipe.firstChild ? meuNaipe.firstChild.after(marca) : meuNaipe.append(marca);
-    }
+    const meuNaipe = marcarONaipe(meu);
     // a música tem o que a pessoa toca? (o painel do instrumento, ou o naipe)
     const temOMeu = !meu || chaves.includes(meu) || Boolean(meuNaipe);
 
@@ -147,6 +140,67 @@
     botoes.forEach((b) => b.addEventListener("click", () => aplicar(b.dataset.instrumento)));
     window.addEventListener("hashchange", daLigacao);
     if (!daLigacao()) aplicar(meu);
+  }
+
+  // O naipe de quem canta (escolhido em "O instrumento que tocas"), marcado
+  // "· o teu" a seguir ao nome, antes do "¶" do título. Devolve o título.
+  function marcarONaipe(meu) {
+    const naipe = meu.startsWith("vozes-") ? document.getElementById(`guias-${meu}`) : null;
+    if (naipe && !naipe.querySelector(".naipe__meu")) {
+      const marca = document.createElement("span");
+      marca.className = "naipe__meu";
+      marca.textContent = " · o teu";
+      naipe.firstChild ? naipe.firstChild.after(marca) : naipe.append(marca);
+    }
+    return naipe;
+  }
+
+  // Página da música só com vozes: não há botões para escolher, mas o naipe
+  // da pessoa é marcado, como quando há botões. A página não desce sozinha até
+  // ele: abre no cabeçalho, e a acção do naipe na barra de acções leva lá.
+  function soAsVozes() {
+    marcarONaipe(ler());
+  }
+
+  // Página Instrumentos: ao abrir um instrumento, quem ainda não o tem
+  // guardado pode guardá-lo ali mesmo (as músicas passam a abrir com o
+  // material dele). Usa a escolha do cimo da página, que guarda e avisa.
+  function ofertaDoInstrumento(det) {
+    const escolha = document.getElementById("meu-instrumento-escolha");
+    const chave = det.dataset.instrumento;
+    if (!escolha || !chave) return;
+    const opcoes = [...escolha.options].filter((o) =>
+      chave === "vozes" ? o.value.startsWith("vozes-") : o.value === chave,
+    );
+    if (!opcoes.length) return;
+    const caixa = document.createElement("p");
+    caixa.className = "instrumento__guardar";
+    const mostrar = () => {
+      const meu = ler();
+      caixa.hidden = opcoes.some((o) => o.value === meu);
+    };
+    caixa.append(chave === "vozes" ? "Cantas num destes naipes? " : "");
+    opcoes.forEach((o) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent =
+        chave === "vozes"
+          ? o.textContent
+          : chave === "estandartes"
+            ? "Levo o estandarte"
+            : `Toco ${o.textContent.toLowerCase()}`;
+      b.addEventListener("click", () => {
+        escolha.value = o.value;
+        escolha.dispatchEvent(new Event("change"));
+        caixa.textContent = `Guardado: nas músicas vem escolhido ${o.textContent}.`;
+        caixa.hidden = false;
+      });
+      caixa.append(b, " ");
+    });
+    caixa.setAttribute("role", "status");
+    det.querySelector("summary").after(caixa);
+    escolha.addEventListener("change", mostrar);
+    mostrar();
   }
 
   // Filtro das listas (músicas e festivais): procura pelo nome sem ligar a
@@ -930,6 +984,14 @@
     document.querySelectorAll(".escolha-instrumento:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
       escolhaDeInstrumento(el);
+    });
+    document.querySelectorAll(".por-instrumento[data-instrumento='vozes']:not([data-ligado])").forEach((el) => {
+      el.dataset.ligado = "1";
+      if (!el.parentElement.querySelector(".escolha-instrumento")) soAsVozes();
+    });
+    document.querySelectorAll("details.instrumento[data-instrumento]:not([data-ligado])").forEach((el) => {
+      el.dataset.ligado = "1";
+      ofertaDoInstrumento(el);
     });
     document.querySelectorAll(".filtro-musicas:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
