@@ -187,3 +187,28 @@ def test_montra_da_pagina_inicial():
     assert '<span class="montra__numero">2</span>' in html and "de 1990 a 2024" in html
     assert html.count("<img") == 1 and 'alt="Cartaz: XVI Ciclone (2024)"' in html
     assert "<strong>2</strong> prémios no palmarés" in html
+
+
+def test_por_confirmar_vai_para_o_log_e_nao_para_a_pagina():
+    """O que falta confirmar fica no bloco festival: e sai na lista do build."""
+    f = fd.Festival(
+        ano="2026", slug="x", pagina="actuacoes/festivais/2026/x.md",
+        dados={"nome": "X", "datas": "7 de Novembro de 2026", "premios": [],
+               "por_confirmar": ["O cartaz não tem o ano.", "O prémio pode ser outro."]},
+    )
+    av = fd.avisos([f], set(), set())
+    assert av == [
+        "actuacoes/festivais/2026/x.md: por confirmar: O cartaz não tem o ano.",
+        "actuacoes/festivais/2026/x.md: por confirmar: O prémio pode ser outro.",
+    ]
+    f.dados["por_confirmar"] = "Uma frase só."
+    assert fd.avisos([f], set(), set()) == ["actuacoes/festivais/2026/x.md: por confirmar: Uma frase só."]
+
+
+def test_paginas_de_festival_sem_notas_de_manutencao():
+    """Notas para quem mantém ("confirma-o…") vão em por_confirmar:, não na página."""
+    vistas = [
+        str(p) for p in Path("docs/actuacoes/festivais").rglob("*.md")
+        if "confirma-o" in p.read_text(encoding="utf-8")
+    ]
+    assert not vistas, vistas

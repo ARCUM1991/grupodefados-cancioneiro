@@ -12,6 +12,7 @@ festival:
   - Melhor Pandeireta
   - 2ª Melhor Tuna
   - Tuna Mais Tuna
+  por_confirmar: O cartaz não tem o ano. 2026 foi deduzido pelo número da edição e bate certo com os dias da semana.
 ---
 
 # XIX Barca Celi (2026)
@@ -19,7 +20,3 @@ festival:
 <figure markdown class="cartaz">
 ![Cartaz do XIX Barca Celi (2026)]({{ image_poster_dir }}/2026/xix-barca-celi.jpg){width=500}
 </figure>
-
-## Notas
-
-- O cartaz não tem o ano. 2026 foi deduzido pelo número da edição e bate certo com os dias da semana; confirma-o antes de o dar por certo.

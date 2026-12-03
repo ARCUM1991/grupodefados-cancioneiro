@@ -277,6 +277,11 @@ def on_post_page_macros(env):
         _itens.append(("Notas e texto da página", f"docs/{_mus.pagina}",
                        _no_repositorio(env.conf, f"docs/{_mus.pagina}")))
         _fim_da_pagina = _navegacao.onde_corrigir(_itens, _contribuir) + _fim_da_pagina
+        # O lápis do tema abria o index.md, que quase só chama as macros: passa
+        # a abrir o ficheiro do catálogo, onde está o que mais se corrige. As
+        # notas e a cifra ficam nas ligações de "Encontraste um erro?".
+        if getattr(pagina, "edit_url", None):
+            pagina.edit_url = _itens[0][2]
     elif _fest is not None:
         _itens = [
             ("Datas, ensaiador, alinhamento, vídeos e prémios (no bloco festival: do topo)",

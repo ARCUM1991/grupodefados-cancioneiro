@@ -49,6 +49,8 @@ CLASSIFICACAO_DESCRICAO = {
     "terceira-parte": "Música de convívio, do cancioneiro da 3.ª parte; não vai a palco.",
     "lab": "Em experiência: ainda não é repertório.",
 }
+# Só no filtro de Músicas (as músicas sem tipo não levam etiqueta).
+DESCRICAO_POR_CLASSIFICAR = "Ainda sem tipo: falta dizer se é original, arranjo, versão ou da 3.ª parte."
 FICHA_NOME = {
     "tonalidade": "Tonalidade",
     "tempo": "Tempo",
@@ -524,10 +526,10 @@ def indice_musicas(cat: Catalogo, ctx: Contexto, gravadas: frozenset[str] | set[
             continue
         chave = c or "por-classificar"
         titulo = CLASSIFICACAO_PLURAL.get(c, CLASSIFICACAO_NOME.get(c, c))
-        desc = CLASSIFICACAO_DESCRICAO.get(c, "")
+        desc = CLASSIFICACAO_DESCRICAO.get(c, "") or (DESCRICAO_POR_CLASSIFICAR if not c else "")
         botoes.append(
             f'<button type="button" data-estado="{chave}" aria-pressed="false"'
-            + (f' title="{escape(desc, quote=True)}"' if desc else "")
+            + (f' data-descricao="{escape(desc, quote=True)}"' if desc else "")
             + f">{escape(titulo)}<small>{len(lista)}</small></button>"
         )
     filtro = (
@@ -538,6 +540,9 @@ def indice_musicas(cat: Catalogo, ctx: Contexto, gravadas: frozenset[str] | set[
         f'<button type="button" data-estado="" aria-pressed="true">Todas<small>{len(musicas)}</small></button>'
         + "".join(botoes)
         + "</div>"
+        # o que quer dizer o tipo escolhido (biblioteca.js); antes só no "title",
+        # que no telemóvel não se vê
+        '<p class="filtro-musicas__descricao" aria-live="polite" hidden></p>'
         '<p class="filtro-musicas__vazio" hidden>Nenhuma música com esse nome. '
         "Experimenta outra palavra ou apaga o filtro.</p>"
         "</div>"

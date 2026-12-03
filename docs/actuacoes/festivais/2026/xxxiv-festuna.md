@@ -14,6 +14,7 @@ festival:
   - nome: Noite de Espectáculo
     data: '2026-10-31'
     local: Teatro Académico de Gil Vicente
+  por_confirmar: O cartaz não tem o ano. 2026 foi deduzido pelo número da edição e bate certo com os dias da semana.
 ---
 
 # XXXIV FESTUNA - Festival Internacional de Tunas de Coimbra (2026)
@@ -21,7 +22,3 @@ festival:
 <figure markdown class="cartaz">
 ![Cartaz do XXXIV FESTUNA (2026)]({{ image_poster_dir }}/2026/xxxiv-festuna.jpg){width=500}
 </figure>
-
-## Notas
-
-- O cartaz não tem o ano. 2026 foi deduzido pelo número da edição e bate certo com os dias da semana; confirma-o antes de o dar por certo.

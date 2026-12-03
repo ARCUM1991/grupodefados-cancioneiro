@@ -178,7 +178,11 @@ def test_indice_e_uma_lista_alfabetica_filtrada_por_tipo():
     # botões: todas, e um por tipo (originais primeiro, por classificar no fim), com a contagem
     assert 'data-estado="" aria-pressed="true">Todas<small>3</small></button>' in html
     assert html.index(">Originais<small>1</small>") < html.index(">Por classificar<small>2</small>")
-    assert 'title="Música e letra da Tuna."' in html
+    # o que quer dizer cada tipo, escrito por baixo dos botões (no telemóvel
+    # não há "title" à vista); também para as que estão por classificar
+    assert 'data-descricao="Música e letra da Tuna."' in html and 'title="' not in html
+    assert 'data-estado="por-classificar" aria-pressed="false" data-descricao="Ainda sem tipo' in html
+    assert '<p class="filtro-musicas__descricao" aria-live="polite" hidden></p>' in html
     # o tipo aparece no cartão
     assert '<span class="estante__tipo">Original</span><span class="estante__titulo">' in html
     assert 'class="filtro-musicas__texto"' in html

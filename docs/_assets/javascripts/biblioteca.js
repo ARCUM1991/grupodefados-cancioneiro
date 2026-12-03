@@ -154,6 +154,7 @@
   function filtroDeMusicas(filtro) {
     const campo = filtro.querySelector(".filtro-musicas__texto");
     const vazio = filtro.querySelector(".filtro-musicas__vazio");
+    const descricao = filtro.querySelector(".filtro-musicas__descricao");
     const botoes = [...filtro.querySelectorAll(".filtro-musicas__estados button")];
     const vistas = [...filtro.querySelectorAll(".filtro-musicas__vista button")];
     const ambito = filtro.parentElement;
@@ -189,6 +190,10 @@
       b.addEventListener("click", () => {
         estado = b.dataset.estado;
         botoes.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+        if (descricao) {
+          descricao.textContent = b.dataset.descricao || "";
+          descricao.hidden = !b.dataset.descricao;
+        }
         comTransicao(aplicar);
       })
     );

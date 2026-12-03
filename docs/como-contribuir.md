@@ -224,6 +224,7 @@ festival:
 - **Músicas do alinhamento:** usa o nome da pasta da música (`sonho`, `adeus-e-sempre-adeus`); `t` é o segundo do vídeo da noite em que a música começa. Um medley é `{musica: [nem-as-paredes-confesso, adeus-e-sempre-adeus]}`; o que não tem página vai com `{titulo: Nome}`.
 - **Prémios:** usa os nomes de `catalogo/premios.yaml`; um pormenor vai entre parênteses. `premios: []` quer dizer nenhum prémio; sem `premios`, não se sabe. Extra-concurso é `participacao: extra-concurso`.
 - **O que não se sabe, não se escreve.** O build lista os festivais com dados por rever (datas de outro ano, músicas ou prémios desconhecidos).
+- **O que falta confirmar** vai em `por_confirmar:` (uma frase ou uma lista), por exemplo `por_confirmar: O cartaz não tem o ano; 2026 foi deduzido.` Não aparece na página: o build mostra-o na lista dos dados por rever.
 
 O festival entra sozinho na tabela de todos os festivais, no [palmarés](./actuacoes/festivais/premios.md) e no "Onde a tocámos" de cada música. Falta só acrescentá-lo à lista do ano em `<ano>/index.md`.
 

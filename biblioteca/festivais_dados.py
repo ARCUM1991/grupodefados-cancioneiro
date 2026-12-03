@@ -507,6 +507,10 @@ def avisos(festivais: list[Festival], musicas: set[str], premios: set[str]) -> l
         for p in f.premios or []:
             if _premio_base(p) not in premios:
                 out.append(f"{onde}: prémio '{p}' fora de catalogo/premios.yaml")
+        # notas de quem mantém (o ano deduzido, um prémio a confirmar): só no log
+        confirmar = f.dados.get("por_confirmar") or []
+        for nota in [confirmar] if isinstance(confirmar, str) else confirmar:
+            out.append(f"{onde}: por confirmar: {nota}")
     return out
 
 
