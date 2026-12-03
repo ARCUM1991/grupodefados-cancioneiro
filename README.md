@@ -13,7 +13,7 @@ Repositório para o Manual do Ensaiador
 
 ### Desenvolvimento
 
-Servir o site: `mkdocs serve`. Fica em <http://127.0.0.1:8000/tum-manual-ensaiador/>, o mesmo caminho do GitHub Pages (vem do `site_url` no `mkdocs.yml`).
+Servir o site: `mkdocs serve`. Fica em <http://127.0.0.1:8000/>, na raiz, como no domínio público (vem do `site_url` no `mkdocs.yml`).
 
 Correr os testes: `pip install -r requirements-dev.txt && pytest`.
 
@@ -64,7 +64,16 @@ do tema e os plugins acima ainda não foram testados lá. Migrar quando o Zensic
 estiver estável e antes do fim de vida do Material.
 
 ## Build e Deployment
-O Manual do Ensaiador está publicado no GitHub Pages em [arcum1991.github.io/tum-manual-ensaiador](https://arcum1991.github.io/tum-manual-ensaiador/). Cada <em>push</em> para o branch `main` corre o workflow `.github/workflows/pages.yml`, que executa os testes, valida o catálogo, faz `mkdocs build --strict` e publica o resultado.
+O Manual do Ensaiador está publicado no GitHub Pages em [manual-ensaiador.tum.pt](https://manual-ensaiador.tum.pt/). O endereço antigo, [arcum1991.github.io/tum-manual-ensaiador](https://arcum1991.github.io/tum-manual-ensaiador/), redirecciona para lá. Cada <em>push</em> para o branch `main` corre o workflow `.github/workflows/pages.yml`, que executa os testes, valida o catálogo, faz `mkdocs build --strict` e publica o resultado.
+
+### Domínio
+
+O domínio é configurado em dois sítios:
+
+- **DNS do `tum.pt`**: um registo `CNAME` de `manual-ensaiador` para `arcum1991.github.io.` (sem registos `A` para o mesmo nome).
+- **GitHub**: em *Settings → Pages → Custom domain* do repositório, `manual-ensaiador.tum.pt`, com *Enforce HTTPS* ligado. O deploy é feito pelo workflow, por isso não há ficheiro `CNAME` no repositório.
+
+O workflow lê o endereço configurado no GitHub Pages (`actions/configure-pages`) e passa-o ao MkDocs como `SITE_URL`; se o domínio mudar, basta voltar a correr o deploy. O contentor do Azure já aceita pedidos (CORS) vindos de `https://manual-ensaiador.tum.pt` (ver `tools/azure/aprovisionar.sh`).
 
 ### Antigo servidor (descontinuado)
 O site era servido por um droplet no [Digital Ocean](https://cloud.digitalocean.com/) com **nginx** e autenticação via `oauth2-proxy`. O droplet já não existe; as configurações ficam abaixo apenas como referência.

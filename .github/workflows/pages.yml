@@ -56,7 +56,8 @@ jobs:
 
       - name: Build MkDocs
         env:
-          SITE_URL: ${{ steps.pages.outputs.base_url || 'https://arcum1991.github.io/tum-manual-ensaiador' }}/
+          # endereço público: o que estiver configurado no GitHub Pages (nos PRs, o domínio)
+          SITE_URL: ${{ steps.pages.outputs.base_url || 'https://manual-ensaiador.tum.pt' }}/
           OPTIMIZE_PNG: "true"
         run: mkdocs build --strict
 

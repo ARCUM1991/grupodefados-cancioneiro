@@ -53,7 +53,7 @@ mkdocs serve  # Local dev server
 
 ### Deployment
 
-- **Production**: https://arcum1991.github.io/tum-manual-ensaiador/ (GitHub Pages, public)
+- **Production**: https://manual-ensaiador.tum.pt/ (GitHub Pages with a custom domain, public; the old https://arcum1991.github.io/tum-manual-ensaiador/ redirects there)
 - **CI/CD**: Push to `main` triggers `.github/workflows/pages.yml` → `pytest` + `python -m biblioteca validar` + `mkdocs build --strict` → deploy to GitHub Pages
 - Build must pass `--strict` mode (no warnings/broken links)
 
