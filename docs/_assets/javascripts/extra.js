@@ -356,21 +356,35 @@ function barraDaCifra(cifra, md) {
         pedirEcra();
         window.scrollTo(0, 0);
     };
-    palco.addEventListener("click", () => (emPalco ? sairDoPalco() : entrarNoPalco()));
+    palco.addEventListener("click", (e) => {
+        if (emPalco) return sairDoPalco();
+        entrarNoPalco();
+        // Com o dedo ou o rato, o foco sai do botão: um pedal que envie espaço
+        // vira a página em vez de carregar em "Sair". Com o teclado (detail 0),
+        // o foco fica, e Enter ou espaço voltam a sair.
+        if (e.detail > 0) palco.blur();
+    });
 
     // Teclado e pedais (os pedais de virar página enviam setas ou espaço):
     // no palco, avançam ou recuam quase um ecrã.
+    // Enter e espaço num botão ou ligação com foco (o "Sair", o tom) fazem o
+    // que o botão faz; as setas viram sempre a página. Quem pediu menos
+    // movimento no sistema vê o salto sem animação.
+    const calmo = window.matchMedia("(prefers-reduced-motion: reduce)");
     window.addEventListener("keydown", (e) => {
         if (!cifra.isConnected) return;
         if (e.target instanceof HTMLElement && e.target.matches("input, textarea, select")) return;
         if (emPalco) {
             const salto = Math.round(window.innerHeight * 0.8);
+            const movimento = calmo.matches ? "auto" : "smooth";
+            const activa = e.target instanceof HTMLElement && e.target.matches("button, a[href], summary");
+            if ((e.key === " " || e.key === "Enter") && activa) return;
             if (["ArrowDown", "ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) {
                 e.preventDefault();
-                window.scrollBy({ top: salto, behavior: "smooth" });
+                window.scrollBy({ top: salto, behavior: movimento });
             } else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) {
                 e.preventDefault();
-                window.scrollBy({ top: -salto, behavior: "smooth" });
+                window.scrollBy({ top: -salto, behavior: movimento });
             } else if (e.key === "Escape") {
                 sairDoPalco();
             }
