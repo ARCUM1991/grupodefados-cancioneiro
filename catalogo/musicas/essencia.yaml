@@ -24,12 +24,12 @@ ficheiros:
 - tipo: guia
   instrumento: braguesa
   titulo: Essência
-  caminho: musicas/essencia/guias/braguesa/essencia.mp4
+  caminho: musicas/essencia/guias/braguesa/essencia-720p.mp4
   origem: GUIAS/Braguesa/Essência/Essência.mp4
 - tipo: guia
   instrumento: cavaquinho
   titulo: Vídeo
-  caminho: musicas/essencia/guias/cavaquinho/img-0026.mp4
+  caminho: musicas/essencia/guias/cavaquinho/img-0026-720p.mp4
   origem: GUIAS/Cavaquinho/Essência/IMG_0026.MOV
 - tipo: guia
   instrumento: guitarras

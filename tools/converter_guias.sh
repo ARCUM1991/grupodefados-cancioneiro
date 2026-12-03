@@ -1,6 +1,9 @@
 #!/bin/bash
 # Converte guias de vídeo que os telemóveis não tocam (AVI, MOV em HEVC, 3GP)
-# para MP4 (H.264 + AAC, até 1280 px) ou, se só tiverem som, para M4A.
+# ou que pesam demais para os dados móveis para MP4 (H.264 + AAC, 720p: o lado
+# maior até 1280 px) ou, se só tiverem som, para M4A. Quando o nome novo seria
+# igual ao antigo (um MP4 grande), o novo fica com "-720p" no fim, para nunca
+# substituir o original no Azure.
 #
 #   1. escrever em lista.txt, ao lado deste ficheiro, os caminhos a converter
 #      (os de `caminho:` no catálogo), um por linha;
@@ -21,9 +24,10 @@ while IFS= read -r c; do
   tam_in=$(stat -f%z "$in")
   video=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$in" 2>/dev/null | head -1)
   if [ -n "$video" ] && [ "$video" != "mjpeg" ] && [ "$video" != "png" ]; then
-    novo="${c%.*}.mp4"; out="$D/novo/$novo"; mkdir -p "$(dirname "$out")"
+    novo="${c%.*}.mp4"; [ "$novo" = "$c" ] && novo="${c%.*}-720p.mp4"
+    out="$D/novo/$novo"; mkdir -p "$(dirname "$out")"
     ffmpeg -nostdin -v error -y -i "$in" -map 0:v:0 -map 0:a:0? -c:v libx264 -preset medium -crf 24 \
-      -vf "scale='min(1280,iw)':-2" -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "$out" \
+      -vf "scale=w='min(iw,1280)':h='min(ih,1280)':force_original_aspect_ratio=decrease:force_divisible_by=2" -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "$out" \
       && estado=ok || estado=ERRO-converter
   else
     novo="${c%.*}.m4a"; out="$D/novo/$novo"; mkdir -p "$(dirname "$out")"

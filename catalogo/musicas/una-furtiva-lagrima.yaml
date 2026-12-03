@@ -9,12 +9,12 @@ ficheiros:
 - tipo: guia
   instrumento: cavaquinho
   titulo: Vídeo
-  caminho: musicas/una-furtiva-lagrima/guias/cavaquinho/img-0046.mp4
+  caminho: musicas/una-furtiva-lagrima/guias/cavaquinho/img-0046-720p.mp4
   origem: GUIAS/Cavaquinho/Una furtiva lagrima/IMG_0046.MOV
 - tipo: guia
   instrumento: guitarras
   titulo: Furtiva lágrima
-  caminho: musicas/una-furtiva-lagrima/guias/guitarras/furtiva-lagrima.mp4
+  caminho: musicas/una-furtiva-lagrima/guias/guitarras/furtiva-lagrima-720p.mp4
   origem: GUIAS/Guitarras/Una Furtiva Lágrima/Furtiva lágrima
 - tipo: partitura
   titulo: Una-Furtiva-Lagrima-

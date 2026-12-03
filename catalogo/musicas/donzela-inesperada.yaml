@@ -7,12 +7,12 @@ ficheiros:
 - tipo: guia
   instrumento: acordeao
   titulo: 20210513 224852
-  caminho: musicas/donzela-inesperada/guias/acordeao/20210513-224852.mp4
+  caminho: musicas/donzela-inesperada/guias/acordeao/20210513-224852-720p.mp4
   origem: GUIAS/Acordeão/Donzela/20210513_224852.mp4
 - tipo: guia
   instrumento: contra-baixo
   titulo: Donzela Inesperada
-  caminho: musicas/donzela-inesperada/guias/contra-baixo/donzela-inesperada.mp4
+  caminho: musicas/donzela-inesperada/guias/contra-baixo/donzela-inesperada-720p.mp4
   origem: GUIAS/Contra-baixo/Donzela Inesperada/Donzela_Inesperada.mp4
 - tipo: guia
   instrumento: guitarras
