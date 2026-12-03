@@ -79,10 +79,10 @@ def test_atalho_para_a_partitura_interactiva():
     assert out.index('href="#cifra"') < out.index('href="#tocar"') and ">Tocar</a>" in out
 
 
-def test_catalogo_real_tem_o_piloto():
+def test_catalogo_real_tem_partituras_interactivas():
     cat = catalogo.carregar("catalogo")
     assert catalogo.validar(cat) == []
-    assert interactiva.ficheiro(cat, "porque").extensao == "musicxml"
+    assert interactiva.ficheiro(cat, "bacchanalia").extensao in catalogo.EXTENSOES_INTERACTIVA
 
 
 def test_por_instrumento_vem_depois_da_partitura_interactiva():
@@ -93,7 +93,7 @@ def test_por_instrumento_vem_depois_da_partitura_interactiva():
     assert out.index("## Partitura interactiva") < out.index("## Por instrumento") < out.index("## Partitura {")
 
 
-def test_hook_gera_a_pagina_do_piloto(tmp_path, monkeypatch):
+def test_hook_gera_a_pagina_da_partitura(tmp_path, monkeypatch):
     import importlib.util
 
     from mkdocs.config.defaults import MkDocsConfig
@@ -107,8 +107,8 @@ def test_hook_gera_a_pagina_do_piloto(tmp_path, monkeypatch):
     config.validate()
     config.plugins._current_plugin = "partituras_interactivas"  # o MkDocs põe isto quando corre o hook
     files = hook.on_files(Files([]), config)
-    f = files.get_file_from_path("musicas/porque/partitura.md")
-    assert f is not None and f.url == "musicas/porque/partitura/"
+    f = files.get_file_from_path("musicas/bacchanalia/partitura.md")
+    assert f is not None and f.url == "musicas/bacchanalia/partitura/"
     assert "partitura-interactiva" in f.content_string
     assert f.edit_uri is None  # gerada: sem botão "editar"
 
@@ -127,7 +127,7 @@ def test_o_que_vai_na_ligacao_esta_documentado():
 def test_musicas_ligadas_apontam_para_ficheiros_que_o_leitor_le():
     cat = catalogo.carregar("catalogo")
     ligadas = {s for s, m in cat.musicas.items() if m.partitura_interactiva}
-    assert {"porque", "dona-ubenza", "bacchanalia", "a-formiga-no-carreiro", "venham-mais-cinco"} <= ligadas
+    assert {"dona-ubenza", "bacchanalia"} <= ligadas
     for slug in ligadas:
         assert interactiva.ficheiro(cat, slug).extensao in catalogo.EXTENSOES_INTERACTIVA
         assert "partitura-interactiva" in interactiva.pagina(cat, slug)

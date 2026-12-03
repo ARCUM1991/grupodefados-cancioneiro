@@ -32,7 +32,7 @@ def ficheiro(cat: Catalogo, slug: str) -> Ficheiro | None:
 
 
 def src_pagina(m: Musica) -> str:
-    """Onde fica a página gerada, ao lado da página da música: 'musicas/porque/partitura.md'."""
+    """Onde fica a página gerada, ao lado da página da música: 'musicas/bacchanalia/partitura.md'."""
     return posixpath.join(posixpath.dirname(m.pagina), "partitura.md")
 
 

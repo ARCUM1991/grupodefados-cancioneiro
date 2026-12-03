@@ -283,7 +283,7 @@ A partitura interactiva é uma página da música (`musicas/<música>/partitura/
 «Partilhar» copia uma ligação que abre a página tal como está. Um ensaiador pode mandar, por exemplo, «bandolins, compassos 12 a 16, a 80%»:
 
 ```text
-…/musicas/porque/partitura/?ver=bandolim,bandolim-2&vel=80&compassos=12-16
+…/musicas/bacchanalia/partitura/?ver=bandolim,bandolim-2&vel=80&compassos=12-16
 ```
 
 | Na ligação | O que faz |
@@ -301,7 +301,7 @@ A partitura interactiva é uma página da música (`musicas/<música>/partitura/
 3. No ficheiro da música no catálogo, aponta `partitura_interactiva` para esse ficheiro:
 
     ```yaml
-    partitura_interactiva: musicas/porque/outros/porque.musicxml
+    partitura_interactiva: musicas/bacchanalia/partitura/bachannalia.xml
     ```
 
 A página é gerada no build; não se cria nenhum ficheiro em `docs/`. Servem MusicXML (`.musicxml`, `.xml`, `.mxl`) e Guitar Pro. Tanto faz se o MusicXML vem do MuseScore ou do Sibelius: os do Sibelius vêm sem o som de cada instrumento, e o leitor dá-lho pelo nome da parte (por isso convém que as partes tenham nomes de instrumentos). O som é sintetizado (sons MIDI genéricos): serve para estudar as notas e as entradas, não substitui as guias gravadas.

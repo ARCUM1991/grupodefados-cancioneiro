@@ -1,8 +1,11 @@
 slug: donzela-inesperada
 titulo: Donzela Inesperada
 estado: por-classificar
+classificacao: arranjo
 nomes_alternativos:
 - Donzela
+ficha:
+  musica: «Silvaninha», da Brigada Victor Jara
 ficheiros:
 - tipo: guia
   instrumento: acordeao
