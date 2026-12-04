@@ -147,8 +147,6 @@ def test_texto_do_catalogo_e_escapado():
     )
     html = render.material(cat, "fim")
     assert "<script>" not in html and "&lt;script&gt;" in html
-    ctx = Contexto(raiz_site="", paginas={"musicas/fim/index.md"})
-    assert "&lt;Fim&gt;" in render.indice_musicas(cat, ctx)
 
 
 def test_ficha():
@@ -162,35 +160,6 @@ def test_ficha():
     assert "Música" not in html and "Arranjo" not in html
     # sem nada para mostrar, não há tabela: só a marca do sítio
     assert render.ficha(cat, "sonho").strip() == "<!--ficha-->"
-
-
-def test_indice_e_uma_lista_alfabetica_filtrada_por_tipo():
-    ctx = Contexto(raiz_site="/sub", paginas={"musicas/essencia/index.md", "musicas/essencia/cifra.md"})
-    cat = _cat()
-    cat.musicas["essencia"].classificacao = "original"
-    html = render.indice_musicas(cat, ctx, gravadas={"essencia"})
-    # só as músicas com página são ligações
-    assert '<a class="estante__cartao" data-procura="essencia" data-estado="original" href="/sub/musicas/essencia/">' in html
-    assert '<div class="estante__cartao" data-procura="sonho" data-estado="por-classificar">' in html
-    # uma só lista, por ordem alfabética, sem a escolha "por tipo" / "A–Z"
-    assert html.count('class="estante__grupo"') == 1 and "data-vista" not in html
-    assert html.index('data-procura="essencia"') < html.index('data-procura="sonho"')
-    # botões: todas, e um por tipo (originais primeiro, por classificar no fim), com a contagem
-    assert 'data-estado="" aria-pressed="true">Todas<small>3</small></button>' in html
-    assert html.index(">Originais<small>1</small>") < html.index(">Por classificar<small>2</small>")
-    # o que quer dizer cada tipo, escrito por baixo dos botões (no telemóvel
-    # não há "title" à vista); também para as que estão por classificar
-    assert 'data-descricao="Música e letra da Tuna."' in html and 'title="' not in html
-    assert 'data-estado="por-classificar" aria-pressed="false" data-descricao="Ainda sem tipo' in html
-    assert '<p class="filtro-musicas__descricao" aria-live="polite" hidden></p>' in html
-    # o tipo aparece no cartão
-    assert '<span class="estante__tipo">Original</span><span class="estante__titulo">' in html
-    assert 'class="filtro-musicas__texto"' in html
-    # o que cada música tem
-    essencia = html[html.index('data-procura="essencia"'):html.index("</a>", html.index('data-procura="essencia"'))]
-    assert "Cifra" in essencia and "Ouvir" in essencia
-    assert "Ainda sem material" in html[html.index('data-procura="sonho"'):]
-    assert "&lt;Fim&gt;" in html  # o título é escapado
 
 
 def test_por_instrumento():

@@ -203,19 +203,16 @@
     mostrar();
   }
 
-  // Filtro das listas (músicas e festivais): procura pelo nome sem ligar a
-  // acentos, botões por tipo ou década, e a escolha entre "por tipo" e "A–Z".
+  // Filtro da lista dos festivais: procura sem ligar a acentos e botões por
+  // década (com a descrição de cada um, quando a tem).
   function filtroDeMusicas(filtro) {
     const campo = filtro.querySelector(".filtro-musicas__texto");
     const vazio = filtro.querySelector(".filtro-musicas__vazio");
     const descricao = filtro.querySelector(".filtro-musicas__descricao");
     const botoes = [...filtro.querySelectorAll(".filtro-musicas__estados button")];
-    const vistas = [...filtro.querySelectorAll(".filtro-musicas__vista button")];
     const ambito = filtro.parentElement;
     const itens = [...ambito.querySelectorAll("[data-procura]")];
     if (!campo || !itens.length) return;
-    const grupos = [...ambito.querySelectorAll(".estante__grupo")];
-    const estantes = [...ambito.querySelectorAll(".estante")];
     const tabela = ambito.querySelector("table.indice-festivais, .lista-festivais");
     let estado = "";
 
@@ -224,19 +221,9 @@
       itens.forEach((i) => {
         i.hidden = !(termos.every((t) => (i.dataset.procura || "").includes(t)) && (!estado || i.dataset.estado === estado));
       });
-      grupos.forEach((g) => (g.hidden = !g.querySelector("[data-procura]:not([hidden])")));
-      const onde = estantes.find((e) => !e.hidden) || ambito;
-      const visiveis = onde.querySelectorAll("[data-procura]:not([hidden])").length;
+      const visiveis = ambito.querySelectorAll("[data-procura]:not([hidden])").length;
       vazio.hidden = visiveis > 0;
       if (tabela) tabela.hidden = visiveis === 0;
-    };
-
-    // Ao carregar num botão, a lista troca com uma transição curta (onde o
-    // browser souber e o sistema não pedir menos movimento). Ao escrever, não.
-    const comTransicao = (fn) => {
-      const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (document.startViewTransition && !calmo) document.startViewTransition(fn);
-      else fn();
     };
 
     campo.addEventListener("input", aplicar);
@@ -251,23 +238,119 @@
         comTransicao(aplicar);
       })
     );
-    const mostrarVista = (v) => {
-      estantes.forEach((e) => (e.hidden = e.dataset.vista !== v));
-      vistas.forEach((o) => o.setAttribute("aria-pressed", String(o.dataset.vista === v)));
-      aplicar();
-    };
-    if (vistas.length) {
-      vistas.forEach((b) =>
-        b.addEventListener("click", () => {
-          try { localStorage.setItem("tum-musicas-vista", b.dataset.vista); } catch (e) { /* sem armazenamento */ }
-          comTransicao(() => mostrarVista(b.dataset.vista));
+    aplicar();
+  }
+
+  // Ao carregar num botão, a lista troca com uma transição curta (onde o
+  // browser souber e o sistema não pedir menos movimento). Ao escrever, não.
+  const comTransicao = (fn) => {
+    const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !calmo) document.startViewTransition(fn);
+    else fn();
+  };
+
+  // A página Músicas (biblioteca/lista_musicas.py). As três ordenações vêm
+  // construídas e o CSS mostra a de <html data-ordem-musicas>, que o <head>
+  // já pôs antes de a página se desenhar (overrides/main.html): aqui só se
+  // mudam os botões, a escolha guardada, a procura e o tipo.
+  const ORDENS = ["palco", "tom", "az"];
+  // Igual a navegacao.sem_acentos (Python), que faz o data-procura dos quadrados:
+  // sem acentos e com a pontuação trocada por espaços, para «Tank!» ou
+  // «Amor, vida» escritos tal como estão encontrarem a música.
+  const paraProcura = (texto) =>
+    texto
+      .normalize("NFKD")
+      .replace(/[^\x00-\x7f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  function listaDeMusicas(el) {
+    const raiz = document.documentElement;
+    const caixas = [...el.querySelectorAll(".lista-musicas__procura input")];
+    const ordens = [...el.querySelectorAll(".lista-musicas__ordens button")];
+    const tipos = [...el.querySelectorAll(".lista-musicas__tipos button")];
+    const descricao = el.querySelector(".lista-musicas__descricao");
+    const vazio = el.querySelector(".lista-musicas__vazio");
+    const vistas = [...el.querySelectorAll(".lista-musicas__vista")];
+    const quadrados = [...el.querySelectorAll(".lista-musicas__quadrado")];
+    let tipo = "";
+
+    const ordemActual = () => (ORDENS.includes(raiz.dataset.ordemMusicas) ? raiz.dataset.ordemMusicas : "palco");
+    const aplicar = () => {
+      const termos = paraProcura(caixas[0] ? caixas[0].value : "").split(" ").filter(Boolean);
+      quadrados.forEach((q) => {
+        q.hidden = !(termos.every((t) => q.dataset.procura.includes(t)) && (!tipo || q.dataset.tipo === tipo));
+      });
+      vistas.forEach((v) =>
+        v.querySelectorAll(".lista-musicas__seccao").forEach((s) => {
+          const n = s.querySelectorAll(".lista-musicas__quadrado:not([hidden])").length;
+          s.hidden = n === 0;
+          const conta = s.querySelector("h2 small");
+          if (conta) conta.textContent = `${n} ${n === 1 ? "música" : "músicas"}`;
         })
       );
-      let guardada = "";
-      try { guardada = localStorage.getItem("tum-musicas-vista") || ""; } catch (e) { /* sem armazenamento */ }
-      mostrarVista(guardada === "az" ? "az" : "tipo");
-    } else aplicar();
+      const vista = vistas.find((v) => v.dataset.ordem === ordemActual());
+      vazio.hidden = !vista || !!vista.querySelector(".lista-musicas__quadrado:not([hidden])");
+    };
+    const mostrarOrdem = (o) => {
+      if (o === "palco") delete raiz.dataset.ordemMusicas;
+      else raiz.dataset.ordemMusicas = o;
+      ordens.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ordem === o)));
+      aplicar();
+    };
+    const escolherTipo = (b) => {
+      tipo = b.dataset.tipo;
+      tipos.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      descricao.textContent = b.dataset.descricao || "";
+      descricao.hidden = !b.dataset.descricao;
+    };
+
+    ordens.forEach((b) =>
+      b.addEventListener("click", () => {
+        try { localStorage.setItem("tum-musicas-ordem", b.dataset.ordem); } catch (e) { /* sem armazenamento */ }
+        comTransicao(() => mostrarOrdem(b.dataset.ordem));
+      })
+    );
+    // As duas caixas (a da faixa, no computador, e a da barra, no telemóvel)
+    // dizem sempre o mesmo: quem roda o tablet não perde o que escreveu.
+    caixas.forEach((c) =>
+      c.addEventListener("input", () => {
+        caixas.forEach((o) => o !== c && (o.value = c.value));
+        aplicar();
+      })
+    );
+    tipos.forEach((b) =>
+      b.addEventListener("click", () => {
+        escolherTipo(b);
+        comTransicao(aplicar);
+      })
+    );
+    // Quem chega por /musicas/#original (a página inicial) vê logo esse tipo.
+    const pedido = decodeURIComponent(location.hash.slice(1));
+    const doPedido = pedido && tipos.find((b) => b.dataset.tipo === pedido);
+    if (doPedido) escolherTipo(doPedido);
+    mostrarOrdem(ordemActual());
   }
+
+  // Na página Músicas, «/» vai para a procura da lista e não para a pesquisa
+  // do site («s» e «f» continuam a abri-la). Em captura no document, antes de
+  // o tema (que ouve no window) a ver.
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      const lista = document.querySelector(".lista-musicas");
+      const alvo = e.target;
+      if (!lista || (alvo instanceof HTMLElement && alvo.closest("input, textarea, select, [contenteditable]"))) return;
+      const caixa = [...lista.querySelectorAll(".lista-musicas__procura input")].find((c) => c.offsetParent !== null);
+      if (!caixa) return;
+      e.preventDefault();
+      e.stopPropagation();
+      caixa.focus();
+    },
+    true
+  );
 
   // Nomes acessíveis em elementos do tema que vêm sem eles.
   function nomesAcessiveis() {
@@ -874,7 +957,7 @@
   function guardarMusicasParaOffline() {
     if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) return;
     if (navigator.connection && navigator.connection.saveData) return;
-    const urls = [...document.querySelectorAll('a.estante__cartao[href], .tocadas a[href*="/musicas/"]')].map((a) => a.href);
+    const urls = [...document.querySelectorAll('a.lista-musicas__quadrado[href], .tocadas a[href*="/musicas/"]')].map((a) => a.href);
     const dados = document.querySelector(".localizador__dados");
     if (dados) {
       try {
@@ -996,6 +1079,10 @@
     document.querySelectorAll(".filtro-musicas:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
       filtroDeMusicas(el);
+    });
+    document.querySelectorAll(".lista-musicas:not([data-ligado])").forEach((el) => {
+      el.dataset.ligado = "1";
+      listaDeMusicas(el);
     });
     manterAncora();
   }

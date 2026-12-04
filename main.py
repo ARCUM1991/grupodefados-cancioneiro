@@ -17,6 +17,7 @@ from biblioteca import cifras as _cifras  # noqa: E402
 from biblioteca import discografia as _discografia  # noqa: E402
 from biblioteca import festivais_dados as _festivais_dados  # noqa: E402
 from biblioteca import interactiva as _interactiva  # noqa: E402
+from biblioteca import lista_musicas as _lista_musicas  # noqa: E402
 from biblioteca import navegacao as _navegacao  # noqa: E402
 from biblioteca import pagina_musica as _pagina_musica  # noqa: E402
 from biblioteca import percussao as _percussao  # noqa: E402
@@ -115,8 +116,26 @@ def define_env(env):
 
     @env.macro
     def indice_musicas():
-        gravadas = {f.slug for a in _CATALOGO.get("discografia", []) for f in a.faixas if f.slug}
-        return _render.indice_musicas(cat, ctx, gravadas)
+        # A página Músicas: uma entrada por música, com o que o cabeçalho de cada
+        # música também mostra (tom, vezes em palco, gravação). Ver biblioteca/lista_musicas.py.
+        albuns = _CATALOGO.get("discografia", [])
+        entradas = []
+        for m in cat.musicas.values():
+            cifra = _cifras.ficheiro(docs, m.slug)
+            tom, _ = _capa_musica.tom(m.ficha or {}, cifra.read_text(encoding="utf-8") if cifra.exists() else None)
+            anos = _festivais_dados.anos_em_palco(m.slug, _FESTIVAIS["lista"]) if _FESTIVAIS else []
+            gravada = _discografia.gravacoes(albuns, m.slug)
+            album = gravada[0][0] if gravada else None
+            entradas.append(_lista_musicas.Entrada(
+                slug=m.slug, titulo=m.titulo, nomes=list(m.nomes_alternativos), tipo=m.classificacao or "",
+                tom=tom, palco=len(anos), ultima=max(anos) if anos else 0,
+                guias=len({f.instrumento for f in m.ficheiros if f.tipo == "guia"}),
+                cifra=cifra.exists(),
+                capa=f"{base_path}/_assets/images/{album.capa}" if album and album.capa else "",
+                url=_urls.url_pagina(base_path, m.pagina) if m.pagina in ctx.paginas else "",
+            ))
+        capas = [f"{base_path}/_assets/images/{a.capa}" for a in sorted(albuns, key=lambda a: a.ano) if a.capa]
+        return _lista_musicas.pagina(entradas, capas)
 
     @env.macro
     def por_instrumento():

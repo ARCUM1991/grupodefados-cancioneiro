@@ -5,6 +5,8 @@
 {% block extrahead %}
   {#- Marca que há JavaScript, para a cifra ficar escondida até estar desenhada. -#}
   <script>document.documentElement.classList.add("tem-js")</script>
+  <!-- A ordem lembrada da página Músicas, antes de a página se desenhar (sem saltos): biblioteca.js, listaDeMusicas -->
+  <script>try{var o=localStorage.getItem("tum-musicas-ordem");if(o==="tom"||o==="az")document.documentElement.dataset.ordemMusicas=o}catch(e){}</script>
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
   <meta name="theme-color" content="#ffffff">
   <link rel="apple-touch-icon" href="{{ '_assets/images/icone-192.png' | url }}">
