@@ -41,6 +41,16 @@
       .toLowerCase()
       .trim();
 
+  // A âncora do endereço (#tablatura, #original...), já descodificada. Um
+  // endereço mal escrito (#%E0%A4%A) dá "" em vez de partir o resto da página.
+  const ancoraDoEndereco = () => {
+    try {
+      return decodeURIComponent(location.hash.slice(1));
+    } catch (e) {
+      return "";
+    }
+  };
+
   // Quem toca cajón ou pandeireta cai na percussão, se a música não tiver o seu.
   const PERCUSSAO = ["percussao", "cajon", "pandeiretas"];
 
@@ -128,7 +138,7 @@
     // Uma ligação para dentro de um painel (#guias-bandolim da página
     // Instrumentos, #percussao, #tablatura) abre esse painel e leva até lá.
     const daLigacao = () => {
-      const id = decodeURIComponent(location.hash.slice(1));
+      const id = ancoraDoEndereco();
       const alvo = id ? document.getElementById(id) : null;
       const painel = alvo?.closest(".por-instrumento");
       if (!painel) return false;
@@ -205,7 +215,7 @@
 
   // Filtro da lista dos festivais: procura sem ligar a acentos e botões por
   // década (com a descrição de cada um, quando a tem).
-  function filtroDeMusicas(filtro) {
+  function filtroDosFestivais(filtro) {
     const campo = filtro.querySelector(".filtro-musicas__texto");
     const vazio = filtro.querySelector(".filtro-musicas__vazio");
     const descricao = filtro.querySelector(".filtro-musicas__descricao");
@@ -272,9 +282,11 @@
     const tipos = [...el.querySelectorAll(".lista-musicas__tipos button")];
     const descricao = el.querySelector(".lista-musicas__descricao");
     const vazio = el.querySelector(".lista-musicas__vazio");
+    const resultado = el.querySelector(".lista-musicas__resultado");
     const vistas = [...el.querySelectorAll(".lista-musicas__vista")];
     const quadrados = [...el.querySelectorAll(".lista-musicas__quadrado")];
     let tipo = "";
+    let anuncio = 0;
 
     const ordemActual = () => (ORDENS.includes(raiz.dataset.ordemMusicas) ? raiz.dataset.ordemMusicas : "palco");
     const aplicar = () => {
@@ -291,7 +303,17 @@
         })
       );
       const vista = vistas.find((v) => v.dataset.ordem === ordemActual());
-      vazio.hidden = !vista || !!vista.querySelector(".lista-musicas__quadrado:not([hidden])");
+      const n = vista ? vista.querySelectorAll(".lista-musicas__quadrado:not([hidden])").length : 0;
+      vazio.hidden = n > 0;
+      return n;
+    };
+    // Para quem usa leitor de ecrã: quantas músicas ficaram, depois de parar
+    // de escrever (anunciar a cada tecla atropelava o que se está a escrever).
+    const anunciar = (n) => {
+      clearTimeout(anuncio);
+      anuncio = setTimeout(() => {
+        if (resultado) resultado.textContent = n ? `${n} ${n === 1 ? "música" : "músicas"}` : vazio.textContent;
+      }, 700);
     };
     const mostrarOrdem = (o) => {
       if (o === "palco") delete raiz.dataset.ordemMusicas;
@@ -302,8 +324,9 @@
     const escolherTipo = (b) => {
       tipo = b.dataset.tipo;
       tipos.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      // a descrição está sempre na página: só muda o texto (o leitor de ecrã
+      // não anuncia uma região que acabou de aparecer)
       descricao.textContent = b.dataset.descricao || "";
-      descricao.hidden = !b.dataset.descricao;
     };
 
     ordens.forEach((b) =>
@@ -317,17 +340,20 @@
     caixas.forEach((c) =>
       c.addEventListener("input", () => {
         caixas.forEach((o) => o !== c && (o.value = c.value));
-        aplicar();
+        anunciar(aplicar());
       })
     );
     tipos.forEach((b) =>
       b.addEventListener("click", () => {
         escolherTipo(b);
-        comTransicao(aplicar);
+        // o endereço diz o tipo escolhido (voltar pela história não traz outro)
+        const url = location.pathname + location.search + (tipo ? `#${tipo}` : "");
+        history.replaceState(history.state, "", url);
+        comTransicao(() => anunciar(aplicar()));
       })
     );
     // Quem chega por /musicas/#original (a página inicial) vê logo esse tipo.
-    const pedido = decodeURIComponent(location.hash.slice(1));
+    const pedido = ancoraDoEndereco();
     const doPedido = pedido && tipos.find((b) => b.dataset.tipo === pedido);
     if (doPedido) escolherTipo(doPedido);
     mostrarOrdem(ordemActual());
@@ -343,6 +369,8 @@
       const lista = document.querySelector(".lista-musicas");
       const alvo = e.target;
       if (!lista || (alvo instanceof HTMLElement && alvo.closest("input, textarea, select, [contenteditable]"))) return;
+      // com a pesquisa do site aberta, o «/» é dela
+      if (document.querySelector("[data-md-toggle=search]")?.checked) return;
       const caixa = [...lista.querySelectorAll(".lista-musicas__procura input")].find((c) => c.offsetParent !== null);
       if (!caixa) return;
       e.preventDefault();
@@ -1078,7 +1106,7 @@
     });
     document.querySelectorAll(".filtro-musicas:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
-      filtroDeMusicas(el);
+      filtroDosFestivais(el);
     });
     document.querySelectorAll(".lista-musicas:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
@@ -1103,7 +1131,7 @@
   let largarAncora = null;
   function manterAncora() {
     largarAncora?.();
-    const id = decodeURIComponent(location.hash.slice(1));
+    const id = ancoraDoEndereco();
     const alvo = id ? destinoDaAncora(document.getElementById(id)) : null;
     if (!alvo || !("ResizeObserver" in window)) return;
     const gestos = ["touchstart", "wheel", "keydown", "mousedown"];

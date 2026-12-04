@@ -46,7 +46,7 @@ def test_pagina():
     assert ('<a class="lista-musicas__quadrado" data-tipo="original" data-procura="boemia" href="/m/boemia/">') in html
     assert '<div class="lista-musicas__quadrado" data-tipo="versao" data-procura="o surdato' in html   # sem página: não é ligação
     assert '<span class="lista-musicas__tom" aria-hidden="true">D</span>' in html
-    assert '<img class="lista-musicas__capa sem-lightbox" src="/c/e.webp" alt="" width="28" height="28">' in html
+    assert '<img class="lista-musicas__capa sem-lightbox" src="/c/e.webp" alt="" width="28" height="28" loading="lazy">' in html
     assert html.count('class="lista-musicas__leque') == 1 and html.count("<img") == 3 * 1 + 3   # leque + capa do Sonho em cada ordem
     assert "<dt>No manual</dt><dd>5</dd>" in html and "<dt>Em palco</dt><dd>2</dd>" in html and "<dt>Com cifra</dt><dd>3</dd>" in html
     assert 'aria-hidden="true">5</span>' in html                           # o número gigante de contorno
@@ -91,3 +91,25 @@ def test_leque_fica_com_as_tres_capas_mais_recentes():
     html = lm.pagina(MS, ["/a.webp", "/b.webp", "/c.webp", "/d.webp"])
     leque = html.split('lista-musicas__leque')[1].split("</div>")[0]
     assert leque.count("<img") == 3 and "/a.webp" not in leque and "/d.webp" in leque
+
+def test_nomes_dos_tipos_sao_os_do_resto_do_site():
+    # os mesmos nomes da etiqueta e da página inicial (render.py); só «Sem tipo» é desta lista
+    from biblioteca.render import CLASSIFICACAO_NOME, CLASSIFICACAO_PLURAL
+    t = E("x", "X", [], "terceira-parte", url="/m/x/")
+    html = lm.pagina([*MS, t], [])
+    assert f'{CLASSIFICACAO_PLURAL["terceira-parte"]}<small>1</small>' in html
+    assert f'<span class="lista-musicas__tipo">{CLASSIFICACAO_NOME["terceira-parte"].upper()}</span>' in html
+    assert f'<span class="lista-musicas__tipo">{CLASSIFICACAO_NOME["versao"].upper()}</span>' in html
+    assert "Sem tipo<small>1</small>" in html and '<span class="lista-musicas__tipo">SEM TIPO</span>' in html
+    assert "3.ª parte<" not in html
+
+def test_capas_pequenas_carregam_so_quando_se_veem():
+    html = lm.pagina(MS, [])
+    assert 'class="lista-musicas__capa sem-lightbox" src="/c/e.webp" alt="" width="28" height="28" loading="lazy"' in html
+
+def test_descricao_e_estado_para_leitores_de_ecra():
+    html = lm.pagina(MS, [])
+    # a descrição fica sempre na página (vazia), para o leitor de ecrã anunciar o texto quando muda
+    assert '<p class="lista-musicas__descricao" aria-live="polite"></p>' in html
+    # e quantas músicas ficaram depois de procurar, só para leitores de ecrã
+    assert '<p class="lista-musicas__resultado md-visually-hidden" role="status"></p>' in html

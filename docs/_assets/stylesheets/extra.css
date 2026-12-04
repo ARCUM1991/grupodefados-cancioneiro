@@ -4386,6 +4386,9 @@ html.leitor-pdf-aberto {
   background: var(--lm-q-fundo);
   box-shadow: inset 0 0 0 1px rgb(22 24 29 / 18%);
 }
+.md-typeset .lista-musicas__descricao:empty {
+  margin: 0;
+}
 .md-typeset .lista-musicas__descricao {
   margin: 0.5rem 0 0;
   color: var(--md-default-fg-color--light);
@@ -4600,6 +4603,14 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
 @media screen and (min-width: 76.25em) {
   .md-typeset .lista-musicas__barra {
     top: 6rem;
+  }
+}
+
+/* Alto contraste (forced-colors): as letras de contorno ficavam sólidas por cima do texto */
+@media (forced-colors: active) {
+  .lista-musicas__total,
+  .lista-musicas__tom {
+    display: none;
   }
 }
 

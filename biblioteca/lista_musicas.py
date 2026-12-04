@@ -13,27 +13,16 @@ from dataclasses import dataclass, field
 from html import escape
 
 from .navegacao import sem_acentos
-from .render import CLASSIFICACAO_DESCRICAO, DESCRICAO_POR_CLASSIFICAR
+from .catalogo import CLASSIFICACOES
+from .render import CLASSIFICACAO_DESCRICAO, CLASSIFICACAO_NOME, CLASSIFICACAO_PLURAL, DESCRICAO_POR_CLASSIFICAR
 
 ORDENS = ("palco", "tom", "az")
 _NOME_ORDEM = {"palco": "Mais tocadas", "tom": "Por tom", "az": "A–Z"}
-_TIPOS = [
-    ("", "Todas"),
-    ("original", "Originais"),
-    ("arranjo", "Arranjos"),
-    ("versao", "Versões"),
-    ("terceira-parte", "3.ª parte"),
-    ("lab", "Lab"),
-    ("sem", "Sem tipo"),
-]
-_ROTULO = {
-    "original": "ORIGINAL",
-    "arranjo": "ARRANJO",
-    "versao": "VERSÃO",
-    "terceira-parte": "3.ª PARTE",
-    "lab": "LAB",
-    "": "SEM TIPO",
-}
+# Os nomes dos tipos são os do resto do site (render.py). Só as músicas sem
+# tipo têm aqui um nome próprio: na lista pública não se fala em «classificar».
+SEM_TIPO = "Sem tipo"
+_TIPOS = [("", "Todas"), *((k, CLASSIFICACAO_PLURAL[k]) for k in CLASSIFICACOES), ("sem", SEM_TIPO)]
+_ROTULO = {**{k: CLASSIFICACAO_NOME[k].upper() for k in CLASSIFICACOES}, "": SEM_TIPO.upper()}
 
 
 @dataclass
@@ -95,11 +84,11 @@ def _quadrado(e: Entrada) -> str:
     attrs = f'class="lista-musicas__quadrado" data-tipo="{tipo}" data-procura="{escape(procura(e), quote=True)}"'
     corpo = (
         (f'<span class="lista-musicas__tom" aria-hidden="true">{escape(e.tom)}</span>' if e.tom else "")
-        + f'<span class="lista-musicas__tipo">{_ROTULO.get(e.tipo, "SEM TIPO")}</span>'
+        + f'<span class="lista-musicas__tipo">{_ROTULO.get(e.tipo, _ROTULO[""])}</span>'
         + f'<span class="lista-musicas__nome">{escape(e.titulo)}</span>'
         + f'<span class="lista-musicas__meta">{escape(meta(e))}</span>'
         + (
-            f'<img class="lista-musicas__capa sem-lightbox" src="{escape(e.capa, quote=True)}" alt="" width="28" height="28">'
+            f'<img class="lista-musicas__capa sem-lightbox" src="{escape(e.capa, quote=True)}" alt="" width="28" height="28" loading="lazy">'
             if e.capa
             else ""
         )
@@ -179,7 +168,8 @@ def pagina(entradas: list[Entrada], capas: list[str]) -> str:
         '\n<div class="lista-musicas" data-search-exclude>'
         + faixa
         + barra
-        + '<p class="lista-musicas__descricao" aria-live="polite" hidden></p>'
+        + '<p class="lista-musicas__descricao" aria-live="polite"></p>'
+        + '<p class="lista-musicas__resultado md-visually-hidden" role="status"></p>'
         + "".join(_vista(entradas, k) for k in ORDENS)
         + '<p class="lista-musicas__vazio" hidden>Nenhuma música com esse nome. Experimenta outro nome ou escolhe «Todas».</p>'
         + "</div>\n"
