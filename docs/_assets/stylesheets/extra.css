@@ -279,26 +279,6 @@ input,
   width: 40%;
 }
 
-/* Discografia: faixas numeradas com a duração à direita */
-.md-typeset ol.discografia {
-  margin-left: 2em; /* cabe o «31.» sem sair da margem */
-}
-.md-typeset ol.discografia li {
-  margin: 0;
-  padding: 0.35em 0;
-  border-bottom: 1px solid var(--tum-linha);
-}
-.md-typeset ol.discografia li::marker {
-  color: var(--md-default-fg-color--light);
-  font-variant-numeric: normal; /* com algarismos tabulares saía «1 .» */
-}
-.md-typeset .discografia__duracao {
-  float: right;
-  margin-left: 1em;
-  color: var(--md-default-fg-color--light);
-  font-variant-numeric: tabular-nums;
-}
-
 /* Contagem nos botões de filtro (lista dos festivais) */
 .filtro-musicas__estados button small {
   margin-left: 0.35rem;
@@ -3128,33 +3108,33 @@ html.leitor-pdf-aberto {
 /* Sem espaço branco entre o cabeçalho e os blocos vermelhos (no telemóvel) */
 @media screen and (max-width: 44.99em) {
   .md-content__inner:has(.inicio__capa),
-  .md-content__inner:has(.musica-capa__titulo, .lista-musicas__titulo) {
+  .md-content__inner:has(.musica-capa__titulo, .lista-musicas__titulo, .disco__titulo) {
     padding-top: 0;
     margin-top: 0;
   }
-  .md-main__inner:has(.musica-capa__titulo, .lista-musicas__titulo) {
+  .md-main__inner:has(.musica-capa__titulo, .lista-musicas__titulo, .disco__titulo) {
     margin-top: 0;
   }
-  .md-content__inner:has(.musica-capa__titulo, .lista-musicas__titulo)::before {
+  .md-content__inner:has(.musica-capa__titulo, .lista-musicas__titulo, .disco__titulo)::before {
     display: none;
   }
 }
 
 /* Telemóvel e tablet: a barra do site fica vermelha, colada à faixa */
 @media screen and (max-width: 76.234375em) {
-  body:has(.musica-capa__titulo, .lista-musicas__titulo) .md-header {
+  body:has(.musica-capa__titulo, .lista-musicas__titulo, .disco__titulo) .md-header {
     background-color: var(--tum-vermelho);
     color: #fff;
     box-shadow: none;
   }
-  body:has(.musica-capa__titulo, .lista-musicas__titulo) .md-header--shadow {
+  body:has(.musica-capa__titulo, .lista-musicas__titulo, .disco__titulo) .md-header--shadow {
     box-shadow: 0 6px 18px rgb(22 24 29 / 14%);
   }
-  body[data-md-color-scheme="slate"]:has(.musica-capa__titulo, .lista-musicas__titulo) .md-header {
+  body[data-md-color-scheme="slate"]:has(.musica-capa__titulo, .lista-musicas__titulo, .disco__titulo) .md-header {
     background-color: var(--tum-vermelho-escuro);
   }
   /* o anel de foco do tema é vermelho: sobre a barra vermelha não se via */
-  body:has(.musica-capa__titulo, .lista-musicas__titulo) .md-header :is(.md-header__button.focus-visible, .md-option.focus-visible + label, a:focus-visible, button:focus-visible) {
+  body:has(.musica-capa__titulo, .lista-musicas__titulo, .disco__titulo) .md-header :is(.md-header__button.focus-visible, .md-option.focus-visible + label, a:focus-visible, button:focus-visible) {
     outline: 2px solid #fff;
     outline-offset: 1px;
   }
@@ -4639,5 +4619,516 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
     border-bottom: 1px solid #ccc;
     border-radius: 0;
     box-shadow: none;
+  }
+}
+
+/* Texto só para leitores de ecrã (o tema não traz esta classe) */
+.md-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------ página Discografia
+   Uma faixa vermelha com o título, três números e as capas (que saltam para
+   cada álbum); depois um cartão por álbum, com a capa, o ano em contorno, o
+   botão de ouvir e as faixas (cor do tipo, tom, BPM da gravação e duração).
+   O disco em produção vem primeiro, sem leitor nem faixas.
+   Ver biblioteca/discografia.py. */
+.disco {
+  --disco-banda: var(--tum-vermelho);
+  --disco-ano: rgb(200 16 46 / 55%);
+}
+[data-md-color-scheme="slate"] .disco {
+  --disco-banda: var(--tum-vermelho-escuro);
+  --disco-ano: rgb(255 255 255 / 45%);
+}
+.md-content__inner:has(.disco__titulo) > .md-content__button {
+  display: none;
+}
+
+/* A faixa */
+.md-typeset .disco__banda {
+  margin: 0 -0.8rem;
+  padding: 1.3rem 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--disco-banda);
+  color: #fff;
+}
+.md-typeset .disco__cabeca {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.md-typeset .disco__sobre {
+  margin: 0;
+  font-size: 0.575rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.md-typeset h1.disco__titulo {
+  margin: -0.6rem 0 0;
+  color: #fff;
+  font-size: clamp(2rem, 11vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.md-typeset .disco__numeros {
+  margin: 0;
+  display: grid;
+  /* «1992–2014» não parte: a terceira coluna tem pelo menos a largura dele */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(max-content, 1.4fr);
+  gap: 0.7rem;
+}
+.md-typeset .disco__numeros div {
+  padding-top: 0.4rem;
+  border-top: 1px solid rgb(255 255 255 / 55%);
+}
+.md-typeset .disco__numeros dt {
+  font-size: 0.525rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.md-typeset .disco__numeros dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* O índice: uma capa por álbum */
+.md-typeset .disco__indice {
+  display: flex;
+  gap: 0.6rem;
+}
+.md-typeset .disco__indice a {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: #fff;
+  text-decoration: none;
+}
+.md-typeset .disco__indice img,
+.md-typeset .disco__indice-vazio {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 0.25rem;
+  border-radius: 5px;
+}
+.md-typeset .disco__indice img {
+  box-shadow: 0 8px 20px rgb(0 0 0 / 35%);
+}
+.md-typeset .disco__indice-vazio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1.5px dashed rgb(255 255 255 / 75%);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.md-typeset .disco__indice-ano {
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.md-typeset .disco__indice-nome {
+  font-size: 0.55rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.md-typeset .disco__indice a:hover .disco__indice-ano,
+.md-typeset .disco__indice a:focus-visible .disco__indice-ano {
+  text-decoration: underline;
+}
+.md-typeset .disco__indice a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+/* A legenda e as cores dos tipos */
+.disco [data-tipo="original"] { --disco-cor: #c8102e; }
+.disco [data-tipo="arranjo"] { --disco-cor: #16181d; }
+.disco [data-tipo="versao"] { --disco-cor: #fff; }
+.disco [data-tipo="terceira-parte"] { --disco-cor: #f2c14e; }
+.disco [data-tipo="lab"] { --disco-cor: #2b6cb0; }
+.disco [data-tipo="sem"] { --disco-cor: #c9cbd3; }
+[data-md-color-scheme="slate"] .disco [data-tipo="original"] { --disco-cor: #e0283f; }
+[data-md-color-scheme="slate"] .disco [data-tipo="arranjo"] { --disco-cor: #8f96a8; }
+[data-md-color-scheme="slate"] .disco [data-tipo="versao"] { --disco-cor: transparent; }
+[data-md-color-scheme="slate"] .disco [data-tipo="sem"] { --disco-cor: #3a3e4a; }
+.md-typeset .disco__cor {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 3px;
+  background: var(--disco-cor);
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 55%);
+}
+.md-typeset .disco__legenda {
+  margin: 0.9rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.8rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.65rem;
+}
+.md-typeset .disco__legenda span[data-tipo] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Um álbum */
+.md-typeset .disco__album {
+  margin: 0.8rem 0 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 0.8rem;
+  scroll-margin-top: 3.2rem;
+}
+.md-typeset .disco__album--producao {
+  border: 1.5px solid var(--tum-vermelho);
+}
+.md-typeset .disco__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.8rem;
+}
+.md-typeset .disco__capa {
+  flex: none;
+  width: 6.6rem;
+  height: 6.6rem;
+  border-radius: 0.4rem;
+  box-shadow: 0 12px 28px rgb(22 24 29 / 28%);
+}
+.md-typeset .disco__capa--vazia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0.4rem;
+  border: 1.5px dashed var(--md-default-fg-color--lighter);
+  background: var(--tum-fundo-suave);
+  box-shadow: none;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.65rem;
+  text-align: center;
+}
+.md-typeset .disco__ident {
+  flex: 1 1 7.5rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+.md-typeset .disco__ano {
+  color: transparent;
+  font-size: 3rem;
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  -webkit-text-stroke: 1.5px var(--disco-ano);
+  user-select: none;
+}
+.md-typeset h2.disco__nome-album {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.md-typeset .disco__meta,
+.md-typeset .disco__creditos {
+  margin: 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+}
+.md-typeset .disco__creditos {
+  font-size: 0.65rem;
+}
+.md-typeset .disco__album--producao .disco__meta {
+  max-width: 34rem;
+}
+.md-typeset .disco__estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 1rem;
+  background: #f2c14e;
+  color: #16181d;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.md-typeset .disco__estado::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: #c8102e;
+}
+
+/* O leitor do Spotify, aqui só um botão até se carregar nele */
+.md-typeset .disco .spotify {
+  height: auto;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+.md-typeset .disco .spotify__capa {
+  width: auto;
+  height: 2.3rem;
+  gap: 0.4rem;
+  padding: 0 1.1rem 0 0.8rem;
+  border-radius: 1.15rem;
+  background: var(--tum-vermelho);
+}
+.md-typeset .disco .spotify__logo,
+.md-typeset .disco .spotify__titulo {
+  display: none;
+}
+.md-typeset .disco .spotify__sub {
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.md-typeset .disco .spotify__play {
+  order: -1;
+  width: 1rem;
+  height: 1rem;
+}
+.md-typeset .disco .spotify__play circle {
+  fill: none;
+}
+.md-typeset .disco .spotify__play path {
+  fill: #fff;
+}
+.md-typeset .disco .spotify__capa:hover {
+  background: var(--tum-vermelho-escuro);
+}
+.md-typeset .disco .spotify__capa:focus-visible {
+  outline: 2px solid var(--md-default-fg-color);
+  outline-offset: 2px;
+}
+.md-typeset .disco .spotify > a {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  text-decoration: underline;
+}
+.md-typeset .disco .spotify > a:hover,
+.md-typeset .disco .spotify > a:focus-visible {
+  color: var(--md-default-fg-color);
+}
+.md-typeset .disco .spotify--a-tocar {
+  display: block;
+  height: 352px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* As faixas */
+.md-typeset ol.disco__faixas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset ol.disco__faixas li {
+  margin: 0;
+  break-inside: avoid;
+}
+.md-typeset .disco__linha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.4rem;
+  padding: 0.3rem 0.2rem;
+  border-bottom: 1px solid var(--tum-linha);
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+.md-typeset a.disco__linha:hover,
+.md-typeset a.disco__linha:focus-visible {
+  background: var(--tum-fundo-suave);
+  color: var(--md-default-fg-color);
+}
+.md-typeset a.disco__linha:hover .disco__faixa,
+.md-typeset a.disco__linha:focus-visible .disco__faixa {
+  text-decoration: underline;
+}
+.md-typeset .disco__n,
+.md-typeset .disco__duracao {
+  flex: none;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.md-typeset .disco__n {
+  width: 1.1rem;
+}
+.md-typeset .disco__duracao {
+  min-width: 1.8rem;
+}
+.md-typeset .disco__faixa {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.md-typeset div.disco__linha .disco__faixa {
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .disco__tom,
+.md-typeset .disco__bpm {
+  flex: none;
+  min-width: 1.7rem;
+  padding: 0.1rem 0.3rem;
+  border-radius: 0.3rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+.md-typeset .disco__tom {
+  background: var(--tum-fundo-suave);
+}
+.md-typeset .disco__bpm {
+  box-shadow: inset 0 0 0 1px var(--md-default-fg-color--lighter);
+  font-variant-numeric: tabular-nums;
+}
+.md-typeset .disco__bpm small {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+/* Tablet e computador */
+@media screen and (min-width: 45em) {
+  .md-typeset .disco__banda {
+    margin: 0;
+    padding: 1.8rem 1.6rem 1.6rem;
+    border-radius: 1rem;
+  }
+  .md-typeset .disco__album {
+    padding: 1.4rem;
+    gap: 1rem;
+  }
+}
+@media screen and (min-width: 60em) {
+  .md-typeset .disco__banda {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.6rem;
+  }
+  .md-typeset .disco__cabeca {
+    flex: 1 1 19rem;
+    gap: 1.3rem;
+  }
+  .md-typeset h1.disco__titulo {
+    font-size: 3.2rem;
+  }
+  .md-typeset .disco__numeros dd {
+    font-size: 1.5rem;
+  }
+  .md-typeset .disco__indice {
+    flex: 0 1 21rem;
+    gap: 0.9rem;
+  }
+  .md-typeset .disco__indice-ano {
+    font-size: 0.75rem;
+  }
+  .md-typeset .disco__indice-nome {
+    font-size: 0.62rem;
+  }
+  .md-typeset .disco__topo {
+    gap: 1.3rem;
+  }
+  .md-typeset .disco__capa {
+    width: 8.4rem;
+    height: 8.4rem;
+  }
+  .md-typeset .disco__ano {
+    font-size: 4.6rem;
+  }
+  .md-typeset h2.disco__nome-album {
+    font-size: 1.6rem;
+  }
+  .md-typeset ol.disco__faixas {
+    columns: 2;
+    column-gap: 2rem;
+  }
+}
+
+/* Computador: o cabeçalho leva os separadores presos (navigation.tabs.sticky) */
+@media screen and (min-width: 76.25em) {
+  .md-typeset .disco__album {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* Alto contraste (forced-colors): as letras de contorno ficavam sólidas */
+@media (forced-colors: active) {
+  .disco__ano {
+    display: none;
+  }
+  .md-typeset .disco__cor {
+    forced-color-adjust: none;
+  }
+}
+
+/* Impressão: os álbuns e as faixas, sem cores nem leitor */
+@media print {
+  .disco__indice,
+  .disco .spotify {
+    display: none !important;
+  }
+  .md-typeset .disco__banda {
+    background: none;
+    color: #000;
+  }
+  .md-typeset h1.disco__titulo {
+    color: #000;
+  }
+  .md-typeset .disco__ano {
+    color: #000;
+    -webkit-text-stroke: 0;
   }
 }

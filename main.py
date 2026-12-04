@@ -99,7 +99,17 @@ def define_env(env):
 
     @env.macro
     def discografia():
-        return _discografia.pagina(_CATALOGO["discografia"], base_path)
+        # Por música com página: o tipo e o tom, como na página Músicas.
+        albuns = _CATALOGO["discografia"]
+        info = {}
+        for slug in {f.slug for a in albuns for f in a.faixas if f.slug}:
+            m = cat.musicas.get(slug)
+            if not m or m.pagina not in ctx.paginas:
+                continue
+            cifra = _cifras.ficheiro(docs, slug)
+            tom, _ = _capa_musica.tom(m.ficha or {}, cifra.read_text(encoding="utf-8") if cifra.exists() else None)
+            info[slug] = (m.classificacao or "", tom)
+        return _discografia.pagina(albuns, base_path, info)
 
     @env.macro
     def percussao_kits():

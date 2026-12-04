@@ -1,7 +1,12 @@
 # Discografia da Tuna, como está no Spotify.
 # Cada faixa liga à página da música quando ela existe no catálogo (slug).
+# `bpm` é o andamento dessa gravação (opcional: sem valor, a faixa não mostra BPM).
+# Um disco ainda por sair leva `estado: producao` e dispensa ano, Spotify e faixas.
+# `curto` é o nome que aparece no índice das capas, quando o título é comprido.
 
 albuns:
+  - titulo: "Novo CD"
+    estado: producao
   - titulo: "Essência"
     ano: 2014
     formato: CD
@@ -18,7 +23,7 @@ albuns:
       - {titulo: "Alborada Minhota", spotify: 2ZIJDjiJ5BRdV6BF3WfNur, duracao: "2:46", slug: alborada-minhota}
       - {titulo: "Essência", spotify: 6tikZits4fmod9n4J0pCcj, duracao: "2:33", slug: essencia}
       - {titulo: "Partizan", spotify: 1Z4uNOdueuC6vGejEOaJqM, duracao: "5:37", slug: partizan}
-      - {titulo: "Sonho", spotify: 4bzPvkliZotdRX8Du8H7kb, duracao: "2:51", slug: sonho}
+      - {titulo: "Sonho", spotify: 4bzPvkliZotdRX8Du8H7kb, duracao: "2:51", bpm: 160, slug: sonho}
       - {titulo: "O Abraço Acontece", spotify: 3sHpvbwjYTqAufU5omTipe, duracao: "3:19", slug: o-abraco-acontece}
       - {titulo: "O Tejo Corre No Tejo", spotify: 3z4c2wwRsoSTKpWicbwnoN, duracao: "2:46", slug: o-tejo-corre-no-tejo}
       - {titulo: "Con Te Partirò", spotify: 02geu8NQOyHYUOPRikrR2A, duracao: "4:13", slug: con-te-partiro}
@@ -65,6 +70,7 @@ albuns:
       - {titulo: "Recordando", spotify: 1WXke1KPI3JC8hnAvcnZPL, duracao: "4:43", slug: recordando}
       - {titulo: "Hermanamiento Minhiedo", spotify: 1ZscVvnesE40BYZRooIybf, duracao: "3:39", slug: hermanamiento-minhiedo}
   - titulo: "Tuna Universitária do Minho, edição analógica"
+    curto: "Edição analógica"
     ano: 1992
     formato: Cassete (K7)
     capa: discografia/tum-1992.webp

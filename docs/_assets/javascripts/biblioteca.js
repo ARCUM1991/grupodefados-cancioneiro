@@ -591,9 +591,11 @@
     botao.setAttribute("aria-label", `Ouvir no Spotify${titulo ? ": " + titulo : ""}`);
     botao.innerHTML =
       ICONE_SPOTIFY +
-      `<span class="spotify__texto"><span class="spotify__titulo"></span><span class="spotify__sub">Ouvir no Spotify</span></span>` +
+      `<span class="spotify__texto"><span class="spotify__titulo"></span><span class="spotify__sub"></span></span>` +
       ICONE_OUVIR;
     botao.querySelector(".spotify__titulo").textContent = titulo || "Spotify";
+    // data-rotulo: o texto do botão quando o cartão é só um botão (página Discografia)
+    botao.querySelector(".spotify__sub").textContent = el.dataset.rotulo || "Ouvir no Spotify";
 
     const ligacao = el.querySelector("a");
     if (ligacao) {

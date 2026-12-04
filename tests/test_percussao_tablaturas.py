@@ -86,12 +86,11 @@ def test_discografia(tmp_path):
     assert [a.titulo for a in albuns] == ["Novo", "Velho"]
     # a capa: caminho dentro de _assets/images/ (descarregada para o site, não vem do Spotify)
     assert [a.capa for a in albuns] == ["discografia/novo.webp", ""]
-    html = discografia.pagina(albuns, "/r")
-    assert html.index("## Novo (2014)") < html.index("## Velho (2000)")
+    # a página em si tem os seus testes em tests/test_discografia.py
+    html = discografia.pagina(albuns, "/r", {"sonho": ("", "")})
+    assert html.index('id="novo-2014"') < html.index('id="velho-2000"')
     assert 'data-tipo="album" data-id="CCCCCCCCCCCC" data-titulo="Novo"' in html
-    assert "<tr><th>Formato</th><td>CD</td></tr><tr><th>Estúdio</th><td>Alguém</td></tr>" in html
-    assert html.count('class="ficha"') == 1  # o álbum sem ficha não tem tabela
-    assert '<a href="/r/musicas/sonho/">Sonho</a>' in html and "<span class=\"discografia__faixa\">Outra</span>" in html
+    assert 'href="/r/musicas/sonho/"' in html
     s = discografia.seccao(albuns, "sonho")
     assert s.index("Novo (2014)") < s.index("Velho (2000)")
     assert discografia.seccao(albuns, "fim") == ""
