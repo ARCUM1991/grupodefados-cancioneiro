@@ -4846,13 +4846,17 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
   gap: 0.3rem;
 }
 .md-typeset .disco__ano {
-  color: transparent;
+  /* A letra tem contornos sobrepostos, que apareciam como riscos dentro do «4»
+     e do «2»: o traço leva o dobro da espessura e o enchimento, da cor do
+     fundo e pintado por cima, tapa a metade de dentro e esses riscos. */
+  color: var(--md-default-bg-color);
   font-size: 3rem;
   font-weight: 600;
   font-synthesis: none;
   line-height: 0.85;
   letter-spacing: -0.05em;
-  -webkit-text-stroke: 1.5px var(--disco-ano);
+  -webkit-text-stroke: 3px var(--disco-ano);
+  paint-order: stroke fill;
   user-select: none;
 }
 .md-typeset h2.disco__nome-album {
