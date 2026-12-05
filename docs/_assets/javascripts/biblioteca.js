@@ -288,6 +288,18 @@
     let tipo = "";
     let anuncio = 0;
 
+    // A barra só leva borda e sombra quando está presa ao topo (extra.css).
+    const barra = el.querySelector(".lista-musicas__barra");
+    if (barra) {
+      const presa = () => {
+        if (!barra.isConnected) return window.removeEventListener("scroll", presa);
+        const topo = parseFloat(getComputedStyle(barra).top) || 0;
+        barra.classList.toggle("lista-musicas__barra--presa", barra.getBoundingClientRect().top <= topo + 0.5);
+      };
+      window.addEventListener("scroll", presa, { passive: true });
+      presa();
+    }
+
     const ordemActual = () => (ORDENS.includes(raiz.dataset.ordemMusicas) ? raiz.dataset.ordemMusicas : "palco");
     const aplicar = () => {
       const termos = paraProcura(caixas[0] ? caixas[0].value : "").split(" ").filter(Boolean);

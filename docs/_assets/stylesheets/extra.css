@@ -4287,7 +4287,12 @@ html.leitor-pdf-aberto {
   flex-direction: column;
   gap: 0.5rem;
   background: var(--md-default-bg-color);
-  border-bottom: 1px solid var(--tum-linha);
+  border-bottom: 1px solid transparent;
+}
+/* A borda e a sombra só aparecem com a barra presa ao topo (classe posta por
+   biblioteca.js): parada debaixo da faixa, via-se como uma caixa solta. */
+.md-typeset .lista-musicas__barra--presa {
+  border-bottom-color: var(--tum-linha);
   box-shadow: 0 6px 16px rgb(22 24 29 / 6%);
 }
 .md-typeset .lista-musicas__ordens {
