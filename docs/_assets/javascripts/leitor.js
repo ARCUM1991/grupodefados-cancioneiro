@@ -2,7 +2,8 @@
  * Leitor de PDF embutido, sobre o PDF.js (em _assets/vendor/pdfjs/).
  *
  * As páginas geram <div class="leitor-pdf" data-src="…" data-titulo="…">
- * dentro de um <details>. O PDF só é pedido quando o <details> abre, e o
+ * dentro de um <details>. O PDF só é pedido quando o <details> abre (ou, se
+ * já vem aberto, quando aparece no ecrã), e o
  * PDF.js só é carregado quando o primeiro leitor abre.
  */
 (() => {
@@ -48,6 +49,19 @@
     a.setAttribute("download", "");
     p.appendChild(a);
     el.appendChild(p);
+  };
+
+  // Corre fn quando el aparece no ecrã (um painel escondido não aparece).
+  const quandoSeVe = (el, fn) => {
+    if (!("IntersectionObserver" in window)) return fn();
+    const obs = new IntersectionObserver((entradas) => {
+      // o WebKit dá como visível o que está num painel escondido: exigir que esteja desenhado
+        if (entradas.some((e) => e.isIntersecting && e.target.getClientRects().length)) {
+        obs.disconnect();
+        fn();
+      }
+    }, { rootMargin: "200px 0px" });
+    obs.observe(el);
   };
 
   async function iniciar(el) {
@@ -194,10 +208,12 @@
     document.querySelectorAll(".leitor-pdf:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
       const detalhes = el.closest("details");
-      if (!detalhes || detalhes.open) {
-        iniciar(el);
-      } else {
+      if (detalhes && !detalhes.open) {
         detalhes.addEventListener("toggle", () => detalhes.open && iniciar(el));
+      } else {
+        // Já aberto (nos painéis de cada instrumento): só quando se vê, para
+        // os painéis escondidos não descarregarem PDFs que ninguém pediu.
+        quandoSeVe(el, () => iniciar(el));
       }
     });
   }

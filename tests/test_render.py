@@ -211,7 +211,7 @@ def test_video_tocavel_e_nao_tocavel():
         Ficheiro("guia", "Antigo", "musicas/fim/guias/bandolim/antigo.avi", "bandolim"),
     ]
     html = render.material_por_instrumento(cat, "fim")
-    assert '<video controls preload="none" playsinline src="https://exemplo.test/material/musicas/fim/guias/bandolim/guia.mp4"' in html
+    assert '<video controls preload="none" playsinline data-src="https://exemplo.test/material/musicas/fim/guias/bandolim/guia.mp4"' in html
     linha = next(l for l in html.splitlines() if "antigo.avi" in l)
     assert "<video" not in linha and "Descarregar AVI" in linha
 
@@ -338,3 +338,25 @@ def test_versao_nos_enderecos_dos_scripts(tmp_path):
     pagina.write_text('<script src="../../_assets/javascripts/biblioteca.js"></script>', encoding="utf-8")
     versionar_recursos(tmp_path)
     assert pagina.read_text(encoding="utf-8").split("?v=")[1][:10] != v1
+
+
+def test_guias_dos_instrumentos_vem_abertas():
+    # cada instrumento já tem o seu painel: as guias aparecem logo, sem mais um clique
+    cat = _cat()
+    html = render.material_por_instrumento(cat, "essencia")
+    assert '<details class="ficheiro ficheiro--pdf" open><summary>Bandolim' not in html  # o nome sai do título
+    assert html.count('<details class="ficheiro ficheiro--pdf" open>') == 2
+    assert '<details class="ficheiro ficheiro--pdf"><summary>' not in html
+    # o material geral (partitura completa) continua recolhido
+    geral = render.material(cat, "essencia")
+    assert '<details class="ficheiro ficheiro--pdf"><summary>' in geral and " open>" not in geral
+
+
+def test_videos_abertos_so_levam_o_endereco_quando_se_veem():
+    cat = _cat()
+    cat.musicas["essencia"].ficheiros.append(
+        Ficheiro("guia", "Bandolim vídeo", "musicas/essencia/guias/bandolim/b.mp4", "bandolim"))
+    html = render.material_por_instrumento(cat, "essencia")
+    assert '<details class="ficheiro ficheiro--video" open>' in html
+    assert 'playsinline data-src="https://exemplo.test/material/musicas/essencia/guias/bandolim/b.mp4"' in html
+    assert 'playsinline src=' not in html

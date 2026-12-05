@@ -900,10 +900,24 @@
         if (!detalhes.open || media.dataset.carregado) return;
         media.dataset.carregado = "1";
         media.preload = "metadata";
-        if (!media.src.includes("#t=")) media.src = media.src + "#t=0.1";
+        if (media.dataset.src && !media.getAttribute("src")) media.src = media.dataset.src + "#t=0.1";
+        else if (!media.src.includes("#t=")) media.src = media.src + "#t=0.1";
       };
-      detalhes.addEventListener("toggle", carregar);
-      carregar();
+      // Um <details> que já vem aberto também dispara "toggle" ao carregar a
+      // página (o Safari depois de isto estar ligado): só conta se o vídeo se vê.
+      detalhes.addEventListener("toggle", () => media.getClientRects().length && carregar());
+      // Aberto de início (painéis de cada instrumento): só quando se vê, para
+      // os painéis escondidos não pedirem vídeos.
+      if (detalhes.open && "IntersectionObserver" in window) {
+        const obs = new IntersectionObserver((entradas) => {
+          // o WebKit dá como visível o que está num painel escondido: exigir que esteja desenhado
+        if (entradas.some((e) => e.isIntersecting && e.target.getClientRects().length)) {
+            obs.disconnect();
+            carregar();
+          }
+        }, { rootMargin: "200px 0px" });
+        obs.observe(media);
+      } else carregar();
     }
   }
 

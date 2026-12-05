@@ -166,7 +166,11 @@ def titulo_curto(titulo: str, tirar: list[str] | tuple[str, ...] = (), quando_va
     return texto[:1].upper() + texto[1:]
 
 
-def _item(cat: Catalogo, f: Ficheiro, tirar: list[str] | tuple[str, ...] = (), quando_vazio: str = "") -> str:
+def _item(
+    cat: Catalogo, f: Ficheiro, tirar: list[str] | tuple[str, ...] = (), quando_vazio: str = "", aberto: bool = False
+) -> str:
+    """Um ficheiro. ``aberto``: PDFs, vídeos e imagens já abertos (nos painéis de
+    cada instrumento, onde já se escolheu o que ver); senão ficam recolhidos."""
     url = escape(url_ficheiro(cat.config, f.caminho), quote=True)
     if quando_vazio == "Guia" and f.extensao in EXT_PDF:
         quando_vazio = "Partitura"  # uma "guia" em PDF é uma pauta: não confundir com o áudio
@@ -179,9 +183,10 @@ def _item(cat: Catalogo, f: Ficheiro, tirar: list[str] | tuple[str, ...] = (), q
         f'title="Descarregar {titulo}">Descarregar{" " + ext.upper() if ext else ""}</a>'
     )
     etiqueta = f'<span class="ficheiro__formato">{escape(ext.upper())}</span>' if ext else ""
+    abre = " open" if aberto else ""
     if ext in EXT_PDF:
         return (
-            f'<details class="ficheiro ficheiro--pdf"><summary>{titulo}{etiqueta}</summary>'
+            f'<details class="ficheiro ficheiro--pdf"{abre}><summary>{titulo}{etiqueta}</summary>'
             f'<div class="leitor-pdf" data-src="{url}" data-titulo="{titulo}"></div>'
             f"<p>{descarregar}</p></details>"
         )
@@ -193,13 +198,15 @@ def _item(cat: Catalogo, f: Ficheiro, tirar: list[str] | tuple[str, ...] = (), q
         )
     if ext in EXT_VIDEO:
         return (
-            f'<details class="ficheiro ficheiro--video"><summary>{titulo}{etiqueta}</summary>'
-            f'<video controls preload="none" playsinline src="{url}"></video>'
+            f'<details class="ficheiro ficheiro--video"{abre}><summary>{titulo}{etiqueta}</summary>'
+            # aberto: o endereço só entra quando o vídeo se vê (biblioteca.js), senão o
+            # Safari pede os vídeos todos dos painéis escondidos ao abrir a página
+            f'<video controls preload="none" playsinline {"data-src" if aberto else "src"}="{url}"></video>'
             f"<p>{descarregar}</p></details>"
         )
     if ext in EXT_IMAGEM:
         return (
-            f'<details class="ficheiro ficheiro--imagem"><summary>{titulo}{etiqueta}</summary>'
+            f'<details class="ficheiro ficheiro--imagem"{abre}><summary>{titulo}{etiqueta}</summary>'
             f'<p><img loading="lazy" src="{url}" alt="{titulo}"></p>'
             f"<p>{descarregar}</p></details>"
         )
@@ -207,9 +214,13 @@ def _item(cat: Catalogo, f: Ficheiro, tirar: list[str] | tuple[str, ...] = (), q
 
 
 def _itens(
-    cat: Catalogo, ficheiros: list[Ficheiro], tirar: list[str] | tuple[str, ...] = (), quando_vazio: str = ""
+    cat: Catalogo,
+    ficheiros: list[Ficheiro],
+    tirar: list[str] | tuple[str, ...] = (),
+    quando_vazio: str = "",
+    aberto: bool = False,
 ) -> str:
-    return "\n".join(_item(cat, f, tirar, quando_vazio) for f in ficheiros)
+    return "\n".join(_item(cat, f, tirar, quando_vazio, aberto) for f in ficheiros)
 
 
 def _por_instrumento(cat: Catalogo, ficheiros: list[Ficheiro]) -> list[tuple[str, list[Ficheiro]]]:
@@ -392,14 +403,14 @@ def material_por_instrumento(cat: Catalogo, slug: str, extras: dict[str, list[tu
         if chave == "vozes" or chave.startswith("vozes-"):
             naipes.append((chave, nome, fs))
         else:
-            painel(chave, nome)["blocos"].append(("Guias", _itens(cat, fs, [*da_musica, nome], "Guia")))
+            painel(chave, nome)["blocos"].append(("Guias", _itens(cat, fs, [*da_musica, nome], "Guia", aberto=True)))
     if naipes:
         # As vozes num só painel, um naipe por baixo do outro, para se ouvirem
         # todos sem trocar de botão; cada naipe tem a sua âncora (#guias-vozes-baixo).
         # "Outras vozes" fica em #guias-vozes-outras: #guias-vozes é o painel.
         conteudo = "\n\n".join(
             f'### {nome} {{#guias-{"vozes-outras" if chave == "vozes" else chave} .naipe data-naipe="{chave}"}}'
-            f"\n\n{_itens(cat, fs, [*da_musica, nome], 'Guia')}"
+            f"\n\n{_itens(cat, fs, [*da_musica, nome], 'Guia', aberto=True)}"
             for chave, nome, fs in naipes
         )
         painel("vozes", cat.instrumentos.get("vozes", "Vozes"))["blocos"].append(("Guias", conteudo))
@@ -408,7 +419,7 @@ def material_por_instrumento(cat: Catalogo, slug: str, extras: dict[str, list[tu
         fs = [f for f in m.ficheiros if f.tipo == tipo and f.instrumento]
         for instr, doinstr in _por_instrumento(cat, fs):
             nome = cat.instrumentos.get(instr, instr)
-            painel(instr, nome)["blocos"].append((titulo, _itens(cat, doinstr, [*da_musica, nome], um)))
+            painel(instr, nome)["blocos"].append((titulo, _itens(cat, doinstr, [*da_musica, nome], um, aberto=True)))
     if not paineis:
         return ""
 
