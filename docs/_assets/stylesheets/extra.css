@@ -4496,7 +4496,8 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
     padding: 1.8rem 1.6rem 1.6rem;
     border-radius: 1rem;
   }
-  .md-typeset .lista-musicas__barra,
+  /* a barra presa continua 0,8rem mais larga de cada lado, como no telemóvel:
+     sem essa folga a ordenação ficava encostada à borda e à sombra da barra */
   .md-typeset .lista-musicas__tipos {
     margin-left: 0;
     margin-right: 0;
