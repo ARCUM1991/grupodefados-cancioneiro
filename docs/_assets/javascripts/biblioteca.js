@@ -376,6 +376,59 @@
         comTransicao(() => anunciar(aplicar()));
       })
     );
+    // O navegador das letras (A–Z), como nos contactos do telemóvel: carregar
+    // numa letra e arrastar o dedo para cima ou para baixo vai mudando de letra
+    // e deslizando a lista até largar. Uma letra grande mostra onde se vai.
+    // O teclado continua a usar as ligações como ligações.
+    const letras = el.querySelector(".lista-musicas__letras");
+    if (letras) {
+      const viva = document.createElement("span");
+      viva.className = "lista-musicas__letra-viva";
+      viva.setAttribute("aria-hidden", "true");
+      letras.after(viva);
+      let actual = null;
+      const irPara = (y) => {
+        const visiveis = [...letras.querySelectorAll("a:not([hidden])")];
+        if (!visiveis.length) return;
+        // a letra debaixo do dedo; acima da primeira ou abaixo da última, fica nessa
+        let a = visiveis.find((x) => y < x.getBoundingClientRect().bottom) || visiveis[visiveis.length - 1];
+        if (y < visiveis[0].getBoundingClientRect().top) a = visiveis[0];
+        if (a === actual) return;
+        actual = a;
+        const s = document.getElementById(a.hash.slice(1));
+        if (!s) return;
+        const margem = parseFloat(getComputedStyle(s).scrollMarginTop) || 0;
+        window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - margem, behavior: "instant" });
+        viva.textContent = a.textContent;
+        letras.querySelectorAll("a").forEach((x) => x.classList.toggle("lista-musicas__letra--agora", x === a));
+        if (navigator.vibrate) navigator.vibrate(4);
+      };
+      const largar = () => {
+        actual = null;
+        el.classList.remove("lista-musicas--a-escolher-letra");
+        letras.querySelectorAll(".lista-musicas__letra--agora").forEach((x) => x.classList.remove("lista-musicas__letra--agora"));
+      };
+      letras.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        // com o ponteiro preso, o clique final vai para a coluna e não para uma
+        // ligação: quem salta é este código, não a navegação do site
+        letras.setPointerCapture(e.pointerId);
+        el.classList.add("lista-musicas--a-escolher-letra");
+        irPara(e.clientY);
+      });
+      letras.addEventListener("pointermove", (e) => {
+        if (letras.hasPointerCapture(e.pointerId)) irPara(e.clientY);
+      });
+      letras.addEventListener("pointerup", largar);
+      letras.addEventListener("pointercancel", largar);
+      letras.addEventListener("lostpointercapture", largar);
+      // o clique que vem depois de largar não segue a ligação (já se está lá)
+      letras.addEventListener("click", (e) => {
+        if (e.detail) e.preventDefault();
+      });
+    }
+
     // Quem chega por /musicas/#original (a página inicial) vê logo esse tipo.
     const pedido = ancoraDoEndereco();
     const doPedido = pedido && tipos.find((b) => b.dataset.tipo === pedido);

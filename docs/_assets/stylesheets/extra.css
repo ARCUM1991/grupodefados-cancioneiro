@@ -4512,6 +4512,52 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
 .md-typeset .lista-musicas__letras a[hidden] {
   display: none;
 }
+/* arrastar o dedo pela coluna desliza a lista, não a página (biblioteca.js) */
+.md-typeset .lista-musicas__letras {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.md-typeset .lista-musicas__letras a {
+  -webkit-tap-highlight-color: transparent;
+}
+.md-typeset .lista-musicas__letras a.lista-musicas__letra--agora {
+  color: #fff;
+  background: var(--tum-vermelho);
+  border-radius: 50%;
+}
+/* a letra grande, ao lado do dedo, enquanto se escolhe */
+.lista-musicas__letra-viva {
+  position: fixed;
+  top: 50%;
+  right: 3.4rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1rem;
+  background: var(--tum-vermelho);
+  color: #fff;
+  font-size: 2.2rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgb(22 24 29 / 30%);
+  transform: translateY(-50%) scale(0.85);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.lista-musicas--a-escolher-letra .lista-musicas__letra-viva {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lista-musicas__letra-viva {
+    transition: none;
+  }
+}
 .md-typeset .lista-musicas__letras a:hover,
 .md-typeset .lista-musicas__letras a:focus-visible {
   color: var(--tum-vermelho);
@@ -4757,6 +4803,14 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
   .md-typeset .lista-musicas__letras a:hover {
     background: var(--tum-fundo-suave);
   }
+  .lista-musicas__letra-viva {
+    right: auto;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+  .lista-musicas--a-escolher-letra .lista-musicas__letra-viva {
+    transform: translate(-50%, -50%) scale(1);
+  }
 }
 
 /* Computador: o cabeçalho leva os separadores presos (navigation.tabs.sticky) */
@@ -4783,6 +4837,7 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
 
 /* Impressão: a lista simples, sem cores nem barra */
 @media print {
+  .lista-musicas__letra-viva,
   .lista-musicas__letras,
   .lista-musicas__barra,
   .lista-musicas__tipos,
