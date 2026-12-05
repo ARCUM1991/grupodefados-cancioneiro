@@ -61,9 +61,13 @@
     if (!escolha) return;
     escolha.value = ler();
     if (escolha.value !== ler()) escolha.value = ""; // guardado de uma versão antiga
+    // com um instrumento escolhido, a caixa fica marcada (extra.css)
+    const marcar = () => el.classList.toggle("meu-instrumento--escolhido", !!escolha.value);
+    marcar();
     escolha.addEventListener("change", () => {
       const opcao = escolha.selectedOptions[0];
       guardar(escolha.value, opcao ? opcao.textContent : "");
+      marcar();
       if (nota) {
         nota.textContent = escolha.value
           ? `Guardado: nas músicas vem escolhido ${opcao.textContent}.`

@@ -101,6 +101,9 @@ def test_escolha_do_meu_instrumento():
     assert '<option value="vozes-medio-baixo">Médios baixos</option>' in html
     assert '<option value="bandolim">Bandolim</option>' in html
     assert 'value="vozes"' not in html  # "Outras vozes" não é um naipe que se escolha
+    # a seta é desenhada pelo site: o select vem dentro de uma caixa
+    assert ('<span class="meu-instrumento__caixa"><select id="meu-instrumento-escolha" '
+            'class="meu-instrumento__escolha">') in html and "</select></span>" in html
 
 
 def test_vozes_separadas_por_naipe():

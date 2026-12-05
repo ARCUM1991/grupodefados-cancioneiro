@@ -340,11 +340,12 @@ def escolha_do_meu_instrumento(cat: Catalogo) -> str:
     return (
         '<div class="meu-instrumento" id="o-meu-instrumento">'
         '<label class="meu-instrumento__rotulo" for="meu-instrumento-escolha">O instrumento que tocas</label>'
-        '<select id="meu-instrumento-escolha" class="meu-instrumento__escolha">'
+        # a caixa leva a seta (um select não tem ::after)
+        '<span class="meu-instrumento__caixa"><select id="meu-instrumento-escolha" class="meu-instrumento__escolha">'
         '<option value="">Ainda não escolhi</option>'
         f'<optgroup label="Vozes">{vozes}</optgroup>'
         f'<optgroup label="Instrumentos">{instrumentos}</optgroup>'
-        "</select>"
+        "</select></span>"
         '<p class="meu-instrumento__nota" role="status">Nas músicas, vem escolhido o material deste '
         "instrumento; os outros ficam a um toque. Fica guardado neste telemóvel.</p>"
         "</div>"

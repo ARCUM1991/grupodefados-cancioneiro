@@ -1973,15 +1973,97 @@ figure.cartaz img {
 .md-typeset .meu-instrumento__rotulo {
   font-weight: 600;
 }
+/* A lista continua a ser a do sistema (no iPhone abre a roda de escolha), com
+   a seta, as cores e o anel de foco do site. */
+.md-typeset .meu-instrumento__caixa {
+  position: relative;
+  display: inline-flex;
+  flex: 0 1 15rem;
+  min-width: 11rem;
+}
+.md-typeset .meu-instrumento__caixa::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  color: var(--md-default-fg-color--light);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
 .md-typeset .meu-instrumento__escolha {
+  width: 100%;
   min-height: 2.75rem; /* 44 px */
-  padding: 0 0.8rem;
-  border: 1px solid var(--tum-linha);
+  padding: 0 2.6rem 0 1rem;
+  border: 1.5px solid var(--md-default-fg-color--lighter);
   border-radius: 2rem;
   background: var(--md-default-bg-color);
   color: var(--md-default-fg-color);
   font: inherit;
   font-size: 0.85rem;
+  font-weight: 500;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+[data-md-color-scheme="slate"] .md-typeset .meu-instrumento__escolha {
+  color-scheme: dark; /* a lista que abre também fica escura */
+}
+.md-typeset .meu-instrumento__escolha:hover {
+  border-color: var(--md-default-fg-color--light);
+}
+.md-typeset .meu-instrumento__escolha:focus {
+  outline: none;
+}
+.md-typeset .meu-instrumento__escolha:focus-visible {
+  outline: 2px solid var(--tum-vermelho);
+  outline-offset: 2px;
+}
+[data-md-color-scheme="slate"] .md-typeset .meu-instrumento__escolha:focus-visible {
+  outline-color: var(--tum-vermelho-vivo);
+}
+/* Ainda sem instrumento: o texto fica mais leve, como um convite */
+.md-typeset .meu-instrumento:not(.meu-instrumento--escolhido) .meu-instrumento__escolha {
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .meu-instrumento__escolha option,
+.md-typeset .meu-instrumento__escolha optgroup {
+  color: var(--md-default-fg-color);
+}
+/* Com instrumento: a caixa fica vermelha, como os botões escolhidos do site */
+.md-typeset .meu-instrumento--escolhido .meu-instrumento__escolha {
+  border-color: var(--tum-vermelho);
+  background: rgb(200 16 46 / 6%);
+  font-weight: 600;
+}
+.md-typeset .meu-instrumento--escolhido .meu-instrumento__caixa::after {
+  color: var(--tum-vermelho);
+}
+[data-md-color-scheme="slate"] .md-typeset .meu-instrumento--escolhido .meu-instrumento__escolha {
+  border-color: var(--tum-vermelho-vivo);
+  background: rgb(224 40 63 / 14%);
+}
+[data-md-color-scheme="slate"] .md-typeset .meu-instrumento--escolhido .meu-instrumento__caixa::after {
+  color: var(--tum-vermelho-vivo);
+}
+/* No telemóvel a lista ocupa a linha toda, por baixo do rótulo */
+@media screen and (max-width: 29.99em) {
+  .md-typeset .meu-instrumento__caixa {
+    flex-basis: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .md-typeset .meu-instrumento__escolha {
+    -webkit-appearance: auto;
+    appearance: auto;
+  }
+  .md-typeset .meu-instrumento__caixa::after {
+    display: none;
+  }
 }
 .md-typeset .meu-instrumento__nota {
   flex-basis: 100%;
