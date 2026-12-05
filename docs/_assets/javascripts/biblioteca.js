@@ -294,7 +294,10 @@
       const presa = () => {
         if (!barra.isConnected) return window.removeEventListener("scroll", presa);
         const topo = parseFloat(getComputedStyle(barra).top) || 0;
-        barra.classList.toggle("lista-musicas__barra--presa", barra.getBoundingClientRect().top <= topo + 0.5);
+        const presa_ = barra.getBoundingClientRect().top <= topo + 0.5;
+        barra.classList.toggle("lista-musicas__barra--presa", presa_);
+        // no telemóvel, o navegador das letras só aparece depois de passar a faixa
+        el.classList.toggle("lista-musicas--a-deslizar", presa_);
       };
       window.addEventListener("scroll", presa, { passive: true });
       presa();
@@ -314,6 +317,11 @@
           if (conta) conta.textContent = `${n} ${n === 1 ? "música" : "músicas"}`;
         })
       );
+      // o navegador das letras (A–Z) só leva as letras que ficaram com músicas
+      el.querySelectorAll(".lista-musicas__letras a").forEach((a) => {
+        const s = document.getElementById(a.hash.slice(1));
+        a.hidden = !s || s.hidden;
+      });
       const vista = vistas.find((v) => v.dataset.ordem === ordemActual());
       const n = vista ? vista.querySelectorAll(".lista-musicas__quadrado:not([hidden])").length : 0;
       vazio.hidden = n > 0;

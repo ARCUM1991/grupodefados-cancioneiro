@@ -4389,19 +4389,72 @@ html[data-ordem-musicas="tom"] .lista-musicas__vista[data-ordem="tom"],
 html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
   display: block;
 }
+
+/* A–Z: uma secção por letra e, à direita, o navegador das letras.
+   No telemóvel é uma coluna fina presa à borda do ecrã, que só aparece depois
+   de passar a faixa; no computador fica ao lado dos quadrados, preso ao deslizar. */
+.md-typeset .lista-musicas__vista[data-ordem="az"] {
+  padding-right: 1.3rem;
+}
+.md-typeset .lista-musicas__letras {
+  position: fixed;
+  top: 50%;
+  right: 0.15rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem 0;
+  border-radius: 0.6rem;
+  background: var(--md-default-bg-color);
+  box-shadow: 0 2px 10px rgb(22 24 29 / 10%);
+  transform: translateY(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s;
+}
+.lista-musicas--a-deslizar .lista-musicas__letras {
+  opacity: 1;
+  visibility: visible;
+}
+.md-typeset .lista-musicas__letras a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.05rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.md-typeset .lista-musicas__letras a[hidden] {
+  display: none;
+}
+.md-typeset .lista-musicas__letras a:hover,
+.md-typeset .lista-musicas__letras a:focus-visible {
+  color: var(--tum-vermelho);
+}
+/* entre secções há folga; a primeira fica mais perto dos botões dos tipos */
+.md-typeset .lista-musicas__vista > .lista-musicas__seccao:first-child h2 {
+  margin-top: 1.1rem;
+}
+/* a letra escolhida pára logo abaixo da barra presa (o cabeçalho e a barra) */
+.md-typeset .lista-musicas__vista[data-ordem="az"] > .lista-musicas__seccao {
+  scroll-margin-top: 9.6rem;
+}
 .md-typeset .lista-musicas__seccao h2 {
-  margin: 1.1rem 0 0.5rem;
+  margin: 2rem 0 0.6rem;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.75rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
 }
 .md-typeset .lista-musicas__seccao h2 small {
   color: var(--md-default-fg-color--light);
-  font-size: 0.625rem;
+  font-size: 0.65rem;
   font-weight: 400;
 }
 .md-typeset .lista-musicas__grelha {
@@ -4585,10 +4638,56 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
   }
 }
 
+/* Computador: as letras numa coluna à direita dos quadrados, presa ao deslizar */
+@media screen and (min-width: 60em) {
+  html[data-ordem-musicas="az"] .md-typeset .lista-musicas__vista[data-ordem="az"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.4rem;
+    align-items: start;
+    padding-right: 0;
+  }
+  .md-typeset .lista-musicas__vista[data-ordem="az"] > .lista-musicas__seccao {
+    grid-column: 1;
+    scroll-margin-top: 6.6rem;
+  }
+  .md-typeset .lista-musicas__letras {
+    position: sticky;
+    top: 6.8rem;
+    grid-column: 2;
+    grid-row: 1 / span 40;
+    max-height: calc(100vh - 7.6rem);
+    margin-top: 1.1rem;
+    overflow-y: auto;
+    padding: 0.3rem;
+    border: 1px solid var(--tum-linha);
+    box-shadow: none;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  .md-typeset .lista-musicas__letras a {
+    width: 1.6rem;
+    height: 1.4rem;
+    border-radius: 0.35rem;
+    font-size: 0.7rem;
+  }
+  .md-typeset .lista-musicas__letras a:hover {
+    background: var(--tum-fundo-suave);
+  }
+}
+
 /* Computador: o cabeçalho leva os separadores presos (navigation.tabs.sticky) */
 @media screen and (min-width: 76.25em) {
   .md-typeset .lista-musicas__barra {
     top: 6rem;
+  }
+  .md-typeset .lista-musicas__letras {
+    top: 10.4rem;
+    max-height: calc(100vh - 11.2rem);
+  }
+  .md-typeset .lista-musicas__vista[data-ordem="az"] > .lista-musicas__seccao {
+    scroll-margin-top: 10.2rem;
   }
 }
 
@@ -4602,6 +4701,7 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
 
 /* Impressão: a lista simples, sem cores nem barra */
 @media print {
+  .lista-musicas__letras,
   .lista-musicas__barra,
   .lista-musicas__tipos,
   .lista-musicas__leque,

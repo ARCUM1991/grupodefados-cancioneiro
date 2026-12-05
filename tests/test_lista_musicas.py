@@ -34,8 +34,9 @@ def test_seccoes_por_tom():
     assert [e.slug for e in s[0][1]] == ["beijinho", "boemia"]
 
 def test_seccoes_az_e_numeros():
+    # A–Z: uma secção por letra (sem acentos nem pontuação: «'O surdato» fica no O)
     assert [(t, [e.slug for e in es]) for t, es in lm.seccoes(MS, "az")] == [
-        ("De A a Z", ["beijinho", "boemia", "canon-d", "surdato", "sonho"])]
+        ("B", ["beijinho", "boemia"]), ("C", ["canon-d"]), ("O", ["surdato"]), ("S", ["sonho"])]
     assert lm.numeros(MS) == (5, 2, 3)
 
 def test_pagina():
@@ -113,3 +114,17 @@ def test_descricao_e_estado_para_leitores_de_ecra():
     assert '<p class="lista-musicas__descricao" aria-live="polite"></p>' in html
     # e quantas músicas ficaram depois de procurar, só para leitores de ecrã
     assert '<p class="lista-musicas__resultado md-visually-hidden" role="status"></p>' in html
+
+
+def test_az_por_letra_com_navegador():
+    ms = [*MS, E("n1", "1 de Dezembro", [], "", url="/m/1/"), E("ep", "És Tu", [], "", url="/m/es-tu/")]
+    assert [t for t, _ in lm.seccoes(ms, "az")] == ["B", "C", "E", "O", "S", "#"]      # números no fim
+    html = lm.pagina(ms, [])
+    az = html.split('<div class="lista-musicas__vista" data-ordem="az">')[1]
+    assert '<section class="lista-musicas__seccao" id="letra-b"><h2>B <small>2 músicas</small></h2>' in az
+    assert '<section class="lista-musicas__seccao" id="letra-num"><h2># <small>1 música</small></h2>' in az
+    assert ('<nav class="lista-musicas__letras" aria-label="Ir para a letra">'
+            '<a href="#letra-b">B</a><a href="#letra-c">C</a><a href="#letra-e">E</a>'
+            '<a href="#letra-o">O</a><a href="#letra-s">S</a><a href="#letra-num">#</a></nav>') in az
+    # só a ordem A–Z tem navegador e secções com âncora
+    assert html.count('class="lista-musicas__letras"') == 1 and html.count('id="letra-') == 6

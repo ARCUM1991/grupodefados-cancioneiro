@@ -2,7 +2,7 @@
 
 Uma `Entrada` por música (montadas em main.py com os dados do catálogo, da
 discografia e dos festivais). As três ordenações («Mais tocadas», «Por tom»,
-«A–Z») vêm construídas na página e só uma se vê: o CSS mostra a de
+«A–Z», esta com uma secção por letra e um navegador à direita) vêm construídas na página e só uma se vê: o CSS mostra a de
 `html[data-ordem-musicas]`, que um script no <head> põe antes de a página se
 desenhar (overrides/main.html), e biblioteca.js trata da procura e dos botões.
 """
@@ -71,7 +71,12 @@ def seccoes(entradas: list[Entrada], ordem: str) -> list[tuple[str, list[Entrada
         if "" in por:
             out.append(("Sem tom nem cifra", sorted(por[""], key=_az)))
     else:
-        out = [("De A a Z", sorted(entradas, key=_az))]
+        # uma secção por letra; o que não começa por letra («1 de Dezembro») vai para «#», no fim
+        letras: dict[str, list[Entrada]] = {}
+        for e in sorted(entradas, key=_az):
+            inicial = _az(e)[:1]
+            letras.setdefault(inicial.upper() if inicial.isalpha() else "#", []).append(e)
+        out = sorted(letras.items(), key=lambda par: (par[0] == "#", par[0]))
     return [(t, es) for t, es in out if es]
 
 
@@ -98,13 +103,27 @@ def _quadrado(e: Entrada) -> str:
     return f"<div {attrs}>{corpo}</div>"
 
 
+def _ancora(letra: str) -> str:
+    return f"letra-{letra.lower() if letra != '#' else 'num'}"
+
+
 def _vista(entradas: list[Entrada], ordem: str) -> str:
+    az = ordem == "az"
     partes = []
-    for titulo, es in seccoes(entradas, ordem):
+    grupos = seccoes(entradas, ordem)
+    for titulo, es in grupos:
         n = f"{len(es)} {'música' if len(es) == 1 else 'músicas'}"
+        ident = f' id="{_ancora(titulo)}"' if az else ""
         partes.append(
-            f'<section class="lista-musicas__seccao"><h2>{escape(titulo)} <small>{n}</small></h2>'
+            f'<section class="lista-musicas__seccao"{ident}><h2>{escape(titulo)} <small>{n}</small></h2>'
             f'<div class="lista-musicas__grelha">{"".join(_quadrado(e) for e in es)}</div></section>'
+        )
+    if az and grupos:
+        # o navegador rápido, à direita: uma ligação por letra que existe
+        partes.append(
+            '<nav class="lista-musicas__letras" aria-label="Ir para a letra">'
+            + "".join(f'<a href="#{_ancora(t)}">{escape(t)}</a>' for t, _ in grupos)
+            + "</nav>"
         )
     return f'<div class="lista-musicas__vista" data-ordem="{ordem}">{"".join(partes)}</div>'
 
