@@ -17,7 +17,6 @@ hide:
 
 <div class="pessoal" hidden></div>
 
-{{ meu_instrumento() }}
 
 {{ montra() }}
 

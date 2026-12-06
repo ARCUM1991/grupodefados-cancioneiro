@@ -51,8 +51,10 @@ document$.subscribe(() => {
             element.innerHTML = md.render(element.dataset.fonte);
             if (element.classList.contains("chords")) barraDaCifra(element, md);
             // Até aqui a cifra estava escondida (ver extra.css): aparece já desenhada.
+            aplicarNotacao(element);
             element.classList.add("cifra-pronta");
         });
+        aplicarNotacaoGlobal();
     }, 0); // Wait for the page to load
 });
 
@@ -114,8 +116,72 @@ const ICONE = {
     ecra: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0-5 2.39 3.42a7 7 0 0 0-4.78 0zM3.34 7l4.15-.36a7 7 0 0 0-2.39 4.14zM3.36 17l1.75-3.79a7 7 0 0 0 2.39 4.15zM20.65 7l-1.77 3.79a7 7 0 0 0-2.38-4.15zM20.64 17l-4.14.36a7 7 0 0 0 2.38-4.16zM12 22l-2.41-3.44a7 7 0 0 0 4.82 0z"/></svg>',
 };
 
+let notacaoAcordes = preferencia.ler("tum-acordes-notacao", "letras");
+const NOMES_NOTAS = { C: "Dó", D: "Ré", E: "Mi", F: "Fá", G: "Sol", A: "Lá", B: "Si" };
+const nomesOriginais = new WeakMap();
+
+function nomeNaNotacao(acorde) {
+    return notacaoAcordes === "solfejo"
+        ? acorde.replace(/(^|\/)([A-G])/g, (_, prefixo, nota) => prefixo + NOMES_NOTAS[nota])
+        : acorde;
+}
+
+// Só os nomes dos acordes: conserva expoentes, diagramas e toda a letra.
+function aplicarNotacao(raiz) {
+    raiz.querySelectorAll(".chord .name").forEach((nome) => {
+        nome.childNodes.forEach((no) => {
+            if (no.nodeType !== Node.TEXT_NODE) return;
+            if (!nomesOriginais.has(no)) nomesOriginais.set(no, no.textContent);
+            no.textContent = nomeNaNotacao(nomesOriginais.get(no));
+        });
+    });
+}
+
+// Elementos sem cifra (capas, cartões, grupos por tom e tabelas de teoria).
+function aplicarNotacaoGlobal() {
+    aplicarNotacao(document);
+    document.querySelectorAll("[data-nota], .lista-musicas__tom, .musica-capa__factos dd").forEach((el) => {
+        if (el.matches(".musica-capa__factos dd") && !["Tom", "Cifra em"].includes(el.previousElementSibling?.textContent)) return;
+        if (!el.hasAttribute("data-nota")) el.dataset.nota = el.textContent;
+        el.textContent = nomeNaNotacao(el.dataset.nota);
+    });
+    document.querySelectorAll("[data-tom]").forEach((el) => {
+        if (!el.hasAttribute("data-tom-original")) el.dataset.tomOriginal = el.dataset.tom;
+        el.dataset.tom = nomeNaNotacao(el.dataset.tomOriginal);
+    });
+}
+
+document$.subscribe(() => {
+    // O cabeçalho permanece entre navegações instantâneas; instala uma só vez.
+    if (!document.querySelector(".configuracoes")) {
+        const modelo = document.querySelector("#configuracoes-modelo");
+        const cabecalho = document.querySelector(".md-header__inner");
+        if (modelo && cabecalho) {
+            cabecalho.insertBefore(modelo.content.cloneNode(true), cabecalho.querySelector("[data-md-component='palette'], .md-search"));
+            const painel = cabecalho.querySelector(".configuracoes");
+            const select = painel.querySelector("#notacao-acordes");
+            select.value = notacaoAcordes === "solfejo" ? "solfejo" : "letras";
+            select.addEventListener("change", () => {
+                notacaoAcordes = select.value;
+                preferencia.gravar("tum-acordes-notacao", notacaoAcordes);
+                document.querySelectorAll(".cifra").forEach((c) => c.dispatchEvent(new Event("notacao")));
+                aplicarNotacaoGlobal();
+            });
+            document.addEventListener("click", (e) => {
+                if (!painel.contains(e.target)) painel.open = false;
+            });
+            painel.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    painel.open = false;
+                    painel.querySelector("summary").focus();
+                }
+            });
+        }
+    }
+});
+
 function nomeLegivel(acorde) {
-    return acorde.replace(/b/g, "♭").replace(/#/g, "♯");
+    return nomeNaNotacao(acorde).replace(/b/g, "♭").replace(/#/g, "♯");
 }
 
 // Acordes distintos, pela ordem em que aparecem.
@@ -259,6 +325,7 @@ function barraDaCifra(cifra, md) {
         const fonte = transporCifra(cifra.dataset.fonte, meiosTons);
         cifra.innerHTML = md.render(fonte);
         marcarEstrutura(cifra);
+        aplicarNotacao(cifra);
         requestAnimationFrame(() => afastarAcordes(cifra));
         const acordes = acordesDaFonte(fonte);
         lista.innerHTML = "";
@@ -279,6 +346,8 @@ function barraDaCifra(cifra, md) {
         tom.setAttribute("aria-label", `Tom: ${primeiro}. ${tom.title}`);
         tom.classList.toggle("cifra-barra__tom--mudado", meiosTons !== 0);
     };
+
+    cifra.addEventListener("notacao", actualizar);
 
     const mudarTom = (delta) => {
         meiosTons = ((meiosTons + delta + 6 + 12) % 12) - 6; // entre −6 e +5

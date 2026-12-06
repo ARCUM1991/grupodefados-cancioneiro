@@ -114,8 +114,10 @@ def _vista(entradas: list[Entrada], ordem: str) -> str:
     for titulo, es in grupos:
         n = f"{len(es)} {'música' if len(es) == 1 else 'músicas'}"
         ident = f' id="{_ancora(titulo)}"' if az else ""
+        nome = (f'Em <span data-nota="{escape(es[0].tom, quote=True)}">{escape(es[0].tom)}</span>'
+                if ordem == "tom" and es[0].tom else escape(titulo))
         partes.append(
-            f'<section class="lista-musicas__seccao"{ident}><h2>{escape(titulo)} <small>{n}</small></h2>'
+            f'<section class="lista-musicas__seccao"{ident}><h2>{nome} <small>{n}</small></h2>'
             f'<div class="lista-musicas__grelha">{"".join(_quadrado(e) for e in es)}</div></section>'
         )
     if az and grupos:

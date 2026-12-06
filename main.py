@@ -72,6 +72,7 @@ def define_env(env):
     # O catálogo (catalogo/) é a fonte de verdade sobre músicas e ficheiros.
     # É lido e validado uma vez por build; nunca se acede à rede.
     cat = _catalogo.carregar("catalogo")
+    env.conf.setdefault("extra", {})["configuracao_instrumento"] = _render.escolha_do_meu_instrumento(cat)
     erros = _catalogo.validar(cat)
     if erros:
         raise RuntimeError(

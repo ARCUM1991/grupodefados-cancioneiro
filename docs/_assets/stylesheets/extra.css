@@ -5756,3 +5756,58 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
   .md-typeset .festival-vizinhos__seguinte { grid-column: 1; }
   .festival-vizinhos img, .festival-vizinhos__sem { width: 3.5rem; height: 4.95rem; }
 }
+
+/* Configurações globais, acessíveis no cabeçalho fixo. */
+.configuracoes { position: relative; flex-shrink: 0; z-index: 5; }
+.md-header:has(.configuracoes[open]) { z-index: 10; }
+.configuracoes > summary { list-style: none; cursor: pointer; }
+.configuracoes > summary::-webkit-details-marker { display: none; }
+.configuracoes__painel {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  width: min(17rem, calc(100vw - 1.2rem));
+  padding: 1rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 0.65rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  box-shadow: 0 12px 36px rgb(22 24 29 / 18%);
+  font-size: 0.75rem;
+}
+.configuracoes__painel strong { display: block; margin-bottom: 0.8rem; font-size: 0.9rem; }
+.configuracoes__painel label { display: block; margin-bottom: 0.4rem; }
+.configuracoes__painel select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: 0.4rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit;
+  cursor: pointer;
+}
+.configuracoes__painel p { margin: 0.6rem 0 0; color: var(--md-default-fg-color--light); line-height: 1.5; }
+.configuracoes :focus-visible { outline: 2px solid var(--md-typeset-a-color); outline-offset: 2px; }
+@media (max-width: 40em) {
+  .configuracoes__painel { position: fixed; top: 2.8rem; right: 0.6rem; }
+}
+
+.configuracoes__painel .meu-instrumento {
+  display: block;
+  margin: 0 0 1rem;
+  padding: 0 0 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--tum-linha);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+.configuracoes__painel .meu-instrumento__rotulo { font: inherit; margin: 0 0 0.4rem; }
+.configuracoes__painel .meu-instrumento__caixa { display: block; width: 100%; }
+.configuracoes__painel .meu-instrumento__nota { font: inherit; font-size: 0.65rem; }
+.configuracoes__painel { max-height: calc(100dvh - 4rem); overflow-y: auto; }

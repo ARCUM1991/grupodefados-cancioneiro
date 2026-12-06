@@ -1,6 +1,5 @@
 # Instrumentos
 
-{{ meu_instrumento() }}
 
 ## Guias por instrumento
 

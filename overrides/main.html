@@ -55,3 +55,24 @@
   </script>
   {{ super() }}
 {% endblock %}
+
+{% block header %}
+  {{ super() }}
+  <template id="configuracoes-modelo">
+    <details class="configuracoes">
+      <summary class="md-header__button md-icon" aria-label="Configurações" title="Configurações">
+        {% include ".icons/material/cog-outline.svg" %}
+      </summary>
+      <div class="configuracoes__painel">
+        <strong>Configurações</strong>
+        {{ config.extra.configuracao_instrumento | safe }}
+        <label for="notacao-acordes">Notação dos acordes e tonalidades</label>
+        <select id="notacao-acordes">
+          <option value="letras">Anglo-saxónica (C D E)</option>
+          <option value="solfejo">Latina (Dó Ré Mi)</option>
+        </select>
+        <p>Aplica-se a todo o site e fica guardada neste dispositivo.</p>
+      </div>
+    </details>
+  </template>
+{% endblock %}

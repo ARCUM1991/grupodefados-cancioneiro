@@ -22,8 +22,8 @@
     }
   };
   // O instrumento que a pessoa toca (ou o naipe das vozes) e o nome que se
-  // mostra. Escolhe-se em "O instrumento que tocas" (página inicial e página
-  // Instrumentos); nas músicas vem escolhido o material dele.
+  // mostra. Escolhe-se nas configurações do cabeçalho; nas músicas vem
+  // escolhido o material dele.
   const guardar = (valor, nome) => {
     try {
       if (valor) localStorage.setItem(CHAVE, valor);
@@ -68,6 +68,11 @@
       const opcao = escolha.selectedOptions[0];
       guardar(escolha.value, opcao ? opcao.textContent : "");
       marcar();
+      document.querySelectorAll(".naipe__meu").forEach((marca) => marca.remove());
+      document.querySelectorAll(".escolha-instrumento").forEach((grupo) => grupo.dispatchEvent(new Event("instrumento")));
+      soAsVozes();
+      accaoDoNaipe();
+      paginaInicialPessoal();
       if (nota) {
         nota.textContent = escolha.value
           ? `Guardado: nas músicas vem escolhido ${opcao.textContent}.`
@@ -91,8 +96,8 @@
     const botoes = [...grupo.querySelectorAll("button")];
     const paineis = [...grupo.parentElement.querySelectorAll(".por-instrumento")];
     const chaves = botoes.map((b) => b.dataset.instrumento);
-    const meu = ler();
-    const nomeMeu = ler(CHAVE_NOME);
+    let meu = ler();
+    let nomeMeu = ler(CHAVE_NOME);
 
     // O pedido; senão o mesmo instrumento (outro naipe das vozes, outra
     // percussão); senão o primeiro.
@@ -102,33 +107,24 @@
       (PERCUSSAO.includes(pedido) && chaves.find((c) => PERCUSSAO.includes(c))) ||
       chaves[0];
 
-    // Os naipes estão todos no painel das vozes: quem canta nos médios baixos
-    // tem o botão Vozes marcado e o seu naipe marcado dentro do painel.
-    const meuBotao = meu.startsWith("vozes-") ? "vozes" : meu;
-    botoes.forEach((b) => {
-      if (meu && b.dataset.instrumento === meuBotao) {
-        b.classList.add("escolha-instrumento__meu");
-        b.title = meu.startsWith("vozes-") ? "O teu naipe está aqui" : "O instrumento que tocas";
-      }
-    });
-    const meuNaipe = marcarONaipe(meu);
-    // a música tem o que a pessoa toca? (o painel do instrumento, ou o naipe)
-    const temOMeu = !meu || chaves.includes(meu) || Boolean(meuNaipe);
-
-    // Por baixo dos botões: o convite para escolher o instrumento, ou o aviso
-    // de que esta música não tem o da pessoa.
     const nota = document.createElement("p");
     nota.className = "escolha-instrumento__aviso";
-    if (!meu) {
-      const inicio = document.querySelector("a.md-logo")?.href || "/";
-      const a = document.createElement("a");
-      a.href = inicio.replace(/#.*$/, "") + "#o-meu-instrumento";
-      a.textContent = "Escolhe o instrumento que tocas";
-      nota.append(a, " e é o material dele que aparece aqui primeiro.");
-    } else if (!temOMeu && nomeMeu) {
-      nota.textContent = `Esta música não tem material de ${nomeMeu}.`;
-    }
-    if (nota.childNodes.length) grupo.after(nota);
+    grupo.after(nota);
+    const actualizarPreferencia = () => {
+      meu = ler();
+      nomeMeu = ler(CHAVE_NOME);
+      const meuBotao = meu.startsWith("vozes-") ? "vozes" : meu;
+      botoes.forEach((b) => {
+        const escolhido = !!meu && b.dataset.instrumento === meuBotao;
+        b.classList.toggle("escolha-instrumento__meu", escolhido);
+        if (escolhido) b.title = meu.startsWith("vozes-") ? "O teu naipe está aqui" : "O instrumento que tocas";
+        else b.removeAttribute("title");
+      });
+      const temOMeu = !meu || chaves.includes(meu) || Boolean(marcarONaipe(meu));
+      nota.textContent = !temOMeu && nomeMeu ? `Esta música não tem material de ${nomeMeu}.` : "";
+      nota.hidden = !nota.textContent;
+    };
+    actualizarPreferencia();
 
     const aplicar = (instrumento) => {
       const activo = escolher(instrumento);
@@ -151,6 +147,10 @@
       return true;
     };
 
+    grupo.addEventListener("instrumento", () => {
+      actualizarPreferencia();
+      aplicar(meu);
+    });
     botoes.forEach((b) => b.addEventListener("click", () => aplicar(b.dataset.instrumento)));
     window.addEventListener("hashchange", daLigacao);
     if (!daLigacao()) aplicar(meu);

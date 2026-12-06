@@ -26,33 +26,33 @@ ordens, **de baixo para cima**; `0` é corda solta, `x` é corda que não se toc
 
 | Acorde | Maior | Outras posições | Com 7ª | Outras posições |
 |---|---|---|---|---|
-| A | 00202 | | 03202 | |
-| A# | 11310 (b) | | 14310 (b) | |
-| B | 22021 (b) | | 22001 | 02021, 02001 |
-| C | 33535 (b) | 33132, 30132 (sem 5ª) | 13112 (b) | 36535 (b) |
-| C# | 44646 (b) | | 24223 (b) | 47646 (b) |
-| D | 02300 | | 02100 | 21200 |
-| D# | 13411 (b) | | 13211 (b) | |
-| E | 24522 (b) | 20022 (sem 3ª) | 24311 (b) | 23420 (b) |
-| F | 01103 | 35633 (b) | 35433 (b) | 01101 |
-| F# | 46744 | | 46544 (b) | 12212 (b) |
-| G | 23320 | 23020 | 23323 (b) | 21320 |
-| G# | 3443x | 34436 (b), difícil | 34434 (b) | |
+| <span data-nota="A">A</span> | 00202 | | 03202 | |
+| <span data-nota="A#">A#</span> | 11310 (b) | | 14310 (b) | |
+| <span data-nota="B">B</span> | 22021 (b) | | 22001 | 02021, 02001 |
+| <span data-nota="C">C</span> | 33535 (b) | 33132, 30132 (sem 5ª) | 13112 (b) | 36535 (b) |
+| <span data-nota="C#">C#</span> | 44646 (b) | | 24223 (b) | 47646 (b) |
+| <span data-nota="D">D</span> | 02300 | | 02100 | 21200 |
+| <span data-nota="D#">D#</span> | 13411 (b) | | 13211 (b) | |
+| <span data-nota="E">E</span> | 24522 (b) | 20022 (sem 3ª) | 24311 (b) | 23420 (b) |
+| <span data-nota="F">F</span> | 01103 | 35633 (b) | 35433 (b) | 01101 |
+| <span data-nota="F#">F#</span> | 46744 | | 46544 (b) | 12212 (b) |
+| <span data-nota="G">G</span> | 23320 | 23020 | 23323 (b) | 21320 |
+| <span data-nota="G#">G#</span> | 3443x | 34436 (b), difícil | 34434 (b) | |
 
 | Acorde | Menor | Outras posições | Menor com 7ª | Outras posições |
 |---|---|---|---|---|
-| Am | 00102 | | 03102 | |
-| A#m | 11213 (b) | | 14213 (b) | |
-| Bm | 22020 | 22320 (b), 22324 (b) | 02020 | 02000, 02320 |
-| Cm | 33435 (b) | | 36435 (b) | |
-| C#m | 44546 (b) | | 47546 (b) | |
-| Dm | 01300 | | 01100 | |
-| D#m | 12411 (b) | | 12211 (b) | |
-| Em | 23522 (b) | 23022 | 23322 (b) | 23520 |
-| Fm | 34633 (b) | | 34433 (b) | |
-| F#m | 02204 | 45744 (b) | 45544 (b) | |
-| Gm | 13310 (b) | | 133x3 | 13313 (b) |
-| G#m | 2442x (b) | | 244x4 | 24424 (b) |
+| <span data-nota="Am">Am</span> | 00102 | | 03102 | |
+| <span data-nota="A#m">A#m</span> | 11213 (b) | | 14213 (b) | |
+| <span data-nota="Bm">Bm</span> | 22020 | 22320 (b), 22324 (b) | 02020 | 02000, 02320 |
+| <span data-nota="Cm">Cm</span> | 33435 (b) | | 36435 (b) | |
+| <span data-nota="C#m">C#m</span> | 44546 (b) | | 47546 (b) | |
+| <span data-nota="Dm">Dm</span> | 01300 | | 01100 | |
+| <span data-nota="D#m">D#m</span> | 12411 (b) | | 12211 (b) | |
+| <span data-nota="Em">Em</span> | 23522 (b) | 23022 | 23322 (b) | 23520 |
+| <span data-nota="Fm">Fm</span> | 34633 (b) | | 34433 (b) | |
+| <span data-nota="F#m">F#m</span> | 02204 | 45744 (b) | 45544 (b) | |
+| <span data-nota="Gm">Gm</span> | 13310 (b) | | 133x3 | 13313 (b) |
+| <span data-nota="G#m">G#m</span> | 2442x (b) | | 244x4 | 24424 (b) |
 
 ## Para aprender mais
 
