@@ -235,19 +235,20 @@ def por_ano(festivais, docs: Path, raiz: str) -> str:
             mes = meses_do_festival(f)
             cidade = str(f.dados.get("cidade") or "")
             organizadora = str(f.dados.get("organizadora") or "")
-            detalhes = (" · ".join(t for t in [mes, cidade] if t), organizadora)
+            detalhes = (" · ".join(t for t in [mes, cidade] if t), organizadora, "Extra-concurso" if f.participacao == "extra-concurso" else "")
             cartao = _cartao(Festival(f.nome, f.curto, "", f"{raiz}/{url_de(f.pagina)}",
                                      cartaz_de(docs / f.pagina)), docs, raiz, detalhes, destaques_do_festival(f))
-            procura = sem_acentos(" ".join([f.nome, f.ano, mes, cidade, organizadora, *(f.premios or [])]))
-            itens.append(cartao.replace("<li>", f'<li data-procura="{escape(procura, quote=True)}">', 1))
-        n = len(itens)
+            procura = sem_acentos(" ".join([f.nome, f.ano, mes, cidade, organizadora, f.participacao_nome, *(f.premios or [])]))
+            itens.append(cartao.replace("<li>", f'<li data-procura="{escape(procura, quote=True)}" data-participacao="{f.participacao}"{" hidden" if f.participacao == "extra-concurso" else ""}>', 1))
+        n = sum(f.participacao == "a-concurso" for f in grupos[ano])
         seccoes.append(
-            f'<section class="festivais-anos__seccao" id="ano-{ano}"><h2>{ano} '
+            f'<section class="festivais-anos__seccao" id="ano-{ano}"{" hidden" if not n else ""}><h2>{ano} '
             f'<small>{n} {"festival" if n == 1 else "festivais"}</small></h2>'
             f'<ul class="cartazes">{"".join(itens)}</ul></section>'
         )
     nav = '<nav class="festivais-anos__nav" aria-label="Ir para o ano">' + "".join(
         f'<a href="#ano-{ano}" aria-label="Ir para {ano}" title="{ano}"'
+        + (' hidden' if all(f.participacao == "extra-concurso" for f in grupos[ano]) else '')
         + (' class="festivais-anos__marco"' if ano == max(grupos) or int(ano) % 10 == 0 else '')
         + '>'
         + (ano if ano == max(grupos) or int(ano) % 10 == 0 else '<span aria-hidden="true"></span>')
@@ -259,7 +260,41 @@ def por_ano(festivais, docs: Path, raiz: str) -> str:
         '<span class="festivais-anos__legenda-destaque">Tuna Mais Tuna</span></p>'
         '<label class="festivais-anos__procura">Procurar festivais'
         '<input type="search" placeholder="Nome, ano, mês, cidade, tuna ou prémio" autocomplete="off"></label>'
+        '<div class="festivais-anos__participacao" role="group" aria-label="Filtrar por participação">'
+        '<button type="button" data-participacao="" aria-pressed="false">Todos</button>'
+        '<button type="button" data-participacao="a-concurso" aria-pressed="true">A concurso</button>'
+        '<button type="button" data-participacao="extra-concurso" aria-pressed="false">Extra-concurso</button></div>'
         '<p class="festivais-anos__resultado" role="status" aria-live="polite"></p>'
         f'<div class="festivais-anos__corpo"><div>{"".join(seccoes)}</div>{nav}</div>'
         '<p class="festivais-anos__vazio" hidden>Nenhum festival encontrado. Experimenta outra pesquisa.</p></div>'
     )
+
+
+def navegacao_festivais(atual, festivais, docs: Path, raiz: str) -> str:
+    """Edições adjacentes por data, com cartazes, sem voltar ao índice."""
+    ordem = sorted(festivais, key=lambda f: (f.ano, data_do_festival(f), f.slug))
+    i = next((i for i, f in enumerate(ordem) if f.pagina == atual.pagina), None)
+    if i is None:
+        return ""
+    partes = []
+    for lado, f, rotulo in (
+        ("anterior", ordem[i - 1] if i > 0 else None, "← Festival anterior"),
+        ("seguinte", ordem[i + 1] if i + 1 < len(ordem) else None, "Festival seguinte →"),
+    ):
+        if f is None:
+            continue
+        cartaz = cartaz_de(docs / f.pagina)
+        if cartaz:
+            src = escape(f"{raiz}/{_miniatura(docs, cartaz)}", quote=True)
+            capa = f'<img class="sem-lightbox" src="{src}" alt="" width="90" height="127" loading="lazy" decoding="async">'
+        else:
+            capa = f'<span class="festival-vizinhos__sem" aria-hidden="true">{escape(f.ano)}</span>'
+        meta = " · ".join(t for t in (meses_do_festival(f), f.ano, str(f.dados.get("cidade") or "")) if t)
+        partes.append(
+            f'<a class="festival-vizinhos__{lado}" href="{escape(f"{raiz}/{url_de(f.pagina)}", quote=True)}">'
+            f'{capa}<span class="festival-vizinhos__texto"><small>{rotulo}</small>'
+            f'<strong>{escape(f.curto)}</strong><span>{escape(meta)}</span></span></a>'
+        )
+    if not partes:
+        return ""
+    return '\n\n<nav class="festival-vizinhos" aria-label="Navegar entre festivais" data-search-exclude>' + "".join(partes) + '</nav>\n'

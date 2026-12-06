@@ -1276,13 +1276,15 @@
     barra.addEventListener("lostpointercapture", largar);
     // O teclado mantém as âncoras; o gesto já fez a deslocação.
     barra.addEventListener("click", (e) => { if (e.detail) e.preventDefault(); });
+    let participacao = "a-concurso";
+    const filtros = [...el.querySelectorAll(".festivais-anos__participacao button")];
     const atualizar = () => {
       const termos = semAcentos(campo.value).split(/\s+/).filter(Boolean);
       let total = 0;
       seccoes.forEach((seccao, i) => {
         let n = 0;
         seccao.querySelectorAll("li[data-procura]").forEach((item) => {
-          item.hidden = !termos.every((t) => item.dataset.procura.includes(t));
+          item.hidden = (participacao && item.dataset.participacao !== participacao) || !termos.every((t) => item.dataset.procura.includes(t));
           if (!item.hidden) n++;
         });
         seccao.hidden = n === 0;
@@ -1291,9 +1293,14 @@
         total += n;
       });
       el.querySelector(".festivais-anos__vazio").hidden = total > 0;
-      el.querySelector("[role=status]").textContent = termos.length ? `${total} ${total === 1 ? "festival encontrado" : "festivais encontrados"}` : "";
+      el.querySelector("[role=status]").textContent = termos.length || participacao ? `${total} ${total === 1 ? "festival encontrado" : "festivais encontrados"}` : "";
     };
     campo.addEventListener("input", atualizar);
+    filtros.forEach((botao) => botao.addEventListener("click", () => {
+      participacao = botao.dataset.participacao;
+      filtros.forEach((b) => b.setAttribute("aria-pressed", String(b === botao)));
+      atualizar();
+    }));
     // O observador acompanha a leitura sem manter listeners de scroll entre páginas.
     const observador = new IntersectionObserver((entradas) => {
       if (!el.isConnected) { observador.disconnect(); return; }

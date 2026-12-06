@@ -20,7 +20,8 @@ festival:
       t: 111
     - musica: boemia
       t: 359
-  participacao: online
+  participacao: extra-concurso
+  formato: online
 ---
 
 # I Festival Internacional Virtual de Tunas "La Tuna Sigue" (2020)

@@ -303,13 +303,10 @@ def on_post_page_macros(env):
             viz(ordem[i - 1]) if i > 0 else None, viz(ordem[i + 1]) if i + 1 < len(ordem) else None
         ) + _fim_da_pagina
     elif _fest is not None:
-        lista = _FESTIVAIS["lista"]  # do mais recente para o mais antigo
-        i = lista.index(_fest)
-        viz = lambda x: (f"{x.curto} ({x.ano})", f"{raiz}/{x.pagina[:-3]}/")  # noqa: E731
-        _fim_da_pagina = _navegacao.vizinhas(
-            viz(lista[i + 1]) if i + 1 < len(lista) else None, viz(lista[i - 1]) if i > 0 else None,
-            ("Festival anterior", "Festival seguinte"),
+        _fim_da_pagina = _festivais.navegacao_festivais(
+            _fest, _FESTIVAIS["lista"], Path(env.conf["docs_dir"]), raiz
         ) + _fim_da_pagina
+
 
     # Encontraste um erro? Onde se corrige cada coisa (antes do anterior/seguinte).
     _contribuir = f"{raiz}/como-contribuir/#encontrei-um-erro"

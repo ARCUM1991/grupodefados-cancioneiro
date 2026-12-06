@@ -12,7 +12,8 @@ Cada página ``docs/actuacoes/festivais/<ano>/<festival>.md`` começa com um blo
       organizadora_url: https://www.facebook.com/tusaacores
       ensaiador: [Farruko, Benigni]
       stream: [{titulo: Dia 20, url: https://…}]
-      participacao: extra-concurso        # ou online; omisso = em concurso
+      participacao: extra-concurso        # omisso = a concurso
+      formato: online                    # opcional; independente do concurso
       premios: [Melhor Porta-Estandarte]  # [] = nenhum; omisso = não se sabe
       noites:
         - nome: Noite de Espectáculo (Sábado)
@@ -67,6 +68,14 @@ class Festival:
         if len(partes) > 1 and re.fullmatch(r"[IVXLC]+|\d+º?", curto):
             curto = f"{curto} {partes[1].strip()}"
         return curto
+
+    @property
+    def participacao(self) -> str:
+        return str(self.dados.get("participacao") or "a-concurso")
+
+    @property
+    def participacao_nome(self) -> str:
+        return "Extra-concurso" if self.participacao == "extra-concurso" else "A concurso"
 
     @property
     def noites(self) -> list[dict]:
@@ -221,8 +230,10 @@ def corpo_festival(f: Festival, ctx: Contexto, cartaz: str = "") -> str:
         linha("Organização", org)
     if d.get("ensaiador"):
         linha("Direcção musical", escape(" e ".join(str(x) for x in d["ensaiador"])))
-    if d.get("participacao") in ("extra-concurso", "online"):
-        linha("Participação", "Extra-concurso" if d["participacao"] == "extra-concurso" else "Online")
+    if f.participacao == "extra-concurso":
+        linha("Participação", f.participacao_nome)
+    if d.get("formato") == "online":
+        linha("Formato", "Online")
 
     out = ['<div class="festival-pagina" markdown="1">',
            '<div class="festival-cabecalho" markdown="1">',
@@ -241,7 +252,7 @@ def corpo_festival(f: Festival, ctx: Contexto, cartaz: str = "") -> str:
         out.append('<dl class="festival-ficha">' + "".join(linhas) + '</dl>')
 
     premios = f.premios
-    if premios is not None or d.get("participacao"):
+    if premios is not None or f.participacao == "extra-concurso":
         out.extend(['<section class="festival-resultados" markdown="1">', "## Prémios"])
         if premios:
             itens = "".join(
@@ -573,6 +584,8 @@ def avisos(festivais: list[Festival], musicas: set[str], premios: set[str]) -> l
         for p in f.premios or []:
             if _premio_base(p) not in premios:
                 out.append(f"{onde}: prémio '{p}' fora de catalogo/premios.yaml")
+        if f.participacao not in {"a-concurso", "extra-concurso"}:
+            out.append(f"{onde}: participação inválida: '{f.participacao}'")
         # notas de quem mantém (o ano deduzido, um prémio a confirmar): só no log
         confirmar = f.dados.get("por_confirmar") or []
         for nota in [confirmar] if isinstance(confirmar, str) else confirmar:

@@ -289,3 +289,19 @@ def test_faixa_separa_musica_e_gravacao_e_escapa_texto():
     assert '&lt;ensaio&gt;' in html
     assert '<ensaio>' not in html
     assert 'festival-faixa__ouvir' not in fd._faixa_alinhamento({'titulo': 'Homenagem'}, {}, CTX)
+
+
+def test_participacao_online_independente_e_premios_desconhecidos():
+    docs = Path(__file__).resolve().parents[1] / 'docs'
+    fs = fd.carregar(docs)
+    assert all(f.participacao in {'a-concurso', 'extra-concurso'} for f in fs)
+    virtual = next(f for f in fs if f.slug == 'i-la-tuna-sigue')
+    assert virtual.participacao == 'extra-concurso'
+    assert virtual.dados['formato'] == 'online'
+    html = fd.corpo_festival(virtual, CTX)
+    assert '<dt>Formato</dt><dd>Online</dd>' in html
+    assert '<dt>Participação</dt><dd>Extra-concurso</dd>' in html
+    normal = fd.Festival('2024', 'normal', 'normal.md', {'nome': 'Normal'})
+    html = fd.corpo_festival(normal, CTX)
+    assert '<dt>Participação</dt>' not in html
+    assert 'Nenhum prémio.' not in html

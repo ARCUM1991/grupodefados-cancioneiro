@@ -3466,9 +3466,12 @@ html.leitor-pdf-aberto {
 /* O caminho no topo (Início › Actuações): alvos de toque com 24 px ou mais,
    também nos tablets */
 .md-path__link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   padding-block: 0.25rem;
 }
+.md-path__item:not(:first-child) { align-items: center; }
+.md-path__item:not(:first-child)::before { flex-shrink: 0; }
 
 @media screen and (max-width: 44.99em) {
   /* Instrumentos: o nome numa linha e a contagem por baixo, em vez de três
@@ -5720,4 +5723,36 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
   .festival-actuacao__conteudo { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .md-typeset .festival-actuacao h3 { font-size: 1.25rem; }
   .md-typeset .festival-faixa__ouvir { min-height: 2.2rem; padding-inline: .6rem; }
+}
+
+.festivais-anos__participacao { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+.festivais-anos__participacao button {
+  padding: .5rem .75rem;
+  border: 1px solid var(--tum-linha);
+  border-radius: .3rem;
+  font: inherit;
+  font-size: .7rem;
+  cursor: pointer;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+}
+.festivais-anos__participacao button[aria-pressed="true"] { background: var(--tum-vermelho); border-color: var(--tum-vermelho); color: #fff; }
+.festivais-anos__participacao button:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 3px; }
+
+.md-typeset .festival-vizinhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 1rem; }
+.md-typeset .festival-vizinhos a { display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid var(--tum-linha); border-radius: .35rem; color: var(--md-default-fg-color); text-decoration: none; }
+.md-typeset .festival-vizinhos a:hover,
+.md-typeset .festival-vizinhos a:focus-visible { background: var(--tum-fundo-suave); border-color: var(--md-typeset-a-color); }
+.festival-vizinhos img,
+.festival-vizinhos__sem { width: 4.5rem; height: 6.35rem; flex-shrink: 0; object-fit: cover; border-radius: .15rem; }
+.festival-vizinhos__sem { display: grid; place-items: center; background: var(--tum-fundo-suave); color: var(--md-default-fg-color--light); font-size: 1.1rem; }
+.festival-vizinhos__texto { display: flex; flex-direction: column; min-width: 0; gap: .35rem; }
+.festival-vizinhos__texto small { font-size: .65rem; color: var(--md-typeset-a-color); }
+.festival-vizinhos__texto strong { font-size: .95rem; line-height: 1.3; font-weight: 600; }
+.festival-vizinhos__texto > span { font-size: .65rem; line-height: 1.5; color: var(--md-default-fg-color--light); }
+.md-typeset .festival-vizinhos__seguinte { grid-column: 2; flex-direction: row-reverse; text-align: right; }
+@media (max-width: 40em) {
+  .md-typeset .festival-vizinhos { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .md-typeset .festival-vizinhos__seguinte { grid-column: 1; }
+  .festival-vizinhos img, .festival-vizinhos__sem { width: 3.5rem; height: 4.95rem; }
 }

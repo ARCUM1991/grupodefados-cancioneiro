@@ -174,3 +174,32 @@ def test_bordas_dos_premios_e_excepcao_visual_lethes():
     assert lethes.premios == ['Tuna Mais Tuna (Grande Prémio XXII Lethes)']
     html = festivais.por_ano([lethes], docs, '')
     assert 'cartazes__capa--maior cartazes__capa--destaque' in html
+
+
+def test_extra_concurso_marcado_e_escondido_por_omissao():
+    from biblioteca.festivais_dados import Festival
+    normal = Festival('2024', 'normal', 'normal.md', {'nome': 'Normal'})
+    extra = Festival('2023', 'extra', 'extra.md', {'nome': 'Convidados', 'participacao': 'extra-concurso'})
+    html = festivais.por_ano([normal, extra], Path('/tmp'), '')
+    assert 'data-participacao="a-concurso" aria-pressed="true"' in html
+    assert 'data-participacao="extra-concurso" hidden' in html
+    assert 'id="ano-2023" hidden' in html
+    assert 'class="cartazes__detalhe">Extra-concurso</span>' in html
+    assert 'class="cartazes__detalhe">A concurso</span>' not in html
+
+
+def test_navegacao_festivais_cartazes_ordem_e_extremos(tmp_path):
+    from biblioteca.festivais_dados import Festival
+    docs = _docs(tmp_path)
+    antigo = Festival('2024', 'xvi-ciclone', 'actuacoes/festivais/2024/xvi-ciclone.md', {'nome': 'Ciclone', 'datas': '18 de Abril de 2024'})
+    atual = Festival('2024', 'atual', 'actuacoes/festivais/2024/atual.md', {'nome': 'Atual', 'datas': '1 de Maio de 2024'})
+    novo = Festival('2025', 'novo', 'actuacoes/festivais/2025/novo.md', {'nome': 'Novo'})
+    fs = [novo, antigo, atual]
+    html = festivais.navegacao_festivais(atual, fs, docs, '/manual')
+    assert 'href="/manual/actuacoes/festivais/2024/xvi-ciclone/"' in html
+    assert 'src="/manual/_assets/images/posters/miniaturas/2024/xvi-ciclone.jpg"' in html
+    assert 'href="/manual/actuacoes/festivais/2025/novo/"' in html
+    assert 'festival-vizinhos__sem' in html
+    assert 'festival-vizinhos__anterior' not in festivais.navegacao_festivais(antigo, fs, docs, '')
+    assert 'festival-vizinhos__seguinte' not in festivais.navegacao_festivais(novo, fs, docs, '')
+    assert festivais.navegacao_festivais(atual, [atual], docs, '') == ''
