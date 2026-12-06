@@ -5605,3 +5605,119 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
 @media (prefers-reduced-motion: reduce) {
   .festivais-anos .cartazes__capa::before { transition: none; }
 }
+
+/* Arquivo dos festivais: título editorial, cartaz e registo das actuações. */
+@media (min-width: 76.25em) { .md-main:has(.festival-pagina) .md-sidebar--primary { display: none; } }
+@media (min-width: 60em) { .md-main:has(.festival-pagina) .md-sidebar--secondary { display: none; } }
+.md-main:has(.festival-pagina) .md-content { max-width: 62rem; margin-inline: auto; width: 100%; }
+.md-main:has(.festival-pagina) .md-content__inner { margin-inline: 1.2rem; }
+.festival-pagina { --festival-salto: 7rem; }
+.festival-cabecalho {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.3fr);
+  column-gap: 3rem;
+  row-gap: 2rem;
+  align-items: start;
+  margin: 1rem 0 2.5rem;
+}
+.festival-cabecalho__titulo { grid-column: 1 / -1; }
+.festival-cabecalho__cartaz { grid-column: 1; grid-row: 2; min-width: 0; }
+.festival-cabecalho__resumo { grid-column: 2; grid-row: 2; min-width: 0; }
+.festival-cabecalho:not(:has(.festival-cabecalho__cartaz)) { grid-template-columns: minmax(0, 1fr); }
+.festival-cabecalho:not(:has(.festival-cabecalho__cartaz)) .festival-cabecalho__resumo { grid-column: 1; max-width: 40rem; }
+.md-typeset .festival-edicao { margin: 0 0 .4rem; font-size: 1rem; color: var(--md-default-fg-color--light); }
+.md-typeset .festival-cabecalho h1 { margin: 0; font-family: var(--tum-letra); font-size: clamp(2.4rem, 5vw, 4.5rem); font-weight: 600; line-height: 1.02; letter-spacing: -.045em; }
+.md-typeset .festival-subtitulo { margin: .9rem 0 0; max-width: 42rem; color: var(--md-default-fg-color--light); font-size: 1rem; line-height: 1.5; }
+.md-typeset .festival-cabecalho figure.cartaz { margin: 0; width: 100%; }
+.md-typeset .festival-cabecalho figure.cartaz p { margin: 0; }
+.md-typeset .festival-cabecalho figure.cartaz img { width: 100%; height: auto; border-radius: .2rem; box-shadow: 0 8px 26px #00000018; }
+.md-typeset .festival-cartaz-nota { margin: .6rem 0 0; color: var(--md-default-fg-color--light); font-size: .65rem; }
+.md-typeset .festival-ficha { margin: 0; }
+.festival-ficha > div { margin-bottom: 1.25rem; }
+.md-typeset .festival-ficha dt { margin: 0 0 .25rem; font-size: .7rem; font-weight: 400; color: var(--md-default-fg-color--light); }
+.md-typeset .festival-ficha dd { margin: 0; font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; }
+.festival-ficha > div:nth-child(-n+2) dd { font-size: 1.15rem; line-height: 1.35; }
+.festival-resultados { margin-top: 1.8rem; padding-top: 1.3rem; border-top: 1px solid var(--tum-linha); }
+.md-typeset .festival-resultados h2 { margin: 0 0 .65rem; font-size: 1rem; font-weight: 600; }
+.md-typeset .festival-resultados ul.premios { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; margin: 0; padding: 0; font-size: .8rem; list-style: none; }
+.md-typeset .festival-resultados .premio-item { margin: 0; padding: 0; }
+.md-typeset .festival-resultados .premio-item::before { content: none; }
+.md-typeset .festival-resultados .premio { font-size: .85rem; padding: .35rem .65rem; border-radius: .2rem; }
+.md-typeset .festival-resultados .premio--maior { color: #503609; background: #f0d998; }
+.md-typeset .festival-resultados .premio--destaque { color: #fff; background: #84243a; border: 0; }
+.md-typeset a.festival-ver-actuacoes { display: inline-flex; align-items: center; gap: 1.5rem; margin-top: 1.5rem; padding: .7rem 1rem; background: var(--tum-vermelho); color: #fff; font-size: .8rem; border-radius: .2rem; font-weight: 600; text-decoration: none; }
+.festival-programa { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: 1rem 0; margin-bottom: 1rem; }
+.festival-programa__rotulo { flex-basis: 100%; font-size: .7rem; color: var(--md-default-fg-color--light); }
+.md-typeset .festival-programa a { display: inline-flex; align-items: center; gap: .7rem; padding: .6rem .8rem; border: 1px solid var(--tum-linha); border-radius: .25rem; font-size: .75rem; font-weight: 600; color: var(--md-default-fg-color); text-decoration: none; }
+.festival-programa a::after { content: "↓"; color: var(--md-typeset-a-color); }
+.md-typeset .festival-programa a:hover,
+.md-typeset .festival-programa a:focus-visible { background: var(--tum-fundo-suave); border-color: var(--md-typeset-a-color); }
+.festival-transmissoes { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .7rem; margin: 1rem 0 2rem; }
+.festival-transmissoes > span { color: var(--md-default-fg-color--light); }
+.md-typeset .festival-pagina > h2 { scroll-margin-top: var(--festival-salto); font-size: 2rem; margin: 2.5rem 0 1.5rem; }
+.festival-actuacao { position: relative; scroll-margin-top: var(--festival-salto); padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--tum-linha); }
+.festival-ancora { position: absolute; top: 0; scroll-margin-top: var(--festival-salto); }
+.md-typeset .festival-actuacao__data { margin: 0 0 .35rem; font-size: .75rem; color: var(--md-default-fg-color--light); }
+.md-typeset .festival-actuacao h3 { margin: 0; font-size: 1.45rem; line-height: 1.3; letter-spacing: -.02em; }
+.md-typeset .festival-actuacao__local { margin: .4rem 0 1.4rem; font-size: .8rem; color: var(--md-default-fg-color--light); }
+.festival-actuacao__conteudo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.festival-actuacao__conteudo > :only-child { grid-column: 1 / -1; }
+.festival-actuacao__video .video-youtube { margin: 0; }
+.festival-actuacao__video .video-youtube__capa { border-radius: .2rem; }
+.md-typeset .festival-actuacao__video .video-youtube__ligacao { font-size: .7rem; }
+.md-typeset .festival-alinhamento__titulo { margin: 0 0 .5rem; font-size: .85rem; font-weight: 600; }
+.md-typeset .festival-alinhamento ol { counter-reset: faixa; list-style: none; margin: 0; padding: 0; font-size: .8rem; }
+.md-typeset .festival-alinhamento li { display: flex; align-items: baseline; gap: .6rem; counter-increment: faixa; margin: 0; padding: .65rem 0; border-bottom: 1px solid var(--tum-linha); }
+.festival-alinhamento li::before { content: counter(faixa, decimal-leading-zero); min-width: 1rem; font-size: .65rem; color: var(--md-default-fg-color--light); }
+.festival-faixa__nome { flex: 1; min-width: 0; }
+.md-typeset .festival-faixa__nome a { color: var(--md-default-fg-color); text-decoration: none; }
+.md-typeset .festival-faixa__nome a:hover { color: var(--md-typeset-a-color); text-decoration: underline; }
+.festival-faixa__nome small { display: block; color: var(--md-default-fg-color--light); font-size: .65rem; }
+.md-typeset .festival-faixa__ouvir { display: inline-flex; gap: .3rem; align-items: center; white-space: nowrap; padding: .3rem .4rem; background: var(--tum-fundo-suave); border-radius: .2rem; text-decoration: none; font-size: .65rem; font-variant-numeric: tabular-nums; }
+.md-typeset .festival-faixa__ouvir:hover { background: var(--md-accent-fg-color--transparent); }
+.md-typeset .festival-faixa__ouvir span { font-size: .5rem; }
+.md-typeset details.festival-corrigir { margin: 2rem 0; padding: 0; }
+.md-typeset details.festival-corrigir > summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  margin: 0;
+  padding: .75rem 2.5rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+[dir] .md-typeset details.festival-corrigir > summary::before {
+  left: .8rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+[dir] .md-typeset details.festival-corrigir > summary::after {
+  right: .8rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(0deg);
+}
+[dir] .md-typeset details.festival-corrigir[open] > summary::after { transform: translateY(-50%) rotate(90deg); }
+.festival-corrigir .onde-corrigir { border: 0; margin: 0; padding: .5rem 1rem 1rem; }
+@media (max-width: 59.99em) {
+  .festival-cabecalho { column-gap: 1.5rem; }
+  .festival-actuacao__conteudo { gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .festival-pagina { --festival-salto: 4rem; }
+}
+@media (max-width: 44.99em) {
+  .md-main:has(.festival-pagina) .md-content__inner { margin-inline: .8rem; }
+  .festival-cabecalho { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .festival-cabecalho__titulo { grid-column: 1; grid-row: 1; }
+  .festival-cabecalho__cartaz { grid-column: 1; grid-row: 2; width: 90%; justify-self: center; }
+  .festival-cabecalho__resumo { grid-column: 1; grid-row: 3; }
+  .festival-cabecalho:not(:has(.festival-cabecalho__cartaz)) .festival-cabecalho__resumo { grid-row: 2; }
+  .md-typeset .festival-cabecalho h1 { font-size: 2.5rem; }
+  .md-typeset .festival-subtitulo { font-size: .85rem; }
+  .md-typeset .festival-ficha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .festival-ficha > div { margin: 0; }
+  .festival-ficha > div:nth-child(-n+2) dd { font-size: .9rem; }
+  .md-typeset .festival-ficha dd { font-size: .8rem; }
+  .festival-actuacao__conteudo { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .md-typeset .festival-actuacao h3 { font-size: 1.25rem; }
+  .md-typeset .festival-faixa__ouvir { min-height: 2.2rem; padding-inline: .6rem; }
+}

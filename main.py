@@ -340,7 +340,10 @@ def on_post_page_macros(env):
              f"docs/{_fest.pagina}", _no_repositorio(env.conf, f"docs/{_fest.pagina}")),
             ("Nomes dos prémios", "catalogo/premios.yaml", _no_repositorio(env.conf, "catalogo/premios.yaml")),
         ]
-        _fim_da_pagina = _navegacao.onde_corrigir(_itens, _contribuir) + _fim_da_pagina
+        _fim_da_pagina = (
+            '<details class="festival-corrigir"><summary>Encontraste um erro?</summary>'
+            + _navegacao.onde_corrigir(_itens, _contribuir) + '</details>' + _fim_da_pagina
+        )
 
     # Página de um ano de festivais: resumo (festivais, prémios, músicas tocadas).
     _ano = re.match(r"^actuacoes/festivais/(\d{4})/index\.md$", caminho)
@@ -351,8 +354,7 @@ def on_post_page_macros(env):
     # Página de um festival: ficha, noites e prémios a partir dos dados do topo.
     festival = _FESTIVAIS.get("por_pagina", {}).get(caminho)
     if festival is not None:
-        bloco = _festivais_dados.corpo_festival(festival, _FESTIVAIS["ctx"])
-        env.markdown = _festivais_dados.inserir(env.markdown, bloco)
+        env.markdown = _festivais_dados.montar_pagina(env.markdown, festival, _FESTIVAIS["ctx"])
         env.markdown = env.markdown.rstrip() + _fim_da_pagina
         return
 

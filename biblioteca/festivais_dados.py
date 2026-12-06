@@ -178,13 +178,37 @@ def _item_md(item: dict, noite: dict, ctx: Contexto) -> str:
     return nome
 
 
-def corpo_festival(f: Festival, ctx: Contexto) -> str:
-    """Markdown da ficha, das noites e dos prémios de um festival."""
+def _faixa_alinhamento(item: dict, noite: dict, ctx: Contexto) -> str:
+    """Nome da música e acesso à gravação são dois destinos independentes."""
+    nomes = []
+    for slug in musicas_de(item):
+        titulo = ctx.titulo_musica(slug)
+        nomes.append(f'<a href="{escape(ctx.url(f"musicas/{slug}/index.md"), quote=True)}">{escape(titulo)}</a>' if titulo else escape(slug))
+    nome = " + ".join(nomes) or escape(str(item.get("titulo") or "?"))
+    nota = f'<small>{escape(str(item["nota"]))}</small>' if item.get("nota") else ""
+    gravacao = ""
+    url = str(item.get("url") or "")
+    rotulo = "Spotify" if "spotify" in url else "Vídeo"
+    if not url and item.get("t") is not None and noite.get("video"):
+        t = int(item["t"])
+        url = _url_video(str(noite["video"]), t)
+        rotulo = _minutos(t)
+    if url:
+        nome_audio = " + ".join(ctx.titulo_musica(slug) or slug for slug in musicas_de(item)) or str(item.get("titulo") or "gravação")
+        gravacao = (f'<a class="festival-faixa__ouvir" href="{escape(url, quote=True)}" target="_blank" rel="noopener" '
+                    f'aria-label="Ouvir {escape(nome_audio, quote=True)} ({escape(rotulo, quote=True)})"><span aria-hidden="true">▶</span> {escape(rotulo)}</a>')
+    return f'<li><div class="festival-faixa__nome">{nome}{nota}</div>{gravacao}</li>'
+
+
+def corpo_festival(f: Festival, ctx: Contexto, cartaz: str = "") -> str:
+    """Página de arquivo: cartaz, contexto, prémios e registo de cada actuação."""
+    from markdown.extensions.toc import slugify
+
     d = f.dados
     linhas = []
 
     def linha(rotulo: str, valor: str) -> None:
-        linhas.append(f"<tr><th>{rotulo}</th><td>{valor}</td></tr>")
+        linhas.append(f"<div><dt>{rotulo}</dt><dd>{valor}</dd></div>")
 
     if d.get("datas"):
         linha("Datas", escape(str(d["datas"])))
@@ -196,46 +220,29 @@ def corpo_festival(f: Festival, ctx: Contexto) -> str:
             org = f'<a href="{escape(str(d["organizadora_url"]), quote=True)}">{org}</a>'
         linha("Organização", org)
     if d.get("ensaiador"):
-        linha("Ensaiador", escape(" e ".join(str(x) for x in d["ensaiador"])))
-    if d.get("stream"):
-        links = ", ".join(
-            f'<a href="{escape(str(s["url"]), quote=True)}">{escape(str(s.get("titulo") or "Ver"))}</a>'
-            for s in d["stream"]
-        )
-        linha("Transmissão", links)
-    if d.get("participacao") == "extra-concurso":
-        linha("Participação", "Extra-concurso")
-    elif d.get("participacao") == "online":
-        linha("Participação", "Online")
-    out = []
-    if linhas:
-        out.append('<table class="ficha ficha--festival">' + "".join(linhas) + "</table>")
+        linha("Direcção musical", escape(" e ".join(str(x) for x in d["ensaiador"])))
+    if d.get("participacao") in ("extra-concurso", "online"):
+        linha("Participação", "Extra-concurso" if d["participacao"] == "extra-concurso" else "Online")
 
-    if f.noites:
-        out.append("## Espectáculo")
-        for n in f.noites:
-            titulo = str(n.get("nome") or "Actuação")
-            if n.get("data"):
-                titulo = f"[{_data(n['data'])}] {titulo}"
-            out.append(f"### {titulo}")
-            if n.get("local"):
-                out.append(f"- Local: {n['local']}")
-            if n.get("video"):
-                v = str(n["video"])
-                out.append("#### Vídeo da Actuação")
-                out.append(
-                    f'<div class="video-youtube" data-id="{escape(v, quote=True)}">'
-                    f'<a href="{_url_video(v)}">Ver o vídeo no YouTube</a></div>'
-                )
-            if n.get("alinhamento"):
-                out.append("#### Alinhamento da Actuação")
-                out.append("\n".join(f"{i}. {_item_md(it, n, ctx)}" for i, it in enumerate(n["alinhamento"], 1)))
-            if n.get("notas"):
-                out.append(str(n["notas"]))
+    out = ['<div class="festival-pagina" markdown="1">',
+           '<div class="festival-cabecalho" markdown="1">',
+           '<div class="festival-cabecalho__titulo" markdown="1">',
+           f'<p class="festival-edicao">{escape(f.ano)}</p>',
+           f'# {escape(f.curto)}']
+    if f.nome != f.curto:
+        completo = f.nome.removeprefix(f.curto).lstrip(" –—-")
+        out.append(f'<p class="festival-subtitulo">{escape(completo)}</p>')
+    out.append('</div>')
+    if cartaz:
+        out.extend(['<div class="festival-cabecalho__cartaz" markdown="1">', cartaz,
+                    '<p class="festival-cartaz-nota">Ampliar cartaz</p>', '</div>'])
+    out.append('<div class="festival-cabecalho__resumo" markdown="1">')
+    if linhas:
+        out.append('<dl class="festival-ficha">' + "".join(linhas) + '</dl>')
 
     premios = f.premios
     if premios is not None or d.get("participacao"):
-        out.append("## Prémios")
+        out.extend(['<section class="festival-resultados" markdown="1">', "## Prémios"])
         if premios:
             itens = "".join(
                 f'<li class="premio-item premio-item--{nivel_premio(p) or "normal"}">{premio_html(p)}</li>'
@@ -246,7 +253,62 @@ def corpo_festival(f: Festival, ctx: Contexto) -> str:
             out.append("Participação extra-concurso.")
         else:
             out.append("Nenhum prémio.")
+        out.append('</section>')
+    if f.noites:
+        out.append('<a class="festival-ver-actuacoes" href="#espectaculo">Ver actuações <span aria-hidden="true">↓</span></a>')
+    out.extend(['</div>', '</div>'])
+
+    if f.noites:
+        links = "".join(f'<a href="#actuacao-{i}">{escape(str(n.get("nome") or "Actuação"))}</a>' for i, n in enumerate(f.noites, 1))
+        out.append(f'<nav class="festival-programa" aria-label="Ir para a atuação"><span class="festival-programa__rotulo">Ir para a atuação</span>{links}</nav>')
+    if d.get("stream"):
+        links = "".join(
+            f'<a href="{escape(str(v["url"]), quote=True)}">{escape(str(v.get("titulo") or "Ver transmissão"))}</a>'
+            for v in d["stream"]
+        )
+        out.append('<div class="festival-transmissoes"><span>Transmissões completas</span>' + links + '</div>')
+
+    if f.noites:
+        out.append("## Espectáculo")
+        for i, n in enumerate(f.noites, 1):
+            out.append(f'<section class="festival-actuacao" id="actuacao-{i}" markdown="1">')
+            titulo = str(n.get("nome") or "Actuação")
+            # As âncoras antigas continuam a chegar à mesma actuação.
+            if n.get("data"):
+                antigo = slugify(f"[{_data(n['data'])}] {titulo}", "-")
+                out.append(f'<span id="{escape(antigo, quote=True)}" class="festival-ancora"></span>')
+                out.append(f'<p class="festival-actuacao__data">{escape(_data(n["data"]))}</p>')
+            out.append(f"### {escape(titulo)}")
+            if n.get("local"):
+                out.append(f'<p class="festival-actuacao__local">{escape(str(n["local"]))}</p>')
+            out.append('<div class="festival-actuacao__conteudo" markdown="1">')
+            if n.get("video"):
+                v = str(n["video"])
+                out.extend(['<div class="festival-actuacao__video" markdown="1">',
+                    f'<div class="video-youtube" data-id="{escape(v, quote=True)}">'
+                    f'<a href="{_url_video(v)}">Ver o vídeo no YouTube</a></div>', '</div>'])
+            if n.get("alinhamento"):
+                faixas = "".join(_faixa_alinhamento(it, n, ctx) for it in n["alinhamento"])
+                out.append('<div class="festival-alinhamento"><p class="festival-alinhamento__titulo">Alinhamento</p>'
+                           f'<ol>{faixas}</ol></div>')
+            out.append('</div>')
+            if n.get("notas"):
+                out.append(str(n["notas"]))
+            out.append('</section>')
+    out.append('</div>')
     return "\n\n".join(out)
+
+
+def montar_pagina(markdown: str, f: Festival, ctx: Contexto) -> str:
+    """Reaproveita o cartaz original (incluindo lightbox) e preserva as notas livres."""
+    figura = re.search(r'<figure\b[^>]*class=[\"\'][^\"\']*\bcartaz\b[^\"\']*[\"\'][^>]*>.*?</figure>', markdown, re.S)
+    cartaz = figura.group() if figura else ""
+    if figura:
+        markdown = markdown[:figura.start()] + markdown[figura.end():]
+    bloco = corpo_festival(f, ctx, cartaz)
+    if _H1.search(markdown):
+        return _H1.sub(lambda _: bloco, markdown, count=1)
+    return bloco + "\n\n" + markdown
 
 
 def inserir(markdown: str, bloco: str) -> str:

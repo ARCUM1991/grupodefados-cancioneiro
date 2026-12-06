@@ -68,18 +68,20 @@ def test_ler_e_carregar(tmp_path: Path):
 def test_corpo_do_festival(tmp_path: Path):
     ciclone = fd.carregar(_docs(tmp_path))[0]
     md = fd.corpo_festival(ciclone, CTX)
-    assert "<tr><th>Cidade</th><td>Angra do Heroísmo, Açores</td></tr>" in md
+    assert "<div><dt>Cidade</dt><dd>Angra do Heroísmo, Açores</dd></div>" in md
     assert '<a href="https://exemplo.pt/tusa">TUSA</a>' in md
-    assert "<td>Farruko e Benigni</td>" in md
-    assert "### [20/04/2024] Noite de Espectáculo (Sábado)" in md
+    assert "<dd>Farruko e Benigni</dd>" in md
+    assert "### Noite de Espectáculo (Sábado)" in md
+    assert 'id="20042024-noite-de-espectaculo-sabado"' in md
     assert '<div class="video-youtube" data-id="abcdefghijk">' in md
     # minuto do vídeo e ligação para a música
-    assert "[1:59](https://www.youtube.com/watch?v=abcdefghijk&t=119s)" in md
-    assert "| [Sonho](/raiz/musicas/sonho/)" in md
+    assert 'href="https://www.youtube.com/watch?v=abcdefghijk&amp;t=119s"' in md
+    assert '>▶</span> 1:59</a>' in md
+    assert '<a href="/raiz/musicas/sonho/">Sonho</a>' in md
     # medley: as duas músicas
-    assert "[Nem às Paredes Confesso](/raiz/musicas/nem-as-paredes/) + [Adeus é Sempre Adeus](/raiz/musicas/adeus/)" in md
+    assert '<a href="/raiz/musicas/nem-as-paredes/">Nem às Paredes Confesso</a> + <a href="/raiz/musicas/adeus/">Adeus é Sempre Adeus</a>' in md
     # sem página: título e ligação própria
-    assert "[Spotify](https://open.spotify.com/track/x)" in md and "| Odessa Bulgarish" in md
+    assert 'href="https://open.spotify.com/track/x"' in md and 'Odessa Bulgarish' in md
     assert (
         '<li class="premio-item premio-item--destaque">'
         '<span class="premio premio--destaque">Tuna Mais Tuna (Prémio Mestre Tuso)</span></li>'
@@ -249,3 +251,41 @@ def test_lethes_2024_conta_apenas_como_tuna_mais_tuna():
     assert 'palmares-cartao--maior' not in categorias
     assert 'palmares-cartao--destaque' in categorias
     assert categorias.count('Tuna Mais Tuna (Grande Prémio XXII Lethes)') == 1
+
+
+def test_pagina_festival_preserva_cartaz_notas_e_ordem(tmp_path: Path):
+    f = fd.carregar(_docs(tmp_path))[0]
+    cartaz = '<figure markdown class="cartaz">\n![Cartaz](cartaz.jpg){width=500}\n</figure>'
+    original = '# Título antigo\n\n' + cartaz + '\n\n## Notas\n\nTexto livre e [ligação](https://exemplo.pt).\n'
+    md = fd.montar_pagina(original, f, CTX)
+    assert md.count(cartaz) == 1
+    assert '# Título antigo' not in md
+    assert md.count('# XVI Ciclone\n') == 1
+    assert md.index('## Prémios') < md.index('## Espectáculo') < md.index('## Notas')
+    assert 'Texto livre e [ligação](https://exemplo.pt).' in md
+    assert '#### Vídeo da Actuação' not in md
+    assert '#### Alinhamento da Actuação' not in md
+    assert 'data-id="abcdefghijk"' in md
+    assert 'watch?v=abcdefghijk&amp;t=119s' in md
+
+
+def test_pagina_festival_sem_cartaz_noites_ou_premios():
+    f = fd.Festival('1990', 'x', 'x.md', {'nome': 'Festival X', 'cidade': 'Braga'})
+    md = fd.montar_pagina('# Festival X\n\n## Notas\n\nMemória da edição.', f, CTX)
+    assert '# Festival X' in md and 'Memória da edição.' in md
+    assert 'festival-cabecalho__cartaz' not in md
+    assert '## Espectáculo' not in md
+    assert '## Prémios' not in md
+    assert 'Ver actuações' not in md
+    assert 'Braga' in md
+
+
+def test_faixa_separa_musica_e_gravacao_e_escapa_texto():
+    item = {'musica': 'sonho', 't': 0, 'nota': '<ensaio>'}
+    html = fd._faixa_alinhamento(item, {'video': 'abcdefghijk'}, CTX)
+    assert 'href="/raiz/musicas/sonho/"' in html
+    assert 'href="https://www.youtube.com/watch?v=abcdefghijk"' in html
+    assert 'Ouvir Sonho (0:00)' in html
+    assert '&lt;ensaio&gt;' in html
+    assert '<ensaio>' not in html
+    assert 'festival-faixa__ouvir' not in fd._faixa_alinhamento({'titulo': 'Homenagem'}, {}, CTX)
