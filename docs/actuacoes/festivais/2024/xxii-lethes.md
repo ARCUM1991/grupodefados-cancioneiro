@@ -36,6 +36,8 @@ festival:
       t: 918
     - musica: adeus-e-sempre-adeus
       t: 1338
+  # O prémio único recebe ambas as bordas no cartaz; o palmarés mantém Tuna Mais Tuna.
+  destaques_cartaz: [Melhor Tuna, Tuna Mais Tuna]
   premios:
   - Tuna Mais Tuna (Grande Prémio XXII Lethes)
 ---

@@ -102,3 +102,75 @@ def test_cartazes_das_paginas_de_festival():
             sem_alt.append(p.name)
     assert not sem_barra, f"caminho do cartaz sem '/': {sem_barra}"
     assert not sem_alt, f"cartaz sem texto alternativo: {sem_alt}"
+
+
+def test_todos_os_festivais_por_ano():
+    from biblioteca import festivais_dados
+    from html.parser import HTMLParser
+
+    class Pagina(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.ids, self.ligacoes, self.procuras = [], [], []
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if 'id' in attrs:
+                self.ids.append(attrs['id'])
+            if tag == 'a':
+                self.ligacoes.append(attrs['href'])
+            if 'data-procura' in attrs:
+                self.procuras.append(attrs['data-procura'])
+
+    docs = Path(__file__).resolve().parents[1] / 'docs'
+    dados = festivais_dados.carregar(docs)
+    pagina = Pagina()
+    pagina.feed(festivais.por_ano(dados, docs, '/manual'))
+    assert pagina.ids == [f'ano-{ano}' for ano in sorted({f.ano for f in dados}, reverse=True)]
+    assert len(pagina.procuras) == len(dados)
+    assert [u for u in pagina.ligacoes if u.startswith('#')] == [f'#{i}' for i in pagina.ids]
+    for f in dados:
+        assert pagina.ligacoes.count(f'/manual/{festivais.url_de(f.pagina)}') == 1
+
+
+def test_meses_dos_festivais():
+    from biblioteca.festivais_dados import Festival
+    f = Festival('2024', 'x', 'x.md', {'datas': '31 de Maio a 2 de Junho de 2024'})
+    assert festivais.meses_do_festival(f) == 'Maio–Junho'
+    f.dados = {'noites': [{'data': '2024-04-18'}, {'data': '2024-04-19'}]}
+    assert festivais.meses_do_festival(f) == 'Abril'
+    f.dados = {'noites': [{'data': '2023-04-18'}]}
+    assert festivais.meses_do_festival(f) == ''
+    f.dados = {}
+    assert festivais.meses_do_festival(f) == ''
+
+
+def test_data_da_edicao_e_ordenacao():
+    from biblioteca.festivais_dados import Festival
+    f = Festival('2024', 'x', 'x.md', {'datas': '31 de Maio a 2 de Junho de 2024',
+                                     'noites': [{'data': '2023-12-01'}]})
+    assert festivais.data_do_festival(f) == '2024-05-31'
+    f.dados = {'datas': '8 a 9 de Novembro de 2024'}
+    assert festivais.data_do_festival(f) == '2024-11-08'
+    f.dados = {'datas': 'Abril de 2024'}
+    assert festivais.data_do_festival(f) == '2024-04-01'
+    f.dados = {'datas': '2007', 'noites': [{'data': '2007-12-01'}]}
+    assert festivais.data_do_festival(f) == ''
+    cedo = Festival('2024', 'cedo', 'cedo.md', {'nome': 'Festival cedo', 'datas': '1 de Março de 2024'})
+    tarde = Festival('2024', 'tarde', 'tarde.md', {'nome': 'Festival tarde', 'datas': '1 de Novembro de 2024'})
+    html = festivais.por_ano([f, cedo, tarde], Path('/tmp'), '')
+    assert html.index('href="/tarde/') < html.index('href="/cedo/') < html.index('href="/x/')
+
+
+def test_bordas_dos_premios_e_excepcao_visual_lethes():
+    from biblioteca.festivais_dados import Festival, carregar
+    f = Festival('2024', 'x', 'x.md', {'premios': ['2ª Melhor Tuna']})
+    assert festivais.destaques_do_festival(f) == ()
+    f.dados['premios'] = ['Melhor Tuna', 'Tuna Mais Tuna (Prémio especial)']
+    assert festivais.destaques_do_festival(f) == ('maior', 'destaque')
+    docs = Path(__file__).resolve().parents[1] / 'docs'
+    lethes = next(f for f in carregar(docs) if f.ano == '2024' and f.slug == 'xxii-lethes')
+    assert festivais.destaques_do_festival(lethes) == ('maior', 'destaque')
+    assert lethes.premios == ['Tuna Mais Tuna (Grande Prémio XXII Lethes)']
+    html = festivais.por_ano([lethes], docs, '')
+    assert 'cartazes__capa--maior cartazes__capa--destaque' in html

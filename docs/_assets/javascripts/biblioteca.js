@@ -1205,6 +1205,10 @@
       el.dataset.ligado = "1";
       listaDeMusicas(el);
     });
+    document.querySelectorAll(".festivais-anos:not([data-ligado])").forEach((el) => {
+      el.dataset.ligado = "1";
+      festivaisPorAno(el);
+    });
     manterAncora();
   }
 
@@ -1222,6 +1226,85 @@
   // botão ficava por cima do título a que se queria chegar. Enquanto a
   // âncora está presa, o botão não aparece; depois volta ao normal.
   let largarAncora = null;
+  function festivaisPorAno(el) {
+    const seccoes = [...el.querySelectorAll(".festivais-anos__seccao")];
+    const links = [...el.querySelectorAll(".festivais-anos__nav a")];
+    const campo = el.querySelector("input");
+    const barra = el.querySelector(".festivais-anos__nav");
+    const anoVivo = document.createElement("span");
+    anoVivo.className = "festivais-anos__ano-vivo";
+    anoVivo.setAttribute("aria-hidden", "true");
+    el.append(anoVivo);
+    let ponteiro = null;
+    let escolhido = null;
+    const marcar = (link) => links.forEach((a) => {
+      if (a === link) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+    const irPara = (y) => {
+      const visiveis = links.filter((a) => !a.hidden);
+      const link = visiveis.find((a) => y < a.getBoundingClientRect().bottom) || visiveis.at(-1);
+      if (!link || link === escolhido) return;
+      const seccao = document.getElementById(link.hash.slice(1));
+      if (!seccao) return;
+      escolhido = link;
+      const margem = parseFloat(getComputedStyle(seccao).scrollMarginTop) || 0;
+      window.scrollTo({ top: seccao.getBoundingClientRect().top + scrollY - margem, behavior: "instant" });
+      anoVivo.textContent = seccao.id.slice(4);
+      marcar(link);
+    };
+    const largar = () => {
+      const id = ponteiro;
+      ponteiro = null;
+      escolhido = null;
+      el.classList.remove("festivais-anos--a-escolher");
+      if (id !== null && barra.hasPointerCapture(id)) barra.releasePointerCapture(id);
+    };
+    barra.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      e.preventDefault();
+      ponteiro = e.pointerId;
+      barra.setPointerCapture(ponteiro);
+      el.classList.add("festivais-anos--a-escolher");
+      irPara(e.clientY);
+    });
+    barra.addEventListener("pointermove", (e) => {
+      if (e.pointerId === ponteiro) irPara(e.clientY);
+    });
+    barra.addEventListener("pointerup", largar);
+    barra.addEventListener("pointercancel", largar);
+    barra.addEventListener("lostpointercapture", largar);
+    // O teclado mantém as âncoras; o gesto já fez a deslocação.
+    barra.addEventListener("click", (e) => { if (e.detail) e.preventDefault(); });
+    const atualizar = () => {
+      const termos = semAcentos(campo.value).split(/\s+/).filter(Boolean);
+      let total = 0;
+      seccoes.forEach((seccao, i) => {
+        let n = 0;
+        seccao.querySelectorAll("li[data-procura]").forEach((item) => {
+          item.hidden = !termos.every((t) => item.dataset.procura.includes(t));
+          if (!item.hidden) n++;
+        });
+        seccao.hidden = n === 0;
+        links[i].hidden = n === 0;
+        seccao.querySelector("h2 small").textContent = `${n} ${n === 1 ? "festival" : "festivais"}`;
+        total += n;
+      });
+      el.querySelector(".festivais-anos__vazio").hidden = total > 0;
+      el.querySelector("[role=status]").textContent = termos.length ? `${total} ${total === 1 ? "festival encontrado" : "festivais encontrados"}` : "";
+    };
+    campo.addEventListener("input", atualizar);
+    // O observador acompanha a leitura sem manter listeners de scroll entre páginas.
+    const observador = new IntersectionObserver((entradas) => {
+      if (!el.isConnected) { observador.disconnect(); return; }
+      const atual = entradas.find((entrada) => entrada.isIntersecting && !entrada.target.hidden);
+      if (!atual || ponteiro !== null) return;
+      marcar(links.find((a) => a.hash === `#${atual.target.id}`));
+    }, { rootMargin: "-20% 0px -65% 0px" });
+    seccoes.forEach((seccao) => observador.observe(seccao));
+    atualizar();
+  }
+
   function manterAncora() {
     largarAncora?.();
     const id = ancoraDoEndereco();

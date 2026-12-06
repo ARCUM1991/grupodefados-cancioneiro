@@ -77,7 +77,7 @@ def _miniatura(docs: Path, cartaz: str) -> str:
     return f"_assets/images/posters/{cartaz}"
 
 
-def _cartao(f: Festival, docs: Path, raiz: str) -> str:
+def _cartao(f: Festival, docs: Path, raiz: str, detalhes: tuple[str, ...] = (), destaques: tuple[str, ...] = ()) -> str:
     titulo = escape(f.titulo, quote=True)
     if f.cartaz:
         src = escape(f"{raiz}/{_miniatura(docs, f.cartaz)}", quote=True)
@@ -91,10 +91,25 @@ def _cartao(f: Festival, docs: Path, raiz: str) -> str:
         # sem cartaz: o nome do festival no lugar da imagem (em vez de mosaicos iguais)
         capa = f'<span class="cartazes__sem" aria-hidden="true">{escape(f.curto)}</span>'
     ano = f'<span class="cartazes__ano">{escape(f.ano)}</span>' if f.ano else ""
+    meta = "".join(f'<span class="cartazes__detalhe">{escape(t)}</span>' for t in detalhes if t)
+    classes = "".join(f" cartazes__capa--{nivel}" for nivel in destaques)
+    rotulos = {"maior": "Melhor Tuna", "destaque": "Tuna Mais Tuna"}
+    premios = " · ".join(rotulos[n] for n in destaques)
+    if premios:
+        titulo += " — " + premios
+    icones = {
+        "maior": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0V3Zm0 2H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4M12 14v5m-4 2h8m-7-2h6"/></svg>',
+        "destaque": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>',
+    }
+    etiquetas = (
+        '<span class="cartazes__distincoes">'
+        + "".join(f'<span class="cartazes__distincao cartazes__distincao--{n}">{icones[n]}<span>{rotulos[n]}</span></span>' for n in destaques)
+        + '</span>'
+    ) if destaques else ''
     return (
         f'<li><a href="{escape(f.url, quote=True)}" title="{titulo}">'
-        f'<span class="cartazes__capa">{capa}</span>'
-        f'<span class="cartazes__nome">{escape(f.curto)}</span>{ano}</a></li>'
+        f'<span class="cartazes__capa{classes}">{capa}{etiquetas}</span>'
+        f'<span class="cartazes__nome">{escape(f.curto)}</span>{ano}{meta}</a></li>'
     )
 
 
@@ -147,3 +162,104 @@ def transformar(markdown: str, pagina: str, docs: Path, raiz: str) -> str:
             saida.append(linha)
     fechar()
     return "\n".join(saida)
+
+
+_MESES = ("Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro")
+
+
+def meses_do_festival(f) -> str:
+    """Meses declarados nas datas; em falta, usa noites do ano desta edição."""
+    datas = str(f.dados.get("datas") or "")
+    meses = re.findall(r"\b(" + "|".join(_MESES) + r")\b", datas, re.I)
+    if meses:
+        return "–".join(dict.fromkeys(m.capitalize() for m in meses))
+    datas_iso = re.findall(r"\b" + re.escape(f.ano) + r"-(\d{2})-\d{2}\b", datas)
+    if not datas_iso:
+        datas_iso = [str(n.get("data", ""))[5:7] for n in f.noites
+                     if str(n.get("data", "")).startswith(f.ano + "-")]
+    return "–".join(_MESES[m - 1] for m in sorted({int(m) for m in datas_iso if m.isdigit() and 1 <= int(m) <= 12}))
+
+
+def data_do_festival(f) -> str:
+    """Ordena pela data da edição, sem usar datas copiadas de outros anos."""
+    from datetime import date
+
+    texto = str(f.dados.get("datas") or "")
+    anos = re.findall(r"\b(?:19|20)\d{2}\b", texto)
+    if not anos or f.ano in anos:
+        mes = re.search(r"\b(" + "|".join(_MESES) + r")\b", texto, re.I)
+        if mes:
+            numero = _MESES.index(mes.group().capitalize()) + 1
+            dia = re.search(r"\b(\d{1,2})\b", texto[:mes.start()])
+            try:
+                return date(int(f.ano), numero, int(dia.group()) if dia else 1).isoformat()
+            except ValueError:
+                pass
+        iso = re.search(re.escape(f.ano) + r"-\d{2}-\d{2}", texto)
+        if iso:
+            try:
+                return date.fromisoformat(iso.group()).isoformat()
+            except ValueError:
+                pass
+    datas = []
+    for noite in f.noites:
+        try:
+            d = date.fromisoformat(str(noite.get("data", "")))
+            if str(d.year) == f.ano:
+                datas.append(d.isoformat())
+        except ValueError:
+            pass
+    return min(datas, default="")
+
+
+def destaques_do_festival(f) -> tuple[str, ...]:
+    from .festivais_dados import nivel_premio
+
+    niveis = {nivel_premio(p) for p in (f.premios or [])}
+    # Distinções visuais não alteram as categorias nem os totais do palmarés.
+    niveis.update(nivel_premio(p) for p in f.dados.get("destaques_cartaz", []))
+    return tuple(n for n in ("maior", "destaque") if n in niveis)
+
+
+def por_ano(festivais, docs: Path, raiz: str) -> str:
+    """Todos os festivais, por ano, com âncoras e pesquisa na mesma grelha."""
+    from .navegacao import sem_acentos
+
+    grupos: dict[str, list] = {}
+    for festival in festivais:
+        grupos.setdefault(festival.ano, []).append(festival)
+    seccoes = []
+    for ano in sorted(grupos, reverse=True):
+        itens = []
+        for f in sorted(grupos[ano], key=lambda f: (data_do_festival(f), f.slug), reverse=True):
+            mes = meses_do_festival(f)
+            cidade = str(f.dados.get("cidade") or "")
+            organizadora = str(f.dados.get("organizadora") or "")
+            detalhes = (" · ".join(t for t in [mes, cidade] if t), organizadora)
+            cartao = _cartao(Festival(f.nome, f.curto, "", f"{raiz}/{url_de(f.pagina)}",
+                                     cartaz_de(docs / f.pagina)), docs, raiz, detalhes, destaques_do_festival(f))
+            procura = sem_acentos(" ".join([f.nome, f.ano, mes, cidade, organizadora, *(f.premios or [])]))
+            itens.append(cartao.replace("<li>", f'<li data-procura="{escape(procura, quote=True)}">', 1))
+        n = len(itens)
+        seccoes.append(
+            f'<section class="festivais-anos__seccao" id="ano-{ano}"><h2>{ano} '
+            f'<small>{n} {"festival" if n == 1 else "festivais"}</small></h2>'
+            f'<ul class="cartazes">{"".join(itens)}</ul></section>'
+        )
+    nav = '<nav class="festivais-anos__nav" aria-label="Ir para o ano">' + "".join(
+        f'<a href="#ano-{ano}" aria-label="Ir para {ano}" title="{ano}"'
+        + (' class="festivais-anos__marco"' if ano == max(grupos) or int(ano) % 10 == 0 else '')
+        + '>'
+        + (ano if ano == max(grupos) or int(ano) % 10 == 0 else '<span aria-hidden="true"></span>')
+        + '</a>' for ano in sorted(grupos, reverse=True)
+    ) + '</nav>'
+    return (
+        '<div class="festivais-anos">'
+        '<p class="festivais-anos__legenda"><span class="festivais-anos__legenda-maior">Melhor Tuna</span>'
+        '<span class="festivais-anos__legenda-destaque">Tuna Mais Tuna</span></p>'
+        '<label class="festivais-anos__procura">Procurar festivais'
+        '<input type="search" placeholder="Nome, ano, mês, cidade, tuna ou prémio" autocomplete="off"></label>'
+        '<p class="festivais-anos__resultado" role="status" aria-live="polite"></p>'
+        f'<div class="festivais-anos__corpo"><div>{"".join(seccoes)}</div>{nav}</div>'
+        '<p class="festivais-anos__vazio" hidden>Nenhum festival encontrado. Experimenta outra pesquisa.</p></div>'
+    )

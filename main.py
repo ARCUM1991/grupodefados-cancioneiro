@@ -214,7 +214,15 @@ def define_env(env):
 
     @env.macro
     def palmares():
-        return _festivais_dados.palmares(festivais, fctx, premios)
+        categorias = yaml.safe_load(Path("catalogo/categorias-premios.yaml").read_text(encoding="utf-8"))
+        grafias = yaml.safe_load(Path("catalogo/premios.yaml").read_text(encoding="utf-8"))
+        mapping = {
+            nome: categoria
+            for categoria, nomes in categorias.items()
+            for canonico in nomes
+            for nome in [canonico, *grafias.get(canonico, [])]
+        }
+        return _festivais_dados.palmares(festivais, fctx, list(categorias), mapping)
 
     def _miniatura_do_cartaz(f):
         from biblioteca import festivais as _fest
@@ -239,6 +247,11 @@ def define_env(env):
 
         cartazes = [src for src in map(_miniatura_do_cartaz, festivais) if src]
         return _inicio.cena_da_capa(cartazes[:30])
+
+    @env.macro
+    def festivais_por_ano():
+        from biblioteca import festivais as _fest
+        return _fest.por_ano(festivais, docs, base_path)
 
     @env.macro
     def todos_os_festivais():

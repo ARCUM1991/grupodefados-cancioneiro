@@ -1,6 +1,6 @@
 # Palmarés
 
-Os prémios que a Tuna trouxe dos festivais.
+Os prémios que a Tuna trouxe dos festivais, agrupados por categoria. Cada ocorrência conserva o nome original do prémio e a classificação obtida.
 
 {{ palmares() }}
 

@@ -294,18 +294,20 @@ def premio_html(p: str) -> str:
     return f'<span class="premio premio--{nivel}">{escape(p)}</span>'
 
 
-def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
-    """Contagem por prémio e lista por ano."""
-    contagem: dict[str, list[Festival]] = {}
+def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str], categorias: Optional[dict[str, str]] = None) -> str:
+    """Contagem por categoria, conservando cada prémio e a sua designação original."""
+    categorias = categorias or {}
+    contagem: dict[str, list[tuple[Festival, str]]] = {}
     for f in festivais:
         for p in f.premios or []:
-            contagem.setdefault(_premio_base(p), []).append(f)
+            base = _premio_base(p)
+            contagem.setdefault(categorias.get(base, base), []).append((f, p))
     if not contagem:
         return "_Ainda sem prémios registados._"
     pos = {p: i for i, p in enumerate(ordem)}
     chaves = sorted(contagem, key=lambda p: (pos.get(p, len(pos)), p))
     total = sum(len(v) for v in contagem.values())
-    premiados = {f.pagina for v in contagem.values() for f in v}
+    premiados = {f.pagina for v in contagem.values() for f, _ in v}
     numeros = (
         '<ul class="numeros">'
         f"<li><strong>{total}</strong> prémios</li>"
@@ -313,14 +315,16 @@ def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
         "</ul>"
     )
 
-    def anos(fs: list[Festival]) -> str:
+    def anos(fs: list[tuple[Festival, str]], categoria: str) -> str:
         # Um festival por pastilha, com o ano e o nome curto: o mesmo ano pode
         # repetir-se e, no telemóvel, o "title" (nome completo) não se vê.
         itens = "".join(
             f'<li><a href="{escape(ctx.url(f.pagina), quote=True)}" title="{escape(f.nome, quote=True)}">'
             f'<span class="palmares-anos__ano">{f.ano}</span> '
-            f'<span class="palmares-anos__nome">{escape(f.curto)}</span></a></li>'
-            for f in sorted(fs, key=lambda x: (x.ano, _primeira_data(x)))
+            f'<span class="palmares-anos__nome">{escape(f.curto)}</span>'
+            + (f'<small class="palmares-anos__premio">{escape(p)}</small>' if p != categoria else '')
+            + '</a></li>'
+            for f, p in sorted(fs, key=lambda x: (x[0].ano, _primeira_data(x[0])))
         )
         return f'<ul class="palmares-anos">{itens}</ul>'
 
@@ -337,7 +341,7 @@ def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
             tabela.append(
                 f'<section class="palmares-cartao palmares-cartao--{nivel_premio(p)}">'
                 f'<header class="palmares-cartao__topo">{premio_html(p)}{vezes(len(contagem[p]))}</header>'
-                f"{anos(contagem[p])}</section>"
+                f"{anos(contagem[p], p)}</section>"
             )
         tabela.append("</div>")
     if outros:
@@ -347,7 +351,7 @@ def palmares(festivais: list[Festival], ctx: Contexto, ordem: list[str]) -> str:
                 '<section class="palmares-linha">'
                 f'<header class="palmares-linha__topo"><span class="palmares-linha__nome">{escape(p)}</span>'
                 f"{vezes(len(contagem[p]))}</header>"
-                f"{anos(contagem[p])}</section>"
+                f"{anos(contagem[p], p)}</section>"
             )
         tabela.append("</div>")
 

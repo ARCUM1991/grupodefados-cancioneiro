@@ -212,3 +212,40 @@ def test_paginas_de_festival_sem_notas_de_manutencao():
         if "confirma-o" in p.read_text(encoding="utf-8")
     ]
     assert not vistas, vistas
+
+
+def test_categorias_cobrem_catalogo_sem_duplicados():
+    import yaml
+    raiz = Path(__file__).resolve().parents[1]
+    categorias = yaml.safe_load((raiz / 'catalogo/categorias-premios.yaml').read_text())
+    premios = yaml.safe_load((raiz / 'catalogo/premios.yaml').read_text())
+    nomes = [nome for grupo in categorias.values() for nome in grupo]
+    assert len(nomes) == len(set(nomes))
+    assert set(nomes) == set(premios)
+
+
+def test_palmares_agrupa_sem_perder_premios_nem_classificacoes():
+    f = fd.Festival(ano='2024', slug='x', pagina='actuacoes/festivais/2024/x.md', dados={
+        'nome': 'Festival X', 'premios': ['Melhor Bandeira', 'Melhor Porta-Estandarte (Prémio especial)', '2ª Melhor Pandeireta']})
+    mapping = {'Melhor Bandeira': 'Bandeira / Estandarte', 'Melhor Porta-Estandarte': 'Bandeira / Estandarte',
+               '2ª Melhor Pandeireta': 'Pandeireta'}
+    html = fd.palmares([f], CTX, ['Bandeira / Estandarte', 'Pandeireta'], mapping)
+    categorias = html.split('## Por ano')[0]
+    assert categorias.count('class="palmares-linha"') == 2
+    assert '<strong>3</strong> prémios' in categorias
+    assert '<strong>1</strong> festivais premiados' in categorias
+    assert '<strong>2</strong> vezes' in categorias
+    assert 'Melhor Porta-Estandarte (Prémio especial)</small>' in categorias
+    assert '2ª Melhor Pandeireta</small>' in categorias
+
+
+def test_lethes_2024_conta_apenas_como_tuna_mais_tuna():
+    docs = Path(__file__).resolve().parents[1] / 'docs'
+    f = next(f for f in fd.carregar(docs) if f.ano == '2024' and f.slug == 'xxii-lethes')
+    html = fd.palmares([f], CTX, ['Melhor Tuna', 'Tuna Mais Tuna'])
+    categorias = html.split('## Por ano')[0]
+    assert len(f.premios) == 1
+    assert '<strong>1</strong> prémios' in categorias
+    assert 'palmares-cartao--maior' not in categorias
+    assert 'palmares-cartao--destaque' in categorias
+    assert categorias.count('Tuna Mais Tuna (Grande Prémio XXII Lethes)') == 1
