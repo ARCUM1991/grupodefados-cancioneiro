@@ -175,3 +175,7 @@ body.palco .cifra-barra__auto { display: flex; }
 }
 [data-md-color-scheme="slate"] :is(.md-logo img, .inicio__topo img) { filter: none; }
 [data-md-color-scheme="default"] :is(.md-logo img, .inicio__topo img) { filter: invert(1); }
+
+/* A tonalidade ocupa o espaço livre do cartão como marca de contorno. */
+.md-typeset .lista-musicas__quadrado { --lm-q-tom: color-mix(in srgb, var(--gf-dourado), transparent 58%); }
+.md-typeset .lista-musicas__tom { top: .35rem; right: .5rem; font-size: 4rem; }

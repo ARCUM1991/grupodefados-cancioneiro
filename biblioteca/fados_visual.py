@@ -19,12 +19,15 @@ def indice(cat, root):
     def cartao(m):
         tipo = 'cd' if m.slug in cd else 'fora-cd'
         partes = []
-        if tons[m.slug][0]: partes.append(f"{tons[m.slug][1]}: {tons[m.slug][0]}")
         if m.slug in duracoes: partes.append(duracoes[m.slug])
         if m.ficha.get('musica'): partes.append(f"Música: {m.ficha['musica']}")
+        tonalidade, rotulo = tons[m.slug]
+        tom_decorativo = (f'<span class="lista-musicas__tom" aria-hidden="true" data-nota="{escape(tonalidade, quote=True)}">{escape(tonalidade)}</span>'
+                          f'<span class="md-visually-hidden">{escape(rotulo)}: {escape(tonalidade)}. </span>') if tonalidade else ''
+        etiqueta = '<span class="lista-musicas__tipo">No CD</span>' if tipo == 'cd' else ''
         procura = navegacao.sem_acentos(' '.join([m.titulo, *m.nomes_alternativos, *m.ficha.values()]))
         return (f'<a class="lista-musicas__quadrado" data-tipo="{tipo}" data-genero="{'instrumental' if m.instrumental else 'fado'}" data-procura="{escape(procura, quote=True)}" href="{root}/musicas/{m.slug}/">'
-                f'<span class="lista-musicas__tipo">{"No CD" if tipo == "cd" else "Fora do CD"}</span>'
+                f'{tom_decorativo}{etiqueta}'
                 f'<span class="lista-musicas__nome">{escape(m.titulo)}</span>'
                 f'<span class="lista-musicas__meta">{escape(" · ".join(partes))}</span></a>')
     def seccao(titulo, ms, ident=''):
