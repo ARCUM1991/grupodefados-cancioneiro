@@ -1,4 +1,4 @@
-site_name: Grupo de Fados da ARCUM
+site_name: Cancioneiro
 site_url: !ENV [SITE_URL, 'https://cancioneiro.grupodefados.arcum.pt/']
 site_author: Grupo de Fados da ARCUM
 site_description: Letras, cifras, tablaturas e guias de ensaio do Grupo de Fados da ARCUM.

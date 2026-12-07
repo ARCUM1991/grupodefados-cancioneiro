@@ -1,13 +1,13 @@
 ---
-title: Grupo de Fados da ARCUM
+title: Cancioneiro do Grupo de Fados
 hide: [navigation, toc]
 ---
 
 <div class="inicio" markdown="0">
 <div class="inicio__capa">
 {{ cena_da_capa() }}
-<div class="inicio__topo"><img class="sem-lightbox" src="_assets/images/grupo-de-fados.jpg" alt="" width="112" height="112"><span>Grupo de Fados da ARCUM</span></div>
-<h1><span class="inicio__linha"><span>Grupo de Fados</span></span> <span class="inicio__linha"><span>da ARCUM</span></span></h1>
+<div class="inicio__topo"><img class="sem-lightbox" src="_assets/images/grupo-de-fados.jpg" alt="Grupo de Fados da ARCUM" width="112" height="112"></div>
+<h1><span class="inicio__linha"><span>Cancioneiro</span></span> <span class="inicio__linha"><span>do Grupo</span></span> <span class="inicio__linha"><span>de Fados</span></span></h1>
 <p>As músicas, as cifras e as guias do grupo, num só sítio.</p>
 {{ localizador() }}
 <nav class="inicio__atalhos" aria-label="Atalhos"><a href="musicas/">Músicas</a><a href="actuacoes/">Actuações</a><a href="instrumentos/">Guias e instrumentos</a></nav>
