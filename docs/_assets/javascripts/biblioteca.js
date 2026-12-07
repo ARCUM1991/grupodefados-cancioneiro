@@ -263,11 +263,7 @@
     else fn();
   };
 
-  // A página Músicas (biblioteca/lista_musicas.py). As três ordenações vêm
-  // construídas e o CSS mostra a de <html data-ordem-musicas>, que o <head>
-  // já pôs antes de a página se desenhar (overrides/main.html): aqui só se
-  // mudam os botões, a escolha guardada, a procura e o tipo.
-  const ORDENS = ["palco", "az"];
+  // Lista de músicas sempre em A–Z, com pesquisa e filtros combinados.
   // Igual a navegacao.sem_acentos (Python), que faz o data-procura dos quadrados:
   // sem acentos e com a pontuação trocada por espaços, para «Tank!» ou
   // «Amor, vida» escritos tal como estão encontrarem a música.
@@ -280,9 +276,7 @@
       .replace(/\s+/g, " ")
       .trim();
   function listaDeMusicas(el) {
-    const raiz = document.documentElement;
     const caixas = [...el.querySelectorAll(".lista-musicas__procura input")];
-    const ordens = [...el.querySelectorAll(".lista-musicas__ordens button")];
     const tipos = [...el.querySelectorAll(".lista-musicas__tipos button")];
     const descricao = el.querySelector(".lista-musicas__descricao");
     const vazio = el.querySelector(".lista-musicas__vazio");
@@ -307,11 +301,10 @@
       presa();
     }
 
-    const ordemActual = () => (ORDENS.includes(raiz.dataset.ordemMusicas) ? raiz.dataset.ordemMusicas : "palco");
     const aplicar = () => {
       const termos = paraProcura(caixas[0] ? caixas[0].value : "").split(" ").filter(Boolean);
       quadrados.forEach((q) => {
-        q.hidden = !(termos.every((t) => q.dataset.procura.includes(t)) && (!tipo || q.dataset.tipo === tipo));
+        q.hidden = !(termos.every((t) => q.dataset.procura.includes(t)) && (!tipo || q.dataset.tipo === tipo || q.dataset.genero === tipo));
       });
       vistas.forEach((v) =>
         v.querySelectorAll(".lista-musicas__seccao").forEach((s) => {
@@ -326,7 +319,7 @@
         const s = document.getElementById(a.hash.slice(1));
         a.hidden = !s || s.hidden;
       });
-      const vista = vistas.find((v) => v.dataset.ordem === ordemActual());
+      const vista = vistas.find((v) => v.dataset.ordem === "az");
       const n = vista ? vista.querySelectorAll(".lista-musicas__quadrado:not([hidden])").length : 0;
       vazio.hidden = n > 0;
       return n;
@@ -339,12 +332,6 @@
         if (resultado) resultado.textContent = n ? `${n} ${n === 1 ? "música" : "músicas"}` : vazio.textContent;
       }, 700);
     };
-    const mostrarOrdem = (o) => {
-      if (o === "palco") delete raiz.dataset.ordemMusicas;
-      else raiz.dataset.ordemMusicas = o;
-      ordens.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ordem === o)));
-      aplicar();
-    };
     const escolherTipo = (b) => {
       tipo = b.dataset.tipo;
       tipos.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
@@ -353,12 +340,6 @@
       descricao.textContent = b.dataset.descricao || "";
     };
 
-    ordens.forEach((b) =>
-      b.addEventListener("click", () => {
-        try { localStorage.setItem("tum-musicas-ordem", b.dataset.ordem); } catch (e) { /* sem armazenamento */ }
-        comTransicao(() => mostrarOrdem(b.dataset.ordem));
-      })
-    );
     // As duas caixas (a da faixa, no computador, e a da barra, no telemóvel)
     // dizem sempre o mesmo: quem roda o tablet não perde o que escreveu.
     caixas.forEach((c) =>
@@ -429,11 +410,12 @@
       });
     }
 
-    // Quem chega por /musicas/#original (a página inicial) vê logo esse tipo.
-    const pedido = ancoraDoEndereco();
+    // As ligações directas abrem o filtro escolhido; manter a antiga âncora do CD.
+    const ancora = ancoraDoEndereco();
+    const pedido = ancora === "no-cd" ? "cd" : ancora;
     const doPedido = pedido && tipos.find((b) => b.dataset.tipo === pedido);
     if (doPedido) escolherTipo(doPedido);
-    mostrarOrdem(ordemActual());
+    aplicar();
   }
 
   // Na página Músicas, «/» vai para a procura da lista e não para a pesquisa

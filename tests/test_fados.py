@@ -62,8 +62,24 @@ def test_repertoire_is_consolidated_by_album_membership():
     assert len(album.faixas) == len({f.slug for f in album.faixas}) == 12
     assert all(f.slug in cat.musicas for f in album.faixas)
     html = BeautifulSoup(fados_visual.indice(cat, ''), 'html.parser')
-    view = html.select_one('.lista-musicas__vista[data-ordem="palco"]')
+    view = html.select_one('.lista-musicas__vista[data-ordem="az"]')
     assert len(view.select('[data-tipo="cd"]')) == 12
     assert len(view.select('[data-tipo="fora-cd"]')) == 41
-    assert len({a['href'] for a in view.select('a')}) == 53
+    assert len({a['href'] for a in view.select('a.lista-musicas__quadrado')}) == 53
     assert 'Cancioneiro 2026' not in html.get_text()
+
+def test_music_filters_distinguish_instrumentals_from_missing_lyrics():
+    from biblioteca import fados_visual, navegacao
+    from bs4 import BeautifulSoup
+    cat = catalogo.carregar('catalogo')
+    html = BeautifulSoup(fados_visual.indice(cat, ''), 'html.parser')
+    assert [b.get_text(" ", strip=True) for b in html.select('.lista-musicas__tipos button')] == [
+        'Todas 53', 'CD: Serenata 12', 'Instrumental 12', 'Fado 41']
+    assert not html.select('.lista-musicas__ordens')
+    assert len(html.select('.lista-musicas__vista')) == 1
+    cards = html.select('.lista-musicas__quadrado')
+    titles = [a.select_one('.lista-musicas__nome').text for a in cards]
+    assert titles == sorted(titles, key=navegacao.sem_acentos)
+    assert html.select_one('a[href="/musicas/bailados-do-minho/"]')['data-genero'] == 'instrumental'
+    assert html.select_one('a[href="/musicas/bailados-do-minho/"]')['data-tipo'] == 'cd'
+    assert html.select_one('a[href="/musicas/coimbra-mae-e-madastra/"]')['data-genero'] == 'fado'

@@ -1,5 +1,6 @@
 slug: cancao
 titulo: Canção
+instrumental: true
 estado: por-classificar
 ficheiros:
 - tipo: tablatura
