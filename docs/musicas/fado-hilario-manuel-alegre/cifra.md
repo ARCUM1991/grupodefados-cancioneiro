@@ -1,6 +1,6 @@
-# Fado Hilário (Manuel Alegre / António Portugal) — cifra
+# Fado para um Amor Ausente — cifra
 
-<!-- Importada do PDF do Grupo de Fados; remover esta marca para preservar edições manuais. -->
+<!-- Título corrigido para Fado para um Amor Ausente; preservar edição manual. -->
 
 <div class="chords" data-source-page="16">
 

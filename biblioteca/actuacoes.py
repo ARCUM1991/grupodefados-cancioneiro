@@ -10,6 +10,18 @@ def carregar():
     return sorted(json.loads(Path('catalogo/actuacoes.json').read_text()),key=lambda e:e['data'],reverse=True)
 
 
+def fotografias_destaque():
+    """Selecção editorial de retratos e planos de instrumentos para a capa."""
+    ids = json.loads(Path('catalogo/fotografias-destaque.json').read_text())
+    fotos = {f['id']: f for e in carregar() for f in e['fotos']}
+    return [fotos[ident] for ident in ids]
+
+
+def foto_de_capa(e):
+    ids = {f['id'] for f in e['fotos']}
+    return next((f for f in fotografias_destaque() if f['id'] in ids), e['fotos'][0])
+
+
 def url(e, root):
     return f"{root}/actuacoes/{e['ano']}/{e['slug']}/"
 
@@ -24,7 +36,7 @@ def data(e):
 
 def capa(e, root):
     if e['fotos']:
-        return f'<img class="sem-lightbox" src="{imagem(e["fotos"][0],root)}" alt="" loading="lazy" width="960" height="640">'
+        return f'<img class="sem-lightbox" src="{imagem(foto_de_capa(e),root)}" alt="" loading="lazy" width="960" height="640">'
     return f'<span class="cartazes__sem">{escape(e["titulo"])}</span>'
 
 
@@ -68,8 +80,10 @@ def pagina(slug,root):
 
 def montra(root):
     events=[e for e in carregar() if e['data']]
-    fan=''.join(f'<a href="{url(e,root)}" title="{escape(e["titulo"],quote=True)}">{capa(e,root)}</a>' for e in events if e['fotos'])
-    # Cinco capas recentes, como o leque de cartazes do original.
+    escolhidas = {f['id'] for f in fotografias_destaque()}
+    destaques = [e for e in events if any(f['id'] in escolhidas for f in e['fotos'])]
+    fan=''.join(f'<a href="{url(e,root)}" title="{escape(e["titulo"],quote=True)}">{capa(e,root)}</a>' for e in destaques)
+    # Cinco actuações com retratos seleccionados, mantendo o leque do original.
     import re
     fan=''.join(re.findall(r'<a .*?</a>',fan)[:5])
     return f'<section class="montra__bloco montra__festivais"><div class="montra__leque">{fan}</div><a class="montra__principal" href="{root}/actuacoes/"><span class="montra__numero">{len(events)}</span><span class="montra__titulo">actuações</span><span class="montra__nota">serenatas, concertos e memórias do grupo</span></a><ul class="montra__tipos"><li><a href="{root}/actuacoes/">Explorar as fotografias por ano</a></li></ul></section>'

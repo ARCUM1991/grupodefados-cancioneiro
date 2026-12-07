@@ -33,7 +33,7 @@ def indice(cat, root):
     principal = [m for m in musicas if m.slug in cd]
     instrumentais = [m for m in musicas if m.instrumental]
     fados = [m for m in musicas if not m.instrumental]
-    fotos = [e['fotos'][0] for e in actuacoes.carregar() if e['fotos']][:3]
+    fotos = actuacoes.fotografias_destaque()[:3]
     leque = ''.join(f'<img src="{actuacoes.imagem(f,root)}" alt="" class="sem-lightbox">' for f in fotos)
     faixa = ('<div class="lista-musicas__faixa"><p class="lista-musicas__sobre">Grupo de Fados da ARCUM</p>'
              f'<h1 class="lista-musicas__titulo">Músicas</h1><span class="lista-musicas__total" aria-hidden="true">{len(musicas)}</span>'

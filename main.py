@@ -59,8 +59,7 @@ def define_env(env):
         return actuacoes.pagina(slug, root)
     @env.macro
     def cena_da_capa():
-        fotos = [actuacoes.imagem(e['fotos'][0], root)
-                 for e in actuacoes.carregar() if e['data'] and e['fotos']]
+        fotos = [actuacoes.imagem(f, root) for f in actuacoes.fotografias_destaque()]
         return inicio.cena_da_capa(fotos)
     @env.macro
     def montra():
