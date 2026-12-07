@@ -1,3 +1,12 @@
+// O body é partilhado pela navegação instantânea: o palco pertence à cifra.
+let palcoActual = null;
+const terminarPalco = () => palcoActual?.sair({ rolar: false });
+window.addEventListener("popstate", terminarPalco);
+window.addEventListener("pagehide", terminarPalco);
+document$.subscribe(() => {
+    if (palcoActual && !palcoActual.cifra.isConnected) terminarPalco();
+});
+
 // Imagens que abrem ampliadas (cartazes, partituras): o plugin glightbox só
 // lhes põe o endereço no primeiro carregamento. Com a navegação instantânea do
 // tema, as páginas seguintes ficavam com <a class="glightbox"> sem href: tocar
@@ -376,14 +385,19 @@ function barraDaCifra(cifra, md) {
     const pedirEcra = async () => {
         if (!("wakeLock" in navigator) || bloqueio) return;
         try {
-            bloqueio = await navigator.wakeLock.request("screen");
-            bloqueio.addEventListener("release", () => (bloqueio = null));
+            const pedido = await navigator.wakeLock.request("screen");
+            if (!emPalco || !cifra.isConnected) {
+                await pedido.release();
+                return;
+            }
+            bloqueio = pedido;
+            pedido.addEventListener("release", () => { if (bloqueio === pedido) bloqueio = null; });
         } catch (e) {
             bloqueio = null;
         }
     };
     const largarEcra = () => {
-        if (bloqueio) bloqueio.release();
+        if (bloqueio) bloqueio.release().catch(() => {});
         bloqueio = null;
     };
 
@@ -396,9 +410,10 @@ function barraDaCifra(cifra, md) {
     // página que esconde tudo o resto.
     let esquemaAntes = null;
     let tamanhoAntes = null;
-    const sairDoPalco = () => {
+    const sairDoPalco = ({ rolar = true } = {}) => {
         if (!emPalco) return;
         emPalco = false;
+        if (palcoActual?.cifra === cifra) palcoActual = null;
         document.body.classList.remove("palco");
         if (esquemaAntes !== null) document.body.setAttribute("data-md-color-scheme", esquemaAntes);
         if (tamanhoAntes !== null) {
@@ -409,9 +424,11 @@ function barraDaCifra(cifra, md) {
         palco.setAttribute("aria-pressed", "false");
         palco.setAttribute("aria-label", palco.title = "Modo palco: só a cifra, letra maior, ecrã sempre ligado");
         largarEcra();
-        cifra.scrollIntoView({ block: "start" });
+        if (rolar && cifra.isConnected) cifra.scrollIntoView({ block: "start" });
     };
     const entrarNoPalco = () => {
+        terminarPalco();
+        palcoActual = { cifra, sair: sairDoPalco };
         emPalco = true;
         esquemaAntes = document.body.getAttribute("data-md-color-scheme");
         tamanhoAntes = tamanho;

@@ -6,7 +6,7 @@ hide: [navigation, toc]
 <div class="inicio" markdown="0">
 <div class="inicio__capa">
 {{ cena_da_capa() }}
-<div class="inicio__topo"><img src="_assets/images/grupo-de-fados.png" alt="" width="112" height="72"><span>Grupo de Fados da ARCUM</span></div>
+<div class="inicio__topo"><img src="_assets/images/grupo-de-fados.jpg" alt="" width="112" height="112"><span>Grupo de Fados da ARCUM</span></div>
 <h1><span class="inicio__linha"><span>Grupo de Fados</span></span> <span class="inicio__linha"><span>da ARCUM</span></span></h1>
 <p>As músicas, as cifras e as guias do grupo, num só sítio.</p>
 {{ localizador() }}

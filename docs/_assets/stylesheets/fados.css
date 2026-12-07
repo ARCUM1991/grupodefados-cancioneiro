@@ -1,6 +1,6 @@
 /* Só as adaptações de conteúdo; estrutura, tipografia e cores vêm do original. */
-.md-header__button.md-logo img { width:3.3rem; height:2rem; object-fit:contain; background:white; padding:.1rem; border-radius:3px; }
-.md-typeset .inicio__topo img { width:5.6rem; height:3.6rem; object-fit:contain; padding:.25rem; background:white; border-radius:4px; }
+.md-header__button.md-logo img { width:2rem; height:2rem; object-fit:contain; background:#000; padding:0; border-radius:3px; }
+.md-typeset .inicio__topo img { width:5.6rem; height:5.6rem; object-fit:contain; padding:0; background:#000; border-radius:4px; }
 .ficheiro--drive iframe { width:100%; height:240px; border:0; background:#f5f5f3; }
 .ficheiro--drive:not([open]) iframe { display:none; }
 .md-typeset .lista-musicas__quadrado[data-tipo="cd"] { --lm-q-fundo:#c8102e; --lm-q-texto:#fff; --lm-q-suave:rgb(255 255 255 / 92%); }
@@ -29,62 +29,82 @@
 }
 .actuacoes .cartazes__capa::before { content: none; }
 
-/* Identidade do Grupo de Fados: carvão, azul-noite e dourado discreto. */
+/* Paletas editoriais: cores independentes do modo claro/escuro. */
 :root {
-  --gf-carvao: #202226;
-  --gf-azul-noite: #182b3d;
-  --gf-dourado: #c9ab72;
-  --gf-acento: #80612e;
-  /* Compatibilidade com os componentes visuais do projecto original. */
-  --tum-vermelho: var(--gf-azul-noite);
-  --tum-vermelho-escuro: #111f2d;
-  --tum-vermelho-vivo: #80612e;
-  --tum-tinta: var(--gf-carvao);
+ --gf-carvao: #202226;
+ --gf-azul-noite: #182b3d;
+ --gf-dourado: #c9ab72;
+ --gf-acento-claro: #80612e;
+ --gf-escuro-rgb: 25 28 33;
+ --gf-claro-rgb: 250 249 246;
+ --tum-vermelho: var(--gf-azul-noite);
+ --tum-vermelho-escuro: color-mix(in srgb, var(--gf-azul-noite), black 25%);
+ --tum-vermelho-vivo: var(--gf-acento-claro);
+ --tum-tinta: var(--gf-carvao);
 }
+:root[data-paleta="serenata"] { --gf-azul-noite: #182b3d; --gf-dourado: #c9ab72; --gf-acento-claro: #80612e; --gf-escuro-rgb: 25 28 33; --gf-claro-rgb: 250 249 246; }
+:root[data-paleta="grafite"] { --gf-azul-noite: #29282b; --gf-dourado: #d3c2a1; --gf-acento-claro: #756044; --gf-escuro-rgb: 27 26 28; --gf-claro-rgb: 250 248 244; }
+:root[data-paleta="bosque"] { --gf-azul-noite: #193b33; --gf-dourado: #c6b279; --gf-acento-claro: #70602e; --gf-escuro-rgb: 20 28 25; --gf-claro-rgb: 247 249 243; }
+:root[data-paleta="vinho"] { --gf-azul-noite: #482a36; --gf-dourado: #d8b09a; --gf-acento-claro: #85543d; --gf-escuro-rgb: 30 23 27; --gf-claro-rgb: 252 247 243; }
+:root[data-paleta="atlantico"] { --gf-azul-noite: #193a48; --gf-dourado: #aac7d2; --gf-acento-claro: #376879; --gf-escuro-rgb: 20 28 34; --gf-claro-rgb: 244 248 249; }
+
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #80612e;
-  --md-primary-fg-color--light: #c9ab72;
-  --md-primary-fg-color--dark: #182b3d;
-  --md-accent-fg-color: #80612e;
-  --md-accent-fg-color--transparent: rgb(128 97 46 / 12%);
-  --md-typeset-a-color: #80612e;
-  --md-default-bg-color: #faf9f6;
-  --tum-cabecalho: #faf9f6;
-  --tum-linha: #e4e1da;
-  --tum-fundo-suave: #f0eee8;
-  --md-footer-bg-color: #f0eee8;
-  --md-footer-bg-color--dark: #e8e5de;
+ --gf-acento: var(--gf-acento-claro);
+ --md-default-bg-color: rgb(var(--gf-claro-rgb));
+ --md-default-fg-color: #202226;
+ --md-default-fg-color--light: #55575a;
+ --md-accent-fg-color: var(--gf-acento-claro);
+ --tum-linha: color-mix(in srgb, var(--md-default-bg-color), var(--gf-azul-noite) 15%);
+ --tum-fundo-suave: color-mix(in srgb, var(--md-default-bg-color), var(--gf-azul-noite) 5%);
+ --tum-cabecalho-texto: #202226;
 }
 [data-md-color-scheme="slate"] {
-  --gf-acento: #d3b77f;
-  --md-primary-fg-color: #d3b77f;
-  --md-primary-fg-color--light: #e6cca0;
-  --md-primary-fg-color--dark: #182b3d;
-  --md-accent-fg-color: #e6cca0;
-  --md-accent-fg-color--transparent: rgb(211 183 127 / 14%);
-  --md-typeset-a-color: #d3b77f;
-  --md-default-bg-color: #191c21;
-  --md-default-fg-color: #f2efe8;
-  --md-default-fg-color--light: #bdbab3;
-  --tum-cabecalho: #191c21;
-  --tum-cabecalho-texto: #f2efe8;
-  --tum-linha: #363b43;
-  --tum-fundo-suave: #242930;
-  --md-footer-bg-color: #20252c;
-  --md-footer-bg-color--dark: #15181d;
+ --gf-acento: var(--gf-dourado);
+ --md-default-bg-color: rgb(var(--gf-escuro-rgb));
+ --md-default-fg-color: #f2efe8;
+ --md-default-fg-color--light: #c6c2bb;
+ --md-accent-fg-color: var(--gf-dourado);
+ --tum-linha: color-mix(in srgb, var(--md-default-bg-color), white 15%);
+ --tum-fundo-suave: color-mix(in srgb, var(--md-default-bg-color), white 5%);
+ --tum-cabecalho-texto: #f2efe8;
 }
-.inicio__capa { --cf: 250 249 246; --ct: 32 34 38; }
-[data-md-color-scheme="slate"] .inicio__capa { --cf: 25 28 33; --ct: 242 239 232; }
-.md-typeset .lista-musicas__quadrado[data-tipo="cd"] { --lm-q-fundo: #182b3d; --lm-q-texto: #fff; --lm-q-suave: #e0d4bd; }
-.md-typeset .lista-musicas__quadrado[data-tipo="fora-cd"] { --lm-q-fundo: #27292d; --lm-q-texto: #f7f5ef; --lm-q-suave: #d1cec6; }
-.md-typeset .lista-musicas__quadrado[data-tipo="cd"] .lista-musicas__tipo { color: #dec38f; }
+[data-md-color-scheme] {
+ --tum-vermelho-vivo: var(--gf-acento);
+ --md-primary-fg-color: var(--gf-acento);
+ --md-primary-fg-color--light: var(--gf-dourado);
+ --md-primary-fg-color--dark: var(--gf-azul-noite);
+ --md-accent-fg-color--transparent: color-mix(in srgb, var(--gf-acento), transparent 88%);
+ --md-typeset-a-color: var(--gf-acento);
+ --tum-cabecalho: var(--md-default-bg-color);
+ --md-footer-bg-color: var(--tum-fundo-suave);
+ --md-footer-bg-color--dark: var(--md-default-bg-color);
+}
+.inicio__capa { --cf: var(--gf-claro-rgb); --ct: 32 34 38; }
+[data-md-color-scheme="slate"] .inicio__capa { --cf: var(--gf-escuro-rgb); --ct: 242 239 232; }
+.md-typeset .lista-musicas__quadrado[data-tipo="cd"] { --lm-q-fundo: var(--gf-azul-noite); --lm-q-texto: #fff; --lm-q-suave: #e8e4dc; }
+.md-typeset .lista-musicas__quadrado[data-tipo="fora-cd"] { --lm-q-fundo: color-mix(in srgb, rgb(var(--gf-escuro-rgb)), white 5%); --lm-q-texto: #f7f5ef; --lm-q-suave: #d1cec6; }
+.md-typeset .lista-musicas__quadrado[data-tipo="cd"] .lista-musicas__tipo,
 .md-typeset .lista-musicas__sobre,
 .md-typeset .disco__sobre,
-.md-typeset .musica-capa__factos dt { color: #dec38f; }
-.disco { --disco-ano: rgb(128 97 46 / 45%); }
-.actuacoes .cartazes__capa { background: #182b3d; }
-.md-typeset .disco__estado { background: #c9ab72; }
-.md-typeset .disco__estado::before { background: #182b3d; }
+.md-typeset .musica-capa__factos dt { color: var(--gf-dourado); }
+.disco { --disco-ano: color-mix(in srgb, var(--gf-acento), transparent 55%); }
+.actuacoes .cartazes__capa { background: var(--gf-azul-noite); }
+.md-typeset .disco__estado { background: var(--gf-dourado); }
+.md-typeset .disco__estado::before { background: var(--gf-azul-noite); }
+.paletas { position: relative; flex-shrink: 0; z-index: 6; }
+.paletas > summary { cursor: pointer; list-style: none; }
+.paletas > summary::-webkit-details-marker { display: none; }
+.md-header:has(.paletas[open]) { z-index: 10; }
+.paletas__opcao { display: grid!important; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem; padding: .6rem; border: 1px solid transparent; border-radius: .4rem; cursor: pointer; }
+.paletas__opcao:has(input:checked) { border-color: var(--gf-acento); background: var(--tum-fundo-suave); }
+.paletas__opcao input { accent-color: var(--gf-acento); }
+.paletas__opcao b { display: block; font-weight: 600; }
+.paletas__opcao small { display: block; color: var(--md-default-fg-color--light); font-size: .6rem; }
+.paletas__amostra { display: flex; }
+.paletas__amostra i { width: .75rem; height: 1.4rem; background: var(--cor); }
+.paletas__amostra i:first-child { border-radius: .25rem 0 0 .25rem; }
+.paletas__amostra i:last-child { border-radius: 0 .25rem .25rem 0; }
+.paletas :focus-visible { outline: 2px solid var(--gf-acento); outline-offset: 3px; }
 
 /* Gravação local e duas timelines alinhadas. */
 .audio-cd { margin: 1.5rem 0 2rem; padding: 1.2rem; background: var(--md-code-bg-color); border-radius: .4rem; }
@@ -128,3 +148,6 @@
   .audio-cd__modelo-topo { display:block; }
   .audio-cd__bpm { display:block; margin:.25rem 0; }
 }
+
+/* A barra da cifra é sempre escura, mesmo no modo claro. */
+.cifra-barra__tom { color: var(--gf-dourado); }

@@ -9,9 +9,9 @@
   "theme_color": "#171717",
   "icons": [
     {
-      "src": "_assets/images/grupo-de-fados.png",
+      "src": "_assets/images/grupo-de-fados.jpg",
       "sizes": "any",
-      "type": "image/png"
+      "type": "image/jpeg"
     }
   ]
 }

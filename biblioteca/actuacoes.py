@@ -18,8 +18,11 @@ def fotografias_destaque():
 
 
 def foto_de_capa(e):
-    ids = {f['id'] for f in e['fotos']}
-    return next((f for f in fotografias_destaque() if f['id'] in ids), e['fotos'][0])
+    capas = json.loads(Path('catalogo/capas-actuacoes.json').read_text())
+    ident = capas.get(e['slug'])
+    if ident:
+        return next(f for f in e['fotos'] if f['id'] == ident)
+    return e['fotos'][0]
 
 
 def url(e, root):

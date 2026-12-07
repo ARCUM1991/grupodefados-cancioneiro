@@ -12,8 +12,8 @@ theme:
   name: material
   language: custom
   custom_dir: overrides
-  logo: _assets/images/grupo-de-fados.png
-  favicon: _assets/images/grupo-de-fados.png
+  logo: _assets/images/grupo-de-fados.jpg
+  favicon: _assets/images/grupo-de-fados.jpg
   font: false
   features:
     - navigation.indexes

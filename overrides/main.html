@@ -6,9 +6,10 @@
   {#- Marca que há JavaScript, para a cifra ficar escondida até estar desenhada. -#}
   <script>document.documentElement.classList.add("tem-js")</script>
   <script>document.documentElement.dataset.ordemMusicas="az";try{if(localStorage.getItem("tum-musicas-ordem")==="tom")document.documentElement.dataset.ordemMusicas="tom"}catch(e){}</script>
+  <script>try{var p=localStorage.getItem("gf-paleta");if(["serenata","grafite","bosque","vinho","atlantico"].includes(p))document.documentElement.dataset.paleta=p}catch(e){}</script>
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
   <meta name="theme-color" content="#ffffff">
-  <link rel="apple-touch-icon" href="{{ '_assets/images/grupo-de-fados.png' | url }}">
+  <link rel="apple-touch-icon" href="{{ '_assets/images/grupo-de-fados.jpg' | url }}">
   <meta name="apple-mobile-web-app-title" content="Cancioneiro">
 {% endblock %}
 
@@ -49,6 +50,22 @@
 
 {% block header %}
   {{ super() }}
+  <template id="paletas-modelo">
+    <details class="paletas">
+      <summary class="md-header__button md-icon" aria-label="Paleta de cores" title="Paleta de cores">{% include ".icons/material/palette-outline.svg" %}</summary>
+      <div class="configuracoes__painel">
+        <strong>Paleta de cores</strong>
+        <div role="radiogroup" aria-label="Escolher paleta">
+          <label class="paletas__opcao"><input type="radio" name="gf-paleta" value="serenata" aria-label="Serenata"><span><b>Serenata</b><small>Azul-noite · ouro</small></span><span class="paletas__amostra" aria-hidden="true"><i style="--cor:rgb(25 28 33)"></i><i style="--cor:#182b3d"></i><i style="--cor:#c9ab72"></i></span></label>
+          <label class="paletas__opcao"><input type="radio" name="gf-paleta" value="grafite" aria-label="Grafite"><span><b>Grafite</b><small>Carvão · champanhe</small></span><span class="paletas__amostra" aria-hidden="true"><i style="--cor:rgb(27 26 28)"></i><i style="--cor:#29282b"></i><i style="--cor:#d3c2a1"></i></span></label>
+          <label class="paletas__opcao"><input type="radio" name="gf-paleta" value="bosque" aria-label="Bosque"><span><b>Bosque</b><small>Verde profundo · latão</small></span><span class="paletas__amostra" aria-hidden="true"><i style="--cor:rgb(20 28 25)"></i><i style="--cor:#193b33"></i><i style="--cor:#c6b279"></i></span></label>
+          <label class="paletas__opcao"><input type="radio" name="gf-paleta" value="vinho" aria-label="Vinho"><span><b>Vinho</b><small>Bordô · cobre</small></span><span class="paletas__amostra" aria-hidden="true"><i style="--cor:rgb(30 23 27)"></i><i style="--cor:#482a36"></i><i style="--cor:#d8b09a"></i></span></label>
+          <label class="paletas__opcao"><input type="radio" name="gf-paleta" value="atlantico" aria-label="Atlântico"><span><b>Atlântico</b><small>Petróleo · prata</small></span><span class="paletas__amostra" aria-hidden="true"><i style="--cor:rgb(20 28 34)"></i><i style="--cor:#193a48"></i><i style="--cor:#aac7d2"></i></span></label>
+        </div>
+        <p>Combina com o modo claro ou escuro. A escolha fica guardada neste dispositivo.</p>
+      </div>
+    </details>
+  </template>
   <template id="configuracoes-modelo">
     <details class="configuracoes">
       <summary class="md-header__button md-icon" aria-label="Configurações" title="Configurações">
