@@ -1,9 +1,308 @@
-# Material que não pertence a uma música.
 cancioneiros:
-  titulo: Cancioneiros
-  descricao: Letras e cifras do repertório, em formato de livro.
-  ficheiros: []
-teoria:
-  titulo: Material teórico
-  descricao: Material didáctico por instrumento.
-  ficheiros: []
+  titulo: Cancioneiros completos
+  ficheiros:
+  - tipo: partitura
+    titulo: GFARCUM (2) · 31 páginas
+    caminho: cancioneiros/gfarcum-2026.pdf
+    origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view
+  - tipo: partitura
+    titulo: Cancioneiro · 24 páginas
+    caminho: cancioneiros/cancioneiro-2026.pdf
+    origem: https://drive.google.com/file/d/11oNI7d8CxApB7Qe-U0NLa8beSdF1UCXH/view
+exercicios:
+  titulo: Exercícios de guitarra portuguesa
+  ficheiros:
+  - tipo: tablatura
+    titulo: '[GP] Arpejo D Dm.gp'
+    caminho: exercicios/gp-arpejo-d-dm.gp
+    origem: https://drive.google.com/file/d/1KdyoDtgI_3o_JI7H21xk9AN7RGi6kAyz/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+pistas:
+  titulo: Pistas originais
+  ficheiros:
+  - tipo: guia
+    titulo: Guitarra.wav
+    caminho: pistas/guitarra.wav
+    origem: https://drive.google.com/file/d/1cDGUyjB7y_4YCWajK3ZmxqKzxHuykspZ/view?usp=drive_web
+    instrumento: guitarras
+  - tipo: guia
+    titulo: Voz.wav
+    caminho: pistas/voz.wav
+    origem: https://drive.google.com/file/d/1hYuX5jjHJcz00KD2Xew3D2wIxMSMa_Ki/view?usp=drive_web
+    instrumento: vozes
+tecnica:
+  titulo: Técnica de guitarra portuguesa
+  ficheiros:
+  - tipo: guia
+    titulo: Músicas/Balada de Outono/[Guia] Balada de Outono.mp4
+    caminho: tecnica/musicas-balada-de-outono-guia-balada-de-outono-mp4.mp4
+    origem: https://drive.google.com/file/d/1x8mWtPTNFNzOjgpzAOsos3xeX_2Qa7G7/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/20210429_161916_001.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-20210429-161916-001-mp4.mp4
+    origem: https://drive.google.com/file/d/17vClAySpIPNiuikBhIWaOORiMT2gcmjp/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Ant¢nio Brojo- Marcha em F  Artur Paredes.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-antnio-brojo-marcha-em-f-artur-paredes-mp4.mp4
+    origem: https://drive.google.com/file/d/1rWitGs43EUppDCZouUR6VxP4jHy8-Tqa/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Ant¢nio Brojo-Marcha em F  Artur Paredes II.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-antnio-brojo-marcha-em-f-artur-paredes-ii-mp4.mp4
+    origem: https://drive.google.com/file/d/1aLZB5woXqef808NbGpELsFf69ovTplgs/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Ant¢nio Portugal-R‚ Menor Artur Paredes.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-antnio-portugal-r-menor-artur-paredes-mp4.mp4
+    origem: https://drive.google.com/file/d/1wK8nSoBqu-cy8udW3hAN7GMSBE7usdBV/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Antขnio Brojo e Antขnio Portugal-Valsa para
+      um Tempo que Passou.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-antnio-brojo-e-antnio-portugal-valsa-para-um-tempo-que-passou-mp4.mp4
+    origem: https://drive.google.com/file/d/1SXs3QjHYiiomX-CDJu4vxYMaS9k5640H/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Artur Paredes.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-artur-paredes-mp4.mp4
+    origem: https://drive.google.com/file/d/1kdfXS_NPB4EtJ_9a_O-T4Ts4y3x6gDpL/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Carlos Paredes Xico Buarque.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-carlos-paredes-xico-buarque-mp4.mp4
+    origem: https://drive.google.com/file/d/1xPqQyHxCbZtd4oqVP4Y6hycO3m5YKvKT/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Carlos Paredes- R‚ Menor Artur Paredes III.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-carlos-paredes-r-menor-artur-paredes-iii-mp4.mp4
+    origem: https://drive.google.com/file/d/1fzdY491zpgcpKVtl5kVrq-3L9zguB4AG/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Carlos Paredes-R‚ Maior II.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-carlos-paredes-r-maior-ii-mp4.mp4
+    origem: https://drive.google.com/file/d/1-VVN1cR4s5B4Co67Uxqg5--d2i40askR/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Carlos Paredes-R‚ Maior.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-carlos-paredes-r-maior-mp4.mp4
+    origem: https://drive.google.com/file/d/1Hy9ThzJvGVpyzoo8oLKJuBI_o_YueDmL/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Carlos Paredes-R‚ Menor Artur Paredes IV.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-carlos-paredes-r-menor-artur-paredes-iv-mp4.mp4
+    origem: https://drive.google.com/file/d/1hTK99VfNZYvbbpOUUJebiBFNUqsumJAQ/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Carlos Paredes-R‚ Menor Artur Paredes.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-carlos-paredes-r-menor-artur-paredes-mp4.mp4
+    origem: https://drive.google.com/file/d/1SLdPbw3ZlSxQNJcFZnHkW1qt_zsqNtX9/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Carlos Paredes-Si Menor.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-carlos-paredes-si-menor-mp4.mp4
+    origem: https://drive.google.com/file/d/1O0Vmr2jslRWUoTx8hhFd2TrtkMh_AAWL/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Carlos Paredes.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-carlos-paredes-mp4.mp4
+    origem: https://drive.google.com/file/d/1e5t1wfjPMW22CM7E5EG4aJ9h3x0lyE1s/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Caros Paredes-R‚ Menor Artur Paredes II.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-caros-paredes-r-menor-artur-paredes-ii-mp4.mp4
+    origem: https://drive.google.com/file/d/1NnZpkr0ET16HGIQYDFBNHqzoMPS-di5_/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+  - tipo: guia
+    titulo: Técnica/Posição Mão Direita/Franciso Filipe Martins.mp4
+    caminho: tecnica/tecnica-posicao-mao-direita-franciso-filipe-martins-mp4.mp4
+    origem: https://drive.google.com/file/d/1gIOTDqJULgH5tT6RDa48z_t65hpwXDb1/view?usp=drive_web
+    instrumento: guitarra-portuguesa
+ensaios:
+  titulo: Gravações de ensaios
+  ficheiros:
+  - tipo: audio
+    titulo: 23-04/04, 18.28​.aac
+    caminho: ensaios/23-04-04-18-28-aac.aac
+    origem: https://drive.google.com/file/d/190vFbeGcsskmv_X9d2KmEwBVKVowFZ9p/view?usp=drive_web
+  - tipo: audio
+    titulo: 23-04/04, 18.30​.aac
+    caminho: ensaios/23-04-04-18-30-aac.aac
+    origem: https://drive.google.com/file/d/190U6CYm0QxSKkBdE6mnYrsKq824DUbTw/view?usp=drive_web
+  - tipo: audio
+    titulo: 23-04/04, 18.41​.aac
+    caminho: ensaios/23-04-04-18-41-aac.aac
+    origem: https://drive.google.com/file/d/18zgfNHtl3aZ4hI1Iod_gBjG_cx7MAQlc/view?usp=drive_web
+  - tipo: audio
+    titulo: 23-04/04, 18.45​.aac
+    caminho: ensaios/23-04-04-18-45-aac.aac
+    origem: https://drive.google.com/file/d/18wx14uM-VtlnqWxEMmvUQUgLW3Y3Th_I/view?usp=drive_web
+  - tipo: audio
+    titulo: 23-04/04, 19.13​.aac
+    caminho: ensaios/23-04-04-19-13-aac.aac
+    origem: https://drive.google.com/file/d/18rUWT8qMLyrOxC88WmmddkhtNkIufsN3/view?usp=drive_web
+  - tipo: audio
+    titulo: 23-04/04, 19.33​.aac
+    caminho: ensaios/23-04-04-19-33-aac.aac
+    origem: https://drive.google.com/file/d/18qTsEi47L-R266WD5HkQj9VITdWNDQ70/view?usp=drive_web
+  - tipo: audio
+    titulo: 23-04/04, 19.43​.aac
+    caminho: ensaios/23-04-04-19-43-aac.aac
+    origem: https://drive.google.com/file/d/18pnvFqxisQWhC5_rVXWdcn4svjN5pWdR/view?usp=drive_web
+  - tipo: audio
+    titulo: 23-04/Medley 23-04.aac
+    caminho: ensaios/23-04-medley-23-04-aac.aac
+    origem: https://drive.google.com/file/d/191u35aOOqeChvZAhvZneZO5V4xPLVIUu/view?usp=drive_web
+  - tipo: audio
+    titulo: 23-04/Ondas do Mar v1.aac
+    caminho: ensaios/23-04-ondas-do-mar-v1-aac.aac
+    origem: https://drive.google.com/file/d/18vOlDPoKfqtTGzgp105CeNbdoHospVs8/view?usp=drive_web
+  - tipo: audio
+    titulo: Cantar da Emigração/[07-04] Cantar de Emigração 1.mp3
+    caminho: ensaios/cantar-da-emigracao-07-04-cantar-de-emigracao-1-mp3.mp3
+    origem: https://drive.google.com/file/d/17LQ2IcXdeQLoY5T9dLTiMkowXOcCLnTx/view?usp=drive_web
+  - tipo: audio
+    titulo: Cantar da Emigração/[07-04] Cantar de Emigração 2.mp3
+    caminho: ensaios/cantar-da-emigracao-07-04-cantar-de-emigracao-2-mp3.mp3
+    origem: https://drive.google.com/file/d/1UGsojQrbgtg7aXvcwBTW3jyUyN7naznV/view?usp=drive_web
+  - tipo: audio
+    titulo: Cantar da Emigração/[27-03] Cantar da Emigração 1.mp3
+    caminho: ensaios/cantar-da-emigracao-27-03-cantar-da-emigracao-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1IRBboimYEsLUE5LWwBnxTKnIbxGqZQdg/view?usp=drive_web
+  - tipo: audio
+    titulo: Cantar da Emigração/[27-03] Cantar da Emigração 2.mp3
+    caminho: ensaios/cantar-da-emigracao-27-03-cantar-da-emigracao-2-mp3.mp3
+    origem: https://drive.google.com/file/d/1_B9dEvi3E2suyOQttcZ6nbJ1bXsMtrBW/view?usp=drive_web
+  - tipo: audio
+    titulo: Cantar da Emigração/[27-03] Cantar da Emigração 3.mp3
+    caminho: ensaios/cantar-da-emigracao-27-03-cantar-da-emigracao-3-mp3.mp3
+    origem: https://drive.google.com/file/d/1fXXM2K01Tv91eNElYYpZ7nQ7LZUvBgm_/view?usp=drive_web
+  - tipo: audio
+    titulo: Feiticeira/[02-04] Feiticeira 1.mp3
+    caminho: ensaios/feiticeira-02-04-feiticeira-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1Hc4WwZxfGKZcLqA4P4FhQcA_xMa9kJ6L/view?usp=drive_web
+  - tipo: audio
+    titulo: Feiticeira/[02-04] Feiticeira 2.mp3
+    caminho: ensaios/feiticeira-02-04-feiticeira-2-mp3.mp3
+    origem: https://drive.google.com/file/d/1wBpo6r3Z8yk81mR6ONtOK1bFO002cKHS/view?usp=drive_web
+  - tipo: audio
+    titulo: Feiticeira/[02-04] Feiticeira 3.mp3
+    caminho: ensaios/feiticeira-02-04-feiticeira-3-mp3.mp3
+    origem: https://drive.google.com/file/d/1fX3EHP1BVtItCRGcTjacoVzT2qk8Juk0/view?usp=drive_web
+  - tipo: audio
+    titulo: Feiticeira/[02-04] Feiticeira 4.mp3
+    caminho: ensaios/feiticeira-02-04-feiticeira-4-mp3.mp3
+    origem: https://drive.google.com/file/d/1uq0cbRg4ShYpncWcsIbYYapdqLTpW28w/view?usp=drive_web
+  - tipo: audio
+    titulo: Feiticeira/[02-04] Feiticeira 5.mp3
+    caminho: ensaios/feiticeira-02-04-feiticeira-5-mp3.mp3
+    origem: https://drive.google.com/file/d/1tjK_oPL3KuEqlxguCtJdnL9Djr0TQD3R/view?usp=drive_web
+  - tipo: audio
+    titulo: Feiticeira/[02-04] Feiticeira 6.mp3
+    caminho: ensaios/feiticeira-02-04-feiticeira-6-mp3.mp3
+    origem: https://drive.google.com/file/d/1lGN7m6ZiIMizOSuhJJ76KMEc5gd4rMgA/view?usp=drive_web
+  - tipo: audio
+    titulo: Feiticeira/[02-04] Instrumental Feiticeira 1.mp3
+    caminho: ensaios/feiticeira-02-04-instrumental-feiticeira-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1XD7iVW0x18zq8bT80rtmyhCxa1VsE5Ep/view?usp=drive_web
+  - tipo: audio
+    titulo: Feiticeira/[03-04] Feiticeira 1.mp3
+    caminho: ensaios/feiticeira-03-04-feiticeira-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1uZlqgtpPR45cThTmpnznQhwuqrcZjc3D/view?usp=drive_web
+  - tipo: audio
+    titulo: Feiticeira/[03-04] Feiticeira 2.mp3
+    caminho: ensaios/feiticeira-03-04-feiticeira-2-mp3.mp3
+    origem: https://drive.google.com/file/d/1OLZR9nZ8dFP-dmycgn3Yh7-_U8SysLEY/view?usp=drive_web
+  - tipo: audio
+    titulo: Ondas do Mar/[02-04] Ondas do Mar 1.mp3
+    caminho: ensaios/ondas-do-mar-02-04-ondas-do-mar-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1OSlqlGWtcNlFc9WDv_eunltx-aHD2rLL/view?usp=drive_web
+  - tipo: audio
+    titulo: Ondas do Mar/[02-04] Ondas do Mar 2.mp3
+    caminho: ensaios/ondas-do-mar-02-04-ondas-do-mar-2-mp3.mp3
+    origem: https://drive.google.com/file/d/19LYwLEXVMDu2s1YRLfxtBydi-Mtqp-kM/view?usp=drive_web
+  - tipo: audio
+    titulo: Ondas do Mar/[02-04] Ondas do Mar 3.mp3
+    caminho: ensaios/ondas-do-mar-02-04-ondas-do-mar-3-mp3.mp3
+    origem: https://drive.google.com/file/d/1-tMZfz2rG6rObi8AkruwgAs9_nITBaQi/view?usp=drive_web
+  - tipo: audio
+    titulo: Ondas do Mar/[03-04] Ondas do Mar 1.mp3
+    caminho: ensaios/ondas-do-mar-03-04-ondas-do-mar-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1e0u420eDLDPatKeK5jpBv8M-9grW5Aj2/view?usp=drive_web
+  - tipo: audio
+    titulo: Ondas do Mar/[03-04] Ondas do Mar 2.mp3
+    caminho: ensaios/ondas-do-mar-03-04-ondas-do-mar-2-mp3.mp3
+    origem: https://drive.google.com/file/d/1yAzPt-z8SOx-URurM7Zae7Z5CxJ-xST3/view?usp=drive_web
+  - tipo: audio
+    titulo: Ondas do Mar/[03-04] Ondas do Mar 3.mp3
+    caminho: ensaios/ondas-do-mar-03-04-ondas-do-mar-3-mp3.mp3
+    origem: https://drive.google.com/file/d/1D5yhX2tK7AXaadKlT0s2Tj9GQQndvDQX/view?usp=drive_web
+  - tipo: audio
+    titulo: Ondas do Mar/[03-04] Ondas do Mar 4.mp3
+    caminho: ensaios/ondas-do-mar-03-04-ondas-do-mar-4-mp3.mp3
+    origem: https://drive.google.com/file/d/15K_3n3UAYVknvsLHHUm7EBsiRVzNS2Wu/view?usp=drive_web
+  - tipo: audio
+    titulo: Ondas do Mar/[03-04] Ondas do Mar 5.mp3
+    caminho: ensaios/ondas-do-mar-03-04-ondas-do-mar-5-mp3.mp3
+    origem: https://drive.google.com/file/d/1ANXuMIZ7rfhyEXUGKUcaltHJzinIUllH/view?usp=drive_web
+  - tipo: audio
+    titulo: Ondas do Mar/[03-04] Ondas do Mar 6.mp3
+    caminho: ensaios/ondas-do-mar-03-04-ondas-do-mar-6-mp3.mp3
+    origem: https://drive.google.com/file/d/1jblBbBhBnuMaG3j9HsiHj3ScLbQftmna/view?usp=drive_web
+  - tipo: audio
+    titulo: Ondas do Mar/[07-04] Ondas do Mar 1.mp3
+    caminho: ensaios/ondas-do-mar-07-04-ondas-do-mar-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1uXIQRoXctv1jDfRTDwEoYDS2yNCjfmwp/view?usp=drive_web
+  - tipo: audio
+    titulo: Serenata/[21-04] Set Completo
+    caminho: ensaios/serenata-21-04-set-completo.audio
+    origem: https://drive.google.com/file/d/1pWnqc4Yff5uL2Vk5nglDlbDvhrHyTI8I/view?usp=drive_web
+  - tipo: audio
+    titulo: Verdes Anos & Canto de Amor/[02-04] Verdes Anos & Canto de Amor 1.mp3
+    caminho: ensaios/verdes-anos-canto-de-amor-02-04-verdes-anos-canto-de-amor-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1yHsFWdTIs6Dx7XzZw5H7No1xpAE3nYtP/view?usp=drive_web
+  - tipo: audio
+    titulo: Verdes Anos & Canto de Amor/[03-04] Verdes Anos & Canto de Amor 1.mp3
+    caminho: ensaios/verdes-anos-canto-de-amor-03-04-verdes-anos-canto-de-amor-1-mp3.mp3
+    origem: https://drive.google.com/file/d/16t3Ce3fMzI0MrVcWdTWeb2CaaSRdN9o9/view?usp=drive_web
+  - tipo: audio
+    titulo: Verdes Anos & Canto de Amor/[15-03] Verdes anos 1.mp3
+    caminho: ensaios/verdes-anos-canto-de-amor-15-03-verdes-anos-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1AiH070KffhE6SRaU4QKpPIVadfqSoC7d/view?usp=drive_web
+  - tipo: audio
+    titulo: Verdes Anos & Canto de Amor/[15-03] Verdes Anos 2.mp3
+    caminho: ensaios/verdes-anos-canto-de-amor-15-03-verdes-anos-2-mp3.mp3
+    origem: https://drive.google.com/file/d/1R8bnXu_i2rh7EP1kYGkLt34KKpYYsjRC/view?usp=drive_web
+  - tipo: audio
+    titulo: Verdes Anos & Canto de Amor/[23-03] Canto de Amor 1.mp3
+    caminho: ensaios/verdes-anos-canto-de-amor-23-03-canto-de-amor-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1tnqmMJ_fkQPEaTSp1pATC2s1udz0H_jt/view?usp=drive_web
+  - tipo: audio
+    titulo: Verdes Anos & Canto de Amor/[23-03] Verdes Anos _ Canto de Amor 1.mp3
+    caminho: ensaios/verdes-anos-canto-de-amor-23-03-verdes-anos-canto-de-amor-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1X2rMIk_7fDLPSqB6Twr67bVeUCagXUwb/view?usp=drive_web
+  - tipo: audio
+    titulo: Verdes Anos & Canto de Amor/[23-03] Verdes Anos _ Canto de Amor 2.mp3
+    caminho: ensaios/verdes-anos-canto-de-amor-23-03-verdes-anos-canto-de-amor-2-mp3.mp3
+    origem: https://drive.google.com/file/d/1MKGRKj87vgitzt63PgZuk5j5HL7RDtQo/view?usp=drive_web
+  - tipo: audio
+    titulo: Verdes Anos & Canto de Amor/[27-03] Cantar da Emigração 2.mp3
+    caminho: ensaios/verdes-anos-canto-de-amor-27-03-cantar-da-emigracao-2-mp3.mp3
+    origem: https://drive.google.com/file/d/12fIivWDtXrgLYBI75GerNAdoAYPrOEQf/view?usp=drive_web
+  - tipo: audio
+    titulo: Verdes Anos & Canto de Amor/[27-03] Cantar da Emigração 3.mp3
+    caminho: ensaios/verdes-anos-canto-de-amor-27-03-cantar-da-emigracao-3-mp3.mp3
+    origem: https://drive.google.com/file/d/18KCRbol-PA4SywhobjUmQBjUS5tnn0V0/view?usp=drive_web
+  - tipo: audio
+    titulo: Verdes Anos & Canto de Amor/[27-03] Verdes Anos _ Canto de Amor 1 (1).mp3
+    caminho: ensaios/verdes-anos-canto-de-amor-27-03-verdes-anos-canto-de-amor-1-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1m8qsYsmPY9w5SlPjtVMmDCy3Rf0E9Ia2/view?usp=drive_web
+  - tipo: audio
+    titulo: Verdes Anos & Canto de Amor/[27-03] Verdes Anos _ Canto de Amor 1.mp3
+    caminho: ensaios/verdes-anos-canto-de-amor-27-03-verdes-anos-canto-de-amor-1-mp3.mp3
+    origem: https://drive.google.com/file/d/1mJPGYkRkgrSz5Cqw-QBZ6lmbzUqN5eLy/view?usp=drive_web
+  - tipo: audio
+    titulo: Verdes Anos & Canto de Amor/[27-03] Verdes Anos _ Canto de Amor 2.mp3
+    caminho: ensaios/verdes-anos-canto-de-amor-27-03-verdes-anos-canto-de-amor-2-mp3.mp3
+    origem: https://drive.google.com/file/d/13tdeD3dKIKMYo0hJjX1SNC-0d_CwyzBz/view?usp=drive_web

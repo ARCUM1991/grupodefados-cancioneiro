@@ -1,0 +1,11 @@
+slug: maria
+titulo: Maria
+estado: repertorio
+ficha:
+  letra: Antero de Quental
+  musica: João Farinha
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/maria/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=20

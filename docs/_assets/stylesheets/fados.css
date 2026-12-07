@@ -1,0 +1,130 @@
+/* Só as adaptações de conteúdo; estrutura, tipografia e cores vêm do original. */
+.md-header__button.md-logo img { width:3.3rem; height:2rem; object-fit:contain; background:white; padding:.1rem; border-radius:3px; }
+.md-typeset .inicio__topo img { width:5.6rem; height:3.6rem; object-fit:contain; padding:.25rem; background:white; border-radius:4px; }
+.ficheiro--drive iframe { width:100%; height:240px; border:0; background:#f5f5f3; }
+.ficheiro--drive:not([open]) iframe { display:none; }
+.md-typeset .lista-musicas__quadrado[data-tipo="cd"] { --lm-q-fundo:#c8102e; --lm-q-texto:#fff; --lm-q-suave:rgb(255 255 255 / 92%); }
+.md-typeset .lista-musicas__quadrado[data-tipo="fora-cd"] { --lm-q-fundo:#16181d; --lm-q-texto:#fff; --lm-q-suave:rgb(255 255 255 / 85%); }
+.md-typeset .lista-musicas__leque img { object-fit:cover; object-position:top; }
+@media print { .ficheiro--drive { display:none!important; } }
+
+/* Fotografias na estrutura visual dos festivais. */
+.actuacoes .cartazes__capa { aspect-ratio: 4 / 3; }
+.actuacao__data { color: var(--tum-vermelho); font-weight: 600; }
+.actuacao__galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1.2rem; }
+.md-typeset .actuacao__galeria figure { margin: 0; width: 100%; }
+.md-typeset .actuacao__galeria img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .45rem; }
+.md-typeset .actuacao__galeria figcaption { margin-top: .2rem; font-size: .65rem; text-align: right; }
+.actuacoes .cartazes__capa { background: #c8102e; }
+.actuacoes .festivais-anos__nav { min-width: 3.8rem; }
+.actuacoes .festivais-anos__nav a { white-space: nowrap; }
+
+/* Fotografias sem as molduras, os prémios ou o reflexo de vidro dos festivais. */
+.md-typeset .actuacoes .cartazes__capa,
+.md-typeset .actuacoes .cartazes a:hover .cartazes__capa,
+.md-typeset .actuacoes .cartazes a:focus-visible .cartazes__capa {
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.actuacoes .cartazes__capa::before { content: none; }
+
+/* Identidade do Grupo de Fados: carvão, azul-noite e dourado discreto. */
+:root {
+  --gf-carvao: #202226;
+  --gf-azul-noite: #182b3d;
+  --gf-dourado: #c9ab72;
+  --gf-acento: #80612e;
+  /* Compatibilidade com os componentes visuais do projecto original. */
+  --tum-vermelho: var(--gf-azul-noite);
+  --tum-vermelho-escuro: #111f2d;
+  --tum-vermelho-vivo: #80612e;
+  --tum-tinta: var(--gf-carvao);
+}
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #80612e;
+  --md-primary-fg-color--light: #c9ab72;
+  --md-primary-fg-color--dark: #182b3d;
+  --md-accent-fg-color: #80612e;
+  --md-accent-fg-color--transparent: rgb(128 97 46 / 12%);
+  --md-typeset-a-color: #80612e;
+  --md-default-bg-color: #faf9f6;
+  --tum-cabecalho: #faf9f6;
+  --tum-linha: #e4e1da;
+  --tum-fundo-suave: #f0eee8;
+  --md-footer-bg-color: #f0eee8;
+  --md-footer-bg-color--dark: #e8e5de;
+}
+[data-md-color-scheme="slate"] {
+  --gf-acento: #d3b77f;
+  --md-primary-fg-color: #d3b77f;
+  --md-primary-fg-color--light: #e6cca0;
+  --md-primary-fg-color--dark: #182b3d;
+  --md-accent-fg-color: #e6cca0;
+  --md-accent-fg-color--transparent: rgb(211 183 127 / 14%);
+  --md-typeset-a-color: #d3b77f;
+  --md-default-bg-color: #191c21;
+  --md-default-fg-color: #f2efe8;
+  --md-default-fg-color--light: #bdbab3;
+  --tum-cabecalho: #191c21;
+  --tum-cabecalho-texto: #f2efe8;
+  --tum-linha: #363b43;
+  --tum-fundo-suave: #242930;
+  --md-footer-bg-color: #20252c;
+  --md-footer-bg-color--dark: #15181d;
+}
+.inicio__capa { --cf: 250 249 246; --ct: 32 34 38; }
+[data-md-color-scheme="slate"] .inicio__capa { --cf: 25 28 33; --ct: 242 239 232; }
+.md-typeset .lista-musicas__quadrado[data-tipo="cd"] { --lm-q-fundo: #182b3d; --lm-q-texto: #fff; --lm-q-suave: #e0d4bd; }
+.md-typeset .lista-musicas__quadrado[data-tipo="fora-cd"] { --lm-q-fundo: #27292d; --lm-q-texto: #f7f5ef; --lm-q-suave: #d1cec6; }
+.md-typeset .lista-musicas__quadrado[data-tipo="cd"] .lista-musicas__tipo { color: #dec38f; }
+.md-typeset .lista-musicas__sobre,
+.md-typeset .disco__sobre,
+.md-typeset .musica-capa__factos dt { color: #dec38f; }
+.disco { --disco-ano: rgb(128 97 46 / 45%); }
+.actuacoes .cartazes__capa { background: #182b3d; }
+.md-typeset .disco__estado { background: #c9ab72; }
+.md-typeset .disco__estado::before { background: #182b3d; }
+
+/* Gravação local e duas timelines alinhadas. */
+.audio-cd { margin: 1.5rem 0 2rem; padding: 1.2rem; background: var(--md-code-bg-color); border-radius: .4rem; }
+.audio-cd audio { width: 100%; }
+.audio-cd__controlos { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; font-variant-numeric:tabular-nums; }
+.audio-cd__play { background:var(--gf-acento, #c9ab72); color:var(--md-default-bg-color); padding:.5rem 1rem; border-radius:.2rem; cursor:pointer; }
+.audio-cd__bpm { margin-left:auto; }
+.audio-cd label { display:block; font-size:.75rem; }
+.audio-cd__posicao { display:block; width:100%; margin:.5rem 0 0; accent-color:var(--gf-acento, #c9ab72); cursor:pointer; }
+.audio-cd__grafico { margin:0 8px; }
+.audio-cd svg { display:block; width:100%; height:180px; cursor:crosshair; overflow:visible; }
+.audio-cd__grelha { stroke:currentColor; opacity:.12; }
+.audio-cd svg text { fill:currentColor; opacity:.6; font-size:12px; }
+.audio-cd__curva { stroke:var(--gf-acento, #c9ab72); stroke-width:2; vector-effect:non-scaling-stroke; }
+.audio-cd__cursor { stroke:currentColor; stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.audio-cd__nota, .audio-cd__estado, .audio-cd__download { font-size:.7rem; }
+.audio-cd__nota { opacity:.7; }
+.audio-cd__estado:empty { display:none; }
+
+.audio-cd__escala { font-size:.65rem; opacity:.7; margin:.4rem 0; }
+
+.audio-cd__curva--estimada { stroke-dasharray:4 4; opacity:.5; }
+.audio-cd__area { fill:var(--gf-acento, #c9ab72); opacity:.08; stroke:none; }
+
+/* Comparação de três modelos: escalas e cursor partilhados. */
+.audio-cd__modelo { margin:1.1rem 0 0; --audio-cor:var(--gf-acento, #c9ab72); }
+.audio-cd__modelo[data-modelo="batidas"] { --audio-cor:#729fb5; }
+.audio-cd__modelo[data-modelo="plp"] { --audio-cor:#8ca68b; }
+[data-md-color-scheme="default"] .audio-cd__modelo[data-modelo="batidas"] { --audio-cor:#36657b; }
+[data-md-color-scheme="default"] .audio-cd__modelo[data-modelo="plp"] { --audio-cor:#4f704c; }
+.audio-cd__modelo-topo { display:flex; align-items:baseline; gap:.5rem 1rem; flex-wrap:wrap; }
+.md-typeset .audio-cd__modelo h3 { margin:0; font-size:.8rem; font-weight:600; color:var(--audio-cor); }
+.audio-cd__bpm { font-size:.7rem; font-variant-numeric:tabular-nums; }
+.md-typeset .audio-cd__descricao { font-size:.65rem; opacity:.7; margin:.2rem 0 .4rem; }
+.audio-cd__modelo svg { height:160px; }
+.audio-cd__modelo svg text { font-size:11px; }
+.audio-cd__modelo .audio-cd__curva { stroke:var(--audio-cor); }
+.audio-cd__modelo .audio-cd__area { fill:var(--audio-cor); }
+@media (max-width: 600px) {
+  .audio-cd { padding:.75rem; }
+  .audio-cd__modelo-topo { display:block; }
+  .audio-cd__bpm { display:block; margin:.25rem 0; }
+}

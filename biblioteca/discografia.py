@@ -33,6 +33,7 @@ class Faixa:
     spotify: str
     duracao: str = ""
     slug: str = ""
+    audio: str = ""
     bpm: str = ""  # o andamento desta gravação; vazio enquanto não se souber
 
 
@@ -136,7 +137,7 @@ def _faixa(n: int, f: Faixa, raiz: str, info: dict[str, tuple[str, str]]) -> str
         + (f'<span class="disco__duracao">{escape(f.duracao)}</span>' if f.duracao else "")
     )
     attrs = f'class="disco__linha" data-tipo="{tipo or "sem"}"'
-    if f.slug and f.slug in info:
+    if f.slug and (f.slug in info or f.audio):
         return f'<li><a {attrs} href="{raiz}/musicas/{f.slug}/">{corpo}</a></li>'
     return f"<li><div {attrs}>{corpo}</div></li>"
 

@@ -1,0 +1,15 @@
+slug: sede
+titulo: Sede
+estado: por-classificar
+ficheiros:
+- tipo: tablatura
+  titulo: Sede.gp
+  caminho: musicas/sede/sede.gp
+  origem: https://drive.google.com/file/d/1Rf1Fjk2PIMV9vMnZ7Y1L_ZSo7JA5wjN9/view?usp=drive_web
+  instrumento: guitarra-portuguesa
+- tipo: tablatura
+  titulo: Sede.pdf
+  caminho: musicas/sede/sede.pdf
+  origem: https://drive.google.com/file/d/1NVm7d6aFpO0q8Zno40bG6LhH-h_eioDA/view?usp=drive_web
+  instrumento: guitarra-portuguesa
+partitura_interactiva: musicas/sede/sede.gp

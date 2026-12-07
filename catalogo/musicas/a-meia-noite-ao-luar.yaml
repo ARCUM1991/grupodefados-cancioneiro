@@ -1,5 +1,15 @@
 slug: a-meia-noite-ao-luar
 titulo: À Meia-noite ao Luar
-estado: por-classificar
-classificacao: terceira-parte
-ficheiros: []
+estado: repertorio
+ficha:
+  letra: Popular
+  musica: Popular
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/a-meia-noite-ao-luar/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=4
+- tipo: audio
+  titulo: A Meia Noite ao Luar.mp3
+  caminho: musicas/a-meia-noite-ao-luar/a-meia-noite-ao-luar.mp3
+  origem: https://drive.google.com/file/d/1wyykahjM7iRWKgFoV7jBfUx3SmX8A_9S/view?usp=drive_web

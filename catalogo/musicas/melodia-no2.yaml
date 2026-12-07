@@ -1,0 +1,30 @@
+slug: melodia-no2
+titulo: Melodia Nº 2
+estado: por-classificar
+ficheiros:
+- tipo: tablatura
+  titulo: Melodia Nº2.gp
+  caminho: musicas/melodia-no2/melodia-no2.gp
+  origem: https://drive.google.com/file/d/19V0Jt-AOp4JQnhXYfPahJVlHy5BdKIqW/view?usp=drive_web
+  instrumento: guitarra-portuguesa
+- tipo: tablatura
+  titulo: '[Guitarra] Melodia Nº2 v2.gp'
+  caminho: musicas/melodia-no2/guitarra-melodia-no2-v2.gp
+  origem: https://drive.google.com/file/d/1CRSkmjEncEdD4s-y1dnYGZmLU6JSG3Kg/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] Melodia Nº2.gp'
+  caminho: musicas/melodia-no2/guitarra-melodia-no2.gp
+  origem: https://drive.google.com/file/d/1VLHSwX38ZlBcLJPXhp7Q0d_vwQd0DsvV/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] Melodia Nº2 v2.pdf'
+  caminho: musicas/melodia-no2/guitarra-melodia-no2-v2.pdf
+  origem: https://drive.google.com/file/d/15SZB7EJkzQVDR57E3F3E-m7MmTOxEOgY/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] Melodia Nº2.pdf'
+  caminho: musicas/melodia-no2/guitarra-melodia-no2.pdf
+  origem: https://drive.google.com/file/d/1eF2CskfD857CjZa0mTRiZZ2wthLkkg9L/view?usp=drive_web
+  instrumento: guitarras
+partitura_interactiva: musicas/melodia-no2/melodia-no2.gp

@@ -1,0 +1,12 @@
+slug: la-longe
+titulo: Lá Longe
+estado: repertorio
+ficha:
+  letra: Florêncio de Carvalho
+  musica: Florêncio de Carvalho
+  tonalidade: Bm
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/la-longe/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=19

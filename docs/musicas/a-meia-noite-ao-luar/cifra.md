@@ -1,58 +1,63 @@
-# À Meia-noite ao Luar - Cifra
-<!-- Gerada a partir do Cancioneiro (python -m biblioteca.cancioneiro). Se corrigires esta cifra à mão, apaga esta linha para não ser substituída. -->
+# À Meia-noite ao Luar — cifra
 
-<div class="chords">
+<!-- Importada do PDF do Grupo de Fados; remover esta marca para preservar edições manuais. -->
 
-INTRO
+<div class="chords" data-source-page="4">
 
-[D] [A] [G] [A] [D]
+INSTRUMENTAL:
 
-<br>
+[G] [D] [C] [G] [D7] [G]
 
-À meia noite ao [A]luar
+VERSO
 
-Vai p’la rua a cantar
+[G]À meia noite ao [D]luar
 
-O boémio sonha[D]dor (BIS)
+Vai pelas ruas a can[D7]tar
 
-E a [G]recatada [D]donzela
+Um boémio sonha[G]dor (×2)
 
-De mansinho abre a [A]janela
+REFRÃO
 
-À doce canção de [D]amor
+[E7]A recatada donz[Am]ela
 
-<br>
+De mansinho abre a ja[G]nela
 
-[D]Dão as doze badal[A]adas
+Vem ou[D7]vir canções de a[G]mor
 
-Ao ouvir-se as guitarradas
+Ai, como é [G]belo, à luz da [D]lua
 
-Surge o luar que é de [D]prata (BIS)
+Ouvir-se um [C]fado, em [G]ple[D7]na [G]rua
 
-E a [G]recatada [D]donzela
+Um canta[G]dor apaixo[D]nado
 
-De mansinho abre a [A]janela
+Trinando as [C]cordas a can[G]tar [D7]o [G]fado
 
-Vem ouvir a sere[D]nata
+VERSO
 
-[D]Ai como é belo
+[G]Dão as doze bada[D]ladas
 
-À luz da [A]Lua
+E ao ouvir-se as guita[D7]rradas
 
-Ouvir-se o [G]fado
+Surge o luar que é de [G]prata (×2)
 
-Em [A]plena [D]rua
+REFRÃO
 
-[D]Sou cantador
+[E7]A recatada donz[Am]ela
 
-Apaixon[A]ado
+De mansinho abre a ja[G]nela
 
-Trinando as [G]cordas
+Vem ou[D7]vir canções de a[G]mor
 
-A can[A]tar o [D]fado
+Ai, como é [G]belo, à luz da [D]lua
 
-<br>
+Ouvir-se um [C]fado, em [G]ple[D7]na [G]rua
 
-________________
+Um canta[G]dor apaixo[D]nado
+
+Trinando as [C]cordas a can[G]tar [D7]o [G]fado
+
+Nos versos, a 1ª volta é sem pausas e a 2ª com
+
+pausas
 
 </div>

@@ -1,16 +1,11 @@
 # À Meia-noite ao Luar
 
-{{ ficha() }}
+Usa os controlos da cifra para transpor o tom.
 
 {{ material() }}
 
-## Recursos
+{{ partitura() }}
 
+{{ instrumentos_musica() }}
 
-## Letra
-
-<!-- A letra está no Cancioneiro da Tuna. Se a música for da Tuna, pode vir para aqui e para a cifra. -->
-
-## Notas
-
-<!-- Histórias, notas de autor e de ensaiador. -->
+{{ fontes_musica() }}

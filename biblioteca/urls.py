@@ -20,6 +20,9 @@ def base_url(config: dict) -> str:
 
 
 def url_ficheiro(config: dict, caminho: str) -> str:
+    drive_id = config.get("drive_ficheiros", {}).get(caminho)
+    if drive_id:
+        return f"https://drive.google.com/file/d/{quote(drive_id, safe='')}/view"
     return f"{base_url(config)}/{quote(caminho.lstrip('/'))}"
 
 

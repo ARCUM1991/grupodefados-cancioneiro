@@ -6,19 +6,11 @@
   {#- Marca que há JavaScript, para a cifra ficar escondida até estar desenhada. -#}
   <script>document.documentElement.classList.add("tem-js")</script>
   <!-- A ordem lembrada da página Músicas, antes de a página se desenhar (sem saltos): biblioteca.js, listaDeMusicas -->
-  <script>try{var o=localStorage.getItem("tum-musicas-ordem");if(o==="tom"||o==="az")document.documentElement.dataset.ordemMusicas=o}catch(e){}</script>
+  <script>try{var o=localStorage.getItem("tum-musicas-ordem");if(o==="az")document.documentElement.dataset.ordemMusicas=o}catch(e){}</script>
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
   <meta name="theme-color" content="#ffffff">
-  <link rel="apple-touch-icon" href="{{ '_assets/images/icone-192.png' | url }}">
-  <meta name="apple-mobile-web-app-title" content="Ensaiador">
-  {#- Guarda o que já foi aberto, para abrir sem rede (docs/sw.js). -#}
-  <script>
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("{{ 'sw.js' | url }}").catch(function () {});
-      });
-    }
-  </script>
+  <link rel="apple-touch-icon" href="{{ '_assets/images/grupo-de-fados.png' | url }}">
+  <meta name="apple-mobile-web-app-title" content="Cancioneiro">
 {% endblock %}
 
 {#- Caminho de regresso nas páginas que não estão no menu (músicas e festivais). -#}

@@ -1,0 +1,15 @@
+slug: samaritana
+titulo: Samaritana
+estado: repertorio
+ficha:
+  letra: Álvaro Cabral
+  musica: Álvaro Cabral
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/samaritana/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=27
+- tipo: audio
+  titulo: Samaritana_Transposed.mp3
+  caminho: musicas/samaritana/samaritana-transposed.mp3
+  origem: https://drive.google.com/file/d/1ZyjYMrdpmzBDGfUPXpsVLQTxJBP2u_Dd/view?usp=drive_web

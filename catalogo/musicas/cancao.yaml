@@ -1,0 +1,18 @@
+slug: cancao
+titulo: Canção
+estado: por-classificar
+ficheiros:
+- tipo: tablatura
+  titulo: Canção.gp
+  caminho: musicas/cancao/cancao.gp
+  origem: https://drive.google.com/file/d/1iJ6SQTaOZ-M2sSsz5SzM97NK_4YtGv-O/view?usp=drive_web
+  instrumento: guitarra-portuguesa
+- tipo: audio
+  titulo: Canção_Transposed-35.mp3
+  caminho: musicas/cancao/cancao-transposed-35.mp3
+  origem: https://drive.google.com/file/d/1_b-gaavWdeYI2Qkq_xf9icwGFXGD8Znh/view?usp=drive_web
+- tipo: audio
+  titulo: Canção_Transposed-40.mp3
+  caminho: musicas/cancao/cancao-transposed-40.mp3
+  origem: https://drive.google.com/file/d/1rYXR2IPE26QdfiZ8YnpjsSLI9tzU4EHo/view?usp=drive_web
+partitura_interactiva: musicas/cancao/cancao.gp

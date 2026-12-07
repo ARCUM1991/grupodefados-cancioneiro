@@ -95,4 +95,3 @@ def com_letra_em_falta(markdown: str, editar_url: str) -> str:
         "marca-a com <code>instrumental: true</code> no catálogo.</p></div>"
     )
     return markdown[: m.start("corpo")] + "\n" + aviso + "\n\n" + markdown[m.end("corpo") :]
-

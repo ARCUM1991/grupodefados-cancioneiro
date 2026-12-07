@@ -1,0 +1,11 @@
+slug: fado-hilario
+titulo: Fado Hilário
+estado: repertorio
+ficha:
+  letra: Augusto Hilário
+  musica: Augusto Hilário e Manassés de Lacerda
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/fado-hilario/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=15

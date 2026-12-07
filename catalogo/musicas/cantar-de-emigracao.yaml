@@ -1,0 +1,50 @@
+slug: cantar-de-emigracao
+titulo: Cantar de Emigração
+estado: repertorio
+ficha:
+  letra: Rosalía de Castro
+  musica: José Niza
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/cantar-de-emigracao/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=10
+- tipo: tablatura
+  titulo: '[Guitarra] Cantar de Emigração.gp'
+  caminho: musicas/cantar-de-emigracao/guitarra-cantar-de-emigracao.gp
+  origem: https://drive.google.com/file/d/1kRgo_aVPuopkULqmSKoWjPhdkV-qqR_h/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] Cantar-de-Emigração.pdf'
+  caminho: musicas/cantar-de-emigracao/guitarra-cantar-de-emigracao.pdf
+  origem: https://drive.google.com/file/d/10RhXRex-DlQoM8UqXpTQBcrtyVkXNO8Z/view?usp=drive_web
+  instrumento: guitarras
+- tipo: audio
+  titulo: Cantar da Emigração/[07-04] Cantar de Emigração 1.mp3
+  caminho: musicas/cantar-de-emigracao/17lq2icxdeqloy5t9dltimkowxocclntx.mp3
+  origem: https://drive.google.com/file/d/17LQ2IcXdeQLoY5T9dLTiMkowXOcCLnTx/view?usp=drive_web
+- tipo: audio
+  titulo: Cantar da Emigração/[07-04] Cantar de Emigração 2.mp3
+  caminho: musicas/cantar-de-emigracao/1ugsojqrbgtg7axvcwbtw3jyuyn7naznv.mp3
+  origem: https://drive.google.com/file/d/1UGsojQrbgtg7aXvcwBTW3jyUyN7naznV/view?usp=drive_web
+- tipo: audio
+  titulo: Cantar da Emigração/[27-03] Cantar da Emigração 1.mp3
+  caminho: musicas/cantar-de-emigracao/1irbboimyeslue5lwwbnxtknibxgqzqdg.mp3
+  origem: https://drive.google.com/file/d/1IRBboimYEsLUE5LWwBnxTKnIbxGqZQdg/view?usp=drive_web
+- tipo: audio
+  titulo: Cantar da Emigração/[27-03] Cantar da Emigração 2.mp3
+  caminho: musicas/cantar-de-emigracao/1-b9devi3e2suyoqttcz6nbj1bxsmtrbw.mp3
+  origem: https://drive.google.com/file/d/1_B9dEvi3E2suyOQttcZ6nbJ1bXsMtrBW/view?usp=drive_web
+- tipo: audio
+  titulo: Cantar da Emigração/[27-03] Cantar da Emigração 3.mp3
+  caminho: musicas/cantar-de-emigracao/1fxxm2k01tv91enelyypz7nq7lzuvbgm.mp3
+  origem: https://drive.google.com/file/d/1fXXM2K01Tv91eNElYYpZ7nQ7LZUvBgm_/view?usp=drive_web
+- tipo: audio
+  titulo: Verdes Anos & Canto de Amor/[27-03] Cantar da Emigração 2.mp3
+  caminho: musicas/cantar-de-emigracao/12fiivwdtxrglybi75gernadoayproeqf.mp3
+  origem: https://drive.google.com/file/d/12fIivWDtXrgLYBI75GerNAdoAYPrOEQf/view?usp=drive_web
+- tipo: audio
+  titulo: Verdes Anos & Canto de Amor/[27-03] Cantar da Emigração 3.mp3
+  caminho: musicas/cantar-de-emigracao/18kcrbol-pa4sywhobjumqbjus5tnn0v0.mp3
+  origem: https://drive.google.com/file/d/18KCRbol-PA4SywhobjUmQBjUS5tnn0V0/view?usp=drive_web
+partitura_interactiva: musicas/cantar-de-emigracao/guitarra-cantar-de-emigracao.gp

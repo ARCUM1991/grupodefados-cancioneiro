@@ -1,0 +1,69 @@
+"""Integration checks for the imported Grupo de Fados archive."""
+import json
+from pathlib import Path
+from biblioteca import catalogo, render, urls
+
+
+def test_catalogue_and_all_references_are_resolvable():
+    cat = catalogo.carregar('catalogo')
+    assert catalogo.validar(cat) == []
+    assert len(cat.musicas) == 53
+    external = cat.config['drive_ficheiros']
+    for m in cat.musicas.values():
+        assert (Path('docs') / m.pagina).is_file()
+    all_files = [f for m in cat.musicas.values() for f in m.ficheiros]
+    all_files += [f for c in cat.colecoes.values() for f in c.ficheiros]
+    for f in all_files:
+        assert f.origem
+        assert f.caminho in external or (Path('docs/material') / f.caminho).is_file(), f.caminho
+        if f.extensao == 'pdf':
+            assert (Path('docs/material') / f.caminho).read_bytes().startswith(b'%PDF')
+    assert set(external) <= {f.caminho for f in all_files}
+
+
+def test_every_source_file_is_accounted_for():
+    imported = set(json.loads(Path('fontes/importacao.json').read_text())['ids_importados'])
+    sources = []
+    for name in ['drive', 'ensaios', 'recursos']:
+        sources += json.loads(Path(f'fontes/{name}-inventario.json').read_text())
+    assert {f['id'] for f in sources} == imported
+    cat = catalogo.carregar('catalogo')
+    origins = '\n'.join(f.origem or '' for m in [*cat.musicas.values(), *cat.colecoes.values()] for f in m.ficheiros)
+    origins += Path('docs/sobre.md').read_text()
+    assert all(f['id'] in origins for f in sources)
+
+
+def test_source_pages_and_known_variants_are_preserved():
+    pages = json.loads(Path('fontes/paginas-cancioneiro.json').read_text())
+    assert {p['pagina_pdf'] for p in pages} == set(range(3, 32))
+    assert len({p['slug'] for p in pages}) == 29
+    cat = catalogo.carregar('catalogo')
+    assert len(cat.musicas['vejam-bem'].ficheiros) == 2
+    assert cat.musicas['fado-hilario'].ficha != cat.musicas['fado-hilario-manuel-alegre'].ficha
+    assert {'cancao', 'cancao-das-lagrimas', 'cancao-de-embalar'} <= set(cat.musicas)
+
+
+def test_drive_guides_use_lazy_previews_and_fallback_links():
+    cat = catalogo.carregar('catalogo')
+    m = cat.musicas['a-meia-noite-ao-luar']
+    guide = next(f for f in m.ficheiros if f.tipo == 'audio')
+    html = render._item(cat, guide)
+    assert 'data-drive-src="https://drive.google.com/file/d/' in html
+    assert 'Abrir na Drive' in html
+    assert '<audio' not in html
+    assert urls.url_ficheiro(cat.config, guide.caminho).endswith('/view')
+
+
+def test_repertoire_is_consolidated_by_album_membership():
+    from biblioteca import fados_visual, discografia
+    from bs4 import BeautifulSoup
+    cat = catalogo.carregar('catalogo')
+    album = discografia.carregar(Path('catalogo/discografia.yaml'))[0]
+    assert len(album.faixas) == len({f.slug for f in album.faixas}) == 12
+    assert all(f.slug in cat.musicas for f in album.faixas)
+    html = BeautifulSoup(fados_visual.indice(cat, ''), 'html.parser')
+    view = html.select_one('.lista-musicas__vista[data-ordem="palco"]')
+    assert len(view.select('[data-tipo="cd"]')) == 12
+    assert len(view.select('[data-tipo="fora-cd"]')) == 41
+    assert len({a['href'] for a in view.select('a')}) == 53
+    assert 'Cancioneiro 2026' not in html.get_text()

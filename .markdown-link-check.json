@@ -17,6 +17,9 @@
         },
         {
             "pattern": "^(?!https?:|mailto:|#)[^:]*/$"
+        },
+        {
+            "pattern": "^https://www\\.academia\\.edu/121700661/"
         }
     ],
     "aliveStatusCodes": [

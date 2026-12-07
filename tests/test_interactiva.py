@@ -82,7 +82,7 @@ def test_atalho_para_a_partitura_interactiva():
 def test_catalogo_real_tem_partituras_interactivas():
     cat = catalogo.carregar("catalogo")
     assert catalogo.validar(cat) == []
-    assert interactiva.ficheiro(cat, "bacchanalia").extensao in catalogo.EXTENSOES_INTERACTIVA
+    assert interactiva.ficheiro(cat, "cancao-das-lagrimas").extensao in catalogo.EXTENSOES_INTERACTIVA
 
 
 def test_por_instrumento_vem_depois_da_partitura_interactiva():
@@ -107,8 +107,8 @@ def test_hook_gera_a_pagina_da_partitura(tmp_path, monkeypatch):
     config.validate()
     config.plugins._current_plugin = "partituras_interactivas"  # o MkDocs põe isto quando corre o hook
     files = hook.on_files(Files([]), config)
-    f = files.get_file_from_path("musicas/bacchanalia/partitura.md")
-    assert f is not None and f.url == "musicas/bacchanalia/partitura/"
+    f = files.get_file_from_path("musicas/cancao-das-lagrimas/partitura.md")
+    assert f is not None and f.url == "musicas/cancao-das-lagrimas/partitura/"
     assert "partitura-interactiva" in f.content_string
     assert f.edit_uri is None  # gerada: sem botão "editar"
 
@@ -127,7 +127,7 @@ def test_o_que_vai_na_ligacao_esta_documentado():
 def test_musicas_ligadas_apontam_para_ficheiros_que_o_leitor_le():
     cat = catalogo.carregar("catalogo")
     ligadas = {s for s, m in cat.musicas.items() if m.partitura_interactiva}
-    assert {"dona-ubenza", "bacchanalia"} <= ligadas
+    assert {"canto-de-amor", "cancao-das-lagrimas"} <= ligadas
     for slug in ligadas:
         assert interactiva.ficheiro(cat, slug).extensao in catalogo.EXTENSOES_INTERACTIVA
         assert "partitura-interactiva" in interactiva.pagina(cat, slug)

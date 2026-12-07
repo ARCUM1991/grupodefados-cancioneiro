@@ -1,0 +1,16 @@
+slug: balada-de-outono
+titulo: Balada de Outono
+estado: repertorio
+ficha:
+  letra: José Afonso
+  musica: José Afonso
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/balada-de-outono/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=9
+- tipo: guia
+  titulo: Músicas/Balada de Outono/[Guia] Balada de Outono.mp4
+  caminho: musicas/balada-de-outono/1x8mwtptnfnzojgpzaosos3xex-2qa7g7.mp4
+  origem: https://drive.google.com/file/d/1x8mWtPTNFNzOjgpzAOsos3xeX_2Qa7G7/view?usp=drive_web
+  instrumento: guitarra-portuguesa

@@ -30,16 +30,16 @@
 }
 
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: var(--tum-vermelho);
+  --md-primary-fg-color: var(--gf-acento, var(--tum-vermelho));
   --md-primary-fg-color--light: #e0566b;
   --md-primary-fg-color--dark: var(--tum-vermelho-escuro);
   --md-accent-fg-color: var(--tum-vermelho-vivo);
-  --md-accent-fg-color--transparent: rgb(200 16 46 / 10%);
+  --md-accent-fg-color--transparent: rgb(128 97 46 / 10%);
   --md-default-bg-color: #ffffff;
   --md-default-fg-color: var(--tum-tinta);
   --md-default-fg-color--light: #5f636e;
   --md-default-fg-color--lighter: #a3a6af;
-  --md-typeset-a-color: var(--tum-vermelho);
+  --md-typeset-a-color: var(--gf-acento, var(--tum-vermelho));
   --md-footer-bg-color: #f5f5f8;
   --md-footer-bg-color--dark: #ececf0;
   --md-footer-fg-color: var(--tum-tinta);
@@ -57,7 +57,7 @@
   --md-primary-fg-color--light: #f57d8d;
   --md-primary-fg-color--dark: var(--tum-vermelho);
   --md-accent-fg-color: #ff6b7e;
-  --md-accent-fg-color--transparent: rgb(240 74 95 / 14%);
+  --md-accent-fg-color--transparent: rgb(211 183 127 / 14%);
   --md-default-bg-color: #16181d;
   --md-default-fg-color: #eef0f4;
   --md-default-fg-color--light: #b0b4bf;
@@ -303,7 +303,7 @@ input,
   text-decoration: none;
 }
 .caminho a:hover {
-  color: var(--tum-vermelho);
+  color: var(--gf-acento, var(--tum-vermelho));
 }
 .caminho a:first-child::before {
   content: "←";
@@ -458,7 +458,7 @@ body.palco .md-typeset .chords {
 }
 .md-typeset .numeros strong {
   display: block;
-  color: var(--tum-vermelho);
+  color: var(--gf-acento, var(--tum-vermelho));
   font-size: 2.2rem;
   font-weight: 500;
   line-height: 1;
@@ -1112,7 +1112,7 @@ html:has(.inicio__capa) body {
 .inicio__pesquisa svg {
   width: 1.1rem;
   height: 1.1rem;
-  fill: var(--tum-vermelho);
+  fill: var(--gf-acento, var(--tum-vermelho));
 }
 
 /* Localizador: procura músicas e festivais pelo nome, na capa */
@@ -1135,7 +1135,7 @@ html:has(.inicio__capa) body {
   flex: none;
   width: 1.1rem;
   height: 1.1rem;
-  fill: var(--tum-vermelho);
+  fill: var(--gf-acento, var(--tum-vermelho));
 }
 .md-typeset .localizador__texto {
   flex: 1;
@@ -1200,7 +1200,7 @@ html:has(.inicio__capa) body {
   background: #f5f5f8;
 }
 .md-typeset .localizador__tudo button {
-  color: var(--tum-vermelho);
+  color: var(--gf-acento, var(--tum-vermelho));
   border-top: 1px solid #e6e3df;
   border-radius: 0 0 0.55rem 0.55rem;
 }
@@ -1270,7 +1270,7 @@ html:has(.inicio__capa) body {
   color: #fff;
 }
 .montra__festivais .montra__numero {
-  color: var(--tum-vermelho);
+  color: var(--gf-acento, var(--tum-vermelho));
 }
 [data-md-color-scheme="slate"] .montra__festivais .montra__numero {
   color: var(--tum-vermelho-vivo);
@@ -1805,7 +1805,7 @@ html:has(.inicio__capa) body {
 }
 .md-typeset .video-youtube__capa:hover svg .fundo,
 .md-typeset .video-youtube__capa:focus-visible svg .fundo {
-  fill: var(--tum-vermelho);
+  fill: var(--gf-acento, var(--tum-vermelho));
   fill-opacity: 1;
 }
 .md-typeset .video-youtube__ligacao {
@@ -1844,7 +1844,7 @@ figure.cartaz img {
   color: var(--md-default-fg-color--light);
 }
 .estado--repertorio {
-  border-color: var(--tum-vermelho);
+  border-color: var(--gf-acento, var(--tum-vermelho));
   background: color-mix(in srgb, var(--tum-vermelho) 10%, transparent);
   color: var(--md-default-fg-color);
 }
@@ -1853,12 +1853,12 @@ figure.cartaz img {
   border-style: dashed;
 }
 .classificacao--original {
-  border-color: var(--tum-vermelho);
+  border-color: var(--gf-acento, var(--tum-vermelho));
   background: var(--tum-vermelho);
   color: #fff;
 }
 .classificacao--arranjo {
-  border-color: var(--tum-vermelho);
+  border-color: var(--gf-acento, var(--tum-vermelho));
   background: color-mix(in srgb, var(--tum-vermelho) 10%, transparent);
   color: var(--md-default-fg-color);
 }
@@ -2036,12 +2036,12 @@ figure.cartaz img {
 }
 /* Com instrumento: a caixa fica vermelha, como os botões escolhidos do site */
 .md-typeset .meu-instrumento--escolhido .meu-instrumento__escolha {
-  border-color: var(--tum-vermelho);
-  background: rgb(200 16 46 / 6%);
+  border-color: var(--gf-acento, var(--tum-vermelho));
+  background: rgb(128 97 46 / 6%);
   font-weight: 600;
 }
 .md-typeset .meu-instrumento--escolhido .meu-instrumento__caixa::after {
-  color: var(--tum-vermelho);
+  color: var(--gf-acento, var(--tum-vermelho));
 }
 [data-md-color-scheme="slate"] .md-typeset .meu-instrumento--escolhido .meu-instrumento__escolha {
   border-color: var(--tum-vermelho-vivo);
@@ -2991,7 +2991,7 @@ html.leitor-pdf-aberto {
   border: 0;
   border-radius: 50%;
   background: #fff;
-  color: var(--tum-vermelho);
+  color: var(--gf-acento, var(--tum-vermelho));
   cursor: pointer;
 }
 .md-typeset .musica-capa__ouvir svg {
@@ -3949,17 +3949,17 @@ html.leitor-pdf-aberto {
   position: relative;
 }
 .pi__at .at-cursor-bar {
-  background: rgb(200 16 46 / 8%);
+  background: rgb(128 97 46 / 8%);
 }
 .pi__at .at-cursor-beat {
   width: 3px;
   background: var(--tum-vermelho);
 }
 .pi__at .at-selection div {
-  background: rgb(200 16 46 / 15%);
+  background: rgb(128 97 46 / 15%);
 }
 .pi__at .at-highlight * {
-  fill: var(--tum-vermelho);
+  fill: var(--gf-acento, var(--tum-vermelho));
   stroke: var(--tum-vermelho);
 }
 
@@ -4402,7 +4402,7 @@ html.leitor-pdf-aberto {
 }
 .md-typeset .lista-musicas__ordens button[aria-pressed="true"] {
   background: var(--md-default-bg-color);
-  color: var(--tum-vermelho);
+  color: var(--gf-acento, var(--tum-vermelho));
   font-weight: 600;
   box-shadow: 0 1px 3px rgb(22 24 29 / 12%);
 }
@@ -4563,7 +4563,7 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
 }
 .md-typeset .lista-musicas__letras a:hover,
 .md-typeset .lista-musicas__letras a:focus-visible {
-  color: var(--tum-vermelho);
+  color: var(--gf-acento, var(--tum-vermelho));
 }
 /* entre secções há folga; a primeira fica mais perto dos botões dos tipos */
 .md-typeset .lista-musicas__vista > .lista-musicas__seccao:first-child h2 {
@@ -4889,7 +4889,7 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
    Ver biblioteca/discografia.py. */
 .disco {
   --disco-banda: var(--tum-vermelho);
-  --disco-ano: rgb(200 16 46 / 55%);
+  --disco-ano: rgb(128 97 46 / 55%);
 }
 [data-md-color-scheme="slate"] .disco {
   --disco-banda: var(--tum-vermelho-escuro);
@@ -5736,7 +5736,7 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
   color: var(--md-default-fg-color);
   background: var(--md-default-bg-color);
 }
-.festivais-anos__participacao button[aria-pressed="true"] { background: var(--tum-vermelho); border-color: var(--tum-vermelho); color: #fff; }
+.festivais-anos__participacao button[aria-pressed="true"] { background: var(--tum-vermelho); border-color: var(--gf-acento, var(--tum-vermelho)); color: #fff; }
 .festivais-anos__participacao button:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 3px; }
 
 .md-typeset .festival-vizinhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 1rem; }

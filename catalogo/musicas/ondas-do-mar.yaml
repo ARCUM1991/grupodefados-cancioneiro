@@ -1,0 +1,60 @@
+slug: ondas-do-mar
+titulo: Ondas do Mar
+estado: repertorio
+ficha:
+  letra: Popular
+  musica: Carlos de Figueiredo
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/ondas-do-mar/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=25
+- tipo: tablatura
+  titulo: '[GP] Tablatura - Ondas do Mar.pdf'
+  caminho: musicas/ondas-do-mar/gp-tablatura-ondas-do-mar.pdf
+  origem: https://drive.google.com/file/d/19DPYBXQpHv-RHb2pFbywjK9qJf2tMTsF/view?usp=drive_web
+  instrumento: guitarra-portuguesa
+- tipo: audio
+  titulo: 23-04/Ondas do Mar v1.aac
+  caminho: musicas/ondas-do-mar/18voldpokfqttgzgp105cenbdohospvs8.aac
+  origem: https://drive.google.com/file/d/18vOlDPoKfqtTGzgp105CeNbdoHospVs8/view?usp=drive_web
+- tipo: audio
+  titulo: Ondas do Mar/[02-04] Ondas do Mar 1.mp3
+  caminho: musicas/ondas-do-mar/1oslqlgwtcnlfc9wdv-eunltx-ahd2rll.mp3
+  origem: https://drive.google.com/file/d/1OSlqlGWtcNlFc9WDv_eunltx-aHD2rLL/view?usp=drive_web
+- tipo: audio
+  titulo: Ondas do Mar/[02-04] Ondas do Mar 2.mp3
+  caminho: musicas/ondas-do-mar/19lywlexvmdu2s1yrlfxtbydi-mtqp-km.mp3
+  origem: https://drive.google.com/file/d/19LYwLEXVMDu2s1YRLfxtBydi-Mtqp-kM/view?usp=drive_web
+- tipo: audio
+  titulo: Ondas do Mar/[02-04] Ondas do Mar 3.mp3
+  caminho: musicas/ondas-do-mar/1-tmzfz2rg6robi8akruwgas9-nitbaqi.mp3
+  origem: https://drive.google.com/file/d/1-tMZfz2rG6rObi8AkruwgAs9_nITBaQi/view?usp=drive_web
+- tipo: audio
+  titulo: Ondas do Mar/[03-04] Ondas do Mar 1.mp3
+  caminho: musicas/ondas-do-mar/1e0u420edldpatkek5jpbv8m-9grw5aj2.mp3
+  origem: https://drive.google.com/file/d/1e0u420eDLDPatKeK5jpBv8M-9grW5Aj2/view?usp=drive_web
+- tipo: audio
+  titulo: Ondas do Mar/[03-04] Ondas do Mar 2.mp3
+  caminho: musicas/ondas-do-mar/1yazpt-z8sox-ururm7zae7z5cxj-xst3.mp3
+  origem: https://drive.google.com/file/d/1yAzPt-z8SOx-URurM7Zae7Z5CxJ-xST3/view?usp=drive_web
+- tipo: audio
+  titulo: Ondas do Mar/[03-04] Ondas do Mar 3.mp3
+  caminho: musicas/ondas-do-mar/1d5yhx2tk7axaadklt0s2tj9gqqndvdqx.mp3
+  origem: https://drive.google.com/file/d/1D5yhX2tK7AXaadKlT0s2Tj9GQQndvDQX/view?usp=drive_web
+- tipo: audio
+  titulo: Ondas do Mar/[03-04] Ondas do Mar 4.mp3
+  caminho: musicas/ondas-do-mar/15k-3n3uayvknvslhhum7ebsirvzns2wu.mp3
+  origem: https://drive.google.com/file/d/15K_3n3UAYVknvsLHHUm7EBsiRVzNS2Wu/view?usp=drive_web
+- tipo: audio
+  titulo: Ondas do Mar/[03-04] Ondas do Mar 5.mp3
+  caminho: musicas/ondas-do-mar/1anxumiz7rfhyexugkucalthjziniullh.mp3
+  origem: https://drive.google.com/file/d/1ANXuMIZ7rfhyEXUGKUcaltHJzinIUllH/view?usp=drive_web
+- tipo: audio
+  titulo: Ondas do Mar/[03-04] Ondas do Mar 6.mp3
+  caminho: musicas/ondas-do-mar/1jblbbbhbnumag3j9hsihj3sclbqftmna.mp3
+  origem: https://drive.google.com/file/d/1jblBbBhBnuMaG3j9HsiHj3ScLbQftmna/view?usp=drive_web
+- tipo: audio
+  titulo: Ondas do Mar/[07-04] Ondas do Mar 1.mp3
+  caminho: musicas/ondas-do-mar/1uxiqroxctv1jdfrtdweoyds2yncjfmwp.mp3
+  origem: https://drive.google.com/file/d/1uXIQRoXctv1jDfRTDwEoYDS2yNCjfmwp/view?usp=drive_web

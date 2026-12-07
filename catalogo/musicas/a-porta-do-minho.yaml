@@ -1,0 +1,22 @@
+slug: a-porta-do-minho
+titulo: À Porta do Minho
+estado: repertorio
+ficha:
+  letra: Original
+  musica: Original
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/a-porta-do-minho/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=5
+- tipo: tablatura
+  titulo: '[Guitarra] À_Porta_do_Minho.gp'
+  caminho: musicas/a-porta-do-minho/guitarra-a-porta-do-minho.gp
+  origem: https://drive.google.com/file/d/1XFS4-i61EYjxxceeSpiMt4-S0x4PXH-R/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] À_Porta_do_Minho.pdf'
+  caminho: musicas/a-porta-do-minho/guitarra-a-porta-do-minho.pdf
+  origem: https://drive.google.com/file/d/11z6-GLlDoWGSj2OIR7h69iuEpB1aeuSE/view?usp=drive_web
+  instrumento: guitarras
+partitura_interactiva: musicas/a-porta-do-minho/guitarra-a-porta-do-minho.gp

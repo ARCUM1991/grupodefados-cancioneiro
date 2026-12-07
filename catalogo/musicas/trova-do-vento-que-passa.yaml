@@ -1,0 +1,22 @@
+slug: trova-do-vento-que-passa
+titulo: Trova do Vento que Passa
+estado: repertorio
+ficha:
+  letra: Manuel Alegre
+  musica: António Portugal e Adriano Correia de Oliveira
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/trova-do-vento-que-passa/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=29
+- tipo: tablatura
+  titulo: '[Guitarra] Trova do Vento que Passa.gp'
+  caminho: musicas/trova-do-vento-que-passa/guitarra-trova-do-vento-que-passa.gp
+  origem: https://drive.google.com/file/d/1PB_ALPB_Bj0AQI80viOyafmKs7F6nc_d/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] Trova-do-Vento-que-Passa.pdf'
+  caminho: musicas/trova-do-vento-que-passa/guitarra-trova-do-vento-que-passa.pdf
+  origem: https://drive.google.com/file/d/1fC7Avu0cot1_vi2ep_Irw_xhl_zaUyFX/view?usp=drive_web
+  instrumento: guitarras
+partitura_interactiva: musicas/trova-do-vento-que-passa/guitarra-trova-do-vento-que-passa.gp

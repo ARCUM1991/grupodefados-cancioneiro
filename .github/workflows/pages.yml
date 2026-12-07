@@ -1,78 +1,91 @@
-name: Deploy GitHub Pages
+name: Validar e publicar GitHub Pages
 
 on:
   push:
-    branches:
-      - main
-  # nos PRs só se faz o build (testes + mkdocs --strict), sem publicar
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  # os deploys da main nunca se cancelam; um PR novo cancela o build anterior do mesmo PR
-  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.number) || 'pages-production' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
+    name: Testar e construir
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
-          # histórico completo: a data de "última actualização" de cada página vem do git
-          fetch-depth: 0
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: '3.13'
           cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
 
-      - name: Install dependencies
+      - name: Instalar dependências
         run: |
-          # cairo (cartões de pré-visualização) e pngquant (compressão das PNG)
-          sudo apt-get update -q && sudo apt-get install -y -q libcairo2 pngquant
-          pip install -r requirements.txt -r requirements-dev.txt
+          sudo apt-get update -q
+          sudo apt-get install -y -q libcairo2
+          python -m pip install -r requirements.txt -r requirements-dev.txt
 
-      - name: Testes e validação do catálogo
+      - name: Validar catálogo, modelos e leitores
         run: |
-          pytest -q
           python -m biblioteca validar
+          python -m pytest -q
+          node --check docs/_assets/javascripts/audio-cd.js
 
-      # cartões e imagens já processados em builds anteriores
       - uses: actions/cache@v4
         with:
           path: .cache
-          key: mkdocs-${{ hashFiles('mkdocs.yml', 'requirements.txt') }}-${{ github.sha }}
-          restore-keys: mkdocs-${{ hashFiles('mkdocs.yml', 'requirements.txt') }}-
+          key: mkdocs-${{ runner.os }}-${{ hashFiles('mkdocs.yml', 'requirements*.txt') }}
 
-      - id: pages
-        if: github.event_name != 'pull_request'
+      - name: Consultar configuração do Pages
+        id: pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository != 'ARCUM1991/tum-manual-ensaiador'
         uses: actions/configure-pages@v5
 
-      - name: Build MkDocs
+      - name: Construir site
         env:
-          # endereço público: o que estiver configurado no GitHub Pages (nos PRs, o domínio)
-          SITE_URL: ${{ steps.pages.outputs.base_url || 'https://manual-ensaiador.tum.pt' }}/
-          OPTIMIZE_PNG: "true"
-        run: mkdocs build --strict
+          # O Pages fornece tanto o domínio próprio como o subcaminho github.io.
+          SITE_URL: ${{ steps.pages.outputs.base_url || vars.SITE_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+        run: |
+          python -m mkdocs build --strict
+          touch site/.nojekyll
+          python tools/verificar_publicacao.py --site-dir site --site-url "$SITE_URL"
 
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+      # O áudio e os JSON de análise já fazem parte do checkout: não se
+      # descarrega a Drive nem se reanalisa o CD durante a publicação.
+      - name: Preparar artefacto do Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository != 'ARCUM1991/tum-manual-ensaiador'
+        uses: actions/upload-pages-artifact@v4
         with:
           path: site
 
   deploy:
-    if: github.event_name != 'pull_request'
+    name: Publicar
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository != 'ARCUM1991/tum-manual-ensaiador'
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Publicar artefacto validado
+        id: deployment
         uses: actions/deploy-pages@v4

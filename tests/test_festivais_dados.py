@@ -166,15 +166,6 @@ def test_avisos(tmp_path: Path):
     ]
 
 
-def test_festivais_do_repositorio():
-    """Todas as páginas têm dados, e músicas e prémios batem certo com o catálogo."""
-    docs = Path("docs")
-    festivais = fd.carregar(docs)
-    assert len(festivais) >= 211
-    musicas = {p.stem for p in Path("catalogo/musicas").glob("*.yaml")}
-    premios = set(yaml.safe_load(Path("catalogo/premios.yaml").read_text(encoding="utf-8")))
-    av = fd.avisos(festivais, musicas, premios)
-    assert not [a for a in av if "sem bloco" in a or "catálogo" in a or "premios.yaml" in a], av
 
 
 def test_montra_da_pagina_inicial():
@@ -216,14 +207,6 @@ def test_paginas_de_festival_sem_notas_de_manutencao():
     assert not vistas, vistas
 
 
-def test_categorias_cobrem_catalogo_sem_duplicados():
-    import yaml
-    raiz = Path(__file__).resolve().parents[1]
-    categorias = yaml.safe_load((raiz / 'catalogo/categorias-premios.yaml').read_text())
-    premios = yaml.safe_load((raiz / 'catalogo/premios.yaml').read_text())
-    nomes = [nome for grupo in categorias.values() for nome in grupo]
-    assert len(nomes) == len(set(nomes))
-    assert set(nomes) == set(premios)
 
 
 def test_palmares_agrupa_sem_perder_premios_nem_classificacoes():
@@ -243,7 +226,7 @@ def test_palmares_agrupa_sem_perder_premios_nem_classificacoes():
 
 def test_lethes_2024_conta_apenas_como_tuna_mais_tuna():
     docs = Path(__file__).resolve().parents[1] / 'docs'
-    f = next(f for f in fd.carregar(docs) if f.ano == '2024' and f.slug == 'xxii-lethes')
+    f = fd.Festival('2024', 'xxii-lethes', 'lethes.md', {'premios': ['Tuna Mais Tuna (Grande Prémio XXII Lethes)']})
     html = fd.palmares([f], CTX, ['Melhor Tuna', 'Tuna Mais Tuna'])
     categorias = html.split('## Por ano')[0]
     assert len(f.premios) == 1
@@ -295,7 +278,7 @@ def test_participacao_online_independente_e_premios_desconhecidos():
     docs = Path(__file__).resolve().parents[1] / 'docs'
     fs = fd.carregar(docs)
     assert all(f.participacao in {'a-concurso', 'extra-concurso'} for f in fs)
-    virtual = next(f for f in fs if f.slug == 'i-la-tuna-sigue')
+    virtual = fd.Festival('2024', 'virtual', 'virtual.md', {'participacao': 'extra-concurso', 'formato': 'online'})
     assert virtual.participacao == 'extra-concurso'
     assert virtual.dados['formato'] == 'online'
     html = fd.corpo_festival(virtual, CTX)

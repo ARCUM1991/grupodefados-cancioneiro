@@ -1,0 +1,28 @@
+slug: cancao-das-lagrimas
+titulo: Canção das Lágrimas
+estado: repertorio
+ficha:
+  letra: Armando do Carmo Goes
+  musica: Armando do Carmo Goes
+  tonalidade: Am
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/cancao-das-lagrimas/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=11
+- tipo: tablatura
+  titulo: Canção das Lágrimas.gp
+  caminho: musicas/cancao-das-lagrimas/cancao-das-lagrimas.gp
+  origem: https://drive.google.com/file/d/1SCy1OGbcMyrUBSiIbb7x113SAV2l497P/view?usp=drive_web
+  instrumento: guitarra-portuguesa
+- tipo: tablatura
+  titulo: '[Guitarra] Canção-das-Lágrimas.gp'
+  caminho: musicas/cancao-das-lagrimas/guitarra-cancao-das-lagrimas.gp
+  origem: https://drive.google.com/file/d/1XSGPoeTo7QWxMbs_yHAjH02RBJaGnR1o/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] Canção-das-Lágrimas.pdf'
+  caminho: musicas/cancao-das-lagrimas/guitarra-cancao-das-lagrimas.pdf
+  origem: https://drive.google.com/file/d/1vn-h3HW13xF--iHBTVJPmI2DILLxrEWA/view?usp=drive_web
+  instrumento: guitarras
+partitura_interactiva: musicas/cancao-das-lagrimas/cancao-das-lagrimas.gp

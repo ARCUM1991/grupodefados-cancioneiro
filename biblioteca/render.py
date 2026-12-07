@@ -177,6 +177,17 @@ def _item(
     elif quando_vazio == "Guia" and f.extensao in EXT_IMAGEM:
         quando_vazio = "Imagem"
     titulo = escape(titulo_curto(f.titulo, tirar, quando_vazio))
+    drive_id = cat.config.get("drive_ficheiros", {}).get(f.caminho)
+    if drive_id:
+        preview = f"https://drive.google.com/file/d/{escape(drive_id, quote=True)}/preview"
+        return (
+            '<details class="ficheiro ficheiro--drive">'
+            f'<summary>{titulo}</summary>'
+            f'<iframe data-drive-src="{preview}" title="{titulo}" loading="lazy" '
+            'allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+            f'<p><a href="{url}" target="_blank" rel="noopener">Abrir na Drive</a>'
+            ' · A reprodução precisa de ligação à Internet.</p></details>'
+        )
     ext = f.extensao
     descarregar = (
         f'<a class="ficheiro__descarregar" href="{url}" download '

@@ -1,44 +1,36 @@
-# Sobre o manual
+# Sobre o repertório
 
-Este manual é a base de conhecimento deixada pelos ensaiadores da Tuna ao longo do
-tempo, para que a condução dos ensaios não dependa da memória de cada um. Foi criado
-por iniciativa do Gago e do Loreal.
+Repertório do **Grupo de Fados da Associação Recreativa e Cultural Universitária do Minho**.
 
-<ul class="programa" markdown="0">
-<li><a href="../ensaiadores/"><span class="programa__nome">Ensaiadores</span><span class="programa__pontos"></span><span class="programa__nota">quem ensaiou a Tuna em cada ano</span></a></li>
-<li><a href="../como-contribuir/"><span class="programa__nome">Como contribuir</span><span class="programa__pontos"></span><span class="programa__nota">corrigir uma página ou juntar material</span></a></li>
-<li><a href="../musicas/estado/"><span class="programa__nome">Estado da biblioteca</span><span class="programa__pontos"></span><span class="programa__nota">o que já veio da Drive e o que falta</span></a></li>
-</ul>
+## Fontes
 
-## Quem mantém o manual
+O repertório, os documentos e o logótipo foram recolhidos da [Drive do Grupo de Fados](https://drive.google.com/drive/folders/1q0wowq_7_H00ZjK6kisV-RPqNGNEx5Bo). A importação inclui todos os ficheiros das pastas «Cancioneiro e Guias», «Áudios de Ensaios» e «Recursos Guitarra Portuguesa».
 
-**Administradores:** Gago ([@fsramalho](https://github.com/fsramalho)) e Loreal ([@danielcarvalhopt](https://github.com/danielcarvalhopt)).
+- [Cancioneiro e Guias](https://drive.google.com/drive/folders/1Ho5tHIl4VNtvdIirAk3DOOB_kveEdNnA): PDFs, tablaturas, Guitar Pro e guias áudio.
+- [Áudios de Ensaios](https://drive.google.com/drive/folders/179ykk0hMlXNXUEIlppq_D_wlHo_AnW3y): gravações do grupo.
+- [Recursos Guitarra Portuguesa](https://drive.google.com/drive/folders/1xJw1hWZulYbC-cBTQVCv26axRmfY8vtZ): técnica e guia de Balada de Outono.
+- [OverleafCancioneiro](https://docs.google.com/document/d/1MIq5sUSDyNCXefvV0CmxybHGzm7rDyPcyyAM7b-mkaM/edit): referência ao documento de edição mantido pelo grupo.
 
-Para propor alterações é preciso pertencer à equipa
-[@tum-ensaiadores](https://github.com/orgs/ARCUM1991/teams/tum-ensaiadores) no GitHub.
-Para entrar, fala com um dos administradores.
+## Notas da edição
 
-## Colaboradores { #colaboradores }
+O repertório reúne as 12 faixas do CD e 41 outras músicas com material disponível. Letras, cifras, tablaturas e guias estão reunidos na página de cada música. Os créditos são transcritos do cancioneiro, sem revisão musicológica. «Canção» fica separada de «Canção das Lágrimas» e «Canção de Embalar», como nos ficheiros de origem.
 
-| Tuno | GitHub |
-|---|---|
-| Amora | [@Blages](https://github.com/Blages) |
-| Benigni | [@banagna](https://github.com/banagna) |
-| Bitoques | [@Putzord](https://github.com/Putzord) |
-| Bufas | [@mossad112](https://github.com/mossad112) |
-| Canário | [@joaofnunes](https://github.com/joaofnunes) |
-| Capela | [@jfsgomes](https://github.com/jfsgomes) |
-| Ceguinho | [@BlindTS](https://github.com/BlindTS) |
-| Farruco | [@FST-Tunes](https://github.com/FST-Tunes) |
-| Mou | [@joaoantbarbosa](https://github.com/joaoantbarbosa) |
-| Nelce | @Farelegost (conta já não existe) |
-| Plim | [@Surtr04](https://github.com/Surtr04) |
-| Tom Sawyer | [@joaomcoliveira](https://github.com/joaomcoliveira) |
-| Xamuça | [@xamsire](https://github.com/Xamsire) |
+O título duplicado «Fado Hilário» está assinalado nas páginas correspondentes. Não foram inventadas letras, tonalidades ou atribuições para completar dados ausentes.
 
-## Ligações úteis
+## Usar no ensaio
 
-- [Discussões do manual no GitHub](https://github.com/ARCUM1991/tum-manual-ensaiador/discussions)
-- [Problemas e pedidos no GitHub](https://github.com/ARCUM1991/tum-manual-ensaiador/issues)
-- [Ranking dos tunos](https://docs.google.com/spreadsheets/d/1zx00Xki9dr5qJZlDYfEZ5PqiMFW6hal6PkVjkSn9wbo/edit#gid=1834140872)
-- [Material da TUM na Google Drive](https://drive.google.com/drive/u/0/folders/0B6ulTvMwvd1xVno3eXFpeWgtQjA)
+Pesquisa por título ou autor, mesmo sem acentos. 33 músicas têm letra e acordes na própria página, com transposição de tom. Podes também abrir os PDFs, ouvir os guias e consultar as fontes. As partituras interactivas permitem escolher pistas, velocidade e trechos de repetição.
+
+Os documentos locais podem ser descarregados antes do ensaio. A reprodução de áudios e vídeos da Drive requer Internet.
+
+## Base do projecto
+
+Adaptado do [Manual do Ensaiador da Tuna Universitária do Minho](https://github.com/ARCUM1991/tum-manual-ensaiador/). Mantém a estrutura MkDocs, o catálogo musical, o leitor de PDF e o leitor de partituras alphaTab. Os conteúdos musicais e a identidade desta edição são os do Grupo de Fados.
+
+[Como actualizar o repertório](como-contribuir.md)
+
+## Actuações
+
+O arquivo inclui os 32 álbuns datados da [pasta de fotografias](https://drive.google.com/drive/folders/1cE20tK5ThRWJSVeMtGZBoEw7gdP7ZnQK) e o arquivo histórico. As datas vêm dos nomes das pastas. As fotografias sem data não foram atribuídas a actuações por suposição. As imagens locais são versões de consulta; cada fotografia liga ao original na Drive, onde se conserva o ficheiro de origem.
+
+A secção de Ensaios está temporariamente retirada da navegação. Os materiais continuam guardados.

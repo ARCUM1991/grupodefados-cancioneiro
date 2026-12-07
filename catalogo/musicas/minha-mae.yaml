@@ -1,0 +1,32 @@
+slug: minha-mae
+titulo: Minha Mãe
+estado: repertorio
+ficha:
+  letra: Adriano Correia de Oliveira
+  musica: Adriano Correia de Oliveira
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/minha-mae/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=22
+- tipo: tablatura
+  titulo: '[Guitarra] Zeca Afonso - Minha Mãe vShort.gp'
+  caminho: musicas/minha-mae/guitarra-zeca-afonso-minha-mae-vshort.gp
+  origem: https://drive.google.com/file/d/1ORZGFu6mH7ND69htQl48IxK9qZAe4GIu/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] Zeca Afonso - Minha Mãe.gp5'
+  caminho: musicas/minha-mae/guitarra-zeca-afonso-minha-mae.gp5
+  origem: https://drive.google.com/file/d/13V6bdmpd6JoukhEnQB-98Ym5Ck-5wax0/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] Zeca Afonso - Minha Mãe vShort.pdf'
+  caminho: musicas/minha-mae/guitarra-zeca-afonso-minha-mae-vshort.pdf
+  origem: https://drive.google.com/file/d/1-32WyFf1A9K4w0-xNqlpuTh4XtsE6fh3/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] Zeca Afonso - Minha Mãe.pdf'
+  caminho: musicas/minha-mae/guitarra-zeca-afonso-minha-mae.pdf
+  origem: https://drive.google.com/file/d/1ILU80DBohOLy0KYBtMpwm39UELb8BT7c/view?usp=drive_web
+  instrumento: guitarras
+partitura_interactiva: musicas/minha-mae/guitarra-zeca-afonso-minha-mae-vshort.gp

@@ -43,6 +43,7 @@ class Gravacao:
     faixa: int  # número da faixa no álbum, a contar de 1
     spotify: str  # identificador da faixa
     capa: str = ""  # endereço da capa do álbum no site; sem ela, a capa é desenhada
+    audio: str = ""
 
 
 @dataclass
@@ -150,6 +151,10 @@ def factos(dados: DadosCapa) -> list[tuple[str, str]]:
 
 
 def _disco(g: Gravacao) -> str:
+    if g.audio:
+        imagem = f'<img class="musica-capa__disco-capa sem-lightbox" src="{escape(g.capa, quote=True)}" alt="" width="64" height="64">' if g.capa else ''
+        return (f'<div class="musica-capa__disco musica-capa__disco--com-capa">{imagem}'
+                f'<a href="#audio">Ouvir a gravação</a><span>Faixa {g.faixa} de {escape(g.album)} ({g.ano})</span></div>')
     ident = escape(g.spotify, quote=True)
     if g.capa:
         # a capa verdadeira (guardada no site: nada do Spotify carrega antes do toque)

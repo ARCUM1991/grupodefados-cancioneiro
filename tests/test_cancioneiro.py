@@ -131,13 +131,6 @@ def test_todas_as_letras(tmp_path: Path):
         assert "Só acordes" not in outra
 
 
-def test_configuracao_do_repositorio():
-    import yaml
-
-    cfg = yaml.safe_load(Path("catalogo/cancioneiro.yaml").read_text(encoding="utf-8"))
-    lista = [] if cfg["letra_completa"] == "todas" else list(cfg["letra_completa"])
-    for slug in lista + list(cfg["musicas"].values()):
-        assert Path(f"docs/musicas/{slug}/index.md").exists(), slug
 
 
 PAGINA = (

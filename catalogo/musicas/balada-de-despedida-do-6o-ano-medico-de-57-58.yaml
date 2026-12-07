@@ -1,0 +1,27 @@
+slug: balada-de-despedida-do-6o-ano-medico-de-57-58
+titulo: Balada de Despedida do 6º ano Médico de 57/58
+estado: repertorio
+ficha:
+  letra: Francisco Bandeira Mateus
+  musica: Fernando Machado Soares
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/balada-de-despedida-do-6o-ano-medico-de-57-58/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=8
+- tipo: tablatura
+  titulo: Balada de Coimbra.gp
+  caminho: musicas/balada-de-despedida-do-6o-ano-medico-de-57-58/balada-de-coimbra.gp
+  origem: https://drive.google.com/file/d/1aYOy6rzZQilWVZe0_zFFirTsExJBweX8/view?usp=drive_web
+  instrumento: guitarra-portuguesa
+- tipo: tablatura
+  titulo: '[Guitarra] Balada-de-Coimbra.gp'
+  caminho: musicas/balada-de-despedida-do-6o-ano-medico-de-57-58/guitarra-balada-de-coimbra.gp
+  origem: https://drive.google.com/file/d/1FjpnpcbrJUSdOLByW5BjjCDMjgXyaMlX/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] Balada-de-Coimbra.pdf'
+  caminho: musicas/balada-de-despedida-do-6o-ano-medico-de-57-58/guitarra-balada-de-coimbra.pdf
+  origem: https://drive.google.com/file/d/17PQN09ZKmXwOCmmi029hVt-cHiNGVxrs/view?usp=drive_web
+  instrumento: guitarras
+partitura_interactiva: musicas/balada-de-despedida-do-6o-ano-medico-de-57-58/balada-de-coimbra.gp

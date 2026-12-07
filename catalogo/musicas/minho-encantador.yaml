@@ -1,0 +1,22 @@
+slug: minho-encantador
+titulo: Minho Encantador
+estado: repertorio
+ficha:
+  letra: Felisberto Vilela Passos
+  musica: Paulo de Sá
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/minho-encantador/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=23
+- tipo: tablatura
+  titulo: '[Guitarra] Minho Encantador.gp'
+  caminho: musicas/minho-encantador/guitarra-minho-encantador.gp
+  origem: https://drive.google.com/file/d/1-ZjO91bPiK0-bYUVAjmxtQmrAhGg02DJ/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] Minho Encantador.pdf'
+  caminho: musicas/minho-encantador/guitarra-minho-encantador.pdf
+  origem: https://drive.google.com/file/d/1-ZrfIosdoGidm6yTdad41Du_OMXdeQiA/view?usp=drive_web
+  instrumento: guitarras
+partitura_interactiva: musicas/minho-encantador/guitarra-minho-encantador.gp

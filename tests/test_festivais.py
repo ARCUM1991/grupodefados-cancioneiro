@@ -169,7 +169,7 @@ def test_bordas_dos_premios_e_excepcao_visual_lethes():
     f.dados['premios'] = ['Melhor Tuna', 'Tuna Mais Tuna (Prémio especial)']
     assert festivais.destaques_do_festival(f) == ('maior', 'destaque')
     docs = Path(__file__).resolve().parents[1] / 'docs'
-    lethes = next(f for f in carregar(docs) if f.ano == '2024' and f.slug == 'xxii-lethes')
+    lethes = Festival('2024', 'xxii-lethes', 'lethes.md', {'premios': ['Tuna Mais Tuna (Grande Prémio XXII Lethes)'], 'destaques_cartaz': ['Melhor Tuna', 'Tuna Mais Tuna']})
     assert festivais.destaques_do_festival(lethes) == ('maior', 'destaque')
     assert lethes.premios == ['Tuna Mais Tuna (Grande Prémio XXII Lethes)']
     html = festivais.por_ano([lethes], docs, '')

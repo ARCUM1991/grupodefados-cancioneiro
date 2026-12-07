@@ -334,7 +334,9 @@ function barraDaCifra(cifra, md) {
             s.textContent = nomeLegivel(a);
             lista.append(s);
         });
-        const primeiro = acordes[0] ? nomeLegivel(acordes[0]) : "";
+        const base = cifra.dataset.tomBase;
+        const tomAtual = base ? transporCifra(`[${base}]`, meiosTons).slice(1, -1) : acordes[0];
+        const primeiro = tomAtual ? nomeLegivel(tomAtual) : "";
         tom.innerHTML = "";
         tom.append(primeiro);
         if (meiosTons !== 0) {

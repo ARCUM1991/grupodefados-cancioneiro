@@ -267,7 +267,7 @@
   // construídas e o CSS mostra a de <html data-ordem-musicas>, que o <head>
   // já pôs antes de a página se desenhar (overrides/main.html): aqui só se
   // mudam os botões, a escolha guardada, a procura e o tipo.
-  const ORDENS = ["palco", "tom", "az"];
+  const ORDENS = ["palco", "az"];
   // Igual a navegacao.sem_acentos (Python), que faz o data-procura dos quadrados:
   // sem acentos e com a pontuação trocada por espaços, para «Tank!» ou
   // «Amor, vida» escritos tal como estão encontrarem a música.
@@ -547,8 +547,8 @@
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = achados.length
-        ? `Procurar «${campo.value.trim()}» em todo o manual`
-        : `Nenhuma música nem festival com esse nome. Procurar «${campo.value.trim()}» em todo o manual`;
+        ? `Procurar «${campo.value.trim()}» em todo o repertório`
+        : `Nenhuma música nem actuação com esse nome. Procurar «${campo.value.trim()}» em todo o repertório`;
       b.addEventListener("click", () => abrirPesquisa(campo.value.trim()));
       li.append(b);
       lista.append(li);
@@ -1276,7 +1276,8 @@
     barra.addEventListener("lostpointercapture", largar);
     // O teclado mantém as âncoras; o gesto já fez a deslocação.
     barra.addEventListener("click", (e) => { if (e.detail) e.preventDefault(); });
-    let participacao = "a-concurso";
+    const actuacoes = el.hasAttribute("data-actuacoes");
+    let participacao = actuacoes ? "" : "a-concurso";
     const filtros = [...el.querySelectorAll(".festivais-anos__participacao button")];
     const atualizar = () => {
       const termos = semAcentos(campo.value).split(/\s+/).filter(Boolean);
@@ -1289,11 +1290,11 @@
         });
         seccao.hidden = n === 0;
         links[i].hidden = n === 0;
-        seccao.querySelector("h2 small").textContent = `${n} ${n === 1 ? "festival" : "festivais"}`;
+        seccao.querySelector("h2 small").textContent = `${n} ${actuacoes ? (n === 1 ? "álbum" : "álbuns") : (n === 1 ? "festival" : "festivais")}`;
         total += n;
       });
       el.querySelector(".festivais-anos__vazio").hidden = total > 0;
-      el.querySelector("[role=status]").textContent = termos.length || participacao ? `${total} ${total === 1 ? "festival encontrado" : "festivais encontrados"}` : "";
+      el.querySelector("[role=status]").textContent = termos.length || participacao ? `${total} ${actuacoes ? (total === 1 ? "álbum encontrado" : "álbuns encontrados") : (total === 1 ? "festival encontrado" : "festivais encontrados")}` : "";
     };
     campo.addEventListener("input", atualizar);
     filtros.forEach((botao) => botao.addEventListener("click", () => {

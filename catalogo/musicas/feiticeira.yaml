@@ -1,0 +1,52 @@
+slug: feiticeira
+titulo: Feiticeira
+estado: repertorio
+ficha:
+  letra: Ângelo Araújo
+  musica: Ângelo Araújo
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/feiticeira/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=18
+- tipo: tablatura
+  titulo: '[GP] Tablatura - Feiticeira.pdf'
+  caminho: musicas/feiticeira/gp-tablatura-feiticeira.pdf
+  origem: https://drive.google.com/file/d/1ImSilQwFDXEkMKj20XNzRBfjiLomEIoH/view?usp=drive_web
+  instrumento: guitarra-portuguesa
+- tipo: audio
+  titulo: Feiticeira/[02-04] Feiticeira 1.mp3
+  caminho: musicas/feiticeira/1hc4wwzxfgkzclqa4p4fhqca-xma9kj6l.mp3
+  origem: https://drive.google.com/file/d/1Hc4WwZxfGKZcLqA4P4FhQcA_xMa9kJ6L/view?usp=drive_web
+- tipo: audio
+  titulo: Feiticeira/[02-04] Feiticeira 2.mp3
+  caminho: musicas/feiticeira/1wbpo6r3z8yk81mr6ontok1bfo002ckhs.mp3
+  origem: https://drive.google.com/file/d/1wBpo6r3Z8yk81mR6ONtOK1bFO002cKHS/view?usp=drive_web
+- tipo: audio
+  titulo: Feiticeira/[02-04] Feiticeira 3.mp3
+  caminho: musicas/feiticeira/1fx3ehp1bvtitcrgctjacovzt2qk8juk0.mp3
+  origem: https://drive.google.com/file/d/1fX3EHP1BVtItCRGcTjacoVzT2qk8Juk0/view?usp=drive_web
+- tipo: audio
+  titulo: Feiticeira/[02-04] Feiticeira 4.mp3
+  caminho: musicas/feiticeira/1uq0cbrg4shypncwcsibyyapdqltpw28w.mp3
+  origem: https://drive.google.com/file/d/1uq0cbRg4ShYpncWcsIbYYapdqLTpW28w/view?usp=drive_web
+- tipo: audio
+  titulo: Feiticeira/[02-04] Feiticeira 5.mp3
+  caminho: musicas/feiticeira/1tjk-opl3kueqlxguctjdnl9djr0tqd3r.mp3
+  origem: https://drive.google.com/file/d/1tjK_oPL3KuEqlxguCtJdnL9Djr0TQD3R/view?usp=drive_web
+- tipo: audio
+  titulo: Feiticeira/[02-04] Feiticeira 6.mp3
+  caminho: musicas/feiticeira/1lgn7m6ziimizosuhjj76kmec5gd4rmga.mp3
+  origem: https://drive.google.com/file/d/1lGN7m6ZiIMizOSuhJJ76KMEc5gd4rMgA/view?usp=drive_web
+- tipo: audio
+  titulo: Feiticeira/[02-04] Instrumental Feiticeira 1.mp3
+  caminho: musicas/feiticeira/1xd7ivw0x18zq8bt80rtmyhcxa1vse5ep.mp3
+  origem: https://drive.google.com/file/d/1XD7iVW0x18zq8bT80rtmyhCxa1VsE5Ep/view?usp=drive_web
+- tipo: audio
+  titulo: Feiticeira/[03-04] Feiticeira 1.mp3
+  caminho: musicas/feiticeira/1uzlqgtppr45cthtmpnznqhwuqrczjc3d.mp3
+  origem: https://drive.google.com/file/d/1uZlqgtpPR45cThTmpnznQhwuqrcZjc3D/view?usp=drive_web
+- tipo: audio
+  titulo: Feiticeira/[03-04] Feiticeira 2.mp3
+  caminho: musicas/feiticeira/1olzr9nz8dfp-dmycgn3yh7-u8sysley.mp3
+  origem: https://drive.google.com/file/d/1OLZR9nZ8dFP-dmycgn3Yh7-_U8SysLEY/view?usp=drive_web

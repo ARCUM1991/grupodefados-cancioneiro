@@ -1,16 +1,17 @@
 {
-  "name": "Manual do Ensaiador — TUM",
-  "short_name": "Ensaiador",
-  "description": "Músicas, guias, ensaios e actuações da Tuna Universitária do Minho.",
+  "name": "Cancioneiro · Grupo de Fados da ARCUM",
+  "short_name": "Cancioneiro",
   "lang": "pt-PT",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#c8102e",
+  "theme_color": "#171717",
   "icons": [
-    { "src": "_assets/images/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "_assets/images/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "_assets/images/icone-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "_assets/images/grupo-de-fados.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
   ]
 }

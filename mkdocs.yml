@@ -1,86 +1,54 @@
-# Project information
-site_name: Manual do Ensaiador
-site_url: !ENV [SITE_URL, "https://manual-ensaiador.tum.pt/"]
-site_author: Tuna Universitária do Minho
-site_description: >-
-  Documentação para ensaiadores da Tuna Universitária do Minho com
-  informação sobre técnicas de ensaio, músicas, instrumentos,
-  ensaiadores e actuações.
-copyright: Tuna Universitária do Minho
-# Repository
-repo_name: tum-manual-ensaiador
-repo_url: https://github.com/ARCUM1991/tum-manual-ensaiador/
-edit_uri: edit/main/docs/
-# As cifras (musicas/<música>/cifra.md) entram na página da música (main.py,
-# biblioteca/cifras.py); não são páginas à parte.
+site_name: Grupo de Fados da ARCUM
+site_url: !ENV [SITE_URL, 'https://cancioneiro.grupodefados.arcum.pt/']
+site_author: Grupo de Fados da ARCUM
+site_description: Letras, cifras, tablaturas e guias de ensaio do Grupo de Fados da ARCUM.
+copyright: Grupo de Fados da ARCUM
 exclude_docs: |
-  musicas/*/cifra.md
-  musicas/*/tablatura.md
   _assets/vendor/**/*.md
-
-# Configuration
+  ensaios/**
+  cancioneiros.md
+  musicas/*/cifra.md
 theme:
-  language: custom # português de Portugal (overrides/partials/languages/custom.html)
   name: material
-  custom_dir: overrides # manifesto e cor do browser (overrides/main.html)
-  favicon: _assets/images/icone-192.png
-  logo: _assets/images/brasao-112.webp
-  # A letra vem do extra_css (uma só, em peso médio); o tema não carrega outra.
+  language: custom
+  custom_dir: overrides
+  logo: _assets/images/grupo-de-fados.png
+  favicon: _assets/images/grupo-de-fados.png
   font: false
   features:
-    - content.action.edit
-    - navigation.top
     - navigation.indexes
     - navigation.sections
-    - navigation.tabs # secções principais no topo, em ecrãs largos
-    - navigation.tabs.sticky
     - navigation.tracking
+    - navigation.path
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
     - navigation.instant
-    - navigation.instant.progress # barra de progresso em ligações lentas
-    - navigation.path # caminho até à página, no topo
-    - navigation.footer # anterior / seguinte no fim da página
-    - toc.follow # o índice da página acompanha a leitura
-    - content.tabs.link
-    - content.code.copy
+    - navigation.instant.progress
     - search.suggest
     - search.highlight
-    - search.share # partilhar uma pesquisa por link
+    - content.tabs.link
   palette:
-    # Segue o tema do sistema; o botão alterna entre claro e escuro.
-    - media: "(prefers-color-scheme: light)"
+    - media: '(prefers-color-scheme: light)'
       scheme: default
       primary: custom
       accent: custom
       toggle:
         icon: material/weather-night
-        name: Mudar para o modo escuro
-    - media: "(prefers-color-scheme: dark)"
+        name: Mudar para modo escuro
+    - media: '(prefers-color-scheme: dark)'
       scheme: slate
       primary: custom
       accent: custom
       toggle:
         icon: material/weather-sunny
-        name: Mudar para o modo claro
-
-# Additional configuration
+        name: Mudar para modo claro
 extra:
-  generator: false # sem «Made with Material for MkDocs» no rodapé
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/ARCUM1991
-    - icon: fontawesome/brands/facebook
-      link: https://www.facebook.com/tunauniversitariaminho
-    - icon: fontawesome/brands/instagram
-      link: https://www.instagram.com/tunauniversitariadominho/
-
+  generator: false
 extra_css:
-  # Letra do site: Borna (atipo), quando houver licença de webfont; até lá a
-  # Schibsted Grotesk (OFL), que o plugin privacy aloja no site.
-  # display=optional: se a letra não chegar logo, a página fica com a de reserva
-  # e não troca a meio (trocar fazia os títulos saltarem).
   - https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=optional
   - _assets/stylesheets/extra.css
-
+  - _assets/stylesheets/fados.css
 extra_javascript:
   - https://cdnjs.cloudflare.com/ajax/libs/markdown-it/11.0.0/markdown-it.min.js
   - _assets/javascripts/markdown-it-chords.js
@@ -88,109 +56,41 @@ extra_javascript:
   - _assets/javascripts/leitor.js
   - _assets/javascripts/biblioteca.js
   - _assets/javascripts/partitura.js
-
-# Corrige uma corrida no plugin optimize que partia builds com cache (ver o ficheiro).
+  - _assets/javascripts/fados.js
+  - _assets/javascripts/audio-cd.js
 hooks:
-  - hooks/optimize_sem_corrida.py
-  # A página da partitura interactiva de cada música (musicas/<música>/partitura/).
   - hooks/partituras_interactivas.py
-
-# Plugins & Extensions
 plugins:
   - search:
       lang: pt
   - macros
-  # Aloja no próprio site as fontes e os scripts externos (markdown-it), em vez
-  # de os carregar de servidores de terceiros a cada visita. Descarrega-os no
-  # build (precisa de rede) e guarda-os em .cache/.
-  - privacy:
-      assets_exclude:
-        # o material de ensaio vive no Azure e deve continuar a vir de lá
-        - tummanual.blob.core.windows.net/*
-  # Imagem de pré-visualização de cada página (WhatsApp, Facebook…).
-  # Precisa de Pillow e CairoSVG (requirements.txt) e da biblioteca cairo.
-  - social:
-      cards_layout_options:
-        background_color: "#c8102e"
-        color: "#ffffff"
-        font_family: Schibsted Grotesk
-        logo: docs/_assets/images/brasao-circulo.png
-  # Comprime as imagens ao publicar (os originais em docs/ não mudam).
-  # As JPG usam o Pillow; as PNG precisam do pngquant, que só existe no CI.
-  - optimize:
-      optimize_jpg_quality: 75
-      # As capas dos vídeos já vêm comprimidas (tools/capas_youtube.py); outra vez só as estraga.
-      optimize_exclude:
-        - _assets/images/videos/*
-      optimize_png: !ENV [OPTIMIZE_PNG, false]
-  # Abre as imagens (cartazes, páginas de partitura) em ecrã inteiro, com zoom.
+  - privacy
   - glightbox:
       touchNavigation: true
       loop: false
-      effect: zoom
-      zoomable: true
-      draggable: true
-      skip_classes:
-        - sem-lightbox # miniaturas que já são ligações (grelha dos festivais) e a capa do disco na página da música
-  # "Última actualização" no fim de cada página, a partir do histórico do git.
-  - git-revision-date-localized:
-      type: date
-      locale: pt
-      fallback_to_build_date: true
-      exclude:
-        - musicas/index.md
-        - musicas/estado.md
-        - instrumentos/index.md
-        - musicas/*/partitura.md # geradas (hooks/partituras_interactivas.py)
-
+      skip_classes: [sem-lightbox]
 markdown_extensions:
   - admonition
   - attr_list
   - def_list
   - md_in_html
-  - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.details
-  - pymdownx.magiclink
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.superfences
   - tables
   - toc:
       permalink: ¶
-
-# Content Validation
 validation:
   nav:
     omitted_files: info
     not_found: warn
-    absolute_links: ignore
   links:
     not_found: warn
     absolute_links: ignore
     unrecognized_links: info
-
-# Documentation tree
 nav:
   - Início: index.md
   - Músicas: musicas/index.md
-  - Instrumentos:
-      - instrumentos/index.md
-      - Percussão: instrumentos/percussao.md
-      - Material teórico: instrumentos/teoria.md
-  - Ensaios:
-      - ensaios/index.md
-      - Aquecimento vocal: ensaios/aquecimentos.md
-  - Actuações:
-      - actuacoes/index.md
-      - Festivais: actuacoes/festivais/index.md
-      - Palmarés: actuacoes/festivais/premios.md
-  - Discografia: discografia/index.md
-  - Sobre:
-      - sobre.md
-      - Ensaiadores: ensaiadores/index.md
-      - Como contribuir: como-contribuir.md
-      - Estado da biblioteca: musicas/estado.md
+  - Guias e instrumentos: instrumentos/index.md
+  - Actuações: actuacoes/index.md
+  - Discografia: discografia.md
+  - Sobre: sobre.md

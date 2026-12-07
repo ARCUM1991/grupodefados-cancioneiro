@@ -1,5 +1,0 @@
-# Pequena Dor
-
-{{ ficha() }}
-
-{{ material() }}

@@ -1,7 +1,6 @@
 ---
-hide:
-  - navigation
-  - toc
+title: Músicas
+hide: [navigation, toc]
 ---
 
-{{ indice_musicas() }}
+{{ indice_fados() }}

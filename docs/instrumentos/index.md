@@ -1,17 +1,21 @@
-# Instrumentos
+# Guias e instrumentos
 
-
-## Guias por instrumento
-
-Para cada instrumento: as músicas que já têm guia no manual, as que têm guia
-mas ainda só na Drive, e as que não têm guia.
+Escolhe o instrumento para encontrar os documentos de cada música. As tablaturas em PDF podem ser lidas aqui; os ficheiros Guitar Pro têm uma página interactiva nas músicas correspondentes.
 
 {{ por_instrumento() }}
 
-## Percussão
+## Exercícios de guitarra portuguesa
 
-Os [kits para as saídas e o que cada música leva](percussao.md).
+{{ colecao('exercicios') }}
 
-## Material teórico
+## Pistas originais
 
-Os [aquecimentos de vozes, as afinações e os acordes de viola braguesa](teoria.md), com ligações para o material de outros autores.
+Os ficheiros «Guitarra.wav» e «Voz.wav» não identificam a música no nome. Mantêm-se juntos, sem lhes atribuir um título por suposição.
+
+{{ colecao('pistas') }}
+
+## Técnica de guitarra portuguesa
+
+Vídeos da pasta «Recursos Guitarra Portuguesa». Os títulos são os da fonte, incluindo grafias antigas.
+
+{{ colecao('tecnica') }}

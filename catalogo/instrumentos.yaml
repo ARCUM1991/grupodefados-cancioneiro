@@ -1,21 +1,4 @@
-# Vocabulário fechado de instrumentos (slug: nome a mostrar).
-# A ordem aqui é a ordem em que aparecem nas páginas.
-vozes: Vozes
-bandolim: Bandolim
-braguesa: Braguesa
-cavaquinho: Cavaquinho
-guitarras: Guitarras
-contra-baixo: Contra-baixo
-acordeao: Acordeão
-violino: Violino
-violoncelo: Violoncelo
-flauta: Flauta
-clarinete: Clarinete
-saxofone: Saxofone
-trompete: Trompete
-trombone: Trombone
-euphonium: Euphonium
-percussao: Percussão
-cajon: Cajón
-pandeiretas: Pandeiretas
-estandartes: Estandartes
+vozes: Voz
+guitarra-portuguesa: Guitarra portuguesa
+guitarras: Viola / guitarra
+baixo: Baixo

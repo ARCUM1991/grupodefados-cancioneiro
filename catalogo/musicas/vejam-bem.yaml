@@ -1,0 +1,15 @@
+slug: vejam-bem
+titulo: Vejam Bem
+estado: repertorio
+ficha:
+  letra: José Afonso
+  musica: José Afonso
+ficheiros:
+- tipo: partitura
+  titulo: Letra e cifra · PDF de apoio
+  caminho: musicas/vejam-bem/cifra-cancioneiro-2026.pdf
+  origem: https://drive.google.com/file/d/1meY-LcWJPKMDpctgw6hLV9V13YNs0wbD/view#page=30
+- tipo: partitura
+  titulo: Letra e cifra · edição anterior (Ré menor)
+  caminho: musicas/vejam-bem/cifra-edicao-anterior.pdf
+  origem: https://drive.google.com/file/d/11oNI7d8CxApB7Qe-U0NLa8beSdF1UCXH/view#page=24

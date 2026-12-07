@@ -1,0 +1,19 @@
+slug: valsa
+titulo: Valsa
+estado: por-classificar
+ficheiros:
+- tipo: tablatura
+  titulo: '[Guitarra] Valsa.gp'
+  caminho: musicas/valsa/guitarra-valsa.gp
+  origem: https://drive.google.com/file/d/1XA9xEPHulf74ubOl3KjWbdsxSstFwkJu/view?usp=drive_web
+  instrumento: guitarras
+- tipo: tablatura
+  titulo: '[Guitarra] Valsa.pdf'
+  caminho: musicas/valsa/guitarra-valsa.pdf
+  origem: https://drive.google.com/file/d/1dWM3_wzHayvB73LhyQwwzErIA7z0Hq9L/view?usp=drive_web
+  instrumento: guitarras
+- tipo: audio
+  titulo: Valsa_trasposed.mp3
+  caminho: musicas/valsa/valsa-trasposed.mp3
+  origem: https://drive.google.com/file/d/1oothw0-4NT7a6PLiKt1LmQPsu1r3zwUI/view?usp=drive_web
+partitura_interactiva: musicas/valsa/guitarra-valsa.gp
