@@ -320,7 +320,70 @@ function barraDaCifra(cifra, md) {
     palco.setAttribute("aria-pressed", "false");
     gPalco.append(palco);
 
-    barra.append(gTom, gLetra, gPalco);
+    const gAuto = grupo("Auto-scroll");
+    gAuto.classList.add("cifra-barra__auto");
+    const iconeTocar = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    const iconePausa = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+    const auto = botao(iconeTocar, "Iniciar auto-scroll", "cifra-barra__auto-toggle");
+    auto.setAttribute("aria-pressed", "false");
+    const velocidade = document.createElement("input");
+    velocidade.type = "range";
+    velocidade.min = "0.25";
+    velocidade.max = "3";
+    velocidade.step = "0.25";
+    velocidade.value = String(Math.min(3, Math.max(0.25, Number(preferencia.ler("gf-auto-scroll", "1")) || 1)));
+    velocidade.setAttribute("aria-label", "Velocidade do auto-scroll");
+    const valorVelocidade = document.createElement("span");
+    valorVelocidade.className = "cifra-barra__auto-velocidade";
+    const ajustarVelocidade = () => {
+        valorVelocidade.textContent = Number(velocidade.value).toLocaleString("pt-PT") + "×";
+        velocidade.setAttribute("aria-valuetext", valorVelocidade.textContent);
+        preferencia.gravar("gf-auto-scroll", velocidade.value);
+    };
+    velocidade.addEventListener("input", ajustarVelocidade);
+    ajustarVelocidade();
+    gAuto.append(auto, velocidade, valorVelocidade);
+    barra.append(gTom, gLetra, gAuto, gPalco);
+
+    let autoActivo = false;
+    let frameAuto = 0;
+    let ultimoFrame = null;
+    let posicaoAuto = 0;
+    const pararAuto = () => {
+        autoActivo = false;
+        cancelAnimationFrame(frameAuto);
+        ultimoFrame = null;
+        auto.innerHTML = iconeTocar;
+        auto.setAttribute("aria-pressed", "false");
+        auto.setAttribute("aria-label", auto.title = "Iniciar auto-scroll");
+    };
+    const avancarAuto = (agora) => {
+        if (!autoActivo || !emPalco || !cifra.isConnected || document.hidden) return pararAuto();
+        if (ultimoFrame !== null) {
+            const delta = Math.min(agora - ultimoFrame, 100) / 1000;
+            const limite = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            posicaoAuto = Math.min(limite, posicaoAuto + delta * 12 * Number(velocidade.value));
+            window.scrollTo({ top: posicaoAuto, behavior: "instant" });
+            if (posicaoAuto >= limite) return pararAuto();
+        }
+        ultimoFrame = agora;
+        frameAuto = requestAnimationFrame(avancarAuto);
+    };
+    auto.addEventListener("click", () => {
+        if (autoActivo) return pararAuto();
+        if (!emPalco) return;
+        autoActivo = true;
+        posicaoAuto = window.scrollY;
+        ultimoFrame = null;
+        auto.innerHTML = iconePausa;
+        auto.setAttribute("aria-pressed", "true");
+        auto.setAttribute("aria-label", auto.title = "Pausar auto-scroll");
+        frameAuto = requestAnimationFrame(avancarAuto);
+    });
+    // O gesto manual tem prioridade sobre o avanço automático.
+    window.addEventListener("wheel", pararAuto, { passive: true });
+    window.addEventListener("touchmove", pararAuto, { passive: true });
+
 
     const actualizarTamanho = () => {
         tamanho = Math.min(Math.max(tamanho, 0), TAMANHOS_LETRA.length - 1);
@@ -402,7 +465,8 @@ function barraDaCifra(cifra, md) {
     };
 
     document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && emPalco) pedirEcra();
+        if (document.hidden) pararAuto();
+        else if (emPalco) pedirEcra();
     });
 
     // Modo palco: só a cifra, em escuro e com letra maior, com o ecrã sempre
@@ -412,6 +476,7 @@ function barraDaCifra(cifra, md) {
     let tamanhoAntes = null;
     const sairDoPalco = ({ rolar = true } = {}) => {
         if (!emPalco) return;
+        pararAuto();
         emPalco = false;
         if (palcoActual?.cifra === cifra) palcoActual = null;
         document.body.classList.remove("palco");
@@ -467,6 +532,7 @@ function barraDaCifra(cifra, md) {
             const movimento = calmo.matches ? "auto" : "smooth";
             const activa = e.target instanceof HTMLElement && e.target.matches("button, a[href], summary");
             if ((e.key === " " || e.key === "Enter") && activa) return;
+            if (["ArrowDown", "ArrowRight", "PageDown", "ArrowUp", "ArrowLeft", "PageUp", " ", "Enter"].includes(e.key)) pararAuto();
             if (["ArrowDown", "ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) {
                 e.preventDefault();
                 window.scrollBy({ top: salto, behavior: movimento });
