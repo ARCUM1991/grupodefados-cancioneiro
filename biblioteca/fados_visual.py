@@ -24,7 +24,7 @@ def indice(cat, root):
         tonalidade, rotulo = tons[m.slug]
         tom_decorativo = (f'<span class="lista-musicas__tom" aria-hidden="true" data-nota="{escape(tonalidade, quote=True)}">{escape(tonalidade)}</span>'
                           f'<span class="md-visually-hidden">{escape(rotulo)}: {escape(tonalidade)}. </span>') if tonalidade else ''
-        etiqueta = '<span class="lista-musicas__tipo">No CD</span>' if tipo == 'cd' else ''
+        etiqueta = '<span class="lista-musicas__tipo">CD: Serenata</span>' if tipo == 'cd' else ''
         procura = navegacao.sem_acentos(' '.join([m.titulo, *m.nomes_alternativos, *m.ficha.values()]))
         return (f'<a class="lista-musicas__quadrado" data-tipo="{tipo}" data-genero="{'instrumental' if m.instrumental else 'fado'}" data-procura="{escape(procura, quote=True)}" href="{root}/musicas/{m.slug}/">'
                 f'{tom_decorativo}{etiqueta}'
