@@ -42,7 +42,7 @@ def indice(cat, root):
              '<dl class="lista-musicas__numeros">'+''.join(f'<div><dt>{label}</dt><dd>{n}</dd></div>' for label,n in [
                  ('CD: Serenata',len(principal)),('Instrumental',len(instrumentais)),
                  ('Fado',len(fados))])+'</dl></div>')
-    ordens = '<div class="lista-musicas__ordens" role="group" aria-label="Ordenar"><button type="button" data-ordem="tom" aria-pressed="false">Tom</button><button type="button" data-ordem="az" aria-pressed="true">A–Z</button></div>'
+    ordens = '<div class="lista-musicas__ordens" role="group" aria-label="Ordenar"><button type="button" data-ordem="az" aria-pressed="true">A–Z</button><button type="button" data-ordem="tom" aria-pressed="false">Tom</button></div>'
     filtros = '<div class="lista-musicas__tipos" role="group" aria-label="Filtrar músicas">'+''.join(
         f'<button type="button" data-tipo="{key}" aria-pressed="{str(not key).lower()}">{label}<small>{n}</small></button>'
         for key,label,n in [('', 'Todas',len(musicas)),('cd','CD: Serenata',len(principal)),('instrumental','Instrumental',len(instrumentais)),('fado','Fado',len(fados))])+'</div>'

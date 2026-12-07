@@ -75,7 +75,7 @@ def test_music_filters_distinguish_instrumentals_from_missing_lyrics():
     html = BeautifulSoup(fados_visual.indice(cat, ''), 'html.parser')
     assert [b.get_text(" ", strip=True) for b in html.select('.lista-musicas__tipos button')] == [
         'Todas 53', 'CD: Serenata 12', 'Instrumental 12', 'Fado 41']
-    assert [b.text for b in html.select('.lista-musicas__ordens button')] == ['Tom', 'A–Z']
+    assert [b.text for b in html.select('.lista-musicas__ordens button')] == ['A–Z', 'Tom']
     assert len(html.select('.lista-musicas__vista')) == 2
     cards = html.select('.lista-musicas__vista[data-ordem="az"] .lista-musicas__quadrado')
     titles = [a.select_one('.lista-musicas__nome').text for a in cards]
