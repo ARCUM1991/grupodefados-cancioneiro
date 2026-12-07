@@ -9,9 +9,11 @@ def musicas_do_cd():
 
 
 def indice(cat, root):
-    cd = musicas_do_cd()
+    albuns = discografia.carregar(Path('catalogo/discografia.yaml'))
+    album_por_musica = {f.slug: a for a in albuns for f in a.faixas if f.slug}
+    cd = set(album_por_musica)
     musicas = sorted(cat.musicas.values(), key=lambda m: navegacao.sem_acentos(m.titulo))
-    duracoes = {f.slug: f.duracao for a in discografia.carregar(Path("catalogo/discografia.yaml")) for f in a.faixas if f.slug and f.duracao}
+    duracoes = {f.slug: f.duracao for a in albuns for f in a.faixas if f.slug and f.duracao}
     tons = {}
     for m in musicas:
         cifra = Path('docs/musicas') / m.slug / 'cifra.md'
@@ -22,16 +24,19 @@ def indice(cat, root):
         if m.slug in duracoes: partes.append(duracoes[m.slug])
         if m.ficha.get('musica'): partes.append(f"Música: {m.ficha['musica']}")
         tonalidade, rotulo = tons[m.slug]
-        tom_decorativo = (f'<span class="lista-musicas__tom" aria-hidden="true" data-nota="{escape(tonalidade, quote=True)}">{escape(tonalidade)}</span>'
-                          f'<span class="md-visually-hidden">{escape(rotulo)}: {escape(tonalidade)}. </span>') if tonalidade else ''
+        tom_decorativo = (f'<span class="lista-musicas__tom" aria-hidden="true" data-nota="{escape(tonalidade, quote=True)}" style="--tom-caracteres:{len(tonalidade)}">{escape(tonalidade)}</span>'
+                          f'<span class="md-visually-hidden">{escape(rotulo)}: <span data-nota="{escape(tonalidade, quote=True)}">{escape(tonalidade)}</span>. </span>') if tonalidade else ''
+        album = album_por_musica.get(m.slug)
+        marca_agua = (f'<img class="lista-musicas__marca-agua sem-lightbox" src="{root}/_assets/images/{escape(album.capa, quote=True)}" alt="" aria-hidden="true" loading="lazy" decoding="async">') if album and album.capa else ''
         etiqueta = '<span class="lista-musicas__tipo">CD: Serenata</span>' if tipo == 'cd' else ''
         procura = navegacao.sem_acentos(' '.join([m.titulo, *m.nomes_alternativos, *m.ficha.values()]))
         return (f'<a class="lista-musicas__quadrado" data-tipo="{tipo}" data-genero="{'instrumental' if m.instrumental else 'fado'}" data-procura="{escape(procura, quote=True)}" href="{root}/musicas/{m.slug}/">'
-                f'{tom_decorativo}{etiqueta}'
+                f'{marca_agua}{tom_decorativo}{etiqueta}'
                 f'<span class="lista-musicas__nome">{escape(m.titulo)}</span>'
                 f'<span class="lista-musicas__meta">{escape(" · ".join(partes))}</span></a>')
-    def seccao(titulo, ms, ident=''):
-        return (f'<section class="lista-musicas__seccao"{ident}><h2>{escape(titulo)} <small>{len(ms)} músicas</small></h2>'
+    def seccao(titulo, ms, ident='', tonalidade=''):
+        nome = f'<span>Em <span data-nota="{escape(tonalidade, quote=True)}">{escape(tonalidade)}</span></span>' if tonalidade else escape(titulo)
+        return (f'<section class="lista-musicas__seccao"{ident}><h2>{nome} <small>{len(ms)} músicas</small></h2>'
                 f'<div class="lista-musicas__grelha">{"".join(cartao(m) for m in ms)}</div></section>')
     principal = [m for m in musicas if m.slug in cd]
     instrumentais = [m for m in musicas if m.instrumental]
@@ -58,7 +63,7 @@ def indice(cat, root):
     def ordem_tom(t):
         alteracao = 1 if '♯' in t else -1 if '♭' in t else 0
         return ((notas.get(t[:1], 0) + alteracao) % 12, t.endswith('m'), t)
-    tom = ''.join(seccao(f'Em {t}', por_tom[t]) for t in sorted(filter(None, por_tom), key=ordem_tom))
+    tom = ''.join(seccao(f'Em {t}', por_tom[t], tonalidade=t) for t in sorted(filter(None, por_tom), key=ordem_tom))
     if '' in por_tom:
         tom += seccao('Sem tom indicado', por_tom[''])
     return ('<div class="lista-musicas" data-search-exclude>'+faixa+'<div class="lista-musicas__barra">'+lista_musicas._caixa('barra')+ordens+'</div>'+filtros+
@@ -74,6 +79,6 @@ def montra(cat, root):
     return (f'<div class="montra"><section class="montra__bloco montra__musicas"><a class="montra__principal" href="{root}/musicas/">'
             f'<span class="montra__numero">{len(cat.musicas)}</span><span class="montra__titulo">músicas</span>'
             '<span class="montra__nota">letras, cifras, tablaturas e guias do grupo</span></a>'
-            f'<ul class="montra__tipos"><li><a href="{root}/musicas/#cd"><strong>{no_cd}</strong> no CD</a></li>'
+            f'<ul class="montra__tipos"><li><a href="{root}/musicas/#cd"><strong>{no_cd}</strong> no CD: Serenata</a></li>'
             f'<li><a href="{root}/instrumentos/"><strong>{interactivas}</strong> partituras interactivas</a></li></ul></section>'
             + actuacoes.montra(root) + '</div>')

@@ -153,6 +153,7 @@ function aplicarNotacaoGlobal() {
         if (el.matches(".musica-capa__factos dd") && !["Tom", "Cifra em"].includes(el.previousElementSibling?.textContent)) return;
         if (!el.hasAttribute("data-nota")) el.dataset.nota = el.textContent;
         el.textContent = nomeNaNotacao(el.dataset.nota);
+        if (el.classList.contains("lista-musicas__tom")) el.style.setProperty("--tom-caracteres", String(el.textContent.length));
     });
     document.querySelectorAll("[data-tom]").forEach((el) => {
         if (!el.hasAttribute("data-tom-original")) el.dataset.tomOriginal = el.dataset.tom;

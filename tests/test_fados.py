@@ -108,3 +108,21 @@ def test_music_cards_show_key_duration_and_composer_instead_of_materials():
     assert asas.text == 'Música: Afonso de Sousa'
     assert not any(word in html.select_one('.lista-musicas__vista').text for word in [
         'PDF', 'guia', 'partitura interactiva', 'letra e acordes'])
+
+
+def test_album_watermark_only_appears_on_album_tracks_in_both_views():
+    from biblioteca import fados_visual
+    from bs4 import BeautifulSoup
+    html = BeautifulSoup(fados_visual.indice(catalogo.carregar('catalogo'), '/preview'), 'html.parser')
+    for view in html.select('.lista-musicas__vista'):
+        assert len(view.select('.lista-musicas__marca-agua')) == 12
+        for card in view.select('.lista-musicas__quadrado'):
+            cover = card.select_one('.lista-musicas__marca-agua')
+            if card['data-tipo'] == 'cd':
+                assert cover['src'] == '/preview/_assets/images/discografia/serenata-1992.jpg'
+                assert cover['alt'] == ''
+                assert card.select_one('.lista-musicas__tipo').text == 'CD: Serenata'
+            else:
+                assert cover is None
+                assert card.select_one('.lista-musicas__tipo') is None
+    assert 'Fora do CD' not in html.text
