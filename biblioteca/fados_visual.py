@@ -11,18 +11,17 @@ def musicas_do_cd():
 def indice(cat, root):
     cd = musicas_do_cd()
     musicas = sorted(cat.musicas.values(), key=lambda m: navegacao.sem_acentos(m.titulo))
+    duracoes = {f.slug: f.duracao for a in discografia.carregar(Path("catalogo/discografia.yaml")) for f in a.faixas if f.slug and f.duracao}
     tons = {}
     for m in musicas:
         cifra = Path('docs/musicas') / m.slug / 'cifra.md'
         tons[m.slug] = capa_musica.tom(m.ficha, cifra.read_text() if cifra.exists() else None)
     def cartao(m):
         tipo = 'cd' if m.slug in cd else 'fora-cd'
-        pdfs = sum(f.extensao == 'pdf' for f in m.ficheiros)
-        guias = sum(f.tipo in ('guia', 'audio') for f in m.ficheiros)
-        partes = (['letra e acordes'] if (Path('docs/musicas') / m.slug / 'cifra.md').exists() else ([f'{pdfs} PDF'] if pdfs else [])) + ([f'{guias} ' + ('guia' if guias == 1 else 'guias')] if guias else [])
-        if tons[m.slug][0]: partes.insert(0, f"{tons[m.slug][1]}: {tons[m.slug][0]}")
-        if m.slug in cd: partes.append('gravação no CD')
-        if m.partitura_interactiva: partes.append('partitura interactiva')
+        partes = []
+        if tons[m.slug][0]: partes.append(f"{tons[m.slug][1]}: {tons[m.slug][0]}")
+        if m.slug in duracoes: partes.append(duracoes[m.slug])
+        if m.ficha.get('musica'): partes.append(f"Música: {m.ficha['musica']}")
         procura = navegacao.sem_acentos(' '.join([m.titulo, *m.nomes_alternativos, *m.ficha.values()]))
         return (f'<a class="lista-musicas__quadrado" data-tipo="{tipo}" data-genero="{'instrumental' if m.instrumental else 'fado'}" data-procura="{escape(procura, quote=True)}" href="{root}/musicas/{m.slug}/">'
                 f'<span class="lista-musicas__tipo">{"No CD" if tipo == "cd" else "Fora do CD"}</span>'

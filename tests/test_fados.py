@@ -97,3 +97,14 @@ def test_music_key_sort_uses_catalogue_key_before_intro_chord():
     unknown = view.select('.lista-musicas__seccao')[-1]
     assert unknown.h2.get_text().startswith('Sem tom indicado')
     assert unknown.select_one('a[href="/musicas/bailados-do-minho/"]')
+
+def test_music_cards_show_key_duration_and_composer_instead_of_materials():
+    from biblioteca import fados_visual
+    from bs4 import BeautifulSoup
+    html = BeautifulSoup(fados_visual.indice(catalogo.carregar('catalogo'), ''), 'html.parser')
+    card = html.select_one('a[href="/musicas/a-meia-noite-ao-luar/"] .lista-musicas__meta')
+    assert card.text == 'Cifra em: G · 3:45 · Música: Popular'
+    asas = html.select_one('a[href="/musicas/asas-brancas/"] .lista-musicas__meta')
+    assert asas.text == 'Tom: Dm · Música: Afonso de Sousa'
+    assert not any(word in html.select_one('.lista-musicas__vista').text for word in [
+        'PDF', 'guia', 'partitura interactiva', 'letra e acordes'])
