@@ -11,7 +11,7 @@ def carregar():
 
 
 def fotografias_destaque():
-    """Selecção editorial de retratos e planos de instrumentos para a capa."""
+    """Fotografias escolhidas pelo grupo para a capa animada."""
     ids = json.loads(Path('catalogo/fotografias-destaque.json').read_text())
     fotos = {f['id']: f for e in carregar() for f in e['fotos']}
     return [fotos[ident] for ident in ids]
@@ -86,7 +86,7 @@ def montra(root):
     escolhidas = {f['id'] for f in fotografias_destaque()}
     destaques = [e for e in events if any(f['id'] in escolhidas for f in e['fotos'])]
     fan=''.join(f'<a href="{url(e,root)}" title="{escape(e["titulo"],quote=True)}">{capa(e,root)}</a>' for e in destaques)
-    # Cinco actuações com retratos seleccionados, mantendo o leque do original.
+    # Cinco actuações presentes na selecção da capa, com as respectivas capas de álbum.
     import re
     fan=''.join(re.findall(r'<a .*?</a>',fan)[:5])
     return f'<section class="montra__bloco montra__festivais"><div class="montra__leque">{fan}</div><a class="montra__principal" href="{root}/actuacoes/"><span class="montra__numero">{len(events)}</span><span class="montra__titulo">actuações</span><span class="montra__nota">serenatas, concertos e memórias do grupo</span></a><ul class="montra__tipos"><li><a href="{root}/actuacoes/">Explorar as fotografias por ano</a></li></ul></section>'
