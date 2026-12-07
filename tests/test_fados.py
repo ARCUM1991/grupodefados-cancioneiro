@@ -75,11 +75,25 @@ def test_music_filters_distinguish_instrumentals_from_missing_lyrics():
     html = BeautifulSoup(fados_visual.indice(cat, ''), 'html.parser')
     assert [b.get_text(" ", strip=True) for b in html.select('.lista-musicas__tipos button')] == [
         'Todas 53', 'CD: Serenata 12', 'Instrumental 12', 'Fado 41']
-    assert not html.select('.lista-musicas__ordens')
-    assert len(html.select('.lista-musicas__vista')) == 1
-    cards = html.select('.lista-musicas__quadrado')
+    assert [b.text for b in html.select('.lista-musicas__ordens button')] == ['Tom', 'A–Z']
+    assert len(html.select('.lista-musicas__vista')) == 2
+    cards = html.select('.lista-musicas__vista[data-ordem="az"] .lista-musicas__quadrado')
     titles = [a.select_one('.lista-musicas__nome').text for a in cards]
     assert titles == sorted(titles, key=navegacao.sem_acentos)
     assert html.select_one('a[href="/musicas/bailados-do-minho/"]')['data-genero'] == 'instrumental'
     assert html.select_one('a[href="/musicas/bailados-do-minho/"]')['data-tipo'] == 'cd'
     assert html.select_one('a[href="/musicas/coimbra-mae-e-madastra/"]')['data-genero'] == 'fado'
+
+
+def test_music_key_sort_uses_catalogue_key_before_intro_chord():
+    from biblioteca import fados_visual
+    from bs4 import BeautifulSoup
+    html = BeautifulSoup(fados_visual.indice(catalogo.carregar('catalogo'), ''), 'html.parser')
+    view = html.select_one('.lista-musicas__vista[data-ordem="tom"]')
+    assert len(view.select('.lista-musicas__quadrado')) == 53
+    asas = view.select_one('a[href="/musicas/asas-brancas/"]')
+    assert asas.find_parent('section').h2.get_text().startswith('Em Dm ')
+    assert 'Tom: Dm' in asas.get_text()
+    unknown = view.select('.lista-musicas__seccao')[-1]
+    assert unknown.h2.get_text().startswith('Sem tom indicado')
+    assert unknown.select_one('a[href="/musicas/bailados-do-minho/"]')

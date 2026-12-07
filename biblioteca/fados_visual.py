@@ -1,7 +1,7 @@
 """Conteúdo do Grupo de Fados nos componentes visuais do manual de referência."""
 from html import escape
 from pathlib import Path
-from . import lista_musicas, navegacao, actuacoes, discografia
+from . import lista_musicas, navegacao, actuacoes, discografia, capa_musica
 
 
 def musicas_do_cd():
@@ -11,11 +11,16 @@ def musicas_do_cd():
 def indice(cat, root):
     cd = musicas_do_cd()
     musicas = sorted(cat.musicas.values(), key=lambda m: navegacao.sem_acentos(m.titulo))
+    tons = {}
+    for m in musicas:
+        cifra = Path('docs/musicas') / m.slug / 'cifra.md'
+        tons[m.slug] = capa_musica.tom(m.ficha, cifra.read_text() if cifra.exists() else None)
     def cartao(m):
         tipo = 'cd' if m.slug in cd else 'fora-cd'
         pdfs = sum(f.extensao == 'pdf' for f in m.ficheiros)
         guias = sum(f.tipo in ('guia', 'audio') for f in m.ficheiros)
         partes = (['letra e acordes'] if (Path('docs/musicas') / m.slug / 'cifra.md').exists() else ([f'{pdfs} PDF'] if pdfs else [])) + ([f'{guias} ' + ('guia' if guias == 1 else 'guias')] if guias else [])
+        if tons[m.slug][0]: partes.insert(0, f"{tons[m.slug][1]}: {tons[m.slug][0]}")
         if m.slug in cd: partes.append('gravação no CD')
         if m.partitura_interactiva: partes.append('partitura interactiva')
         procura = navegacao.sem_acentos(' '.join([m.titulo, *m.nomes_alternativos, *m.ficha.values()]))
@@ -37,14 +42,26 @@ def indice(cat, root):
              '<dl class="lista-musicas__numeros">'+''.join(f'<div><dt>{label}</dt><dd>{n}</dd></div>' for label,n in [
                  ('CD: Serenata',len(principal)),('Instrumental',len(instrumentais)),
                  ('Fado',len(fados))])+'</dl></div>')
+    ordens = '<div class="lista-musicas__ordens" role="group" aria-label="Ordenar"><button type="button" data-ordem="tom" aria-pressed="false">Tom</button><button type="button" data-ordem="az" aria-pressed="true">A–Z</button></div>'
     filtros = '<div class="lista-musicas__tipos" role="group" aria-label="Filtrar músicas">'+''.join(
         f'<button type="button" data-tipo="{key}" aria-pressed="{str(not key).lower()}">{label}<small>{n}</small></button>'
         for key,label,n in [('', 'Todas',len(musicas)),('cd','CD: Serenata',len(principal)),('instrumental','Instrumental',len(instrumentais)),('fado','Fado',len(fados))])+'</div>'
     letras = sorted({navegacao.sem_acentos(m.titulo)[0].upper() for m in musicas})
     az = ''.join(seccao(letra,[m for m in musicas if navegacao.sem_acentos(m.titulo).startswith(letra.lower())],f' id="letra-{letra.lower()}"') for letra in letras)
     az += '<nav class="lista-musicas__letras" aria-label="Ir para a letra">'+''.join(f'<a href="#letra-{l.lower()}">{l}</a>' for l in letras)+'</nav>'
-    return ('<div class="lista-musicas" data-search-exclude>'+faixa+'<div class="lista-musicas__barra">'+lista_musicas._caixa('barra')+'</div>'+filtros+
+    por_tom = {}
+    for m in musicas:
+        por_tom.setdefault(tons[m.slug][0], []).append(m)
+    notas = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
+    def ordem_tom(t):
+        alteracao = 1 if '♯' in t else -1 if '♭' in t else 0
+        return ((notas.get(t[:1], 0) + alteracao) % 12, t.endswith('m'), t)
+    tom = ''.join(seccao(f'Em {t}', por_tom[t]) for t in sorted(filter(None, por_tom), key=ordem_tom))
+    if '' in por_tom:
+        tom += seccao('Sem tom indicado', por_tom[''])
+    return ('<div class="lista-musicas" data-search-exclude>'+faixa+'<div class="lista-musicas__barra">'+lista_musicas._caixa('barra')+ordens+'</div>'+filtros+
             '<p class="lista-musicas__descricao" aria-live="polite"></p><p class="lista-musicas__resultado md-visually-hidden" role="status"></p>'+
+            '<div class="lista-musicas__vista" data-ordem="tom">'+tom+'</div>'+
             '<div class="lista-musicas__vista" data-ordem="az">'+az+'</div>'+
             '<p class="lista-musicas__vazio" hidden>Nenhuma música com esse nome. Experimenta outro título ou escolhe «Todas».</p></div>')
 

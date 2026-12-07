@@ -5,7 +5,7 @@
 {% block extrahead %}
   {#- Marca que há JavaScript, para a cifra ficar escondida até estar desenhada. -#}
   <script>document.documentElement.classList.add("tem-js")</script>
-  <script>document.documentElement.dataset.ordemMusicas="az"</script>
+  <script>document.documentElement.dataset.ordemMusicas="az";try{if(localStorage.getItem("tum-musicas-ordem")==="tom")document.documentElement.dataset.ordemMusicas="tom"}catch(e){}</script>
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
   <meta name="theme-color" content="#ffffff">
   <link rel="apple-touch-icon" href="{{ '_assets/images/grupo-de-fados.png' | url }}">
