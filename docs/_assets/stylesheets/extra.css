@@ -909,6 +909,12 @@ html:has(.inicio__capa) body {
 .inicio__linha > span {
   display: block;
 }
+.inicio__linha.inicio__subtitulo {
+  margin-top: 0.4em;
+  font-size: 0.34em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
 .inicio__capa p {
   margin: 0 0 1.4rem;
   max-width: 26rem;
