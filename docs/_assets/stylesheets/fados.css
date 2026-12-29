@@ -62,6 +62,59 @@
 .ordem-actuacao a:focus-visible { outline: 2px solid var(--gf-dourado); }
 body.palco .caminho + .ordem-actuacao { display: none; }
 @media print { .md-typeset .ordem-actuacao { display: none; } }
+
+/* Mudança de música sem sair do palco. */
+body.palco .cifra-barra { flex-wrap: wrap; }
+body.palco .cifra-barra__auto input { min-width: 0; }
+body.palco .md-typeset .palco-nav [rel]:hover { text-decoration: none; }
+.md-typeset .ordem-actuacao.palco-nav {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: stretch;
+  margin: 0 0 .7rem;
+  padding: .15rem .6rem;
+  font-size: .73rem;
+}
+.md-typeset .palco-nav .ordem-actuacao__lista {
+  grid-column: 2;
+  grid-row: 1;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: .1rem;
+  padding-inline: .2rem;
+  border-bottom: 0;
+}
+.palco-nav .ordem-actuacao__lista span {
+  color: #fff;
+  font-size: .86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.md-typeset .palco-nav [rel] { grid-row: 1; align-content: center; }
+.md-typeset .palco-nav [rel="prev"] { grid-column: 1; }
+.md-typeset .palco-nav [rel="next"] { grid-column: 3; }
+@media (max-width: 40em) {
+  .md-typeset .ordem-actuacao.palco-nav { grid-template-columns: 2.4rem 1fr 2.4rem; padding-inline: .15rem; }
+  .md-typeset .palco-nav [rel] { min-height: 2.4rem; font-size: 0; justify-items: center; padding: 0; }
+  .md-typeset .palco-nav [rel] small { font-size: 0; }
+  .palco-nav [rel]::before { font-size: 1.35rem; color: var(--gf-dourado); }
+  .palco-nav [rel="prev"]::before { content: "←"; }
+  .palco-nav [rel="next"]::before { content: "→"; }
+}
+body:not(.palco) .palco-sem-cifra { display: none; }
+body.palco .palco-sem-cifra { margin: 3rem 0; text-align: center; }
+.cifra-bloco:has(.palco-sem-cifra) .cifra-barra__palco {
+  width: auto;
+  padding-inline: .7rem;
+  border-radius: 2rem;
+  gap: .35rem;
+}
+.cifra-bloco:has(.palco-sem-cifra) .cifra-barra__palco::after { content: "Modo palco"; }
+body.palco .cifra-bloco:has(.palco-sem-cifra) .cifra-barra__palco::after { content: "Sair do modo palco"; }
+
 .actuacao__galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1.2rem; }
 .md-typeset .actuacao__galeria figure { margin: 0; width: 100%; }
 .md-typeset .actuacao__galeria img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .45rem; }

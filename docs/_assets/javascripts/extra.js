@@ -1,11 +1,81 @@
 // O body é partilhado pela navegação instantânea: o palco pertence à cifra.
 let palcoActual = null;
-const terminarPalco = () => palcoActual?.sair({ rolar: false });
+const terminarPalco = () => palcoActual?.sair({ navegacao: true });
 window.addEventListener("popstate", terminarPalco);
 window.addEventListener("pagehide", terminarPalco);
+window.addEventListener("pageshow", (evento) => {
+    if (evento.persisted) prepararPalcoRepertorio();
+});
 document$.subscribe(() => {
     if (palcoActual && !palcoActual.cifra.isConnected) terminarPalco();
 });
+
+// Só as páginas abertas pelo alinhamento podem retomar o palco.
+// O parâmetro viaja nas ligações do concerto, nunca nas preferências globais.
+function prepararPalcoRepertorio() {
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", prepararPalcoRepertorio, { once: true });
+        return;
+    }
+    const artigo = document.querySelector(".ordem-actuacao")?.closest("article");
+    if (!artigo || artigo.querySelector(".palco-nav")) return;
+    if (!artigo.querySelector(".cifra-barra__palco, .chords")) {
+        // Uma peça instrumental sem cifra continua a ter lugar no alinhamento.
+        const aviso = document.createElement("p");
+        aviso.className = "palco-sem-cifra";
+        aviso.textContent = "Sem cifra disponível.";
+        (artigo.querySelector(".musica-accoes, .musica-capa__fim") || artigo.querySelector("h1")).after(aviso);
+        barraDaCifra(aviso, null);
+    }
+    const botao = artigo.querySelector(".cifra-barra__palco");
+    if (new URL(location.href).searchParams.get("palco") === "1" && !palcoActual) botao?.click();
+}
+
+function activarNavegacaoPalco(cifra) {
+    const artigo = cifra.closest("article");
+    const nav = artigo?.querySelector(".ordem-actuacao");
+    if (!nav) return null;
+
+    const url = new URL(location.href);
+    url.searchParams.set("palco", "1");
+    history.replaceState(history.state, "", url);
+
+    const topo = nav.cloneNode(true);
+    topo.classList.add("palco-nav");
+    topo.setAttribute("aria-label", "Músicas do repertório");
+    const titulo = artigo.querySelector("h1").textContent.replace("¶", "").trim();
+    const centro = topo.querySelector(".ordem-actuacao__lista");
+    centro.querySelector("span").textContent = titulo;
+    centro.setAttribute("aria-label", titulo + " · " + centro.querySelector("b").textContent + " · Ver repertório");
+    for (const a of topo.querySelectorAll("a[rel]")) {
+        const sentido = a.rel === "prev" ? "Música anterior" : "Música seguinte";
+        const nome = a.lastChild.textContent;
+        a.setAttribute("aria-label", sentido + ": " + nome);
+        a.title = nome;
+    }
+    nav.after(topo);
+    const destinos = artigo.querySelectorAll('.ordem-actuacao a[rel="prev"], .ordem-actuacao a[rel="next"]');
+    for (const a of destinos) {
+        const destino = new URL(a.href);
+        destino.searchParams.set("palco", "1");
+        a.href = destino;
+    }
+    return (navegacao) => {
+        topo.remove();
+        if (!artigo.isConnected) return;
+        for (const a of destinos) {
+            const destino = new URL(a.href);
+            destino.searchParams.delete("palco");
+            a.href = destino;
+        }
+        // A mudança de página deve preservar o modo palco no histórico.
+        if (!navegacao) {
+            const actual = new URL(location.href);
+            actual.searchParams.delete("palco");
+            history.replaceState(history.state, "", actual);
+        }
+    };
+}
 
 // Imagens que abrem ampliadas (cartazes, partituras): o plugin glightbox só
 // lhes põe o endereço no primeiro carregamento. Com a navegação instantânea do
@@ -23,7 +93,10 @@ document$.subscribe(() => {
 
 document$.subscribe(() => {
     // MarkdownItChords processing
-    setTimeout(() => {
+    // A navegação do repertório é montada por fados.js no mesmo ciclo.
+    // Em palco, preparar a cifra antes de o navegador pintar a página normal.
+    const preparar = new URLSearchParams(location.search).get("palco") === "1" ? queueMicrotask : setTimeout;
+    preparar(() => {
         // Remove <mark> tags from chords that are already highlighted
         document
             .querySelectorAll(".chords mark[data-md-highlight], .diagrams mark[data-md-highlight]")
@@ -64,7 +137,8 @@ document$.subscribe(() => {
             element.classList.add("cifra-pronta");
         });
         aplicarNotacaoGlobal();
-    }, 0); // Wait for the page to load
+        prepararPalcoRepertorio();
+    });
 });
 
 /* ------------------------------------------------------------------
@@ -257,13 +331,14 @@ function afastarAcordes(cifra) {
 }
 
 function barraDaCifra(cifra, md) {
-    if (!/\[[A-G]/.test(cifra.dataset.fonte)) return;
+    const semCifra = md === null;
+    if (!semCifra && !/\[[A-G]/.test(cifra.dataset.fonte)) return;
     // Exemplos dentro de caixas recolhidas (ex.: guia de contribuição): só o aspecto.
     if (cifra.closest("details")) {
         marcarEstrutura(cifra);
         return;
     }
-    cifra.classList.add("cifra");
+    if (!semCifra) cifra.classList.add("cifra");
     // O tom escolhido fica guardado por música.
     const chaveTom = "tum-tom:" + location.pathname;
     let meiosTons = Number(preferencia.ler(chaveTom, "0")) || 0;
@@ -317,7 +392,8 @@ function barraDaCifra(cifra, md) {
     gLetra.append(menor, maior);
 
     const gPalco = grupo("Modo palco");
-    const palco = botao(ICONE.palco, "Modo palco: só a cifra, letra maior, ecrã sempre ligado", "cifra-barra__palco");
+    const rotuloPalco = semCifra ? "Modo palco" : "Modo palco: só a cifra, letra maior, ecrã sempre ligado";
+    const palco = botao(ICONE.palco, rotuloPalco, "cifra-barra__palco");
     palco.setAttribute("aria-pressed", "false");
     gPalco.append(palco);
 
@@ -392,7 +468,7 @@ function barraDaCifra(cifra, md) {
         requestAnimationFrame(() => afastarAcordes(cifra));
         menor.disabled = tamanho === 0;
         maior.disabled = tamanho === TAMANHOS_LETRA.length - 1;
-        preferencia.gravar("tum-cifra-tamanho", String(tamanho));
+        if (!emPalco) preferencia.gravar("tum-cifra-tamanho", String(tamanho));
     };
     const actualizar = () => {
         const fonte = transporCifra(cifra.dataset.fonte, meiosTons);
@@ -422,7 +498,7 @@ function barraDaCifra(cifra, md) {
         tom.classList.toggle("cifra-barra__tom--mudado", meiosTons !== 0);
     };
 
-    cifra.addEventListener("notacao", actualizar);
+    if (!semCifra) cifra.addEventListener("notacao", actualizar);
 
     const mudarTom = (delta) => {
         meiosTons = ((meiosTons + delta + 6 + 12) % 12) - 6; // entre −6 e +5
@@ -475,10 +551,13 @@ function barraDaCifra(cifra, md) {
     // página que esconde tudo o resto.
     let esquemaAntes = null;
     let tamanhoAntes = null;
-    const sairDoPalco = ({ rolar = true } = {}) => {
+    let limparNavegacao = null;
+    const sairDoPalco = ({ navegacao = false } = {}) => {
         if (!emPalco) return;
         pararAuto();
         emPalco = false;
+        limparNavegacao?.(navegacao);
+        limparNavegacao = null;
         if (palcoActual?.cifra === cifra) palcoActual = null;
         document.body.classList.remove("palco");
         if (esquemaAntes !== null) document.body.setAttribute("data-md-color-scheme", esquemaAntes);
@@ -488,22 +567,21 @@ function barraDaCifra(cifra, md) {
         }
         palco.innerHTML = ICONE.palco;
         palco.setAttribute("aria-pressed", "false");
-        palco.setAttribute("aria-label", palco.title = "Modo palco: só a cifra, letra maior, ecrã sempre ligado");
+        palco.setAttribute("aria-label", palco.title = rotuloPalco);
         largarEcra();
-        if (rolar && cifra.isConnected) cifra.scrollIntoView({ block: "start" });
+        if (!navegacao && cifra.isConnected) (semCifra ? palco : cifra).scrollIntoView({ block: "start" });
     };
     const entrarNoPalco = () => {
         terminarPalco();
         palcoActual = { cifra, sair: sairDoPalco };
         emPalco = true;
+        limparNavegacao = activarNavegacaoPalco(cifra);
         esquemaAntes = document.body.getAttribute("data-md-color-scheme");
         tamanhoAntes = tamanho;
         document.body.setAttribute("data-md-color-scheme", "slate");
         document.body.classList.add("palco");
         tamanho = Math.min(tamanho + 2, TAMANHOS_LETRA.length - 1);
         actualizarTamanho();
-        // a preferência de tamanho é a de fora do palco
-        preferencia.gravar("tum-cifra-tamanho", String(tamanhoAntes));
         palco.innerHTML = ICONE.sair;
         palco.setAttribute("aria-pressed", "true");
         palco.setAttribute("aria-label", palco.title = "Sair do modo palco");
@@ -559,6 +637,14 @@ function barraDaCifra(cifra, md) {
     const bloco = document.createElement("div");
     bloco.className = "cifra-bloco";
     cifra.before(bloco);
+    if (semCifra) {
+        gTom.remove();
+        gLetra.remove();
+        gAuto.remove();
+        barra.setAttribute("aria-label", "Modo palco");
+        bloco.append(cifra, barra);
+        return;
+    }
     bloco.append(lista, cifra, barra);
     if ((cifra.dataset.fonte.match(/\n\s*\n/g) || []).length > 24) cifra.classList.add("cifra--longa");
     actualizarTamanho();
