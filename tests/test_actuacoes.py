@@ -45,15 +45,43 @@ def test_reitoria_setlist_links_to_songs_in_performance_order():
     page = actuacoes.pagina(slug, '/preview', catalogo.carregar('catalogo').musicas)
     assert '# Concerto de 35 anos da ARCUM' in page
     assert 'Reitoria da Universidade do Minho' in page
-    assert [line for line in page.splitlines() if '/musicas/' in line] == [
-        '1. [Bailados do Minho](/preview/musicas/bailados-do-minho/)',
-        '2. [Lá Longe](/preview/musicas/la-longe/)',
-        '3. [Samaritana](/preview/musicas/samaritana/)',
-        '4. [Toada Beirã](/preview/musicas/toada-beira/)',
-        '5. [Fado da Noite](/preview/musicas/fado-da-noite/)',
-        '6. [O Meu Desejo](/preview/musicas/o-meu-desejo/) *(opcional)*',
-        '7. [À Porta do Minho](/preview/musicas/a-porta-do-minho/)',
+    songs = [
+        ('Bailados do Minho', 'bailados-do-minho'),
+        ('Lá Longe', 'la-longe'),
+        ('Samaritana', 'samaritana'),
+        ('Toada Beirã', 'toada-beira'),
+        ('Fado da Noite', 'fado-da-noite'),
+        ('O Meu Desejo', 'o-meu-desejo'),
+        ('À Porta do Minho', 'a-porta-do-minho'),
     ]
+    links = [f'/preview/musicas/{song}/?actuacao={slug}&ordem={i}'
+             for i, (_, song) in enumerate(songs, 1)]
+    assert [line for line in page.splitlines() if '/musicas/' in line] == [
+        f'{i + 1}. [{title}]({links[i]})' + (' *(opcional)*' if i == 5 else '')
+        for i, (title, _) in enumerate(songs)
+    ]
+    musicas = catalogo.carregar('catalogo').musicas
+    for i, (_, song) in enumerate(songs):
+        html = BeautifulSoup(actuacoes.navegacao_repertorio(song, '/preview', musicas), 'html.parser')
+        nav = html.select_one(f'template[data-actuacao="{slug}"][data-ordem="{i + 1}"]').nav
+        assert nav.select_one('.ordem-actuacao__lista')['href'] == card['href'] + '#repertorio'
+        assert nav.b.string == f'{i + 1} de 7' + (' (opcional)' if i == 5 else '')
+        assert [a['href'] for a in nav.select('[rel="prev"]')] == ([links[i-1]] if i else [])
+        assert [a['href'] for a in nav.select('[rel="next"]')] == links[i+1:i+2]
+
+
+def test_setlist_navigation_keeps_repeat_performances_separate(monkeypatch):
+    entries = [{'slug': name} for name in ['la-longe', 'samaritana', 'la-longe']]
+    event = dict(slug='ensaio', ano='2027', titulo='Ensaio', repertorio=entries)
+    monkeypatch.setattr(actuacoes, 'alinhamentos', lambda: [event])
+    musicas = catalogo.carregar('catalogo').musicas
+    html = BeautifulSoup(actuacoes.navegacao_repertorio('la-longe', '', musicas), 'html.parser')
+    assert [t['data-ordem'] for t in html.select('template')] == ['1', '3']
+    first, last = html.find_all('nav')
+    assert first.select_one('[rel="prev"]') is None
+    assert last.select_one('[rel="next"]') is None
+    assert first.select_one('[rel="next"]')['href'] == last.select_one('[rel="prev"]')['href']
+    assert actuacoes.navegacao_repertorio('fado-da-noite', '', musicas) == ''
 
 
 def test_homepage_links_to_the_concert_until_the_end_of_the_day():

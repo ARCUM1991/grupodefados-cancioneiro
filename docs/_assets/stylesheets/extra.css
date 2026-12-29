@@ -352,7 +352,7 @@ body.palco .md-tabs,
 body.palco .md-footer,
 body.palco .md-sidebar,
 body.palco .md-top,
-body.palco .md-content__inner > :not(.cifra-bloco, .chords, .cifra-acordes, .cifra-barra) {
+body.palco .md-content__inner > :not(.cifra-bloco, .chords, .cifra-acordes, .cifra-barra, .ordem-actuacao) {
   display: none !important;
 }
 body.palco {

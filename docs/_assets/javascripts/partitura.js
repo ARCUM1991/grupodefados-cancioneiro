@@ -1222,7 +1222,9 @@
 
     partilhar.addEventListener("click", async () => {
       const u = new URL(location.href);
-      [...u.searchParams.keys()].forEach((k) => u.searchParams.delete(k));
+      for (const k of [...u.searchParams.keys()]) {
+        if (k !== "actuacao" && k !== "ordem") u.searchParams.delete(k);
+      }
       const p = u.searchParams;
       p.set("ver", st.ver.size === pistas.length && pistas.length > 1 ? "todos" : [...st.ver].join(","));
       if (st.modo !== MODO_OMISSAO) p.set("modo", st.modo);

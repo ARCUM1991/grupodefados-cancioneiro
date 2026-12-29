@@ -1,6 +1,21 @@
 /* Leitores da Drive carregados apenas a pedido. */
 (function () {
+  function navegarRepertorio() {
+    const parametros = new URLSearchParams(location.search);
+    const modelo = [...document.querySelectorAll('template[data-actuacao]')].find(
+      el => el.dataset.actuacao === parametros.get('actuacao') && el.dataset.ordem === parametros.get('ordem')
+    );
+    if (!modelo) return;
+    const artigo = modelo.closest('article');
+    const vizinhas = artigo.querySelector('nav.vizinhas');
+    if (!vizinhas) return;
+    const nav = modelo.content.querySelector('nav');
+    artigo.querySelector('h1').before(nav.cloneNode(true));
+    vizinhas.replaceWith(nav.cloneNode(true));
+  }
+
   function iniciar() {
+    navegarRepertorio();
     // O site é estático e pode não voltar a ser publicado no dia seguinte.
     const data = document.querySelector('.proxima time');
     if (data) {

@@ -3,19 +3,23 @@ import json
 from datetime import date
 from html import escape
 from pathlib import Path
+from urllib.parse import urlencode
 import yaml
 from .navegacao import sem_acentos, vizinhas
 from .urls import url_pagina
 
 
+def alinhamentos():
+    for slug, alinhamento in yaml.safe_load(Path('catalogo/alinhamentos.yaml').read_text()).items():
+        dia = date.fromisoformat(slug[:10])
+        yield dict(alinhamento, slug=slug, data=dia.isoformat(), ano=str(dia.year))
+
+
 def carregar():
     albuns = json.loads(Path('catalogo/actuacoes.json').read_text())
     eventos = {e['slug']: e for e in albuns}
-    for slug, alinhamento in yaml.safe_load(Path('catalogo/alinhamentos.yaml').read_text()).items():
-        dia = date.fromisoformat(slug[:10])
-        evento = eventos.setdefault(slug, dict(slug=slug, data=dia.isoformat(), ano=str(dia.year),
-                                                origem=None, fotos=[], ficheiros=[]))
-        evento.update(alinhamento)
+    for evento in alinhamentos():
+        eventos.setdefault(evento['slug'], dict(origem=None, fotos=[], ficheiros=[])).update(evento)
     return sorted(eventos.values(), key=lambda e: e['data'], reverse=True)
 
 
@@ -95,14 +99,48 @@ def indice(root):
     return ('<div class="festivais-anos actuacoes" data-actuacoes><label class="festivais-anos__procura">Procurar actuações<input type="search" placeholder="Nome, ano, data ou local" autocomplete="off"></label><p class="festivais-anos__resultado" role="status" aria-live="polite"></p><div class="festivais-anos__corpo"><div>'+''.join(sections)+'</div>'+nav+'</div><p class="festivais-anos__vazio" hidden>Nenhuma actuação encontrada. Experimenta outra pesquisa.</p></div>')
 
 
-def repertorio(entradas, root, musicas):
+def _musica_no_repertorio(evento, i, root, musicas):
+    entrada = evento['repertorio'][i]
+    musica = musicas[entrada['slug']]
+    contexto = urlencode({'actuacao': evento['slug'], 'ordem': i + 1})
+    return musica.titulo, f'{url_pagina(root, musica.pagina)}?{contexto}'
+
+
+def repertorio(evento, root, musicas):
     linhas = []
-    for i, entrada in enumerate(entradas, 1):
-        musica = musicas[entrada['slug']]
-        titulo = f'[{musica.titulo}]({url_pagina(root, musica.pagina)})'
+    for i, entrada in enumerate(evento['repertorio']):
+        titulo, destino = _musica_no_repertorio(evento, i, root, musicas)
         nota = ' *(opcional)*' if entrada.get('opcional') else ''
-        linhas.append(f'{i}. {titulo}{nota}')
+        linhas.append(f'{i + 1}. [{titulo}]({destino}){nota}')
     return '## Repertório\n\n' + '\n'.join(linhas) + '\n\n'
+
+
+def navegacao_repertorio(slug, root, musicas):
+    """Uma música pode integrar vários concertos ou repetir-se no mesmo."""
+    blocos = []
+    for evento in alinhamentos():
+        entradas = evento['repertorio']
+
+        def ligacao(i, rel, rotulo):
+            titulo, destino = _musica_no_repertorio(evento, i, root, musicas)
+            opcional = ' (opcional)' if entradas[i].get('opcional') else ''
+            return (f'<a rel="{rel}" href="{escape(destino)}"><small>{rotulo}</small>'
+                    f'{escape(titulo)}{opcional}</a>')
+
+        for i, entrada in enumerate(entradas):
+            if entrada['slug'] != slug:
+                continue
+            anterior = ligacao(i - 1, 'prev', '← Anterior') if i else ''
+            seguinte = ligacao(i + 1, 'next', 'Seguinte →') if i + 1 < len(entradas) else ''
+            opcional = ' (opcional)' if entrada.get('opcional') else ''
+            blocos.append(
+                f'<template data-actuacao="{escape(evento["slug"])}" data-ordem="{i + 1}" data-search-exclude>'
+                '<nav class="ordem-actuacao" aria-label="Repertório da actuação">'
+                f'<a class="ordem-actuacao__lista" href="{escape(url(evento, root))}#repertorio">'
+                f'<span>{escape(evento["titulo"])}</span><b>{i + 1} de {len(entradas)}{opcional}</b></a>'
+                f'{anterior}{seguinte}</nav></template>'
+            )
+    return '\n\n'.join(blocos)
 
 
 def pagina(slug, root, musicas):
@@ -116,7 +154,7 @@ def pagina(slug, root, musicas):
         text+=f' · [Abrir álbum original na Drive]({e["origem"]})'
     text+='\n\n'
     if e.get('repertorio'):
-        text+=repertorio(e['repertorio'], root, musicas)
+        text+=repertorio(e, root, musicas)
     if e['fotos']:
         text+=f'## Fotografias\n\n{len(e["fotos"])} fotografias. Selecciona uma imagem para a ampliar.\n\n<div class="actuacao__galeria">'
         for i,f in enumerate(e['fotos'],1):

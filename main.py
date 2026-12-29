@@ -110,6 +110,7 @@ def on_post_page_macros(env):
     root=urlparse(env.conf.get('site_url') or '/').path.rstrip('/')
     viz=lambda m:(m.titulo,urls.url_pagina(root,m.pagina))
     env.markdown += navegacao.vizinhas(viz(ordem[i-1]) if i else None,viz(ordem[i+1]) if i+1<len(ordem) else None)
+    env.markdown += '\n' + actuacoes.navegacao_repertorio(m.slug, root, cat.musicas)
 
 
 def on_post_build(env):
