@@ -138,6 +138,39 @@ input,
   color: var(--md-default-fg-color--light);
 }
 
+/* Botões equivalentes aos controlos de toque do tema. */
+.md-header .cabecalho-menu,
+.md-header .cabecalho-pesquisa,
+.menu-fechar { display: none; }
+@media screen and (max-width: 76.234375em) {
+  .md-header .cabecalho-menu { display: block; }
+  .menu-fechar {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: .25rem;
+    right: .25rem;
+    z-index: 2;
+    width: 2.2rem;
+    height: 2.2rem;
+    color: var(--tum-cabecalho-texto);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+}
+@media screen and (max-width: 59.984375em) {
+  .md-header .cabecalho-pesquisa { display: block; }
+}
+.md-header .md-header__button:focus-visible,
+.md-option:focus-visible + label,
+.menu-fechar:focus-visible,
+.md-nav__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.md-skip:focus { z-index: 12; }
+#conteudo-principal { scroll-margin-block-start: 7rem; }
+
 /* Largura de leitura e ritmo */
 .md-grid {
   max-width: 70rem;
@@ -358,8 +391,20 @@ body.palco .md-tabs,
 body.palco .md-footer,
 body.palco .md-sidebar,
 body.palco .md-top,
-body.palco .md-content__inner > :not(.cifra-bloco, .chords, .cifra-acordes, .cifra-barra, .ordem-actuacao) {
+body.palco .md-content__inner > :not(h1, .cifra-bloco, .chords, .cifra-acordes, .cifra-barra, .ordem-actuacao),
+body.palco .md-content__inner > h1 .headerlink {
   display: none !important;
+}
+/* Conservar o título na navegação por cabeçalhos, mesmo sem a capa. */
+body.palco .md-content__inner > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 body.palco {
   padding-bottom: 0;

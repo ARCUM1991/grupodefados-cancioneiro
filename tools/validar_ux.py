@@ -57,7 +57,8 @@ def concerto(p, base):
         if i == 3:
             p.wait_for_load_state("load")
             p.reload()
-        nav = p.locator("nav.ordem-actuacao").first
+        nav = p.get_by_role("navigation", name="Repertório antes da música")
+        expect(p.get_by_role("navigation", name="Repertório depois da música")).to_be_visible()
         expect(nav.locator("b")).to_have_text(f"{i} de 7" + (" (opcional)" if i == 6 else ""))
         if i == 2:
             p.locator(".cifra-barra__palco").click()
@@ -89,6 +90,7 @@ def concerto(p, base):
             p.wait_for_load_state("load")
             p.reload()
         expect(topo.locator("b")).to_have_text(f"{i} de 7" + (" (opcional)" if i == 6 else ""))
+        expect(p.get_by_role("heading", level=1)).to_have_count(1)
         expect(p.locator(".cifra-barra__palco")).to_have_attribute("aria-pressed", "true")
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if i < 7:
@@ -97,6 +99,58 @@ def concerto(p, base):
     expect(p).to_have_url(base + CONCERTO + "#repertorio")
     expect(p.locator("body.palco")).to_have_count(0)
     print("Concerto · sete entradas em ambos os modos, regresso e duas descargas verificadas")
+
+
+def teclado(p, base):
+    p.goto(base)
+    p.keyboard.press("Tab")
+    salto = p.get_by_role("link", name="Ir para o conteúdo")
+    expect(salto).to_be_focused()
+    salto.press("Enter")
+    expect(p.locator("article.md-content__inner")).to_be_focused()
+
+    abrir = p.get_by_role("button", name="Abrir menu")
+    for tecla in ("Enter", "Space"):
+        abrir.press(tecla)
+        menu = p.get_by_role("dialog", name="Menu principal")
+        fechar = menu.get_by_role("button", name="Fechar menu")
+        expect(fechar).to_be_focused()
+        p.keyboard.press("Shift+Tab")
+        expect(menu.get_by_role("link").last).to_be_focused()
+        p.keyboard.press("Tab")
+        expect(fechar).to_be_focused()
+        p.keyboard.press("Escape" if tecla == "Enter" else "Enter")
+        expect(abrir).to_be_focused()
+        expect(abrir).to_have_attribute("aria-expanded", "false")
+
+    procurar = p.get_by_role("button", name="Procurar no cancioneiro")
+    procurar.press("Enter")
+    campo = p.locator(".md-search__input")
+    expect(campo).to_be_focused()
+    expect(p.locator(".md-search-result__meta")).to_have_text("Escreve para procurar", timeout=15000)
+    campo.fill("fado")
+    resultado = p.locator(".md-search-result__link").first
+    expect(resultado).to_be_visible()
+    campo.press("Tab")
+    expect(resultado).to_be_focused()
+    p.keyboard.press("Shift+Tab")
+    expect(campo).to_be_focused()
+    p.keyboard.press("Escape")
+    expect(procurar).to_be_focused()
+
+    p.goto(base + "musicas/minho-encantador/partitura/")
+    expect(p.locator(".pi__tocar")).to_be_enabled(timeout=15000)
+    for parte in ("pistas", "estudar", "vista"):
+        botao = p.locator(".pi__abrir-" + parte)
+        botao.press("Enter")
+        expect(p.locator(".pi__fechar")).to_be_focused()
+        expect(p.locator(".pi__painel")).to_have_accessible_name(parte.capitalize())
+        p.keyboard.press("Shift+Tab")
+        assert p.locator(".pi__painel").evaluate("el => el.contains(document.activeElement)")
+        p.keyboard.press("Escape")
+        expect(botao).to_be_focused()
+        expect(botao).to_have_attribute("aria-expanded", "false")
+    print("Teclado · salto, menu, pesquisa e painéis da partitura")
 
 
 def pesquisa(p, base):
@@ -321,7 +375,7 @@ def main():
     with servir(args.site_url) as base, sync_playwright() as pw:
         browser = pw.chromium.launch(channel=args.canal)
         try:
-            for teste in [concerto, pesquisa, catalogo, correccao, indices, contraste, verificar_leitores]:
+            for teste in [concerto, teclado, pesquisa, catalogo, correccao, indices, contraste, verificar_leitores]:
                 p = browser.new_page(viewport={"width": 390, "height": 844}, color_scheme="dark",
                                      locale="pt-PT", reduced_motion="reduce")
                 p.set_default_timeout(10000)

@@ -511,13 +511,164 @@
     true
   );
 
-  // Nomes acessíveis em elementos do tema que vêm sem eles.
-  function nomesAcessiveis() {
+  // O tema usa etiquetas para alternar as caixas escondidas do cabeçalho.
+  // Os botões mantêm esse mecanismo e permitem usar Tab, Enter e Espaço.
+  function botaoCabecalho(id, nome, classe) {
+    const etiqueta = document.querySelector('.md-header__button[for="' + id + '"]');
+    const caixa = document.getElementById(id);
+    if (!etiqueta || !caixa) return;
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = etiqueta.className + " " + classe;
+    botao.setAttribute("aria-label", nome);
+    botao.append(...etiqueta.childNodes);
+    botao.addEventListener("click", () => caixa.click());
+    etiqueta.replaceWith(botao);
+    return botao;
+  }
+
+  function menuMovel() {
+    const abrir = botaoCabecalho("__drawer", "Abrir menu", "cabecalho-menu");
+    if (!abrir) return;
+    const caixa = document.getElementById("__drawer");
+    const estreito = matchMedia("(max-width: 76.234375em)");
+    abrir.setAttribute("aria-haspopup", "dialog");
+    abrir.setAttribute("aria-expanded", "false");
+    let painel, oculto;
+    const fechar = () => {
+      if (caixa.checked) caixa.click();
+      abrir.focus({ preventScroll: true });
+    };
+    const sair = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        fechar();
+      } else if (e.key === "Tab") {
+        const alvos = [...painel.querySelectorAll("button, a[href]")].filter(a => a.offsetWidth);
+        const primeiro = alvos[0], ultimo = alvos.at(-1);
+        if (document.activeElement === (e.shiftKey ? primeiro : ultimo)) {
+          e.preventDefault();
+          (e.shiftKey ? ultimo : primeiro).focus();
+        }
+      }
+    };
+    caixa.addEventListener("change", () => {
+      abrir.setAttribute("aria-expanded", String(caixa.checked));
+      if (!caixa.checked) {
+        document.removeEventListener("keydown", sair);
+        if (painel) {
+          painel.hidden = oculto;
+          painel.removeAttribute("role");
+          painel.removeAttribute("aria-modal");
+          painel.removeAttribute("aria-label");
+        }
+        return;
+      }
+      // A navegação instantânea pode ter substituído o menu lateral.
+      painel = document.querySelector(".md-sidebar--primary");
+      if (!painel) return;
+      oculto = painel.hidden;
+      painel.hidden = false;
+      painel.setAttribute("role", "dialog");
+      painel.setAttribute("aria-modal", "true");
+      painel.setAttribute("aria-label", "Menu principal");
+      let botao = painel.querySelector(".menu-fechar");
+      if (!botao) {
+        botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "menu-fechar";
+        botao.setAttribute("aria-label", "Fechar menu");
+        botao.textContent = "×";
+        botao.addEventListener("click", fechar);
+        painel.querySelector(".md-nav--primary").prepend(botao);
+      }
+      botao.focus({ preventScroll: true });
+      document.addEventListener("keydown", sair);
+    });
+    estreito.addEventListener("change", () => {
+      if (!estreito.matches && caixa.checked) caixa.click();
+    });
+  }
+
+  function acessibilidade() {
+    menuMovel();
+    const procurar = botaoCabecalho("__search", "Procurar no cancioneiro", "cabecalho-pesquisa");
     const pesquisa = document.querySelector('.md-search[role="dialog"]');
-    if (pesquisa && !pesquisa.hasAttribute("aria-label")) pesquisa.setAttribute("aria-label", "Pesquisa");
+    if (pesquisa) pesquisa.setAttribute("aria-label", "Pesquisa");
+    if (procurar && pesquisa) {
+      procurar.setAttribute("aria-haspopup", "dialog");
+      const caixa = document.getElementById("__search");
+      const campo = pesquisa.querySelector(".md-search__input");
+      const resultados = pesquisa.querySelector(".md-search__scrollwrap");
+      const pequeno = matchMedia("(max-width: 59.984375em)");
+      const ajuda = document.createElement("span");
+      ajuda.id = "ajuda-pesquisa";
+      ajuda.className = "md-visually-hidden";
+      ajuda.textContent = "Usa as setas para percorrer os resultados e Escape para fechar.";
+      pesquisa.append(ajuda);
+      campo.setAttribute("aria-describedby", ajuda.id);
+      // O tema consulta o texto ao soltar uma tecla. Colar pelo menu,
+      // ditar ou usar um teclado virtual pode só gerar o evento input.
+      const actualizarPesquisa = () => campo.dispatchEvent(new KeyboardEvent("keyup"));
+      campo.addEventListener("input", (e) => {
+        if (!e.isComposing) actualizarPesquisa();
+      });
+      campo.addEventListener("compositionend", actualizarPesquisa);
+      const ajustar = () => {
+        campo.tabIndex = pequeno.matches && !caixa.checked ? -1 : 0;
+        resultados.inert = !caixa.checked;
+      };
+      ajustar();
+      caixa.addEventListener("change", ajustar);
+      pequeno.addEventListener("change", ajustar);
+      procurar.addEventListener("click", () => campo.focus());
+      pesquisa.querySelector(".md-search-result__meta")?.setAttribute("role", "status");
+      pesquisa.addEventListener("keydown", (e) => {
+        // Ao premir Shift sozinho, o tema devolve o foco ao campo antes de Tab.
+        if (e.key === "Shift" && caixa.checked) e.stopPropagation();
+        // O tema fecha a pesquisa com Tab. Deixar percorrer os resultados
+        // com Tab e Shift+Tab, mantendo a saída normal nos dois extremos.
+        if (e.key === "Tab" && caixa.checked) {
+          const alvos = [campo, ...resultados.querySelectorAll("a[href], summary")].filter(a => a.offsetWidth);
+          const indice = alvos.indexOf(document.activeElement);
+          const seguinte = alvos[indice + (e.shiftKey ? -1 : 1)];
+          if (indice >= 0 && seguinte) {
+            e.preventDefault();
+            e.stopPropagation();
+            seguinte.focus();
+          }
+        }
+        if (e.key === "Escape" && procurar.offsetWidth) {
+          requestAnimationFrame(() => procurar.focus({ preventScroll: true }));
+        }
+      });
+      document.addEventListener("focusin", (e) => {
+        document.querySelectorAll(".md-header details[open]").forEach((painel) => {
+          if (!painel.contains(e.target)) painel.open = false;
+        });
+      });
+    }
+    // O tema só inclui a ligação de salto nas páginas com índice.
+    const salto = document.querySelector('[data-md-component="skip"]');
+    const artigo = document.querySelector("article.md-content__inner");
+    if (salto && artigo) {
+      artigo.id = "conteudo-principal";
+      artigo.tabIndex = -1;
+      const link = document.createElement("a");
+      link.href = "#conteudo-principal";
+      link.className = "md-skip";
+      link.textContent = "Ir para o conteúdo";
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        artigo.focus({ preventScroll: true });
+        artigo.scrollIntoView({ block: "start" });
+      });
+      salto.replaceChildren(link);
+    }
     const progresso = document.querySelector('.md-progress[role="progressbar"]');
-    if (progresso && !progresso.hasAttribute("aria-label")) {
+    if (progresso) {
       progresso.setAttribute("aria-label", "A carregar a página");
+      document.querySelector("main")?.prepend(progresso);
     }
   }
 
@@ -547,7 +698,6 @@
     if (texto) {
       campo.value = texto;
       campo.dispatchEvent(new Event("input", { bubbles: true }));
-      campo.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true }));
     }
   }
 
@@ -1197,7 +1347,7 @@
 
   function preparar() {
     reporAncora();
-    nomesAcessiveis();
+    acessibilidade();
     capaAnimada();
     musicaAberta();
     accaoDoNaipe();

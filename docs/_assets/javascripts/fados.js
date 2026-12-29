@@ -41,8 +41,12 @@
     const vizinhas = artigo.querySelector('nav.vizinhas');
     if (!vizinhas) return;
     const nav = modelo.content.querySelector('nav');
-    artigo.querySelector('h1').before(nav.cloneNode(true));
-    vizinhas.replaceWith(nav.cloneNode(true));
+    const topo = nav.cloneNode(true);
+    const fim = nav.cloneNode(true);
+    topo.setAttribute('aria-label', 'Repertório antes da música');
+    fim.setAttribute('aria-label', 'Repertório depois da música');
+    artigo.querySelector('h1').before(topo);
+    vizinhas.replaceWith(fim);
   }
 
   function iniciar() {

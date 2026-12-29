@@ -604,25 +604,48 @@
     const ecraEstreito = window.matchMedia("(max-width: 76.24em)");
     const estreito = () => ecraEstreito.matches;
     // A gaveta do telemóvel: abre numa parte, ou fecha.
-    const mostrarPainel = (sim, parte) => {
+    let origemPainel;
+    const mostrarPainel = (sim, parte, origem) => {
       if (parte) st.parte = parte;
       st.gaveta = sim;
       pintar();
+      if (sim) {
+        origemPainel = origem || abrir.querySelector(`[data-parte="${st.parte}"]`);
+        painel.scrollTop = 0;
+        fecharPainel.focus({ preventScroll: true });
+      } else {
+        origemPainel?.focus();
+      }
     };
+    painel.addEventListener("keydown", (e) => {
+      if (!st.gaveta) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        mostrarPainel(false);
+      } else if (e.key === "Tab") {
+        const botoes = [...painel.querySelectorAll("button:enabled, input:enabled, select:enabled, a[href]")]
+          .filter(b => b.offsetWidth);
+        const ultimo = botoes.at(-1);
+        if (document.activeElement === (e.shiftKey ? fecharPainel : ultimo)) {
+          e.preventDefault();
+          (e.shiftKey ? ultimo : fecharPainel).focus();
+        }
+      }
+    });
     function abrirParte(parte) {
       if (!estreito()) {
         // no computador o botão das pistas recolhe e mostra o painel do lado
         st.pistasFechadas = !st.pistasFechadas;
         guardarPrefs();
+        if (st.pistasFechadas && painel.contains(document.activeElement)) abrir.querySelector(".pi__abrir-pistas").focus();
         return pintar();
       }
       mostrarPainel(!(st.gaveta && st.parte === parte), parte);
     }
     fecharPainel.addEventListener("click", () => {
       if (estreito()) return mostrarPainel(false);
-      st.pistasFechadas = true;
-      guardarPrefs();
-      pintar();
+      abrirParte("pistas");
     });
     // Estudar e Vista: no computador são barras por cima; no telemóvel vão para a gaveta.
     const arrumar = () => {
@@ -647,6 +670,7 @@
       raiz.classList.toggle("pi--sem-pistas", largo && st.pistasFechadas);
       [secPistas, secEstudar, secVista].forEach((s) => (s.hidden = !largo && s.dataset.parte !== st.parte));
       tituloPainel.textContent = largo ? "Pistas" : PARTES.find(([p]) => p === st.parte)[1];
+      painel.setAttribute("aria-label", tituloPainel.textContent);
       const rotuloFechar = largo ? "Esconder as pistas" : "Fechar";
       fecharPainel.title = rotuloFechar;
       fecharPainel.setAttribute("aria-label", rotuloFechar);
@@ -672,6 +696,7 @@
       verTodas.disabled = pistas.length > 0 && st.ver.size === pistas.length;
       // estudar
       velCursor.value = st.vel;
+      velCursor.setAttribute("aria-valuetext", `${st.vel}%`);
       const andamento = bpm ? ` (${Math.round((bpm * st.vel) / 100)} bpm)` : "";
       velTexto.textContent = `${st.vel}%${andamento}`;
       velValor.querySelector(".pb__texto").textContent = `${st.vel}%`;
@@ -973,7 +998,7 @@
     velValor.addEventListener("click", () => {
       // no telemóvel não há − e + na barra: o valor abre a gaveta Estudar, com o cursor
       if (!estreito()) return mudarVelocidade(100);
-      mostrarPainel(true, "estudar");
+      mostrarPainel(true, "estudar", velValor);
     });
     [trechoDe, trechoAte].forEach((c) =>
       c.addEventListener("change", () => {
@@ -1200,11 +1225,15 @@
       tocar.classList.toggle("pi__tocar--a-tocar", aTocar);
     });
     let aArrastar = false;
+    const mostrarTempo = ms => {
+      agora.textContent = tempo(ms);
+      posicao.setAttribute("aria-valuetext", `${agora.textContent} de ${fim.textContent}`);
+    };
     api.playerPositionChanged.on((e) => {
       fim.textContent = tempo(e.endTime);
       posicao.max = Math.max(1, Math.round(e.endTime));
       if (!aArrastar) {
-        agora.textContent = tempo(e.currentTime);
+        mostrarTempo(e.currentTime);
         posicao.value = Math.round(e.currentTime);
       }
       const c = compassoDoTick(e.currentTick);
@@ -1213,7 +1242,7 @@
     });
     posicao.addEventListener("input", () => {
       aArrastar = true;
-      agora.textContent = tempo(Number(posicao.value));
+      mostrarTempo(Number(posicao.value));
     });
     posicao.addEventListener("change", () => {
       api.timePosition = Number(posicao.value);
@@ -1274,9 +1303,9 @@
   const instancias = [];
   const actual = () => instancias.find((i) => i.raiz.isConnected);
   document.addEventListener("keydown", (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     const onde = e.target instanceof Element ? e.target : document.body;
-    if (onde.closest("input, select, textarea, [contenteditable]")) return;
+    if (onde.closest("input, select, textarea, [contenteditable], header, .md-sidebar, summary")) return;
     const i = actual();
     if (!i) return;
     const c = i.comandos;

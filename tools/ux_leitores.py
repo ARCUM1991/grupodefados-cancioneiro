@@ -30,6 +30,21 @@ def verificar(page, base_url):
         page.keyboard.press("Escape")
         assert palco.get_attribute("aria-pressed") == "false"
 
+    # Os símbolos no fim da linha devem caber ou permitir deslocação por teclado.
+    page.set_viewport_size({"width": 320, "height": 640})
+    page.goto(base_url + "musicas/samaritana/")
+    for em_palco in (False, True):
+        if em_palco:
+            palco.click()
+        page.evaluate("() => document.fonts.ready")
+        page.wait_for_function("""() => {
+            const cifra = document.querySelector('.chords.cifra-pronta');
+            return cifra && (cifra.scrollWidth <= cifra.clientWidth ||
+                (cifra.tabIndex === 0 && cifra.getAttribute('aria-label')));
+        }""")
+    page.keyboard.press("Escape")
+    page.set_viewport_size(viewport)
+
     url = base_url + "musicas/a-meia-noite-ao-luar/"
     page.goto(url, wait_until="domcontentloaded")
     # Simular uma recusa mesmo que o navegador suporte Wake Lock.

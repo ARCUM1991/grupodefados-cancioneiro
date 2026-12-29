@@ -338,27 +338,41 @@ function marcarEstrutura(cifra) {
 // Acordes seguidos muito próximos sobrepõem-se (a letra é proporcional):
 // afasta-se o seguinte o suficiente para caberem lado a lado.
 function afastarAcordes(cifra) {
+    if (!cifra.isConnected || !cifra.classList.contains("cifra")) return;
     cifra.querySelectorAll(".chord").forEach((c) => (c.style.marginLeft = ""));
+    const limite = cifra.getBoundingClientRect().right;
     cifra.querySelectorAll("p:not(.cifra-tempos)").forEach((p) => {
         let fimAnterior = -Infinity;
         let topoAnterior = null;
         p.querySelectorAll(".chord:not(.diagram) .inner").forEach((inner) => {
-            const r = inner.getBoundingClientRect();
+            inner.style.left = "";
+            let r = inner.getBoundingClientRect();
             // noutra linha visual (texto que quebrou): recomeça
             if (topoAnterior !== null && Math.abs(r.top - topoAnterior) > 4) fimAnterior = -Infinity;
             const folga = fimAnterior + 6 - r.left;
             if (folga > 0) {
                 const acorde = inner.closest(".chord");
                 acorde.style.marginLeft = folga + "px";
-                const r2 = inner.getBoundingClientRect();
-                fimAnterior = r2.right;
-                topoAnterior = r2.top;
-            } else {
-                fimAnterior = r.right;
-                topoAnterior = r.top;
+                r = inner.getBoundingClientRect();
+                if (Math.abs(r.top - topoAnterior) > 4) fimAnterior = -Infinity;
             }
+            // No fim da linha, alinhar o símbolo pela direita sem sobrepor o anterior.
+            const recuo = Math.min(r.right - limite, r.left - fimAnterior - 6);
+            if (recuo > 0) inner.style.left = -recuo + "px";
+            fimAnterior = r.right - Math.max(0, recuo);
+            topoAnterior = r.top;
         });
     });
+    // Com texto ampliado ainda pode ser preciso deslocar a cifra na horizontal.
+    if (cifra.scrollWidth > cifra.clientWidth) {
+        cifra.tabIndex = 0;
+        cifra.setAttribute("role", "region");
+        cifra.setAttribute("aria-label", "Cifra com deslocação horizontal");
+    } else {
+        cifra.removeAttribute("tabindex");
+        cifra.removeAttribute("role");
+        cifra.removeAttribute("aria-label");
+    }
 }
 
 function barraDaCifra(cifra, md) {
@@ -653,6 +667,7 @@ function barraDaCifra(cifra, md) {
             return;
         }
         if (e.target instanceof HTMLElement && e.target.matches("input, textarea, select")) return;
+        if (e.target === cifra && ["ArrowLeft", "ArrowRight"].includes(e.key)) return;
         // Deixar linhas em comum entre páginas, mesmo com as duas barras fixas.
         const topo = document.querySelector(".palco-nav")?.offsetHeight || 0;
         const fundo = barra.offsetHeight + (parseFloat(getComputedStyle(barra).bottom) || 0);
