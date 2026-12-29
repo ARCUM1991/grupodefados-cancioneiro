@@ -10,7 +10,7 @@
 
 /* Fotografias na estrutura visual dos festivais. */
 .actuacoes .cartazes__capa { aspect-ratio: 4 / 3; }
-.actuacao__data { color: var(--tum-vermelho); font-weight: 600; }
+.actuacao__data { color: var(--gf-acento); font-weight: 600; }
 
 /* Ordem do repertório no cabeçalho e no fim da música. */
 .md-typeset .ordem-actuacao {
