@@ -56,7 +56,7 @@ def define_env(env):
         return actuacoes.indice(root)
     @env.macro
     def pagina_actuacao(slug):
-        return actuacoes.pagina(slug, root)
+        return actuacoes.pagina(slug, root, cat.musicas)
     @env.macro
     def cena_da_capa():
         fotos = [actuacoes.imagem(f, root) for f in actuacoes.fotografias_destaque()]

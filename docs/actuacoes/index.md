@@ -5,6 +5,6 @@ hide: [navigation, toc]
 
 # Actuações
 
-Serenatas, concertos e memórias do Grupo de Fados da ARCUM. O arquivo fotográfico do grupo, organizado por ano.
+Repertórios e fotografias das actuações do Grupo de Fados da ARCUM, por ano.
 
 {{ indice_actuacoes() }}

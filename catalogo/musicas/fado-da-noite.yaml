@@ -1,0 +1,10 @@
+slug: fado-da-noite
+titulo: Fado da Noite
+estado: repertorio
+ficha:
+  tonalidade: Bm
+ficheiros:
+- tipo: partitura
+  instrumento: guitarra-portuguesa
+  titulo: Cifra e diagramas de acordes · afinação de Coimbra
+  caminho: musicas/fado-da-noite/fado-da-noite-cifra.pdf

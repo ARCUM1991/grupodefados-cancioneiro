@@ -221,7 +221,7 @@ function marcarEstrutura(cifra) {
         const resto = semAcordes.textContent.replace(/\s+/g, " ").trim();
         if (!temAcordes && texto && texto.length < 40 && texto === texto.toUpperCase() && /[A-ZÀ-Ú]/.test(texto)) {
             p.classList.add("cifra-seccao");
-        } else if (texto && /^[-–—\s|.()x0-9]*$/i.test(resto.replace(ACORDE_SOLTO, "$1"))) {
+        } else if (texto && /^[-–—\s|‖:.()x0-9]*$/i.test(resto.replace(ACORDE_SOLTO, "$1"))) {
             p.classList.add("cifra-tempos");
             // só acordes, sem tempos ("--") nem outro texto: cada acorde numa casa
             // da mesma largura

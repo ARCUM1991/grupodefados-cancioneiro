@@ -3,6 +3,17 @@ from pathlib import Path
 from biblioteca import cifras
 
 
+def test_fado_da_noite_preserves_written_key_and_repeats():
+    from biblioteca import catalogo
+    song = catalogo.carregar('catalogo').musicas['fado-da-noite']
+    assert song.ficha['tonalidade'] == 'Bm'
+    assert song.ficheiros[0].instrumento == 'guitarra-portuguesa'
+    text = cifras.ficheiro(Path('docs'), song.slug).read_text()
+    assert '‖: [Em] | [A] | [D] | [D/F#] | [Em7] | [F#7] :‖ [Bm]' in text
+    assert text.count('· 2 VEZES') == 2
+    assert '[F#/C#]' in text and '[A/C#]' in text
+
+
 def test_all_29_pdf_entries_have_inline_chords():
     pages=json.loads(Path('fontes/paginas-cancioneiro.json').read_text())
     for p in pages:

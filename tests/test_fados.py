@@ -7,14 +7,14 @@ from biblioteca import catalogo, render, urls
 def test_catalogue_and_all_references_are_resolvable():
     cat = catalogo.carregar('catalogo')
     assert catalogo.validar(cat) == []
-    assert len(cat.musicas) == 53
+    assert len(cat.musicas) == 54
     external = cat.config['drive_ficheiros']
     for m in cat.musicas.values():
         assert (Path('docs') / m.pagina).is_file()
     all_files = [f for m in cat.musicas.values() for f in m.ficheiros]
     all_files += [f for c in cat.colecoes.values() for f in c.ficheiros]
+    assert {f.caminho for f in all_files if not f.origem} == {'musicas/fado-da-noite/fado-da-noite-cifra.pdf'}
     for f in all_files:
-        assert f.origem
         assert f.caminho in external or (Path('docs/material') / f.caminho).is_file(), f.caminho
         if f.extensao == 'pdf':
             assert (Path('docs/material') / f.caminho).read_bytes().startswith(b'%PDF')
@@ -64,8 +64,8 @@ def test_repertoire_is_consolidated_by_album_membership():
     html = BeautifulSoup(fados_visual.indice(cat, ''), 'html.parser')
     view = html.select_one('.lista-musicas__vista[data-ordem="az"]')
     assert len(view.select('[data-tipo="cd"]')) == 12
-    assert len(view.select('[data-tipo="fora-cd"]')) == 41
-    assert len({a['href'] for a in view.select('a.lista-musicas__quadrado')}) == 53
+    assert len(view.select('[data-tipo="fora-cd"]')) == 42
+    assert len({a['href'] for a in view.select('a.lista-musicas__quadrado')}) == 54
     assert 'Cancioneiro 2026' not in html.get_text()
 
 def test_music_filters_distinguish_instrumentals_from_missing_lyrics():
@@ -74,7 +74,7 @@ def test_music_filters_distinguish_instrumentals_from_missing_lyrics():
     cat = catalogo.carregar('catalogo')
     html = BeautifulSoup(fados_visual.indice(cat, ''), 'html.parser')
     assert [b.get_text(" ", strip=True) for b in html.select('.lista-musicas__tipos button')] == [
-        'Todas 53', 'CD: Serenata 12', 'Instrumental 12', 'Fado 41']
+        'Todas 54', 'CD: Serenata 12', 'Instrumental 12', 'Fado 42']
     assert [b.text for b in html.select('.lista-musicas__ordens button')] == ['A–Z', 'Tom']
     assert len(html.select('.lista-musicas__vista')) == 2
     cards = html.select('.lista-musicas__vista[data-ordem="az"] .lista-musicas__quadrado')
@@ -90,7 +90,7 @@ def test_music_key_sort_uses_catalogue_key_before_intro_chord():
     from bs4 import BeautifulSoup
     html = BeautifulSoup(fados_visual.indice(catalogo.carregar('catalogo'), ''), 'html.parser')
     view = html.select_one('.lista-musicas__vista[data-ordem="tom"]')
-    assert len(view.select('.lista-musicas__quadrado')) == 53
+    assert len(view.select('.lista-musicas__quadrado')) == 54
     asas = view.select_one('a[href="/musicas/asas-brancas/"]')
     assert asas.find_parent('section').h2.get_text().startswith('Em Dm ')
     assert 'Tom: Dm' in asas.get_text()

@@ -1284,11 +1284,12 @@
         });
         seccao.hidden = n === 0;
         links[i].hidden = n === 0;
-        seccao.querySelector("h2 small").textContent = `${n} ${actuacoes ? (n === 1 ? "álbum" : "álbuns") : (n === 1 ? "festival" : "festivais")}`;
+        const unidade = seccao.id === "ano-arquivo" ? "álbum" : (actuacoes ? (n === 1 ? "actuação" : "actuações") : (n === 1 ? "festival" : "festivais"));
+        seccao.querySelector("h2 small").textContent = `${n} ${unidade}`;
         total += n;
       });
       el.querySelector(".festivais-anos__vazio").hidden = total > 0;
-      el.querySelector("[role=status]").textContent = termos.length || participacao ? `${total} ${actuacoes ? (total === 1 ? "álbum encontrado" : "álbuns encontrados") : (total === 1 ? "festival encontrado" : "festivais encontrados")}` : "";
+      el.querySelector("[role=status]").textContent = termos.length || participacao ? `${total} ${actuacoes ? (total === 1 ? "resultado encontrado" : "resultados encontrados") : (total === 1 ? "festival encontrado" : "festivais encontrados")}` : "";
     };
     campo.addEventListener("input", atualizar);
     filtros.forEach((botao) => botao.addEventListener("click", () => {

@@ -11,15 +11,17 @@ O repertório, os documentos e o logótipo foram recolhidos da [Drive do Grupo d
 - [Recursos Guitarra Portuguesa](https://drive.google.com/drive/folders/1xJw1hWZulYbC-cBTQVCv26axRmfY8vtZ): técnica e guia de Balada de Outono.
 - [OverleafCancioneiro](https://docs.google.com/document/d/1MIq5sUSDyNCXefvV0CmxybHGzm7rDyPcyyAM7b-mkaM/edit): referência ao documento de edição mantido pelo grupo.
 
+A cifra de [Fado da Noite](musicas/fado-da-noite/index.md) foi fornecida em PDF pelo grupo.
+
 ## Notas da edição
 
-O repertório reúne as 12 faixas do CD e 41 outras músicas com material disponível. Letras, cifras, tablaturas e guias estão reunidos na página de cada música. Os créditos são transcritos do cancioneiro, sem revisão musicológica. «Canção» fica separada de «Canção das Lágrimas» e «Canção de Embalar», como nos ficheiros de origem.
+O repertório reúne as 12 faixas do CD e 42 outras músicas com material disponível. Letras, cifras, tablaturas e guias estão reunidos na página de cada música. Os créditos são transcritos do cancioneiro, sem revisão musicológica. «Canção» fica separada de «Canção das Lágrimas» e «Canção de Embalar», como nos ficheiros de origem.
 
 O título duplicado «Fado Hilário» está assinalado nas páginas correspondentes. Não foram inventadas letras, tonalidades ou atribuições para completar dados ausentes.
 
 ## Usar no ensaio
 
-Pesquisa por título ou autor, mesmo sem acentos. 33 músicas têm letra e acordes na própria página, com transposição de tom. Podes também abrir os PDFs, ouvir os guias e consultar as fontes. As partituras interactivas permitem escolher pistas, velocidade e trechos de repetição.
+Pesquisa por título ou autor, mesmo sem acentos. 34 músicas têm letra e acordes na própria página, com transposição de tom. Podes também abrir os PDFs, ouvir os guias e consultar as fontes. As partituras interactivas permitem escolher pistas, velocidade e trechos de repetição.
 
 Os documentos locais podem ser descarregados antes do ensaio. A reprodução de áudios e vídeos da Drive requer Internet.
 
@@ -31,6 +33,6 @@ Adaptado do [Manual do Ensaiador da Tuna Universitária do Minho](https://github
 
 ## Actuações
 
-O arquivo inclui os 32 álbuns datados da [pasta de fotografias](https://drive.google.com/drive/folders/1cE20tK5ThRWJSVeMtGZBoEw7gdP7ZnQK) e o arquivo histórico. As datas vêm dos nomes das pastas. As fotografias sem data não foram atribuídas a actuações por suposição. As imagens locais são versões de consulta; cada fotografia liga ao original na Drive, onde se conserva o ficheiro de origem.
+O arquivo inclui os 32 álbuns datados da [pasta de fotografias](https://drive.google.com/drive/folders/1cE20tK5ThRWJSVeMtGZBoEw7gdP7ZnQK) e o arquivo histórico. As datas dos álbuns vêm dos nomes das pastas. O grupo pode acrescentar o repertório de uma actuação antes de haver fotografias. As fotografias sem data não foram atribuídas a actuações por suposição. As imagens locais são versões de consulta; cada fotografia liga ao original na Drive, onde se conserva o ficheiro de origem.
 
 A secção de Ensaios está temporariamente retirada da navegação. Os materiais continuam guardados.

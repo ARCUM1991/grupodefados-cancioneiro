@@ -1,0 +1,11 @@
+2027-01-08-reitoria-da-universidade-do-minho:
+  titulo: Reitoria da Universidade do Minho
+  repertorio:
+    - slug: bailados-do-minho
+    - slug: la-longe
+    - slug: samaritana
+    - slug: toada-beira
+    - slug: fado-da-noite
+    - slug: o-meu-desejo
+      opcional: true
+    - slug: a-porta-do-minho

@@ -10,7 +10,7 @@ Mantém a capa animada, a tipografia, a grelha de cartões, os atalhos e os leit
 
 ## Conteúdo
 
-- 53 músicas, organizadas por presença no CD: 12 no CD e 41 fora do CD.
+- 54 músicas, organizadas por presença no CD: 12 no CD e 42 fora do CD.
 - Letras e acordes com transposição nas músicas com cifra disponível; originais e guias preservados.
 - 18 músicas com partitura interactiva alphaTab.
 - 12 gravações do CD com leitor local e três curvas de andamento empilhadas: periodicidade local, intervalos entre batidas e PLP.
@@ -39,6 +39,7 @@ mkdocs build --strict
 ## Actualizar os conteúdos
 
 - `catalogo/musicas/*.yaml`: músicas, créditos, ficheiros e fontes.
+- `catalogo/alinhamentos.yaml` guarda os repertórios por actuação, independentemente da importação dos álbuns. Usa o mesmo identificador com data da página em `docs/actuacoes/`, `slug` para músicas do catálogo e `opcional: true` quando aplicável.
 - `catalogo/config.yaml`: raiz do material local e correspondência dos leitores da Drive.
 - `catalogo/colecoes.yaml`: cancioneiros, ensaios, exercícios, técnica e pistas.
 - `docs/musicas/`: páginas individuais.
