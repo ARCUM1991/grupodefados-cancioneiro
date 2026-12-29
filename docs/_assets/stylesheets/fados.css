@@ -181,6 +181,7 @@ body.palco .cifra-bloco:has(.palco-sem-cifra) .cifra-barra__palco::after { conte
  --tum-cabecalho-texto: #f2efe8;
 }
 [data-md-color-scheme] {
+ --tum-contorno: color-mix(in srgb, var(--md-default-fg-color) 62%, var(--md-default-bg-color));
  --tum-vermelho-vivo: var(--gf-acento);
  --md-primary-fg-color: var(--gf-acento);
  --md-primary-fg-color--light: var(--gf-dourado);
@@ -275,7 +276,7 @@ body.palco .cifra-bloco:has(.palco-sem-cifra) .cifra-barra__palco::after { conte
 .audio-cd__grafico { margin:0 8px; }
 .audio-cd svg { display:block; width:100%; height:180px; cursor:crosshair; overflow:visible; }
 .audio-cd__grelha { stroke:currentColor; opacity:.12; }
-.audio-cd svg text { fill:currentColor; opacity:.6; font-size:12px; }
+.audio-cd svg text { fill:var(--md-default-fg-color--light); font-size:12px; }
 .audio-cd__curva { stroke:var(--gf-acento, #c9ab72); stroke-width:2; vector-effect:non-scaling-stroke; }
 .audio-cd__cursor { stroke:currentColor; stroke-width:1.5; vector-effect:non-scaling-stroke; }
 .audio-cd__nota, .audio-cd__estado, .audio-cd__download { font-size:.7rem; }
@@ -284,7 +285,7 @@ body.palco .cifra-bloco:has(.palco-sem-cifra) .cifra-barra__palco::after { conte
 
 .audio-cd__escala { font-size:.65rem; opacity:.7; margin:.4rem 0; }
 
-.audio-cd__curva--estimada { stroke-dasharray:4 4; opacity:.5; }
+.audio-cd__curva--estimada { stroke-dasharray:4 4; }
 .audio-cd__area { fill:var(--gf-acento, #c9ab72); opacity:.08; stroke:none; }
 
 /* Comparação de três modelos: escalas e cursor partilhados. */

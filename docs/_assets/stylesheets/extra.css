@@ -126,8 +126,13 @@ input,
   border-radius: 2rem;
   background-color: var(--tum-fundo-suave);
 }
+.md-search__suggest {
+  color: var(--md-default-fg-color--light);
+}
 .md-search__input::placeholder {
   color: var(--md-default-fg-color--light);
+  opacity: 1;
+  transition: none;
 }
 .md-header .md-search__icon {
   color: var(--md-default-fg-color--light);
@@ -932,7 +937,7 @@ html:has(.inicio__capa) body {
 }
 .inicio__capa .localizador__caixa {
   min-height: 3.3rem;
-  border: 1px solid rgb(var(--ct) / 24%);
+  border: 1px solid rgb(var(--ct) / 62%);
   background: rgb(var(--cf) / 55%);
   box-shadow: none;
   backdrop-filter: blur(10px);
@@ -3511,7 +3516,7 @@ figure.cartaz img {
   padding: 0.9rem 1.1rem;
   border-radius: 0.6rem;
   background: var(--md-primary-fg-color);
-  color: #fff;
+  color: var(--md-default-bg-color);
   text-decoration: none;
 }
 .md-typeset .pp__cartao:hover,
@@ -3524,7 +3529,6 @@ figure.cartaz img {
 }
 .pp__cartao-texto {
   font-size: 0.75rem;
-  opacity: 0.9;
 }
 
 /* A página da partitura usa a largura toda do ecrã. */
@@ -4375,6 +4379,7 @@ figure.cartaz img {
 .md-typeset .lista-musicas__procura--barra {
   height: 2.3rem;
   background: var(--tum-fundo-suave);
+  border: 1px solid var(--tum-contorno);
 }
 .md-typeset .lista-musicas__procura kbd {
   padding: 0.1rem 0.4rem;
@@ -4382,7 +4387,7 @@ figure.cartaz img {
   border-radius: 6px;
   background: none;
   box-shadow: none;
-  color: var(--md-default-fg-color--light);
+  color: inherit;
   font-size: 0.6rem;
 }
 
@@ -4429,7 +4434,7 @@ figure.cartaz img {
   background: var(--md-default-bg-color);
   color: var(--gf-acento, var(--tum-vermelho));
   font-weight: 600;
-  box-shadow: 0 1px 3px rgb(22 24 29 / 12%);
+  box-shadow: inset 0 0 0 1px currentColor;
 }
 [data-md-color-scheme="slate"] .md-typeset .lista-musicas__ordens button[aria-pressed="true"] {
   background: var(--tum-linha);
@@ -4674,7 +4679,7 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
   text-decoration: none;
   box-shadow: 0 1px 2px rgb(22 24 29 / 8%);
 }
-.md-typeset a.lista-musicas__quadrado:hover {
+.md-typeset a.lista-musicas__quadrado:is(:hover, :focus) {
   color: var(--lm-q-texto);
   box-shadow: 0 6px 18px rgb(22 24 29 / 16%);
 }
@@ -5486,7 +5491,7 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
   width: 100%;
   margin-top: .35rem;
   padding: .7rem;
-  border: 1px solid var(--tum-linha);
+  border: 1px solid var(--tum-contorno);
   border-radius: .4rem;
   background: var(--md-default-bg-color);
   color: var(--md-default-fg-color);

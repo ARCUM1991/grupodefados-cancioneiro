@@ -220,8 +220,8 @@ def contraste(p, base):
     minimos = {}
     # O canvas também converte color-mix() para sRGB. Aqui todos os fundos
     # escolhidos são opacos. O axe e a inspeção visual complementam esta amostra.
-    def medir(texto, fundo, pseudo=None, foco=False):
-        resultados = p.evaluate("""([texto, fundo, pseudo, foco]) => {
+    def medir(texto, fundo, pseudo=None, propriedade="color"):
+        resultados = p.evaluate("""([texto, fundo, pseudo, propriedade]) => {
           const el = document.querySelector(texto);
           const bg = document.querySelector(fundo);
           const ctx = document.createElement('canvas').getContext('2d');
@@ -237,13 +237,15 @@ def contraste(p, base):
           return [...document.querySelectorAll('input[name="gf-paleta"]')].map(radio => {
             document.documentElement.dataset.paleta=radio.value;
             const estilo = getComputedStyle(el,pseudo);
-            if (+estilo.opacity !== 1 || (foco && estilo.outlineStyle === 'none')) throw Error(texto);
-            const t=lum(foco ? estilo.outlineColor : estilo.color), f=lum(getComputedStyle(bg).backgroundColor);
+            if (+estilo.opacity !== 1 || (propriedade === 'outlineColor' && estilo.outlineStyle === 'none')) throw Error(texto);
+            const t=lum(estilo[propriedade]), f=lum(getComputedStyle(bg).backgroundColor);
             return (Math.max(t,f)+.05)/(Math.min(t,f)+.05);
           });
-        }""", [texto, fundo, pseudo, foco])
-        assert len(resultados) == 5 and min(resultados) >= (3 if foco else 4.5), (texto, resultados)
-        minimos[texto] = min(minimos.get(texto, 21), *resultados)
+        }""", [texto, fundo, pseudo, propriedade])
+        limite = 3 if propriedade in ("outlineColor", "borderTopColor", "stroke") else 4.5
+        assert len(resultados) == 5 and min(resultados) >= limite, (texto, resultados)
+        chave = f"{texto}{pseudo or ''} ({propriedade})"
+        minimos[chave] = min(minimos.get(chave, 21), *resultados)
 
     for modo in ("dark", "light"):
         p.goto(base + CONCERTO)
@@ -253,12 +255,14 @@ def contraste(p, base):
         medir(".actuacao__data", "body")
         p.goto(base + "actuacoes/")
         medir(".actuacoes input", ".actuacoes input", "::placeholder")
+        medir(".actuacoes input", "body", propriedade="borderTopColor")
         medir(".festivais-anos__seccao h2 small", "body")
         p.goto(base + "musicas/")
         barra = ".lista-musicas__procura--barra"
         p.locator(barra + " input").focus()
         medir(barra + " input", barra, "::placeholder")
-        medir(barra, "body", foco=True)
+        medir(barra, "body", propriedade="outlineColor")
+        medir(barra, barra, propriedade="borderTopColor")
         p.goto(base)
         p.locator(".localizador__texto").fill("fa")
         medir(".localizador__tudo button", ".localizador__resultados")
@@ -271,6 +275,30 @@ def contraste(p, base):
         p.locator(".md-button--primary").hover()
         medir(".md-button--primary", ".md-button--primary")
         p.set_viewport_size({"width": 1366, "height": 900})
+        p.goto(base + "musicas/")
+        p.add_style_tag(content="* {transition: none !important}")
+        cartao = ".lista-musicas__vista[data-ordem='az'] .lista-musicas__quadrado[data-tipo='cd']"
+        p.locator(cartao).first.focus()
+        expect(p.locator(cartao).first).to_be_focused()
+        medir(cartao + " .lista-musicas__nome", cartao)
+        faixa = ".lista-musicas__procura--faixa"
+        medir(faixa + " kbd", faixa)
+        p.goto(base)
+        p.locator(".md-search__input").click()
+        p.locator(".md-search__input").fill("fado")
+        expect(p.locator(".md-search__suggest")).to_have_css("opacity", "1")
+        medir(".md-search__suggest", ".md-search__form")
+        p.goto(base + "musicas/a-porta-do-minho/")
+        p.add_style_tag(content="* {transition: none !important}")
+        medir(".pp__cartao-titulo", ".pp__cartao")
+        medir(".pp__cartao-texto", ".pp__cartao")
+        p.locator(".pp__cartao").hover()
+        medir(".pp__cartao-texto", ".pp__cartao")
+        p.goto(base + "musicas/rapsodia-minhota/")
+        p.locator(".audio-cd svg text").first.wait_for(state="attached")
+        medir(".audio-cd svg text", ".audio-cd", propriedade="fill")
+        for modelo in ("periodicidade", "batidas", "plp"):
+            medir(f'[data-modelo="{modelo}"] .audio-cd__curva--estimada', ".audio-cd", propriedade="stroke")
         p.goto(base + "musicas/minho-encantador/partitura/")
         botao = p.locator(".pb--forte")
         expect(botao).to_be_enabled(timeout=15000)
