@@ -126,3 +126,52 @@ def test_album_watermark_only_appears_on_album_tracks_in_both_views():
                 assert cover is None
                 assert card.select_one('.lista-musicas__tipo') is None
     assert 'Fora do CD' not in html.text
+
+
+def test_music_material_filters_and_visible_key_origins_match_catalogue():
+    from collections import Counter
+    from bs4 import BeautifulSoup
+    from biblioteca import fados_visual
+
+    cat = catalogo.carregar("catalogo")
+    html = BeautifulSoup(fados_visual.indice(cat, "/ensaio"), "html.parser")
+    for vista in html.select(".lista-musicas__vista"):
+        cartoes = vista.select(".lista-musicas__quadrado")
+        assert Counter(f for c in cartoes for f in c["data-formatos"].split()) == {
+            "pdf": 36, "partitura": 18, "cd": 12, "cifra": 34,
+        }
+        assert Counter(i for c in cartoes for i in c["data-instrumentos"].split()) == {
+            "guitarra-portuguesa": 17, "guitarras": 11,
+        }
+        assert len(vista.select(".lista-musicas__origem")) == 34
+        for cartao in cartoes:
+            slug = cartao["href"].split("/")[-2]
+            origem = cartao.select_one(".lista-musicas__origem")
+            if cat.musicas[slug].ficha.get("tonalidade"):
+                assert origem.text.startswith("Tom: ")
+            elif "cifra" in cartao["data-formatos"].split():
+                assert origem.text.startswith("Tom estimado: ")
+            else:
+                assert origem is None
+
+
+def test_instrument_index_links_each_panel_and_interactive_score_once():
+    from bs4 import BeautifulSoup
+    from biblioteca import fados_visual
+
+    cat = catalogo.carregar("catalogo")
+    ctx = render.Contexto("/ensaio", {m.pagina for m in cat.musicas.values()})
+    html = BeautifulSoup(render.por_instrumento(cat, ctx), "html.parser")
+    paineis = [a["href"] for a in html.select(".instrumento a")]
+    assert len(paineis) == len(set(paineis)) == 28
+    for href in paineis:
+        pagina, ancora = href.split("#")
+        assert pagina.startswith("/ensaio/musicas/")
+        assert f'id="{ancora}"' in render.material_por_instrumento(cat, pagina.split("/")[-2])
+    partituras = [a["href"] for a in html.select(".indice-partituras a")]
+    assert len(partituras) == 18
+    assert set(partituras) == {
+        f"/ensaio/musicas/{m.slug}/partitura/" for m in cat.musicas.values() if m.partitura_interactiva
+    }
+    assert 'href="/ensaio/instrumentos/#partituras"' in fados_visual.montra(cat, "/ensaio")
+    assert "Drive" in html.get_text() and "PDF" in html.get_text() and "Guitar Pro" in html.get_text()

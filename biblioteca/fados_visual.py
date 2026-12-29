@@ -1,7 +1,7 @@
 """Conteúdo do Grupo de Fados nos componentes visuais do manual de referência."""
 from html import escape
 from pathlib import Path
-from . import lista_musicas, navegacao, actuacoes, discografia, capa_musica
+from . import lista_musicas, navegacao, actuacoes, discografia, capa_musica, render
 
 
 def musicas_do_cd():
@@ -15,23 +15,33 @@ def indice(cat, root):
     musicas = sorted(cat.musicas.values(), key=lambda m: navegacao.sem_acentos(m.titulo))
     duracoes = {f.slug: f.duracao for a in albuns for f in a.faixas if f.slug and f.duracao}
     tons = {}
+    formatos = {}
+    instrumentos = {}
     for m in musicas:
         cifra = Path('docs/musicas') / m.slug / 'cifra.md'
         tons[m.slug] = capa_musica.tom(m.ficha, cifra.read_text() if cifra.exists() else None)
+        formatos[m.slug] = [valor for valor, disponivel in (
+            ('cifra', cifra.exists()), ('pdf', any(f.extensao == 'pdf' for f in m.ficheiros)),
+            ('partitura', m.partitura_interactiva), ('cd', m.slug in cd),
+        ) if disponivel]
+        instrumentos[m.slug] = render.material_dos_instrumentos(m)
     def cartao(m):
         tipo = 'cd' if m.slug in cd else 'fora-cd'
         partes = []
         if m.slug in duracoes: partes.append(duracoes[m.slug])
         if m.ficha.get('musica'): partes.append(f"Música: {m.ficha['musica']}")
         tonalidade, rotulo = tons[m.slug]
-        tom_decorativo = (f'<span class="lista-musicas__tom" aria-hidden="true" data-nota="{escape(tonalidade, quote=True)}" style="--tom-caracteres:{len(tonalidade)}">{escape(tonalidade)}</span>'
-                          f'<span class="md-visually-hidden">{escape(rotulo)}: <span data-nota="{escape(tonalidade, quote=True)}">{escape(tonalidade)}</span>. </span>') if tonalidade else ''
+        origem = 'Tom estimado' if rotulo == 'Cifra em' else 'Tom'
+        tom_legivel = (f'<span class="lista-musicas__origem">{origem}: '
+                       f'<span data-nota="{escape(tonalidade)}">{escape(tonalidade)}</span></span>') if tonalidade else ''
         album = album_por_musica.get(m.slug)
         marca_agua = (f'<img class="lista-musicas__marca-agua sem-lightbox" src="{root}/_assets/images/{escape(album.capa, quote=True)}" alt="" aria-hidden="true" loading="lazy" decoding="async">') if album and album.capa else ''
         etiqueta = '<span class="lista-musicas__tipo">CD: Serenata</span>' if tipo == 'cd' else ''
         procura = navegacao.sem_acentos(' '.join([m.titulo, *m.nomes_alternativos, *m.ficha.values()]))
-        return (f'<a class="lista-musicas__quadrado" data-tipo="{tipo}" data-genero="{'instrumental' if m.instrumental else 'fado'}" data-procura="{escape(procura, quote=True)}" href="{root}/musicas/{m.slug}/">'
-                f'{marca_agua}{tom_decorativo}{etiqueta}'
+        return (f'<a class="lista-musicas__quadrado" data-tipo="{tipo}" data-genero="{'instrumental' if m.instrumental else 'fado'}" '
+                f'data-formatos="{" ".join(formatos[m.slug])}" data-instrumentos="{escape(" ".join(instrumentos[m.slug]))}" '
+                f'data-procura="{escape(procura, quote=True)}" href="{root}/musicas/{m.slug}/">'
+                f'{marca_agua}{etiqueta}{tom_legivel}'
                 f'<span class="lista-musicas__nome">{escape(m.titulo)}</span>'
                 f'<span class="lista-musicas__meta">{escape(" · ".join(partes))}</span></a>')
     def seccao(titulo, ms, ident='', tonalidade=''):
@@ -53,6 +63,22 @@ def indice(cat, root):
     filtros = '<div class="lista-musicas__tipos" role="group" aria-label="Filtrar músicas">'+''.join(
         f'<button type="button" data-tipo="{key}" aria-pressed="{str(not key).lower()}">{label}<small>{n}</small></button>'
         for key,label,n in [('', 'Todas',len(musicas)),('cd','CD: Serenata',len(principal)),('instrumental','Instrumental',len(instrumentais)),('fado','Fado',len(fados))])+'</div>'
+    def opcoes(nomes, disponiveis):
+        linhas = []
+        for valor, nome in nomes.items():
+            total = sum(valor in conjunto for conjunto in disponiveis.values())
+            if total:
+                linhas.append(f'<option value="{escape(valor)}">{escape(nome)} ({total})</option>')
+        return ''.join(linhas)
+    formatos_html = opcoes({'cifra': 'Cifra', 'pdf': 'PDF', 'partitura': 'Partitura interactiva', 'cd': 'Áudio do CD'}, formatos)
+    filtros += (
+        '<details class="lista-musicas__material"><summary>Formato e instrumento<span></span></summary>'
+        '<div><label>Formato<select class="lista-musicas__formato"><option value="">Todos os formatos</option>'
+        f'{formatos_html}</select></label>'
+        '<label>Instrumento<select class="lista-musicas__instrumento"><option value="">Todos os instrumentos</option>'
+        f'{opcoes(cat.instrumentos, instrumentos)}</select></label>'
+        '<button type="button" class="lista-musicas__limpar">Limpar filtros</button></div></details>'
+    )
     letras = sorted({navegacao.sem_acentos(m.titulo)[0].upper() for m in musicas})
     az = ''.join(seccao(letra,[m for m in musicas if navegacao.sem_acentos(m.titulo).startswith(letra.lower())],f' id="letra-{letra.lower()}"') for letra in letras)
     az += '<nav class="lista-musicas__letras" aria-label="Ir para a letra">'+''.join(f'<a href="#letra-{l.lower()}">{l}</a>' for l in letras)+'</nav>'
@@ -70,7 +96,7 @@ def indice(cat, root):
             '<p class="lista-musicas__descricao" aria-live="polite"></p><p class="lista-musicas__resultado md-visually-hidden" role="status"></p>'+
             '<div class="lista-musicas__vista" data-ordem="tom">'+tom+'</div>'+
             '<div class="lista-musicas__vista" data-ordem="az">'+az+'</div>'+
-            '<p class="lista-musicas__vazio" hidden>Nenhuma música com esse nome. Experimenta outro título ou escolhe «Todas».</p></div>')
+            '<p class="lista-musicas__vazio" hidden>Nenhuma música encontrada. Experimenta outro título ou limpa os filtros.</p></div>')
 
 
 def montra(cat, root):
@@ -80,5 +106,5 @@ def montra(cat, root):
             f'<span class="montra__numero">{len(cat.musicas)}</span><span class="montra__titulo">músicas</span>'
             '<span class="montra__nota">letras, cifras, tablaturas e guias do grupo</span></a>'
             f'<ul class="montra__tipos"><li><a href="{root}/musicas/#cd"><strong>{no_cd}</strong> no CD: Serenata</a></li>'
-            f'<li><a href="{root}/instrumentos/"><strong>{interactivas}</strong> partituras interactivas</a></li></ul></section>'
+            f'<li><a href="{root}/instrumentos/#partituras"><strong>{interactivas}</strong> partituras interactivas</a></li></ul></section>'
             + actuacoes.montra(root) + '</div>')

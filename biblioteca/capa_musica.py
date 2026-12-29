@@ -177,7 +177,11 @@ def _disco(g: Gravacao) -> str:
 def _factos_html(lista: list[tuple[str, str]]) -> str:
     if not lista:
         return ""
-    itens = "".join(f"<div><dt>{escape(r)}</dt><dd>{escape(v)}</dd></div>" for r, v in lista)
+    itens = "".join(
+        (f'<div><dt>Tom estimado</dt><dd><span data-nota="{escape(v)}">{escape(v)}</span></dd></div>'
+         if r == "Cifra em" else f"<div><dt>{escape(r)}</dt><dd>{escape(v)}</dd></div>")
+        for r, v in lista
+    )
     return f'<dl class="musica-capa__factos" data-search-exclude>{itens}</dl>'
 
 

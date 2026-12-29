@@ -1,0 +1,46 @@
+.md-typeset details.preparar {
+  margin: 1.4rem 0;
+  max-width: 39rem;
+}
+.md-typeset details.preparar > summary {
+  margin: 0;
+  color: var(--md-default-fg-color);
+}
+.md-typeset .preparar p,
+.md-typeset .preparar button {
+  font-size: .75rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .preparar summary + p { margin-top: .35rem; }
+.preparar__opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .6rem;
+}
+.md-typeset .preparar__opcoes a {
+  display: grid;
+  align-content: start;
+  gap: .2rem;
+  border-radius: .45rem;
+  padding: .8rem;
+  background: var(--tum-fundo-suave);
+  color: var(--md-default-fg-color);
+  font-size: .7rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.preparar__opcoes strong {
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.preparar__opcoes a:hover strong, .preparar__pedido { color: var(--gf-acento); }
+.preparar__opcoes [aria-disabled] { cursor: progress; }
+.md-typeset .preparar button {
+  min-height: 2.2rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.md-typeset .preparar :focus-visible { outline: 2px solid var(--gf-acento); outline-offset: 3px; }
+@media print { .preparar { display: none; } }

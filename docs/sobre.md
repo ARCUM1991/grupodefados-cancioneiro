@@ -23,7 +23,9 @@ O título duplicado «Fado Hilário» está assinalado nas páginas corresponden
 
 Pesquisa por título ou autor, mesmo sem acentos. 34 músicas têm letra e acordes na própria página, com transposição de tom. Podes também abrir os PDFs, ouvir os guias e consultar as fontes. As partituras interactivas permitem escolher pistas, velocidade e trechos de repetição.
 
-Os documentos locais podem ser descarregados antes do ensaio. A reprodução de áudios e vídeos da Drive requer Internet.
+Em **Músicas**, filtra por formato ou instrumento. «Tom estimado» indica uma sugestão baseada na cifra que o ensaiador ainda deve confirmar.
+
+Na actuação, abre **Preparar concerto sem rede** quando estiver disponível. Descarrega o ZIP, extrai a pasta e abre o ficheiro `index.html`. Confirma em modo de voo que consegues consultar os documentos. Instalar o atalho no telemóvel não guarda o repertório. Os leitores do site e os conteúdos da Drive precisam de Internet.
 
 ## Base do projecto
 

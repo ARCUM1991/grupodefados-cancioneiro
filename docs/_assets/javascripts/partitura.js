@@ -675,11 +675,13 @@
       const andamento = bpm ? ` (${Math.round((bpm * st.vel) / 100)} bpm)` : "";
       velTexto.textContent = `${st.vel}%${andamento}`;
       velValor.querySelector(".pb__texto").textContent = `${st.vel}%`;
+      velValor.setAttribute("aria-label", `${st.vel}%, velocidade`);
       velValor.classList.toggle("pi__vel-valor--mudada", st.vel !== 100);
       velAtalhos.querySelectorAll("button").forEach((b) => premido(b, Number(b.dataset.vel) === st.vel));
       velMenos.disabled = st.vel <= VEL_MIN;
       velMais.disabled = st.vel >= VEL_MAX;
       tomValor.querySelector(".pb__texto").textContent = st.tom ? `${st.tom > 0 ? "+" : "−"}${Math.abs(st.tom)}` : "Original";
+      tomValor.setAttribute("aria-label", `${tomValor.textContent}, voltar ao tom original`);
       tomValor.classList.toggle("pi__tom-valor--mudado", st.tom !== 0);
       tomValor.disabled = st.tom === 0;
       tomMenos.disabled = st.tom <= -TOM_MAX;
@@ -713,6 +715,7 @@
         : "Esta partitura não tem tablaturas.";
       marcarSegmento(disposicaoGrupo, st.disposicao);
       zoomTexto.querySelector(".pb__texto").textContent = `${st.zoom}%`;
+      zoomTexto.setAttribute("aria-label", `${st.zoom}%, voltar ao tamanho normal`);
       zoomMenos.disabled = st.zoom <= 50;
       zoomMais.disabled = st.zoom >= 160;
       folha.classList.toggle("pi__folha--linha", st.disposicao === "linha");

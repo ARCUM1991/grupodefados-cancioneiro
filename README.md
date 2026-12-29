@@ -62,4 +62,16 @@ Ver [PUBLICACAO.md](PUBLICACAO.md) para a primeira publicação, domínio, valid
 
 ## Validação
 
+Depois de compilar o site, executa os testes de interface que também correm no GitHub Pages.
+
+```sh
+python -m pip install -r requirements-ux.txt
+python -m playwright install --only-shell chromium
+python tools/validar_ux.py
+```
+
+Se compilaste com um subcaminho, passa o mesmo endereço com `--site-url "$SITE_URL"`. Para usar o Chrome instalado, acrescenta `--canal chrome`. O teste serve `site/` numa porta local temporária e verifica o concerto, os pacotes ZIP, a pesquisa, os filtros, a cópia da proposta de correcção, os índices, o contraste e os leitores.
+
+Abre a [ficha de ensaio](tools/ensaio-ux.html) localmente no navegador para registar a sessão com cinco membros. A ficha calcula resultados sem os enviar ou guardar. Confirma em telemóveis reais o modo de voo, o bloqueio do ecrã, o leitor de ecrã e a rotação. O ensaiador deve rever os tons estimados antes de os registar no catálogo.
+
 Os testes do motor original continuam incluídos. As verificações que dependiam exclusivamente dos dados e festivais da TUM foram substituídas por verificações da importação do Grupo de Fados; os testes genéricos de renderização e leitores mantêm-se. `tests/test_fados.py` verifica a cobertura de todas as fontes, a existência dos documentos e a preservação das variantes.

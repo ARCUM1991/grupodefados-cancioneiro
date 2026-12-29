@@ -495,51 +495,70 @@ def _instrumentos_na_drive(cat: Catalogo, m: Musica) -> set[str]:
     return encontrados
 
 
+def material_dos_instrumentos(m: Musica) -> dict[str, list[Ficheiro]]:
+    """Usar os mesmos ficheiros no índice, nos filtros e nos painéis da música."""
+    por_chave: dict[str, list[Ficheiro]] = {}
+    for f in m.ficheiros:
+        if f.instrumento and _e_de_um_instrumento(f):
+            por_chave.setdefault(f.instrumento, []).append(f)
+    return por_chave
+
+
 def por_instrumento(cat: Catalogo, ctx: Contexto) -> str:
-    """Para cada instrumento, as músicas com guia; cada ligação abre essa guia.
-
-    As vozes vêm separadas por naipe (baixos, médios baixos, médios altos…).
-    """
-    blocos = []
+    """Ligações directas aos painéis disponíveis e às partituras interactivas."""
     musicas = _ordenadas(cat)
+    materiais = {m.slug: material_dos_instrumentos(m) for m in musicas}
+    drive = cat.config.get("drive_ficheiros", {})
+    blocos = []
+    ausentes = []
 
-    def lista(ms: list[Musica], ancora: str = "") -> str:
-        return ", ".join(_link_musica(m, ctx, ancora) for m in ms) or "—"
-
-    def guias(m: Musica, slug: str) -> list[Ficheiro]:
-        return [f for f in m.ficheiros if f.tipo == "guia" and f.instrumento == slug]
+    def formatos(fs: list[Ficheiro]) -> str:
+        nomes = dict.fromkeys(
+            "Drive" if f.caminho in drive else "Guitar Pro" if f.extensao.startswith("gp")
+            else f.extensao.upper() for f in fs
+        )
+        return escape(" · ".join(nomes))
 
     for slug, nome in cat.instrumentos.items():
-        no_manual = [m for m in musicas if guias(m, slug)]
-        so_drive = [m for m in musicas if m not in no_manual and slug in _instrumentos_na_drive(cat, m)]
-        em_falta = [m for m in musicas if m not in no_manual and m not in so_drive]
-
-        if slug == "vozes":
-            linhas = []
-            for voz, nome_voz in VOZ_NOME.items():
-                com = [m for m in no_manual if any((f.voz or "") == voz for f in guias(m, slug))]
-                if com:
-                    chave = f"vozes-{voz}" if voz else "vozes"
-                    linhas.append(
-                        f'<p class="instrumento__guias"><strong>{escape(nome_voz)}:</strong> '
-                        f'{lista(com, f"#guias-{chave}")}</p>'
-                    )
-            com_guia = "".join(linhas) or "<p><strong>Com guia no manual:</strong> —</p>"
-        else:
-            com_guia = (
-                f'<p class="instrumento__guias"><strong>Com guia no manual:</strong> '
-                f'{lista(no_manual, f"#guias-{slug}")}</p>'
-            )
+        presentes = [m for m in musicas if slug in materiais[m.slug]]
+        so_drive = [m for m in musicas if m not in presentes and slug in _instrumentos_na_drive(cat, m)]
+        if not presentes and not so_drive:
+            ausentes.append(escape(nome))
+            continue
+        linhas = []
+        for m in presentes:
+            fs = materiais[m.slug][slug]
+            if slug == "vozes":
+                for voz, nome_voz in VOZ_NOME.items():
+                    do_naipe = [f for f in fs if (f.voz or "") == voz]
+                    if do_naipe:
+                        chave = f"vozes-{voz}" if voz else "vozes"
+                        linhas.append(f'<li><span><strong>{escape(nome_voz)}:</strong> '
+                                      f'{_link_musica(m, ctx, "#guias-" + chave)}</span>'
+                                      f'<span>{formatos(do_naipe)}</span></li>')
+            else:
+                linhas.append(f'<li>{_link_musica(m, ctx, "#guias-" + slug)}<span>{formatos(fs)}</span></li>')
+        for m in so_drive:
+            linhas.append(f'<li>{_link_musica(m, ctx)}<span>Só na Drive</span></li>')
+        n = len(presentes) + len(so_drive)
         blocos.append(
             f'<details class="instrumento" data-instrumento="{escape(slug)}"><summary>{escape(nome)} '
-            f'<span class="contagem">{len(no_manual)} no manual, {len(so_drive)} só na Drive</span>'
-            "</summary>"
-            f"{com_guia}"
-            f"<p><strong>Com guia só na Drive:</strong> {lista(so_drive)}</p>"
-            f"<p><strong>Sem guia:</strong> {lista(em_falta)}</p>"
-            "</details>"
+            f'<span class="contagem">{n} {"música" if n == 1 else "músicas"}</span></summary>'
+            f'<ul class="indice-material">{"".join(linhas)}</ul></details>'
         )
+    if ausentes:
+        blocos.append('<details class="instrumento"><summary>Instrumentos sem material próprio</summary>'
+                      f'<p>{", ".join(ausentes)}</p></details>')
+
+    partituras = [
+        f'<li><a href="{escape(url_pagina(ctx.raiz_site, m.pagina))}partitura/">{escape(m.titulo)}</a></li>'
+        for m in musicas if m.partitura_interactiva
+    ]
+    if partituras:
+        blocos.append(f'\n## Partituras interactivas ({len(partituras)}) {{#partituras}}\n\n'
+                      f'<ul class="indice-material indice-partituras">{"".join(partituras)}</ul>')
     return "\n" + "\n".join(blocos) + "\n"
+
 
 def estado_biblioteca(cat: Catalogo, ctx: Contexto, sem_letra: list[str] | tuple = ()) -> str:
     musicas = _ordenadas(cat)

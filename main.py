@@ -6,6 +6,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
+from biblioteca import preparar
 from biblioteca import catalogo, render, interactiva, navegacao, urls, inicio, capa_musica, pagina_musica, fados_visual, actuacoes, cifras, discografia, audio_cd
 
 
@@ -64,7 +65,7 @@ def define_env(env):
         return actuacoes.pagina(slug, root, cat.musicas)
     @env.macro
     def cena_da_capa():
-        fotos = [actuacoes.imagem(f, root) for f in actuacoes.fotografias_destaque()]
+        fotos = [inicio.miniatura(f['id'], root) for f in actuacoes.fotografias_destaque()]
         return inicio.cena_da_capa(fotos)
     @env.macro
     def montra():
@@ -74,8 +75,10 @@ def define_env(env):
         entradas = [{'t':m.titulo,'u':f'{root}/musicas/{m.slug}/','g':'Música',
                      'p':navegacao.sem_acentos(' '.join([m.titulo,*m.ficha.values()]))} for m in cat.musicas.values()]
         entradas += [{'t':t,'u':root+'/'+u,'g':'Secção','p':navegacao.sem_acentos(t)} for t,u in [
-            ('Músicas','musicas/'),('Guias e instrumentos','instrumentos/'),('Actuações','actuacoes/')]]
-        entradas += [{'t':e['titulo'],'u':actuacoes.url(e,root),'g':'Actuação','p':navegacao.sem_acentos(' '.join([e['titulo'],e.get('local',''),e['data']]))} for e in actuacoes.carregar()]
+            ('Músicas','musicas/'),('Guias e instrumentos','instrumentos/'),('Actuações','actuacoes/'),
+            ('Discografia','discografia/'),('Sobre','sobre/')]]
+        entradas += [{'t':e['titulo'],'u':actuacoes.url(e,root),'g':'Actuação','data':e['data'],
+                      'p':navegacao.sem_acentos(' '.join([e['titulo'],e.get('local',''),e['data']]))} for e in actuacoes.carregar()]
         return navegacao.localizador(entradas).replace("música ou festival", "música ou actuação").replace("uma música ou um festival", "uma música ou uma actuação")
 
 
@@ -108,11 +111,14 @@ def on_post_page_macros(env):
     ordem=sorted(cat.musicas.values(),key=lambda m:navegacao.sem_acentos(m.titulo))
     i=ordem.index(m)
     root=urlparse(env.conf.get('site_url') or '/').path.rstrip('/')
+    env.markdown += '\n\n' + pagina_musica.sinalizar_erro(m.titulo)
     viz=lambda m:(m.titulo,urls.url_pagina(root,m.pagina))
     env.markdown += navegacao.vizinhas(viz(ordem[i-1]) if i else None,viz(ordem[i+1]) if i+1<len(ordem) else None)
     env.markdown += '\n' + actuacoes.navegacao_repertorio(m.slug, root, cat.musicas)
 
 
 def on_post_build(env):
+    inicio.gerar_miniaturas(Path(env.conf['site_dir']), actuacoes.fotografias_destaque())
     cifras.redirecionar(Path(env.conf['site_dir']), Path('docs'))
     urls.versionar_recursos(Path(env.conf['site_dir']))
+    preparar.publicar(Path(env.conf['site_dir']))

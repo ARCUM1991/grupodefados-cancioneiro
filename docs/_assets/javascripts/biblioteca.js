@@ -34,13 +34,6 @@
       /* sem armazenamento (modo privado): não fica guardado */
     }
   };
-  const semAcentos = (texto) =>
-    texto
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-      .toLowerCase()
-      .trim();
-
   // A âncora do endereço (#tablatura, #original...), já descodificada. Um
   // endereço mal escrito (#%E0%A4%A) dá "" em vez de partir o resto da página.
   const ancoraDoEndereco = () => {
@@ -69,7 +62,7 @@
       guardar(escolha.value, opcao ? opcao.textContent : "");
       marcar();
       document.querySelectorAll(".naipe__meu").forEach((marca) => marca.remove());
-      document.querySelectorAll(".escolha-instrumento").forEach((grupo) => grupo.dispatchEvent(new Event("instrumento")));
+      document.querySelectorAll(".escolha-instrumento, .lista-musicas").forEach((grupo) => grupo.dispatchEvent(new Event("instrumento")));
       soAsVozes();
       accaoDoNaipe();
       paginaInicialPessoal();
@@ -231,7 +224,7 @@
     let estado = "";
 
     const aplicar = () => {
-      const termos = semAcentos(campo.value).split(/\s+/).filter(Boolean);
+      const termos = paraProcura(campo.value).split(" ").filter(Boolean);
       itens.forEach((i) => {
         i.hidden = !(termos.every((t) => (i.dataset.procura || "").includes(t)) && (!estado || i.dataset.estado === estado));
       });
@@ -275,6 +268,25 @@
       .replace(/[^a-z0-9 ]+/g, " ")
       .replace(/\s+/g, " ")
       .trim();
+  // Uma data completa compara-se com a data da actuação. Os números soltos
+  // de um título ou de um local não devem criar coincidências acidentais.
+  function dataDaProcura(texto) {
+    const partes = texto.trim().match(/^(\d{1,2}|\d{4})[./-](\d{1,2})[./-](\d{1,2}|\d{4})$/);
+    if (!partes) return "";
+    const [a, mes, b] = partes.slice(1);
+    const [ano, dia] = a.length === 4 ? [a, b] : [b, a];
+    return ano.length === 4 && dia.length <= 2 ? [ano, mes.padStart(2, "0"), dia.padStart(2, "0")].join("-") : "";
+  }
+
+  // O Material substitui history.state ao rolar. Manter a pesquisa por entrada
+  // do histórico, sem a gravar nas preferências nem a incluir no URL partilhado.
+  const chaveVisita = () => window.navigation?.currentEntry?.key || location.href;
+  let visitas;
+  try { visitas = new Map(JSON.parse(sessionStorage.getItem("gf-lista-musicas"))); }
+  catch { visitas = new Map(); }
+  let regresso = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+  window.addEventListener("popstate", () => { regresso = true; }, true);
+
   function listaDeMusicas(el) {
     const raiz = document.documentElement;
     const ordens = [...el.querySelectorAll(".lista-musicas__ordens button")];
@@ -286,6 +298,19 @@
     const resultado = el.querySelector(".lista-musicas__resultado");
     const vistas = [...el.querySelectorAll(".lista-musicas__vista")];
     const quadrados = [...el.querySelectorAll(".lista-musicas__quadrado")];
+    const material = el.querySelector(".lista-musicas__material");
+    const formato = el.querySelector(".lista-musicas__formato");
+    const instrumento = el.querySelector(".lista-musicas__instrumento");
+    const resumo = material.querySelector("summary span");
+    const marcarInstrumento = () => {
+      for (const opcao of instrumento.options) {
+        opcao.dataset.nome ||= opcao.textContent;
+        const meu = opcao.value && opcao.value === ler();
+        opcao.textContent = opcao.dataset.nome + (meu ? " · o meu" : "");
+      }
+    };
+    marcarInstrumento();
+    el.addEventListener("instrumento", marcarInstrumento);
     let tipo = "";
     let anuncio = 0;
 
@@ -306,8 +331,14 @@
 
     const aplicar = () => {
       const termos = paraProcura(caixas[0] ? caixas[0].value : "").split(" ").filter(Boolean);
+      resumo.textContent = [formato, instrumento].filter((campo) => campo.value)
+        .map((campo) => campo.selectedOptions[0].textContent.split(" (")[0]).join(" · ");
       quadrados.forEach((q) => {
-        q.hidden = !(termos.every((t) => q.dataset.procura.includes(t)) && (!tipo || q.dataset.tipo === tipo || q.dataset.genero === tipo));
+        const d = q.dataset;
+        q.hidden = !termos.every((t) => d.procura.includes(t))
+          || (!!tipo && d.tipo !== tipo && d.genero !== tipo)
+          || (!!formato.value && !d.formatos.split(" ").includes(formato.value))
+          || (!!instrumento.value && !d.instrumentos.split(" ").includes(instrumento.value));
       });
       vistas.forEach((v) =>
         v.querySelectorAll(".lista-musicas__seccao").forEach((s) => {
@@ -360,15 +391,31 @@
         anunciar(aplicar());
       })
     );
-    tipos.forEach((b) =>
-      b.addEventListener("click", () => {
-        escolherTipo(b);
-        // o endereço diz o tipo escolhido (voltar pela história não traz outro)
-        const url = location.pathname + location.search + (tipo ? `#${tipo}` : "");
-        history.replaceState(history.state, "", url);
-        comTransicao(() => anunciar(aplicar()));
-      })
-    );
+    const filtrar = (b) => {
+      escolherTipo(b);
+      const url = location.pathname + location.search + (tipo ? `#${tipo}` : "");
+      history.replaceState(history.state, "", url);
+      comTransicao(() => anunciar(aplicar()));
+    };
+    tipos.forEach((b) => b.addEventListener("click", () => filtrar(b)));
+    [formato, instrumento].forEach((campo) => campo.addEventListener("change", () => anunciar(aplicar())));
+    el.querySelector(".lista-musicas__limpar").addEventListener("click", () => {
+      [...caixas, formato, instrumento].forEach((campo) => { campo.value = ""; });
+      filtrar(tipos[0]);
+    });
+    el.addEventListener("click", (evento) => {
+      const cartao = evento.target.closest("a.lista-musicas__quadrado");
+      if (!cartao || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+      const visita = {
+        texto: caixas[0].value, tipo, ordem: ordemActual(), formato: formato.value,
+        instrumento: instrumento.value, aberto: material.open, href: cartao.href, y: window.scrollY,
+      };
+      visitas.set(chaveVisita(), visita);
+      if (visitas.size > 30) visitas.delete(visitas.keys().next().value);
+      // Sem navegação instantânea, o documento é recriado ao voltar.
+      try { sessionStorage.setItem("gf-lista-musicas", JSON.stringify([...visitas])); }
+      catch { /* armazenamento indisponível */ }
+    }, true);
     // O navegador das letras (A–Z), como nos contactos do telemóvel: carregar
     // numa letra e arrastar o dedo para cima ou para baixo vai mudando de letra
     // e deslizando a lista até largar. Uma letra grande mostra onde se vai.
@@ -380,12 +427,13 @@
       viva.setAttribute("aria-hidden", "true");
       letras.after(viva);
       let actual = null;
-      const irPara = (y) => {
+      const irPara = (evento) => {
         const visiveis = [...letras.querySelectorAll("a:not([hidden])")];
         if (!visiveis.length) return;
-        // a letra debaixo do dedo; acima da primeira ou abaixo da última, fica nessa
-        let a = visiveis.find((x) => y < x.getBoundingClientRect().bottom) || visiveis[visiveis.length - 1];
-        if (y < visiveis[0].getBoundingClientRect().top) a = visiveis[0];
+        const horizontal = getComputedStyle(letras).flexDirection === "row";
+        const posicao = horizontal ? evento.clientX : evento.clientY;
+        const limite = horizontal ? "right" : "bottom";
+        const a = visiveis.find((x) => posicao < x.getBoundingClientRect()[limite]) || visiveis.at(-1);
         if (a === actual) return;
         actual = a;
         const s = document.getElementById(a.hash.slice(1));
@@ -408,10 +456,10 @@
         // ligação: quem salta é este código, não a navegação do site
         letras.setPointerCapture(e.pointerId);
         el.classList.add("lista-musicas--a-escolher-letra");
-        irPara(e.clientY);
+        irPara(e);
       });
       letras.addEventListener("pointermove", (e) => {
-        if (letras.hasPointerCapture(e.pointerId)) irPara(e.clientY);
+        if (letras.hasPointerCapture(e.pointerId)) irPara(e);
       });
       letras.addEventListener("pointerup", largar);
       letras.addEventListener("pointercancel", largar);
@@ -424,10 +472,22 @@
 
     // As ligações directas abrem o filtro escolhido; manter a antiga âncora do CD.
     const ancora = ancoraDoEndereco();
-    const pedido = ancora === "no-cd" ? "cd" : ancora;
+    const visita = regresso && visitas.get(chaveVisita());
+    const pedido = visita ? visita.tipo : ancora === "no-cd" ? "cd" : ancora;
     const doPedido = pedido && tipos.find((b) => b.dataset.tipo === pedido);
     if (doPedido) escolherTipo(doPedido);
-    mostrarOrdem(ordemActual());
+    if (visita) {
+      caixas.forEach((campo) => { campo.value = visita.texto; });
+      formato.value = visita.formato;
+      instrumento.value = visita.instrumento;
+      material.open = visita.aberto;
+    }
+    mostrarOrdem(visita?.ordem || ordemActual());
+    if (visita) requestAnimationFrame(() => {
+      if (!el.isConnected) return;
+      window.scrollTo({ top: visita.y, behavior: "instant" });
+      quadrados.find((q) => q.href === visita.href && q.offsetWidth)?.focus({ preventScroll: true });
+    });
   }
 
   // Na página Músicas, «/» vai para a procura da lista e não para a pesquisa
@@ -505,26 +565,29 @@
     const fechar = () => {
       lista.hidden = true;
       campo.setAttribute("aria-expanded", "false");
+      campo.removeAttribute("aria-activedescendant");
       activo = -1;
     };
     const marcar = (i) => {
-      const itens = [...lista.children];
+      const itens = [...lista.querySelectorAll('[role="option"]')];
       activo = (i + itens.length) % itens.length;
       itens.forEach((li, k) => li.setAttribute("aria-selected", String(k === activo)));
+      campo.setAttribute("aria-activedescendant", itens[activo].id);
       itens[activo]?.scrollIntoView({ block: "nearest" });
     };
     const desenhar = () => {
-      const termos = semAcentos(campo.value).split(/\s+/).filter(Boolean);
+      const termos = paraProcura(campo.value).split(" ").filter(Boolean);
+      const data = dataDaProcura(campo.value);
+      campo.removeAttribute("aria-activedescendant");
       lista.textContent = "";
       if (!termos.length) return fechar();
       // primeiro os que começam pela procura, depois os que a contêm
       const achados = dados
-        .filter((d) => termos.every((t) => d.p.includes(t)))
+        .filter((d) => data ? d.data === data : termos.every((t) => d.p.includes(t)))
         .sort((a, b) => a.p.startsWith(termos[0]) - b.p.startsWith(termos[0]) ? (b.p.startsWith(termos[0]) ? 1 : -1) : 0)
         .slice(0, 8);
       achados.forEach((d) => {
         const li = document.createElement("li");
-        li.setAttribute("role", "option");
         const a = document.createElement("a");
         a.href = d.u;
         const nome = document.createElement("span");
@@ -536,7 +599,6 @@
         lista.append(li);
       });
       const li = document.createElement("li");
-      li.setAttribute("role", "option");
       li.className = "localizador__tudo";
       const b = document.createElement("button");
       b.type = "button";
@@ -546,6 +608,14 @@
       b.addEventListener("click", () => abrirPesquisa(campo.value.trim()));
       li.append(b);
       lista.append(li);
+      [...lista.children].forEach((linha, i) => {
+        linha.setAttribute("role", "presentation");
+        const opcao = linha.firstElementChild;
+        opcao.setAttribute("role", "option");
+        opcao.id = `${lista.id}-${i}`;
+        opcao.setAttribute("aria-selected", "false");
+        opcao.tabIndex = -1;
+      });
       lista.hidden = false;
       campo.setAttribute("aria-expanded", "true");
       activo = -1;
@@ -556,15 +626,18 @@
     campo.addEventListener("keydown", (e) => {
       if (lista.hidden) return;
       if (e.key === "ArrowDown") { e.preventDefault(); marcar(activo + 1); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); marcar(activo - 1); }
-      else if (e.key === "Escape") fechar();
+      else if (e.key === "ArrowUp") { e.preventDefault(); marcar(activo < 0 ? -1 : activo - 1); }
+      else if (e.key === "Escape") { e.preventDefault(); fechar(); }
+      else if (e.key === "Tab") fechar();
       else if (e.key === "Enter") {
         e.preventDefault();
         const alvo = lista.children[activo < 0 ? 0 : activo]?.querySelector("a, button");
         if (alvo) alvo.click();
       }
     });
-    document.addEventListener("click", (e) => { if (!el.contains(e.target)) fechar(); });
+    // O clique deve poder activar a opção antes de a lista fechar.
+    lista.addEventListener("mousedown", (e) => e.preventDefault());
+    el.addEventListener("focusout", (e) => { if (!el.contains(e.relatedTarget)) fechar(); });
   }
 
   // ------------------------------------------------------------ YouTube
@@ -659,7 +732,6 @@
     const botao = document.createElement("button");
     botao.type = "button";
     botao.className = "spotify__capa";
-    botao.setAttribute("aria-label", `Ouvir no Spotify${titulo ? ": " + titulo : ""}`);
     botao.innerHTML =
       ICONE_SPOTIFY +
       `<span class="spotify__texto"><span class="spotify__titulo"></span><span class="spotify__sub"></span></span>` +
@@ -667,6 +739,7 @@
     botao.querySelector(".spotify__titulo").textContent = titulo || "Spotify";
     // data-rotulo: o texto do botão quando o cartão é só um botão (página Discografia)
     botao.querySelector(".spotify__sub").textContent = el.dataset.rotulo || "Ouvir no Spotify";
+    if (el.dataset.rotulo && titulo) botao.setAttribute("aria-label", `${el.dataset.rotulo} — ${titulo}`);
 
     const ligacao = el.querySelector("a");
     if (ligacao) {
@@ -855,7 +928,8 @@
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = `${String(v).replace(".", ",")}×`;
-      b.setAttribute("aria-label", v === 1 ? "Velocidade normal" : `Tocar a ${String(v * 100)} por cento da velocidade`);
+      const descricao = v === 1 ? "velocidade normal" : `${v * 100} por cento da velocidade`;
+      b.setAttribute("aria-label", `${b.textContent}, ${descricao}`);
       b.setAttribute("aria-pressed", String(v === 1));
       b.addEventListener("click", () => {
         media.playbackRate = v;
@@ -1038,8 +1112,8 @@
       dica.className = "pessoal__instalar";
       const texto = document.createElement("span");
       texto.textContent = pedidoDeInstalar
-        ? "Podes ter o manual no ecrã principal, como uma aplicação, e abrir as músicas sem rede."
-        : "Para teres o manual como aplicação: no Safari, carrega em Partilhar e depois em «Adicionar ao ecrã principal».";
+        ? "Adiciona o Cancioneiro ao ecrã principal para o abrir mais depressa. Para consultar PDF sem rede, descarrega-os antes do ensaio."
+        : "No Safari, carrega em Partilhar e depois em «Adicionar ao ecrã principal». Para consultar PDF sem rede, descarrega-os antes do ensaio.";
       dica.append(texto);
       if (pedidoDeInstalar) {
         const sim = document.createElement("button");
@@ -1065,27 +1139,6 @@
       el.append(dica);
     }
     el.hidden = !el.children.length;
-  }
-
-  // Pede ao service worker para guardar as páginas das músicas (uma vez por dia,
-  // e não em ligações com poupança de dados), para as cifras abrirem sem rede.
-  function guardarMusicasParaOffline() {
-    if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) return;
-    if (navigator.connection && navigator.connection.saveData) return;
-    const urls = [...document.querySelectorAll('a.lista-musicas__quadrado[href], .tocadas a[href*="/musicas/"]')].map((a) => a.href);
-    const dados = document.querySelector(".localizador__dados");
-    if (dados) {
-      try {
-        JSON.parse(dados.textContent).forEach((d) => d.g === "Música" && urls.push(new URL(d.u, location.href).href));
-      } catch (e) { /* */ }
-    }
-    if (!urls.length) return;
-    const hoje = new Date().toISOString().slice(0, 10);
-    try {
-      if (localStorage.getItem("tum-offline") === hoje) return;
-      localStorage.setItem("tum-offline", hoje);
-    } catch (e) { /* */ }
-    navigator.serviceWorker.controller.postMessage({ tipo: "aquecer", urls: [...new Set(urls)] });
   }
 
   // Capa da página inicial: um botão pára tudo o que mexe (fica guardado).
@@ -1154,7 +1207,6 @@
       discoDaCapa(el);
     });
     paginaInicialPessoal();
-    guardarMusicasParaOffline();
     document.querySelectorAll(".video-youtube:not([data-ligado])").forEach((el) => {
       el.dataset.ligado = "1";
       videoYoutube(el);
@@ -1204,6 +1256,7 @@
       festivaisPorAno(el);
     });
     manterAncora();
+    regresso = false;
   }
 
   // Quem chega a uma página por um endereço com âncora (#partitura,
@@ -1274,12 +1327,14 @@
     let participacao = actuacoes ? "" : "a-concurso";
     const filtros = [...el.querySelectorAll(".festivais-anos__participacao button")];
     const atualizar = () => {
-      const termos = semAcentos(campo.value).split(/\s+/).filter(Boolean);
+      const termos = paraProcura(campo.value).split(" ").filter(Boolean);
+      const data = actuacoes && dataDaProcura(campo.value);
       let total = 0;
       seccoes.forEach((seccao, i) => {
         let n = 0;
         seccao.querySelectorAll("li[data-procura]").forEach((item) => {
-          item.hidden = (participacao && item.dataset.participacao !== participacao) || !termos.every((t) => item.dataset.procura.includes(t));
+          const corresponde = data ? item.dataset.data === data : termos.every((t) => item.dataset.procura.includes(t));
+          item.hidden = (participacao && item.dataset.participacao !== participacao) || !corresponde;
           if (!item.hidden) n++;
         });
         seccao.hidden = n === 0;

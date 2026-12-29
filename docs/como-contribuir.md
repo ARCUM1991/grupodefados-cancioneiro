@@ -8,6 +8,10 @@ Mantém o URL original no campo `origem`. Não substituas uma versão diferente 
 
 ## Encontrei um erro
 
+Na página da música, abre **Sinalizar erro**, indica o problema e copia a mensagem com a ligação à página. Envia-a ao ensaiador pelo canal habitual do grupo. A mensagem fica no teu dispositivo até a partilhares.
+
+### Depois da revisão pelo ensaiador
+
 Corrige o título ou os créditos no catálogo e o texto na página da música. Se o erro estiver na cifra, corrige primeiro o documento de origem e substitui o PDF. Valida com `python -m biblioteca validar` e `mkdocs build --strict` antes de publicar.
 
 ## Ligações das partituras

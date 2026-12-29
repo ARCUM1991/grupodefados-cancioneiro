@@ -55,7 +55,7 @@
 }
 .ordem-actuacao__lista span { text-decoration: underline; text-underline-offset: .15em; }
 .ordem-actuacao__lista b { flex: none; }
-.md-typeset .ordem-actuacao small { color: var(--gf-dourado); font-size: .68rem; }
+.md-typeset .ordem-actuacao small { color: var(--gf-dourado); font-size: .68rem; opacity: 1; }
 .md-typeset .ordem-actuacao [rel="prev"] { padding-right: .4rem; }
 .md-typeset .ordem-actuacao [rel="next"] { grid-column: 2; text-align: right; padding-left: .4rem; }
 .md-typeset .ordem-actuacao a:hover { color: var(--gf-dourado); text-decoration: underline; }
@@ -101,8 +101,9 @@ body.palco .md-typeset .palco-nav [rel]:hover { text-decoration: none; }
   .md-typeset .palco-nav [rel] { min-height: 2.4rem; font-size: 0; justify-items: center; padding: 0; }
   .md-typeset .palco-nav [rel] small { font-size: 0; }
   .palco-nav [rel]::before { font-size: 1.35rem; color: var(--gf-dourado); }
-  .palco-nav [rel="prev"]::before { content: "←"; }
-  .palco-nav [rel="next"]::before { content: "→"; }
+  /* O rótulo original já inclui a seta para os leitores de ecrã. */
+  .palco-nav [rel="prev"]::before { content: "←"; content: "←" / ""; }
+  .palco-nav [rel="next"]::before { content: "→"; content: "→" / ""; }
 }
 body:not(.palco) .palco-sem-cifra { display: none; }
 body.palco .palco-sem-cifra { margin: 3rem 0; text-align: center; }
@@ -119,9 +120,16 @@ body.palco .cifra-bloco:has(.palco-sem-cifra) .cifra-barra__palco::after { conte
 .md-typeset .actuacao__galeria figure { margin: 0; width: 100%; }
 .md-typeset .actuacao__galeria img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .45rem; }
 .md-typeset .actuacao__galeria figcaption { margin-top: .2rem; font-size: .65rem; text-align: right; }
-.actuacoes .cartazes__capa { background: #c8102e; }
-.actuacoes .festivais-anos__nav { min-width: 3.8rem; }
+.actuacoes .festivais-anos__corpo { grid-template-columns: minmax(0, 1fr) 3.8rem; }
 .actuacoes .festivais-anos__nav a { white-space: nowrap; }
+.actuacoes .cartazes__sem {
+  font-size: clamp(.78rem, 3.8vw, 1.15rem);
+  padding: .55rem;
+  clip-path: none;
+}
+@media (max-width: 23em) {
+  .md-typeset .actuacoes .cartazes { grid-template-columns: 1fr; }
+}
 
 /* Fotografias sem as molduras, os prémios ou o reflexo de vidro dos festivais. */
 .md-typeset .actuacoes .cartazes__capa,
@@ -237,7 +245,7 @@ body.palco .cifra-bloco:has(.palco-sem-cifra) .cifra-barra__palco::after { conte
 .md-typeset .lista-musicas__sobre,
 .md-typeset .disco__sobre,
 .md-typeset .musica-capa__factos dt { color: var(--gf-dourado); }
-.disco { --disco-ano: color-mix(in srgb, var(--gf-acento), transparent 55%); }
+.disco { --disco-ano: color-mix(in srgb, var(--gf-acento), transparent 20%); }
 .actuacoes .cartazes__capa { background: var(--gf-azul-noite); }
 .md-typeset .disco__estado { background: var(--gf-dourado); }
 .md-typeset .disco__estado::before { background: var(--gf-azul-noite); }
@@ -326,17 +334,6 @@ body.palco .cifra-barra__auto { display: flex; }
 [data-md-color-scheme="slate"] :is(.md-logo img, .inicio__topo img) { filter: none; }
 [data-md-color-scheme="default"] :is(.md-logo img, .inicio__topo img) { filter: invert(1); }
 
-/* A tonalidade ocupa o espaço livre do cartão como marca de contorno. */
-.md-typeset .lista-musicas__quadrado { --lm-q-tom: color-mix(in srgb, var(--gf-dourado), transparent 58%); }
-.md-typeset .lista-musicas__tom {
-  top: 1.6rem; right: .5rem; font-size: 3rem;
-  z-index: 0;
-  mask-image: linear-gradient(#000 35%, transparent);
-}
-@supports (container-type: inline-size) {
-  .md-typeset .lista-musicas__quadrado { container-type: inline-size; }
-  .md-typeset .lista-musicas__tom { font-size: clamp(1.4rem, calc(125cqw / var(--tom-caracteres, 3)), 4rem); }
-}
 .md-typeset .lista-musicas__quadrado > .lista-musicas__marca-agua {
   position: absolute;
   inset: 0;
@@ -353,3 +350,53 @@ body.palco .cifra-barra__auto { display: flex; }
 @media print, (forced-colors: active) {
   .md-typeset .lista-musicas__marca-agua { display: none!important; }
 }
+
+.md-typeset .md-button.md-button--primary {
+  color: var(--md-default-bg-color);
+}
+.md-typeset .md-button:is(:hover, :focus) {
+  color: var(--md-default-bg-color);
+  background: var(--gf-acento);
+}
+.md-typeset :is(.md-button, .festivais-anos__nav a, .correccao :is(select, summary, textarea)):focus-visible {
+  outline: 2px solid var(--gf-acento);
+  outline-offset: 2px;
+}
+
+/* Sugestões editoriais preparadas localmente no fim da ficha. */
+.md-typeset details.correccao {
+  margin: 1.6rem 0;
+  padding: 0 .9rem .8rem;
+  border: 1px solid var(--tum-linha);
+  box-shadow: none;
+  background: var(--md-default-bg-color);
+  font-size: .78rem;
+}
+.md-typeset .correccao > summary {
+  background: var(--tum-fundo-suave);
+  color: var(--md-default-fg-color);
+  padding: .65rem 2rem .65rem .9rem;
+  margin: 0 -.9rem -.8rem;
+}
+.md-typeset .correccao[open] > summary { margin-bottom: .85rem; }
+.md-typeset .correccao > summary::before { display: none; }
+.md-typeset .correccao > summary::after { background-color: currentColor; }
+.correccao label { display: block; margin: .75rem 0; font-weight: 500; }
+.correccao :is(select, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .55rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: .3rem;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 400;
+  resize: vertical;
+}
+.correccao textarea::placeholder { color: var(--md-default-fg-color--light); opacity: 1; }
+.correccao .md-button:disabled { opacity: .6; cursor: default; }
+.correccao [role=status]:not(:empty) { display: block; margin-top: .6rem; }
+@media print { .correccao { display: none; } }

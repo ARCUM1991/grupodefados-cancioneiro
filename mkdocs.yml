@@ -49,6 +49,9 @@ extra_css:
   - https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=optional
   - _assets/stylesheets/extra.css
   - _assets/stylesheets/fados.css
+  - _assets/stylesheets/catalogo.css
+  - _assets/stylesheets/leitores.css
+  - _assets/stylesheets/preparar.css
 extra_javascript:
   - https://cdnjs.cloudflare.com/ajax/libs/markdown-it/11.0.0/markdown-it.min.js
   - _assets/javascripts/markdown-it-chords.js
@@ -57,6 +60,7 @@ extra_javascript:
   - _assets/javascripts/biblioteca.js
   - _assets/javascripts/partitura.js
   - _assets/javascripts/fados.js
+  - _assets/javascripts/preparar.js
   - _assets/javascripts/audio-cd.js
 hooks:
   - hooks/partituras_interactivas.py

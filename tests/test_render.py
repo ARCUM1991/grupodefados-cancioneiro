@@ -168,9 +168,10 @@ def test_ficha():
 def test_por_instrumento():
     html = render.por_instrumento(_cat(), Contexto())
     bandolim = next(l for l in html.splitlines() if "Bandolim" in l and "<summary>" in l)
-    assert "1 no manual, 1 só na Drive" in bandolim
-    assert "Com guia no manual:</strong> Essência" in bandolim
-    assert "Com guia só na Drive:</strong> Sonho" in bandolim
+    assert "2 músicas" in bandolim
+    assert "Essência<span>PDF</span>" in bandolim
+    assert "Sonho<span>Só na Drive</span>" in bandolim
+    assert "&lt;Fim&gt;" not in bandolim
 
 
 def test_estado_biblioteca():

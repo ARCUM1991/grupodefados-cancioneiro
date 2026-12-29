@@ -1,0 +1,118 @@
+/* Filtros opcionais. A lista mantém a procura e a ordenação sempre à vista. */
+.md-typeset details.lista-musicas__material {
+  margin: .35rem 0 .6rem;
+  border: 1px solid var(--tum-linha) !important;
+  box-shadow: none;
+  background: transparent;
+  font-size: .73rem;
+}
+.md-typeset .lista-musicas__material > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .1rem .7rem;
+  min-height: 2.2rem;
+  padding: .3rem 1.8rem .3rem .75rem;
+  background: none;
+  color: var(--md-default-fg-color);
+}
+.md-typeset .lista-musicas__material > summary::before { display: none; }
+.lista-musicas__material summary span { color: var(--gf-acento); }
+.lista-musicas__material > div {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding: .3rem 0 .8rem;
+}
+.lista-musicas__material label {
+  flex: 1 1 13rem;
+  min-width: 0;
+  max-width: 19rem;
+  font-weight: 500;
+}
+.lista-musicas__material :is(select, button) {
+  min-height: 2.2rem;
+  border-radius: .45rem;
+  border: 1px solid var(--md-default-fg-color--light);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  padding: .3rem .6rem;
+  cursor: pointer;
+  font: inherit;
+}
+.lista-musicas__material select {
+  display: block;
+  margin-top: .2rem;
+  width: 100%;
+  font-size: max(.8rem, 16px);
+}
+.lista-musicas__material button {
+  color: var(--gf-acento);
+  border-color: var(--gf-acento);
+}
+.lista-musicas__material :is(button, select):hover { background: var(--tum-fundo-suave); }
+.md-typeset :is(.lista-musicas__material, .indice-material) :focus-visible {
+  outline: 2px solid var(--gf-acento);
+  outline-offset: 2px;
+}
+.md-typeset .lista-musicas__origem {
+  font-size: .62rem;
+  font-weight: 500;
+  color: var(--lm-q-suave);
+  z-index: 1;
+}
+@media screen {
+  /* Deixar crescer os cartões com títulos ou créditos longos. */
+  .md-typeset .lista-musicas__quadrado {
+    aspect-ratio: auto;
+    min-height: 8rem;
+    overflow-wrap: anywhere;
+  }
+  .md-typeset .lista-musicas__nome { padding-top: .55rem; }
+}
+.md-typeset details.instrumento > :is(ul.indice-material, .instrumento__guardar) { margin-inline: .3rem; }
+.md-typeset ul.indice-material {
+  margin-block: .4rem;
+  margin-inline: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset ul.indice-material > li {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  font-size: .78rem;
+  border-bottom: 1px solid var(--tum-linha);
+}
+.md-typeset .indice-material li:last-child { border-bottom-color: transparent; }
+.md-typeset .indice-material li > span:last-child {
+  max-width: 40%;
+  color: var(--md-default-fg-color--light);
+  font-size: .68rem;
+  text-align: right;
+}
+.md-typeset .indice-material li a {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  padding-block: .5rem;
+  min-height: 2.2rem;
+  line-height: 1.3;
+}
+.md-typeset ul.indice-partituras {
+  margin-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0 1.3rem;
+}
+.md-typeset .indice-partituras li a::after {
+  content: "›";
+  margin-left: auto;
+  padding-left: .55rem;
+}
+@media print {
+  .lista-musicas__material { display: none; }
+}

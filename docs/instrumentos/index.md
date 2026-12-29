@@ -1,6 +1,6 @@
 # Guias e instrumentos
 
-Escolhe o instrumento para encontrar os documentos de cada música. As tablaturas em PDF podem ser lidas aqui; os ficheiros Guitar Pro têm uma página interactiva nas músicas correspondentes.
+Escolhe um instrumento para abrir os documentos de cada música ou passa às [partituras interactivas](#partituras). Os ficheiros na Drive precisam de ligação à Internet.
 
 {{ por_instrumento() }}
 

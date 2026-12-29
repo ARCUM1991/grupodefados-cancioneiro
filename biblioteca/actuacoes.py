@@ -91,7 +91,7 @@ def indice(root):
                 n = len(e['repertorio'])
                 count = f'{n} músicas' if n != 1 else '1 música'
             lugar = f'<span class="cartazes__ano">{escape(local)}</span>' if local else ''
-            cards.append(f'<li data-procura="{search}"><a href="{url(e,root)}"><span class="cartazes__capa">{capa(e,root)}</span><span class="cartazes__nome">{escape(e["titulo"])}</span>{lugar}<span class="cartazes__ano">{data(e)} · {count}</span></a></li>')
+            cards.append(f'<li data-procura="{search}" data-data="{escape(e["data"])}"><a href="{url(e,root)}"><span class="cartazes__capa">{capa(e,root)}</span><span class="cartazes__nome">{escape(e["titulo"])}</span>{lugar}<span class="cartazes__ano">{data(e)} · {count}</span></a></li>')
         label=year if year!='arquivo' else 'Arquivo histórico'
         unidade = 'álbum' if year == 'arquivo' else ('actuação' if len(items) == 1 else 'actuações')
         sections.append(f'<section class="festivais-anos__seccao" id="ano-{year}"><h2>{label} <small>{len(items)} {unidade}</small></h2><ul class="cartazes">{"".join(cards)}</ul></section>')
@@ -155,6 +155,8 @@ def pagina(slug, root, musicas):
     text+='\n\n'
     if e.get('repertorio'):
         text+=repertorio(e, root, musicas)
+        # Os pacotes só ficam disponíveis após a cópia do material pelo MkDocs.
+        text+='<!-- preparar-concerto --><!-- fim-preparar -->\n\n'
     if e['fotos']:
         text+=f'## Fotografias\n\n{len(e["fotos"])} fotografias. Selecciona uma imagem para a ampliar.\n\n<div class="actuacao__galeria">'
         for i,f in enumerate(e['fotos'],1):

@@ -1,5 +1,36 @@
 /* Leitores da Drive carregados apenas a pedido. */
 (function () {
+  function prepararCorreccao(painel) {
+    if (painel.dataset.pronto) return;
+    painel.dataset.pronto = "true";
+    const tipo = painel.querySelector("select");
+    const texto = painel.querySelector("textarea");
+    const copiar = painel.querySelector("button");
+    const estado = painel.querySelector("[role=status]");
+    const alternativa = painel.querySelector("textarea[readonly]");
+    function actualizar() {
+      copiar.disabled = !texto.value.trim();
+      alternativa.parentElement.hidden = true;
+      estado.textContent = "";
+    }
+    painel.addEventListener("input", actualizar);
+    actualizar();
+    copiar.addEventListener("click", async () => {
+      // Não incluir pesquisas, parâmetros de estudo nem o alinhamento de origem.
+      const url = location.origin + location.pathname;
+      const mensagem = [painel.dataset.musica + " · " + tipo.value, url, texto.value.trim()].join("\n");
+      try {
+        await navigator.clipboard.writeText(mensagem);
+        estado.textContent = "Mensagem copiada. Envia-a ao ensaiador para revisão.";
+      } catch {
+        alternativa.value = mensagem;
+        alternativa.parentElement.hidden = false;
+        alternativa.focus();
+        alternativa.select();
+      }
+    });
+  }
+
   function navegarRepertorio() {
     const parametros = new URLSearchParams(location.search);
     const modelo = [...document.querySelectorAll('template[data-actuacao]')].find(
@@ -16,6 +47,7 @@
 
   function iniciar() {
     navegarRepertorio();
+    document.querySelectorAll(".correccao").forEach(prepararCorreccao);
     // O site é estático e pode não voltar a ser publicado no dia seguinte.
     const data = document.querySelector('.proxima time');
     if (data) {

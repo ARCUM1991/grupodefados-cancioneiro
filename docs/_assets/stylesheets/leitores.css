@@ -1,0 +1,88 @@
+/* A barra ocupa o seu próprio espaço no fim da cifra, mesmo em várias linhas. */
+.cifra-barra {
+  bottom: max(.8rem, env(safe-area-inset-bottom));
+}
+.cifra-barra button.cifra-barra__tom {
+  color: var(--gf-dourado);
+  width: auto;
+  border-radius: .6rem;
+  padding-inline: .15rem;
+  white-space: nowrap;
+}
+.cifra-barra__tom small {
+  align-self: flex-start;
+  margin-top: .2rem;
+  opacity: 1;
+}
+.cifra-barra :focus-visible {
+  outline: 2px solid var(--gf-dourado);
+  outline-offset: 1px;
+}
+.cifra-barra__ecra {
+  order: 5;
+  align-self: center;
+  font-size: .68rem;
+  line-height: 1.3;
+  color: #e8e4dc;
+}
+.cifra-barra__ecra:empty { display: none; }
+.cifra-barra__auto input,
+.pi__vol { min-height: 1.3rem; }
+body.palco .md-content__inner {
+  padding-bottom: max(1.6rem, env(safe-area-inset-bottom));
+}
+.cifra-barra__auto input { min-width: 0; }
+@media (max-width: 22em) {
+  .cifra-barra { column-gap: .15rem; }
+  .cifra-barra__grupo { gap: .05rem; }
+  .cifra-barra__grupo + .cifra-barra__grupo { padding-left: .15rem; }
+}
+
+/* Sem o leitor de Markdown, o texto original fica disponível. */
+.md-typeset .cifra-simples,
+.md-typeset :is(.chords, .diagrams):not(.cifra-pronta) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cifra-aviso {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem .8rem;
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+  background: var(--tum-fundo-suave);
+}
+.cifra-aviso button {
+  min-height: 2.2rem;
+  color: var(--gf-acento);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Ecrã inteiro dentro da camada modal nativa, sem deslocar o artigo ao fundo. */
+html:has(.leitor-pdf__dialogo[open]) { overflow: hidden; }
+.leitor-pdf__dialogo[open] {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top) max(.5rem, env(safe-area-inset-right))
+    env(safe-area-inset-bottom) max(.5rem, env(safe-area-inset-left));
+  border: none;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+.leitor-pdf__dialogo .leitor-pdf__area {
+  flex: 1;
+  max-height: none;
+}
+.leitor-pdf__dialogo a {
+  align-self: end;
+  padding: .5rem;
+}

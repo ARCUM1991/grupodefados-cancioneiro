@@ -4,6 +4,30 @@ atalhos (Cifra, Guias, Partitura…) logo a seguir ao título."""
 from __future__ import annotations
 
 import re
+from html import escape
+
+
+def sinalizar_erro(titulo: str) -> str:
+    """O rascunho fica no dispositivo até o membro o enviar ao ensaiador."""
+    return f"""
+<details class="correccao" data-search-exclude data-musica="{escape(titulo, quote=True)}">
+  <summary>Sinalizar erro</summary>
+  <p>Prepara uma mensagem para o ensaiador rever. A proposta não altera o Cancioneiro.</p>
+  <label>Onde encontraste o erro?
+    <select>
+      <option>Letra ou cifra</option><option>Tom</option><option>Título ou créditos</option>
+      <option>Partitura ou guia</option><option>Áudio</option><option>Ligação</option><option>Outro</option>
+    </select>
+  </label>
+  <label>O que deve mudar?
+    <textarea rows="3" maxlength="1200" placeholder="Indica a secção, o problema e a correcção proposta."></textarea>
+  </label>
+  <button type="button" class="md-button" disabled>Copiar mensagem</button>
+  <span role="status"></span>
+  <label hidden>Selecciona e copia a mensagem para o ensaiador<textarea rows="5" readonly></textarea></label>
+</details>
+
+"""
 
 # secções escritas à mão que muitas vezes ficam só com o título
 _VAZIAVEIS = ("Recursos", "Letra", "Notas", "Notas do autor")

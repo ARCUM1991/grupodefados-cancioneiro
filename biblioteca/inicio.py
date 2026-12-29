@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import math
 from html import escape
+from pathlib import Path
 from typing import Callable, Optional
 
 from .festivais_dados import Contexto, Festival
@@ -71,6 +72,24 @@ def _margem() -> str:
     )
 
 
+def miniatura(ident: str, raiz: str) -> str:
+    return f"{raiz}/_assets/images/capa/{ident}.jpg"
+
+
+def gerar_miniaturas(site: Path, destaques: list[dict]) -> None:
+    """Cria versões leves só para o fundo decorativo, sem tocar nas galerias."""
+    from PIL import Image, ImageOps
+
+    pasta = site / "_assets/images"
+    (pasta / "capa").mkdir(parents=True, exist_ok=True)
+    for foto in destaques:
+        ident = foto["id"]
+        with Image.open(pasta / "actuacoes" / f"{ident}.jpg") as original:
+            # A coluna tem a proporção 5:7 e usa object-fit: cover.
+            thumb = ImageOps.fit(original, (360, 504), method=Image.Resampling.LANCZOS)
+            thumb.save(site / miniatura(ident, "").lstrip("/"), quality=72, optimize=True)
+
+
 def cena_da_capa(cartazes: list[str], colunas: int = 6, por_coluna: int = 5) -> str:
     """O fundo da capa: uma parede com os cartazes mais recentes, em colunas (cada
     uma com os cartazes duas vezes, para subir sem costura), e a margem em onda.
@@ -79,7 +98,8 @@ def cena_da_capa(cartazes: list[str], colunas: int = 6, por_coluna: int = 5) -> 
     for c in range(colunas):
         lote = cartazes[c * por_coluna : (c + 1) * por_coluna] or cartazes[:por_coluna]
         imagens = "".join(
-            f'<img class="sem-lightbox" src="{escape(src, quote=True)}" alt="" decoding="async" width="180" height="252">'
+            f'<img class="sem-lightbox" src="{escape(src, quote=True)}" alt="" loading="lazy" '
+            'fetchpriority="low" decoding="async" width="180" height="252">'
             for src in lote * 2
         )
         partes.append(f'<div class="inicio__coluna">{imagens}</div>')

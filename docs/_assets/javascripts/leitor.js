@@ -89,6 +89,7 @@
     const seguinte = botao("›", "Página seguinte");
     const contador = document.createElement("span");
     contador.className = "leitor-pdf__contador";
+    contador.setAttribute("role", "status");
     const menos = botao("−", "Diminuir");
     const mais = botao("+", "Aumentar");
     const expandir = botao("⛶", "Ecrã inteiro");
@@ -99,16 +100,57 @@
     const area = document.createElement("div");
     area.className = "leitor-pdf__area";
     area.tabIndex = 0;
-    area.setAttribute("role", "img");
+    area.setAttribute("role", "region");
     area.setAttribute("aria-label", el.dataset.titulo || "Documento PDF");
     const tela = document.createElement("canvas");
-    area.appendChild(tela);
+    tela.setAttribute("aria-hidden", "true");
+    const texto = document.createElement("div");
+    texto.className = "md-visually-hidden";
+    area.append(tela, texto);
+
+    // O diálogo nativo deixa o resto da página inerte sem duplicar o leitor.
+    const dialogo = document.createElement("dialog");
+    dialogo.className = "leitor-pdf__dialogo";
+    dialogo.setAttribute("aria-label", area.getAttribute("aria-label"));
+    const original = document.createElement("a");
+    original.href = src;
+    original.download = "";
+    original.textContent = "Descarregar PDF";
+    expandir.setAttribute("aria-haspopup", "dialog");
 
     el.innerHTML = "";
-    el.append(barra, area);
+    el.append(barra, area, dialogo);
     el.dataset.estado = "pronto";
 
+    // Só a camada textual da página actual. Nem todos os originais a têm.
+    let paginaTexto = null;
+    async function descrever(pagina) {
+      if (paginaTexto === pagina) return;
+      paginaTexto = pagina;
+      texto.textContent = "";
+      try {
+        const { items } = await pagina.getTextContent();
+        if (paginaTexto !== pagina) return;
+        texto.textContent = items.map((item) => item.str).join(" ").trim();
+      } catch {
+        // A ausência de texto não deve impedir a leitura do documento.
+      }
+      if (paginaTexto === pagina && !texto.textContent) {
+        texto.textContent = "Esta página não tem texto acessível. Podes descarregar o PDF original.";
+      }
+    }
+
     async function desenhar() {
+      // Sincronizar antes do primeiro await. Um botão provisoriamente activo
+      // podia receber Tab e perder o foco quando a página acabava de carregar.
+      const foco = document.activeElement;
+      contador.textContent = `${estado.pagina} / ${doc.numPages}`;
+      anterior.disabled = estado.pagina <= 1;
+      seguinte.disabled = estado.pagina >= doc.numPages;
+      menos.disabled = estado.zoom <= 0.5;
+      mais.disabled = estado.zoom >= 4;
+      if (barra.contains(foco) && foco.disabled) area.focus({ preventScroll: true });
+
       // Uma renderização de cada vez; se pedirem outra a meio, repete no fim.
       if (estado.ocupado) {
         estado.pendente = true;
@@ -119,6 +161,7 @@
       estado.ocupado = true; // antes do primeiro await, para não haver duas a meio
       try {
         const pagina = await doc.getPage(estado.pagina);
+        descrever(pagina);
         const base = pagina.getViewport({ scale: 1 });
         const escala = (largura / base.width) * estado.zoom;
         let dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -136,11 +179,6 @@
       } finally {
         estado.ocupado = false;
       }
-      contador.textContent = `${estado.pagina} / ${doc.numPages}`;
-      anterior.disabled = estado.pagina <= 1;
-      seguinte.disabled = estado.pagina >= doc.numPages;
-      menos.disabled = estado.zoom <= 0.5;
-      mais.disabled = estado.zoom >= 4;
       if (estado.pendente) {
         estado.pendente = false;
         desenhar();
@@ -159,26 +197,42 @@
       estado.zoom = Math.min(Math.max(Math.round(z * 100) / 100, 0.5), 4);
       desenhar();
     };
-    const alternarExpandido = (ligar) => {
-      const ligado = el.classList.toggle("leitor-pdf--expandido", ligar);
-      document.documentElement.classList.toggle("leitor-pdf-aberto", ligado);
+    const indicarExpandido = (ligado) => {
       expandir.textContent = ligado ? "✕" : "⛶";
       expandir.title = ligado ? "Fechar ecrã inteiro" : "Ecrã inteiro";
       expandir.setAttribute("aria-label", expandir.title);
-      desenhar();
-      if (ligado) area.focus();
     };
 
     anterior.addEventListener("click", () => ir(estado.pagina - 1));
     seguinte.addEventListener("click", () => ir(estado.pagina + 1));
     menos.addEventListener("click", () => zoom(estado.zoom - 0.25));
     mais.addEventListener("click", () => zoom(estado.zoom + 0.25));
-    expandir.addEventListener("click", () => alternarExpandido());
+    expandir.addEventListener("click", () => {
+      if (dialogo.open) return dialogo.close();
+      dialogo.append(barra, area, original);
+      indicarExpandido(true);
+      dialogo.showModal();
+      area.focus();
+      desenhar();
+    });
+    dialogo.addEventListener("close", () => {
+      el.prepend(barra, area);
+      indicarExpandido(false);
+      expandir.focus({ preventScroll: true });
+      desenhar();
+    });
+    dialogo.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Tab") return;
+      // O WebKit pode saltar a ligação ao original e focar o navegador.
+      // O conjunto de botões activos muda com a página e o nível de zoom.
+      const alvos = [...barra.querySelectorAll("button:enabled"), area, original];
+      const indice = alvos.indexOf(document.activeElement);
+      ev.preventDefault();
+      alvos[(indice + (ev.shiftKey ? -1 : 1) + alvos.length) % alvos.length].focus();
+    });
     el.addEventListener("keydown", (ev) => {
       if (ev.key === "ArrowLeft" || ev.key === "PageUp") ir(estado.pagina - 1);
       else if (ev.key === "ArrowRight" || ev.key === "PageDown") ir(estado.pagina + 1);
-      else if (ev.key === "Escape" && el.classList.contains("leitor-pdf--expandido"))
-        alternarExpandido(false);
       else return;
       ev.preventDefault();
     });
@@ -196,7 +250,6 @@
   }
 
   function preparar() {
-    document.documentElement.classList.remove("leitor-pdf-aberto");
     // Com navegação instantânea a página muda sem recarregar: libertar os
     // documentos (e a memória) dos leitores que já não estão no ecrã.
     for (let i = abertos.length - 1; i >= 0; i--) {

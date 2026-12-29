@@ -46,12 +46,13 @@ function activarNavegacaoPalco(cifra) {
     const titulo = artigo.querySelector("h1").textContent.replace("¶", "").trim();
     const centro = topo.querySelector(".ordem-actuacao__lista");
     centro.querySelector("span").textContent = titulo;
-    centro.setAttribute("aria-label", titulo + " · " + centro.querySelector("b").textContent + " · Ver repertório");
+    // O nome acessível inclui o título e a posição exactamente como se lêem.
+    const accao = document.createElement("span");
+    accao.className = "md-visually-hidden";
+    accao.textContent = "Ver repertório";
+    centro.append(accao);
     for (const a of topo.querySelectorAll("a[rel]")) {
-        const sentido = a.rel === "prev" ? "Música anterior" : "Música seguinte";
-        const nome = a.lastChild.textContent;
-        a.setAttribute("aria-label", sentido + ": " + nome);
-        a.title = nome;
+        a.title = a.lastChild.textContent;
     }
     nav.after(topo);
     const destinos = artigo.querySelectorAll('.ordem-actuacao a[rel="prev"], .ordem-actuacao a[rel="next"]');
@@ -91,6 +92,31 @@ document$.subscribe(() => {
     });
 });
 
+function leituraSimples(elemento, texto) {
+    elemento.textContent = texto;
+    elemento.classList.add("cifra-simples");
+    const aviso = document.createElement("div");
+    aviso.className = "cifra-aviso";
+    aviso.setAttribute("role", "status");
+    aviso.textContent = "Leitura simples. Não foi possível carregar o leitor.";
+    const tentar = document.createElement("button");
+    tentar.type = "button";
+    tentar.textContent = "Tentar de novo";
+    tentar.addEventListener("click", () => location.reload());
+    aviso.append(tentar);
+    const artigo = elemento.closest("article");
+    const pdf = artigo?.querySelector('.leitor-pdf[data-src*="cifra"]') || artigo?.querySelector(".leitor-pdf[data-src]");
+    if (pdf) {
+        const descarregar = document.createElement("a");
+        descarregar.href = pdf.dataset.src;
+        descarregar.download = "";
+        descarregar.textContent = "Descarregar PDF";
+        descarregar.title = pdf.dataset.titulo || "Documento PDF";
+        aviso.append(descarregar);
+    }
+    elemento.before(aviso);
+}
+
 document$.subscribe(() => {
     // MarkdownItChords processing
     // A navegação do repertório é montada por fados.js no mesmo ciclo.
@@ -122,19 +148,24 @@ document$.subscribe(() => {
                 }
             });
 
-
-        const md = window.markdownit("commonmark").use(window.markdownItChords);
-
-        // Process elements with the "chords" class
+        let md;
         document.querySelectorAll(".chords, .diagrams").forEach((element) => {
             if (element.dataset.fonte !== undefined) return; // já tratado
             // Guarda-se o texto original para poder transpor sem perder nada.
+            const texto = element.textContent;
             element.dataset.fonte = element.innerHTML;
-            element.innerHTML = md.render(element.dataset.fonte);
-            if (element.classList.contains("chords")) barraDaCifra(element, md);
-            // Até aqui a cifra estava escondida (ver extra.css): aparece já desenhada.
-            aplicarNotacao(element);
-            element.classList.add("cifra-pronta");
+            try {
+                if (!window.markdownit || !window.markdownItChords) return leituraSimples(element, texto);
+                md ||= window.markdownit("commonmark").use(window.markdownItChords);
+                element.innerHTML = md.render(element.dataset.fonte);
+                if (element.classList.contains("chords")) barraDaCifra(element, md);
+                aplicarNotacao(element);
+            } catch (erro) {
+                console.warn("Leitor de cifra indisponível", erro);
+                leituraSimples(element, texto);
+            } finally {
+                element.classList.add("cifra-pronta");
+            }
         });
         aplicarNotacaoGlobal();
         prepararPalcoRepertorio();
@@ -362,27 +393,22 @@ function barraDaCifra(cifra, md) {
         g.setAttribute("aria-label", rotulo);
         return g;
     };
-    const valor = (classe) => {
-        const o = document.createElement("output");
-        o.className = "cifra-barra__valor " + classe;
-        o.setAttribute("aria-live", "polite");
-        return o;
-    };
-
     // Acordes da música, por cima da cifra
     const lista = document.createElement("div");
     lista.className = "cifra-acordes";
+    lista.setAttribute("role", "group");
     lista.setAttribute("aria-label", "Acordes desta música");
 
     // Barra de ferramentas: fica presa ao fundo do ecrã enquanto se lê a cifra
     const barra = document.createElement("div");
     barra.className = "cifra-barra";
-    barra.setAttribute("role", "toolbar");
+    barra.setAttribute("role", "group");
     barra.setAttribute("aria-label", "Ferramentas da cifra");
 
     const gTom = grupo("Tom");
     const descer = botao(ICONE.menos, "Descer meio tom");
-    const tom = valor("cifra-barra__tom");
+    const tom = botao("", "Repor tom original", "cifra-barra__valor cifra-barra__tom");
+    tom.setAttribute("aria-live", "polite");
     const subir = botao(ICONE.mais, "Subir meio tom");
     gTom.append(descer, tom, subir);
 
@@ -392,7 +418,7 @@ function barraDaCifra(cifra, md) {
     gLetra.append(menor, maior);
 
     const gPalco = grupo("Modo palco");
-    const rotuloPalco = semCifra ? "Modo palco" : "Modo palco: só a cifra, letra maior, ecrã sempre ligado";
+    const rotuloPalco = semCifra ? "Modo palco" : "Modo palco com letra maior e deslocamento automático opcional";
     const palco = botao(ICONE.palco, rotuloPalco, "cifra-barra__palco");
     palco.setAttribute("aria-pressed", "false");
     gPalco.append(palco);
@@ -420,7 +446,10 @@ function barraDaCifra(cifra, md) {
     velocidade.addEventListener("input", ajustarVelocidade);
     ajustarVelocidade();
     gAuto.append(auto, velocidade, valorVelocidade);
-    barra.append(gTom, gLetra, gAuto, gPalco);
+    const estadoEcra = document.createElement("span");
+    estadoEcra.className = "cifra-barra__ecra";
+    estadoEcra.setAttribute("role", "status");
+    barra.append(gTom, gLetra, gPalco, gAuto, estadoEcra);
 
     let autoActivo = false;
     let frameAuto = 0;
@@ -457,11 +486,6 @@ function barraDaCifra(cifra, md) {
         auto.setAttribute("aria-label", auto.title = "Pausar auto-scroll");
         frameAuto = requestAnimationFrame(avancarAuto);
     });
-    // O gesto manual tem prioridade sobre o avanço automático.
-    window.addEventListener("wheel", pararAuto, { passive: true });
-    window.addEventListener("touchmove", pararAuto, { passive: true });
-
-
     const actualizarTamanho = () => {
         tamanho = Math.min(Math.max(tamanho, 0), TAMANHOS_LETRA.length - 1);
         cifra.style.setProperty("--cifra-tamanho", TAMANHOS_LETRA[tamanho] + "rem");
@@ -493,8 +517,10 @@ function barraDaCifra(cifra, md) {
             desvio.textContent = `${meiosTons > 0 ? "+" : "−"}${Math.abs(meiosTons)}`;
             tom.append(desvio);
         }
-        tom.title = meiosTons === 0 ? "Tom original" : `${Math.abs(meiosTons)} ${Math.abs(meiosTons) === 1 ? "meio tom" : "meios tons"} ${meiosTons > 0 ? "acima" : "abaixo"} do original`;
-        tom.setAttribute("aria-label", `Tom: ${primeiro}. ${tom.title}`);
+        const distancia = Math.abs(meiosTons);
+        const desvio = distancia ? `${distancia} ${distancia === 1 ? "meio tom" : "meios tons"} ${meiosTons > 0 ? "acima" : "abaixo"} do original. ` : "";
+        tom.title = desvio + "Repor tom original";
+        tom.setAttribute("aria-label", `${tom.textContent}, ${tom.title}`);
         tom.classList.toggle("cifra-barra__tom--mudado", meiosTons !== 0);
     };
 
@@ -521,34 +547,36 @@ function barraDaCifra(cifra, md) {
         actualizarTamanho();
     });
 
-    // Manter o ecrã ligado no modo palco (onde o browser deixar)
+    // O navegador pode recusar o pedido ou revogá-lo a meio da leitura.
+    const semBloqueio = "O ecrã pode apagar-se";
+    let sessao = null;
     const pedirEcra = async () => {
-        if (!("wakeLock" in navigator) || bloqueio) return;
+        if (bloqueio) return;
+        const actual = sessao;
+        estadoEcra.textContent = "A tentar manter o ecrã ligado…";
         try {
+            if (!navigator.wakeLock) {
+                estadoEcra.textContent = semBloqueio;
+                return;
+            }
             const pedido = await navigator.wakeLock.request("screen");
-            if (!emPalco || !cifra.isConnected) {
+            if (actual !== sessao || !cifra.isConnected || bloqueio) {
                 await pedido.release();
                 return;
             }
             bloqueio = pedido;
-            pedido.addEventListener("release", () => { if (bloqueio === pedido) bloqueio = null; });
-        } catch (e) {
-            bloqueio = null;
+            estadoEcra.textContent = "Ecrã mantido ligado";
+            pedido.addEventListener("release", () => {
+                if (bloqueio !== pedido) return;
+                bloqueio = null;
+                estadoEcra.textContent = semBloqueio;
+            }, { once: true });
+        } catch {
+            if (actual === sessao && !bloqueio) estadoEcra.textContent = semBloqueio;
         }
     };
-    const largarEcra = () => {
-        if (bloqueio) bloqueio.release().catch(() => {});
-        bloqueio = null;
-    };
 
-    document.addEventListener("visibilitychange", () => {
-        if (document.hidden) pararAuto();
-        else if (emPalco) pedirEcra();
-    });
-
-    // Modo palco: só a cifra, em escuro e com letra maior, com o ecrã sempre
-    // ligado. No iPhone não há ecrã inteiro para páginas, por isso é a própria
-    // página que esconde tudo o resto.
+    // Modo palco: é a própria página que esconde os restantes elementos.
     let esquemaAntes = null;
     let tamanhoAntes = null;
     let limparNavegacao = null;
@@ -568,7 +596,11 @@ function barraDaCifra(cifra, md) {
         palco.innerHTML = ICONE.palco;
         palco.setAttribute("aria-pressed", "false");
         palco.setAttribute("aria-label", palco.title = rotuloPalco);
-        largarEcra();
+        sessao.abort();
+        sessao = null;
+        if (bloqueio) bloqueio.release().catch(() => {});
+        bloqueio = null;
+        estadoEcra.textContent = "";
         if (!navegacao && cifra.isConnected) (semCifra ? palco : cifra).scrollIntoView({ block: "start" });
     };
     const entrarNoPalco = () => {
@@ -585,6 +617,16 @@ function barraDaCifra(cifra, md) {
         palco.innerHTML = ICONE.sair;
         palco.setAttribute("aria-pressed", "true");
         palco.setAttribute("aria-label", palco.title = "Sair do modo palco");
+        sessao = new AbortController();
+        const { signal } = sessao;
+        window.addEventListener("keydown", tecladoPalco, { signal });
+        // O gesto manual tem prioridade sobre o avanço automático.
+        window.addEventListener("wheel", pararAuto, { signal, passive: true });
+        window.addEventListener("touchmove", pararAuto, { signal, passive: true });
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) pararAuto();
+            else pedirEcra();
+        }, { signal });
         pedirEcra();
         window.scrollTo(0, 0);
     };
@@ -603,26 +645,30 @@ function barraDaCifra(cifra, md) {
     // que o botão faz; as setas viram sempre a página. Quem pediu menos
     // movimento no sistema vê o salto sem animação.
     const calmo = window.matchMedia("(prefers-reduced-motion: reduce)");
-    window.addEventListener("keydown", (e) => {
-        if (!cifra.isConnected) return;
-        if (e.target instanceof HTMLElement && e.target.matches("input, textarea, select")) return;
-        if (emPalco) {
-            const salto = Math.round(window.innerHeight * 0.8);
-            const movimento = calmo.matches ? "auto" : "smooth";
-            const activa = e.target instanceof HTMLElement && e.target.matches("button, a[href], summary");
-            if ((e.key === " " || e.key === "Enter") && activa) return;
-            if (["ArrowDown", "ArrowRight", "PageDown", "ArrowUp", "ArrowLeft", "PageUp", " ", "Enter"].includes(e.key)) pararAuto();
-            if (["ArrowDown", "ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) {
-                e.preventDefault();
-                window.scrollBy({ top: salto, behavior: movimento });
-            } else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) {
-                e.preventDefault();
-                window.scrollBy({ top: -salto, behavior: movimento });
-            } else if (e.key === "Escape") {
-                sairDoPalco();
-            }
+    const tecladoPalco = (e) => {
+        if (e.key === "Escape") {
+            e.preventDefault();
+            sairDoPalco();
+            palco.focus({ preventScroll: true });
+            return;
         }
-    });
+        if (e.target instanceof HTMLElement && e.target.matches("input, textarea, select")) return;
+        // Deixar linhas em comum entre páginas, mesmo com as duas barras fixas.
+        const topo = document.querySelector(".palco-nav")?.offsetHeight || 0;
+        const fundo = barra.offsetHeight + (parseFloat(getComputedStyle(barra).bottom) || 0);
+        const salto = Math.max(1, Math.round((window.innerHeight - topo - fundo) * 0.9));
+        const movimento = calmo.matches ? "auto" : "smooth";
+        const activa = e.target instanceof HTMLElement && e.target.matches("button, a[href], summary");
+        if ((e.key === " " || e.key === "Enter") && activa) return;
+        if (["ArrowDown", "ArrowRight", "PageDown", "ArrowUp", "ArrowLeft", "PageUp", " ", "Enter"].includes(e.key)) pararAuto();
+        if (["ArrowDown", "ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) {
+            e.preventDefault();
+            window.scrollBy({ top: salto, behavior: movimento });
+        } else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) {
+            e.preventDefault();
+            window.scrollBy({ top: -salto, behavior: movimento });
+        }
+    };
 
     let espera = 0;
     window.addEventListener("resize", () => {

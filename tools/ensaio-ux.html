@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensaio de utilização · Cancioneiro da ARCUM</title>
+<style>
+  :root { color-scheme:light dark; --papel:#faf9f6; --tinta:#182b3d; --destaque:#795922; --linha:#87919a }
+  @media (prefers-color-scheme:dark) {
+    :root { --papel:#191c21; --tinta:#f2efe8; --destaque:#c9ab72 }
+  }
+  body { margin:auto; max-width:60rem; padding:2rem 1rem; background:var(--papel); color:var(--tinta); font:1rem/1.5 system-ui,sans-serif }
+  h1 { font:2.4rem/1.1 Georgia,serif; margin:.6rem 0 1rem }
+  h2 { font-size:1.2rem; margin-top:1.8rem }
+  p, ol { max-width:78ch }
+  strong, output { color:var(--destaque); font-weight:600 }
+  form { display:grid; gap:1rem }
+  fieldset { margin:0; padding:1rem; border:1px solid var(--linha); border-radius:.5rem; min-width:0 }
+  legend { padding:0 .4rem; font-weight:700 }
+  label { display:grid; gap:.3rem; min-width:0 }
+  .tarefas { display:grid; gap:.8rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)) }
+  .observacao { margin-top:.8rem; display:flex; flex-wrap:wrap; gap:1rem }
+  .observacao label:last-child { flex:1 1 16rem }
+  .nota { display:none }
+  button, select, input { font:inherit; padding:.45rem; border:1px solid var(--linha); border-radius:.3rem; min-width:0 }
+  button { background:var(--tinta); color:var(--papel); padding:.6rem 1rem; cursor:pointer }
+  :focus-visible { outline:3px solid var(--destaque); outline-offset:3px }
+  output { display:block; margin:1rem 0 }
+  @media print {
+    :root { --tinta:black; --papel:white; --destaque:black; color-scheme:light }
+    body { font-size:10pt; padding:0 }
+    button, .aviso { display:none }
+    fieldset { break-inside:avoid }
+    .tarefas, .observacao { display:grid; grid-template-columns:repeat(4,1fr) }
+    .observacao label:last-child { grid-column:1/-1 }
+    input[type=text] { display:none }
+    .nota { display:block; min-height:1.5em; border-bottom:1px solid; overflow-wrap:anywhere }
+    section { break-inside:avoid }
+  }
+</style>
+<main>
+<strong>Grupo de Fados da ARCUM · Ficha de observação</strong>
+<h1>Ensaio do Cancioneiro</h1>
+<p>Combina uma sessão com cinco membros, incluindo voz, guitarra portuguesa, viola e direcção de ensaio. Pede autorização para observar, usa códigos anónimos e evita anotar nomes. Cada pessoa começa na capa do seu telemóvel em luz reduzida. Lê as tarefas sem indicar onde carregar.</p>
+<ol>
+  <li>«Encontra a música À Meia-noite ao Luar e volta à lista.»</li>
+  <li>«Abre uma partitura para guitarra portuguesa ou viola.» Mede os segundos desde o fim do pedido até abrir o documento correcto. Se a pessoa desistir, deixa o tempo vazio.</li>
+  <li>«Entra no modo palco, aumenta a letra, repõe o tom e sai.»</li>
+  <li>«Abre o concerto de 8 de Janeiro de 2027, percorre as sete músicas e volta ao repertório.» Conta cada salto para a música errada.</li>
+</ol>
+<p>Depois das quatro tarefas, compara a procura na lista com e sem os filtros de formato e instrumento. Escolhe dois documentos equivalentes e alterna a ordem entre participantes. Cronometra cada tentativa em segundos. Deixa em branco as tentativas sem conclusão e explica a dificuldade nas observações.</p>
+<p>Pede também que preparem o concerto sem rede e ensaiem sinalizar um erro sem enviar a mensagem. Pergunta quando usariam estas opções. Confirma com o ensaiador os tons ainda estimados de «Samaritana» e «À Porta do Minho» antes de mudar o catálogo.</p>
+<p class="aviso"><b>Os registos só duram enquanto esta página estiver aberta.</b> Imprime ou guarda em PDF antes de fechar ou recarregar. Não são enviados dados.</p>
+<form id="folha" autocomplete="off"></form>
+<section>
+<h2>Resultados da sessão</h2>
+<p>Metas de quatro conclusões sem ajuda em cinco por tarefa, mediana inferior a 15 segundos para o material e nenhum salto errado.</p>
+<output id="resultados" aria-live="polite"></output>
+</section>
+<button type="button" onclick="window.print()">Imprimir ou guardar em PDF</button>
+</main>
+<script>
+  const tarefas = ["Pesquisa", "Material", "Palco", "Alinhamento"];
+  const folha = document.querySelector("#folha");
+  folha.addEventListener("submit", e => e.preventDefault());
+  for (let i = 1; i <= 5; i++) {
+    const grupo = document.createElement("fieldset");
+    grupo.innerHTML = '<legend>Membro ' + i + '</legend><div class="tarefas"></div>' +
+      '<div class="observacao"><label>Segundos até abrir<input type="number" step="0.1" min="0"></label>' +
+      '<label>Saltos errados<input type="number" min="0"></label>' +
+      '<label>Sem filtros (s)<input type="number" step="0.1" min="0"></label>' +
+      '<label>Com filtros (s)<input type="number" step="0.1" min="0"></label>' +
+      '<label>Observação breve<input type="text" maxlength="300"><span class="nota"></span></label></div>';
+    for (const tarefa of tarefas) {
+      const label = document.createElement("label");
+      label.textContent = tarefa;
+      label.innerHTML += '<select><option value="">Por testar</option><option>Sem ajuda</option>' +
+        '<option>Com ajuda</option><option>Não concluiu</option></select>';
+      grupo.querySelector(".tarefas").append(label);
+    }
+    folha.append(grupo);
+  }
+  function resumo() {
+    const grupos = [...folha.querySelectorAll("fieldset")];
+    const linhas = tarefas.map((t, i) => {
+      const respostas = grupos.map(g => g.querySelectorAll("select")[i].value).filter(Boolean);
+      return t + " · " + respostas.filter(r => r === "Sem ajuda").length + " sem ajuda em " + respostas.length + " testes";
+    });
+    function valores(i) {
+      return grupos.map(g => g.querySelectorAll("input")[i])
+        .filter(c => c.value !== "" && c.validity.valid).map(c => c.valueAsNumber);
+    }
+    for (const grupo of grupos) {
+      grupo.querySelector(".nota").textContent = grupo.querySelector("input[type=text]").value;
+    }
+    function mediana(tempos) {
+      tempos.sort((a,b) => a-b);
+      const n = tempos.length;
+      const m = (tempos[Math.floor((n-1)/2)] + tempos[Math.floor(n/2)]) / 2;
+      return m.toLocaleString("pt-PT") + " s em " + n + " registos";
+    }
+    const tempos = valores(0);
+    const erros = valores(1);
+    linhas.push(tempos.length ? "Mediana de " + mediana(tempos) : "Sem tempos");
+    linhas.push(erros.length ? erros.reduce((a,b) => a+b) + " saltos errados em " + erros.length + " registos" : "Sem contagem de saltos");
+    const pares = grupos.map(g => [...g.querySelectorAll("input[type=number]")].slice(2))
+      .filter(par => par.every(c => c.value !== "" && c.validity.valid));
+    if (pares.length) {
+      for (const [i, nome] of ["Sem filtros", "Com filtros"].entries()) {
+        linhas.push(nome + " · mediana de " + mediana(pares.map(par => par[i].valueAsNumber)));
+      }
+    }
+    document.querySelector("#resultados").innerText = linhas.join("\n");
+  }
+  folha.addEventListener("input", resumo);
+  resumo();
+</script>
+</html>

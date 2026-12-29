@@ -33,18 +33,20 @@ jobs:
           cache-dependency-path: |
             requirements.txt
             requirements-dev.txt
+            requirements-ux.txt
 
       - name: Instalar dependências
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q libcairo2
-          python -m pip install -r requirements.txt -r requirements-dev.txt
+          python -m pip install -r requirements.txt -r requirements-dev.txt -r requirements-ux.txt
+          python -m playwright install --with-deps --only-shell chromium
 
       - name: Validar catálogo, modelos e leitores
         run: |
           python -m biblioteca validar
           python -m pytest -q
-          node --check docs/_assets/javascripts/audio-cd.js
+          for script in docs/_assets/javascripts/*.js; do node --check "$script"; done
 
       - uses: actions/cache@v4
         with:
@@ -64,6 +66,7 @@ jobs:
           python -m mkdocs build --strict
           touch site/.nojekyll
           python tools/verificar_publicacao.py --site-dir site --site-url "$SITE_URL"
+          python tools/validar_ux.py --site-url "$SITE_URL"
 
       # O áudio e os JSON de análise já fazem parte do checkout: não se
       # descarrega a Drive nem se reanalisa o CD durante a publicação.
