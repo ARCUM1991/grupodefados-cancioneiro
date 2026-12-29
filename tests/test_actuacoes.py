@@ -1,4 +1,5 @@
 import json
+from datetime import date
 from pathlib import Path
 from bs4 import BeautifulSoup
 from biblioteca import actuacoes, catalogo
@@ -39,7 +40,11 @@ def test_reitoria_setlist_links_to_songs_in_performance_order():
     html = BeautifulSoup(actuacoes.indice('/preview'), 'html.parser')
     card = html.select_one(f'#ano-2027 a[href="/preview/actuacoes/2027/{slug}/"]')
     assert '08/01/2027' in card.text and 'Reitoria da Universidade do Minho' in card.text
+    assert 'Concerto de 35 anos da ARCUM' in card.text
+    assert 'reitoria' in card.parent['data-procura']
     page = actuacoes.pagina(slug, '/preview', catalogo.carregar('catalogo').musicas)
+    assert '# Concerto de 35 anos da ARCUM' in page
+    assert 'Reitoria da Universidade do Minho' in page
     assert [line for line in page.splitlines() if '/musicas/' in line] == [
         '1. [Bailados do Minho](/preview/musicas/bailados-do-minho/)',
         '2. [Lá Longe](/preview/musicas/la-longe/)',
@@ -49,3 +54,14 @@ def test_reitoria_setlist_links_to_songs_in_performance_order():
         '6. [O Meu Desejo](/preview/musicas/o-meu-desejo/) *(opcional)*',
         '7. [À Porta do Minho](/preview/musicas/a-porta-do-minho/)',
     ]
+
+
+def test_homepage_links_to_the_concert_until_the_end_of_the_day():
+    for day in (date(2026, 12, 29), date(2027, 1, 8)):
+        html = BeautifulSoup(actuacoes.proxima('/preview', day), 'html.parser')
+        link = html.select_one('a.proxima')
+        assert link['href'] == '/preview/actuacoes/2027/2027-01-08-reitoria-da-universidade-do-minho/#repertorio'
+        assert link.time['datetime'] == '2027-01-08'
+        assert link.strong.text == 'Concerto de 35 anos da ARCUM'
+        assert 'Reitoria da Universidade do Minho' in link.text
+    assert '2027-01-08' not in actuacoes.proxima('', date(2027, 1, 9))

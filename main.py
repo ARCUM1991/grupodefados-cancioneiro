@@ -1,9 +1,11 @@
 """Cancioneiro do Grupo de Fados; leitores e catálogo do Manual do Ensaiador."""
 import json
 import re
+from datetime import datetime
 from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 from biblioteca import catalogo, render, interactiva, navegacao, urls, inicio, capa_musica, pagina_musica, fados_visual, actuacoes, cifras, discografia, audio_cd
 
 
@@ -55,6 +57,9 @@ def define_env(env):
     def indice_actuacoes():
         return actuacoes.indice(root)
     @env.macro
+    def proxima_actuacao():
+        return actuacoes.proxima(root, datetime.now(ZoneInfo('Europe/Lisbon')).date())
+    @env.macro
     def pagina_actuacao(slug):
         return actuacoes.pagina(slug, root, cat.musicas)
     @env.macro
@@ -70,7 +75,7 @@ def define_env(env):
                      'p':navegacao.sem_acentos(' '.join([m.titulo,*m.ficha.values()]))} for m in cat.musicas.values()]
         entradas += [{'t':t,'u':root+'/'+u,'g':'Secção','p':navegacao.sem_acentos(t)} for t,u in [
             ('Músicas','musicas/'),('Guias e instrumentos','instrumentos/'),('Actuações','actuacoes/')]]
-        entradas += [{'t':e['titulo'],'u':actuacoes.url(e,root),'g':'Actuação','p':navegacao.sem_acentos(e['titulo']+' '+e['data'])} for e in actuacoes.carregar()]
+        entradas += [{'t':e['titulo'],'u':actuacoes.url(e,root),'g':'Actuação','p':navegacao.sem_acentos(' '.join([e['titulo'],e.get('local',''),e['data']]))} for e in actuacoes.carregar()]
         return navegacao.localizador(entradas).replace("música ou festival", "música ou actuação").replace("uma música ou um festival", "uma música ou uma actuação")
 
 

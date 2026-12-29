@@ -46,6 +46,25 @@ def data(e):
     return date.fromisoformat(e['data']).strftime('%d/%m/%Y') if e['data'] else 'Arquivo histórico · datas diversas'
 
 
+def proxima(root, hoje):
+    """Primeira actuação com repertório, incluindo o próprio dia do concerto."""
+    evento = next((e for e in reversed(carregar())
+                   if e.get('repertorio') and e['data'] >= hoje.isoformat()), None)
+    if not evento:
+        return ''
+    dia = date.fromisoformat(evento['data'])
+    meses = ('Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+             'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro')
+    local = escape(evento.get('local', ''))
+    return (
+        f'<a class="proxima" href="{url(evento, root)}#repertorio">'
+        f'<time datetime="{dia}"><b>{dia.day}</b> {meses[dia.month - 1]} <span>{dia.year}</span></time>'
+        '<span class="proxima__detalhes"><span class="proxima__rotulo">Próxima actuação</span>'
+        f'<strong>{escape(evento["titulo"])}</strong>{local}'
+        '<span class="proxima__atalho">Ver repertório</span></span></a>'
+    )
+
+
 def capa(e, root):
     if e['fotos']:
         return f'<img class="sem-lightbox" src="{imagem(foto_de_capa(e),root)}" alt="" loading="lazy" width="960" height="640">'
@@ -61,12 +80,14 @@ def indice(root):
         items=[e for e in events if e['ano']==year]
         cards=[]
         for e in items:
-            search=escape(sem_acentos(e['titulo']+' '+data(e)),quote=True)
+            local = e.get('local', '')
+            search=escape(sem_acentos(f"{e['titulo']} {local} {data(e)}"),quote=True)
             count=f'{len(e["fotos"])} '+('fotografia' if len(e['fotos'])==1 else 'fotografias') if e['fotos'] else 'Sem fotografias'
             if e.get('repertorio') and not e['fotos']:
                 n = len(e['repertorio'])
                 count = f'{n} músicas' if n != 1 else '1 música'
-            cards.append(f'<li data-procura="{search}"><a href="{url(e,root)}"><span class="cartazes__capa">{capa(e,root)}</span><span class="cartazes__nome">{escape(e["titulo"])}</span><span class="cartazes__ano">{data(e)} · {count}</span></a></li>')
+            lugar = f'<span class="cartazes__ano">{escape(local)}</span>' if local else ''
+            cards.append(f'<li data-procura="{search}"><a href="{url(e,root)}"><span class="cartazes__capa">{capa(e,root)}</span><span class="cartazes__nome">{escape(e["titulo"])}</span>{lugar}<span class="cartazes__ano">{data(e)} · {count}</span></a></li>')
         label=year if year!='arquivo' else 'Arquivo histórico'
         unidade = 'álbum' if year == 'arquivo' else ('actuação' if len(items) == 1 else 'actuações')
         sections.append(f'<section class="festivais-anos__seccao" id="ano-{year}"><h2>{label} <small>{len(items)} {unidade}</small></h2><ul class="cartazes">{"".join(cards)}</ul></section>')
@@ -88,6 +109,8 @@ def pagina(slug, root, musicas):
     events=carregar()
     e=next(e for e in events if e['slug']==slug)
     text=f'<p class="actuacao__data">{data(e)}</p>\n\n# {e["titulo"]}\n\n'
+    if e.get('local'):
+        text += f'{escape(e["local"])}\n\n'
     text+=f'[← Todas as actuações]({root}/actuacoes/)'
     if e['origem']:
         text+=f' · [Abrir álbum original na Drive]({e["origem"]})'

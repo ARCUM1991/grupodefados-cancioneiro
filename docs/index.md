@@ -8,6 +8,7 @@ hide: [navigation, toc]
 {{ cena_da_capa() }}
 <div class="inicio__topo"><img class="sem-lightbox" src="_assets/images/grupo-de-fados.jpg" alt="Grupo de Fados da ARCUM" width="112" height="112"></div>
 <h1><span class="inicio__linha"><span>Cancioneiro</span></span> <span class="inicio__linha inicio__subtitulo"><span>do Grupo de Fados</span></span></h1>
+{{ proxima_actuacao() }}
 <p>As músicas, as cifras e as guias do grupo, num só sítio.</p>
 {{ localizador() }}
 <nav class="inicio__atalhos" aria-label="Atalhos"><a href="musicas/">Músicas</a><a href="actuacoes/">Actuações</a><a href="instrumentos/">Guias e instrumentos</a></nav>

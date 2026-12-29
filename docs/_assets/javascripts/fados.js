@@ -1,6 +1,13 @@
 /* Leitores da Drive carregados apenas a pedido. */
 (function () {
   function iniciar() {
+    // O site é estático e pode não voltar a ser publicado no dia seguinte.
+    const data = document.querySelector('.proxima time');
+    if (data) {
+      const hoje = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Lisbon' }).format(new Date());
+      if (hoje > data.dateTime) data.closest('.proxima').remove();
+    }
+
     document.querySelectorAll('.ficheiro--drive').forEach(function (details) {
       if (details.dataset.pronto) return;
       details.dataset.pronto = 'true';
