@@ -108,6 +108,8 @@ def teclado(p, base):
     expect(salto).to_be_focused()
     salto.press("Enter")
     expect(p.locator("article.md-content__inner")).to_be_focused()
+    expect(p).to_have_url(base)
+    expect(p.get_by_role("banner").get_by_role("progressbar")).to_have_count(1)
 
     abrir = p.get_by_role("button", name="Abrir menu")
     for tecla in ("Enter", "Space"):

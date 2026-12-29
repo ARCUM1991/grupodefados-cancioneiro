@@ -660,15 +660,18 @@
       link.textContent = "Ir para o conteúdo";
       link.addEventListener("click", (e) => {
         e.preventDefault();
+        // Impedir que a navegação instantânea substitua o artigo já focado.
+        e.stopPropagation();
         artigo.focus({ preventScroll: true });
         artigo.scrollIntoView({ block: "start" });
       });
       salto.replaceChildren(link);
     }
     const progresso = document.querySelector('.md-progress[role="progressbar"]');
-    if (progresso) {
+    if (progresso && !progresso.closest("header")) {
       progresso.setAttribute("aria-label", "A carregar a página");
-      document.querySelector("main")?.prepend(progresso);
+      // O cabeçalho persiste entre páginas. O tema substitui o elemento main.
+      document.querySelector(".md-header")?.append(progresso);
     }
   }
 
