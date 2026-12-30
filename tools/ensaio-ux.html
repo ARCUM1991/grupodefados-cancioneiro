@@ -30,7 +30,8 @@
     body { font-size:10pt; padding:0 }
     button, .aviso { display:none }
     fieldset { break-inside:avoid }
-    .tarefas, .observacao { display:grid; grid-template-columns:repeat(4,1fr) }
+    .tarefas { grid-template-columns:repeat(5,1fr) }
+    .observacao { display:grid; grid-template-columns:repeat(4,1fr) }
     .observacao label:last-child { grid-column:1/-1 }
     input[type=text] { display:none }
     .nota { display:block; min-height:1.5em; border-bottom:1px solid; overflow-wrap:anywhere }
@@ -46,8 +47,9 @@
   <li>«Abre uma partitura para guitarra portuguesa ou viola.» Mede os segundos desde o fim do pedido até abrir o documento correcto. Se a pessoa desistir, deixa o tempo vazio.</li>
   <li>«Entra no modo palco, aumenta a letra, repõe o tom e sai.»</li>
   <li>«Abre o concerto de 8 de Janeiro de 2027, percorre as sete músicas e volta ao repertório.» Conta cada salto para a música errada.</li>
+  <li>«Abre a terceira música do concerto. Fecha o separador e volta à capa. Continua de onde paraste.» Regista se a pessoa regressa à posição certa sem ajuda.</li>
 </ol>
-<p>Depois das quatro tarefas, compara a procura na lista com e sem os filtros de formato e instrumento. Escolhe dois documentos equivalentes e alterna a ordem entre participantes. Cronometra cada tentativa em segundos. Deixa em branco as tentativas sem conclusão e explica a dificuldade nas observações.</p>
+<p>Depois das cinco tarefas, compara a procura na lista com e sem os filtros de formato e instrumento. Escolhe dois documentos equivalentes e alterna a ordem entre participantes. Cronometra cada tentativa em segundos. Deixa em branco as tentativas sem conclusão e explica a dificuldade nas observações.</p>
 <p>Pede também que preparem o concerto sem rede e ensaiem sinalizar um erro sem enviar a mensagem. Pergunta quando usariam estas opções. Confirma com o ensaiador os tons ainda estimados de «Samaritana» e «À Porta do Minho» antes de mudar o catálogo.</p>
 <p class="aviso"><b>Os registos só duram enquanto esta página estiver aberta.</b> Imprime ou guarda em PDF antes de fechar ou recarregar. Não são enviados dados.</p>
 <form id="folha" autocomplete="off"></form>
@@ -59,7 +61,7 @@
 <button type="button" onclick="window.print()">Imprimir ou guardar em PDF</button>
 </main>
 <script>
-  const tarefas = ["Pesquisa", "Material", "Palco", "Alinhamento"];
+  const tarefas = ["Pesquisa", "Material", "Palco", "Alinhamento", "Retoma"];
   const folha = document.querySelector("#folha");
   folha.addEventListener("submit", e => e.preventDefault());
   for (let i = 1; i <= 5; i++) {

@@ -109,6 +109,14 @@ def titulo_legivel(titulo: str) -> str:
     Os acentos vêm compostos (NFC): os nomes de ficheiro do macOS trazem-nos
     decompostos, e "Médios" deixava de ser igual a "Médios"."""
     t = unicodedata.normalize("NFC", titulo).strip().rstrip(".")
+    if t.startswith("Técnica/Posição Mão Direita/"):
+        # Os nomes importados perderam acentos da codificação DOS. Corrigir só
+        # estes padrões na apresentação, mantendo os nomes e os IDs na Drive.
+        nome = t.rsplit("/", 1)[-1].removesuffix(".mp4")
+        nome = nome.replace("Ant¢nio", "António").replace("Antขnio", "António")
+        nome = nome.replace("R‚ ", "Ré ").replace("F\u00a0 ", "Fá ")
+        nome = re.sub(r"\s*-\s*", " · ", nome)
+        return f"Posição da mão direita · {nome}"
     if " " not in t and re.search(r"[-_]", t):
         t = re.sub(r"[-_]+", " ", t)  # nome de ficheiro com hífenes em vez de espaços
     t = re.sub(r"^\[([^\]]+)\]\s*", lambda m: m.group(1).strip() + " · ", t)

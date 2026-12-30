@@ -33,6 +33,11 @@ def test_pacotes_da_reitoria_respeitam_alinhamento_e_subcaminho(tmp_path, monkey
     preparar.publicar(site)
     opcoes = BeautifulSoup(pagina.read_text(), "html.parser").select(".preparar a[download]")
     assert len(opcoes) == 2
+    assert "Documentos para 6 de 7 músicas" in opcoes[0].text
+    assert "Sem ficheiros · Bailados do Minho" in opcoes[0].text
+    assert "Ficheiros para 7 de 7 músicas" in opcoes[1].text
+    assert "Só áudio · Bailados do Minho" in opcoes[1].text
+    assert "Sem ficheiros" not in opcoes[1].text
     for com_audio, opcao in enumerate(opcoes):
         caminho, versao = opcao["href"].split("?v=")
         pacote = pasta / caminho
@@ -46,6 +51,7 @@ def test_pacotes_da_reitoria_respeitam_alinhamento_e_subcaminho(tmp_path, monkey
             assert not indice.select("script, [src]")
             assert len(indice.select("ol li")) == 7
             assert "opcional" in indice.select("li")[5].text
+            assert len(indice.select("ol li:has(a)")) == 6 + com_audio
             anexos = [a["href"] for a in indice.select("a")]
             assert sorted(anexos + ["index.html"]) == sorted(z.namelist())
             assert all("/" not in a for a in anexos)
@@ -77,6 +83,19 @@ def test_pacote_muda_de_versao_apenas_ao_mudar_conteudo(tmp_path):
     ficheiro.write_bytes(b"revisto")
     assert versao() != original
     assert preparar._painel(tmp_path, evento, [("Teste", "teste", [])]) == ""
+
+
+def test_cobertura_conta_posicoes_repetidas_e_escapa_excepcoes(tmp_path):
+    pdf, audio = tmp_path / "guia.pdf", tmp_path / "voz.mp3"
+    pdf.write_bytes(b"pdf")
+    audio.write_bytes(b"mp3")
+    evento = {"data": "2027-01-08", "titulo": "Ensaio"}
+    anexos = [(pdf, "Guia", "PDF"), (audio, "Voz", "MP3")]
+    entradas = [("A & B", "a", anexos), ("A & B (opcional)", "a", anexos), ("<C>", "c", [])]
+    opcoes = BeautifulSoup(preparar._painel(tmp_path, evento, entradas), "html.parser").select("a")
+    assert all("2 de 3 músicas" in a.text and "Sem ficheiros · <C>" in a.text for a in opcoes)
+    assert "Também com áudio · A & B, A & B (opcional)" in opcoes[1].text
+    assert "Só áudio" not in opcoes[1].text
 
 
 def test_ficheiro_em_falta_ou_fora_do_material_nao_e_publicado(tmp_path):

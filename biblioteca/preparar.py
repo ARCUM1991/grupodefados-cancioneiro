@@ -61,17 +61,28 @@ def _pacote(pasta, evento, entradas, com_audio):
     destino = pasta / nome
     linhas = []
     formatos = Counter()
+    sem_ficheiros = []
+    so_audio = []
+    com_gravacao = []
     with ZipFile(destino, "w") as zip_:
         for i, (titulo, slug, ficheiros) in enumerate(entradas, 1):
             links = []
+            incluidos = set()
             for caminho, descricao, formato in ficheiros:
                 if formato == "MP3" and not com_audio:
                     continue
+                incluidos.add(formato)
                 formatos[formato] += 1
                 ficheiro = f"{i:02}-{slug}-{len(links)+1}{caminho.suffix}"
                 # Data fixa para que uma nova publicação não mude a versão por si só.
                 zip_.writestr(ZipInfo(ficheiro), caminho.read_bytes())
                 links.append(f'<a href="{ficheiro}">{escape(descricao)} · {formato}</a>')
+            if not incluidos:
+                sem_ficheiros.append(titulo)
+            elif incluidos == {"MP3"}:
+                so_audio.append(titulo)
+            elif "MP3" in incluidos:
+                com_gravacao.append(titulo)
             anexos = "".join(links) or "<p>Sem ficheiros nesta opção.</p>"
             linhas.append(f"<li><strong>{escape(titulo)}</strong>{anexos}</li>")
         zip_.writestr(ZipInfo("index.html"), _indice(evento, linhas))
@@ -84,9 +95,18 @@ def _pacote(pasta, evento, entradas, com_audio):
     descricao = " · ".join(f"{n} {f}{'s' if n > 1 and f == 'partitura' else ''}"
                            for f, n in sorted(formatos.items()))
     variante = "com áudio" if com_audio else "sem áudio"
+    # Contar posições do alinhamento, não anexos. Uma música pode ter vários PDF.
+    total = len(entradas)
+    unidade = "música" if total == 1 else "músicas"
+    conteudo = "Ficheiros" if com_audio else "Documentos"
+    cobertura = [f"{conteudo} para {total - len(sem_ficheiros)} de {total} {unidade}"]
+    for rotulo, titulos in [("Sem ficheiros", sem_ficheiros), ("Só áudio", so_audio), ("Também com áudio", com_gravacao)]:
+        if titulos:
+            cobertura.append(f"{rotulo} · {', '.join(titulos)}")
+    detalhes = "".join(f"<span>{escape(linha)}</span>" for linha in cobertura)
     return (f'<a href="{nome}?v={versao}" download="{destino.stem}-{versao}.zip" '
             f'data-bytes="{tamanho}" data-sha256="{digest}">'
-            f'<strong>Descarregar ZIP {variante}</strong><span>{descricao}</span>'
+            f'<strong>Descarregar ZIP {variante}</strong>{detalhes}<span>{descricao}</span>'
             f'<span>{mb} MB · Versão {versao}</span></a>')
 
 

@@ -295,6 +295,7 @@
     const tipos = [...el.querySelectorAll(".lista-musicas__tipos button")];
     const descricao = el.querySelector(".lista-musicas__descricao");
     const vazio = el.querySelector(".lista-musicas__vazio");
+    const remover = vazio.querySelector(".lista-musicas__remover");
     const resultado = el.querySelector(".lista-musicas__resultado");
     const vistas = [...el.querySelectorAll(".lista-musicas__vista")];
     const quadrados = [...el.querySelectorAll(".lista-musicas__quadrado")];
@@ -356,6 +357,7 @@
       const vista = vistas.find((v) => v.dataset.ordem === ordemActual());
       const n = vista ? vista.querySelectorAll(".lista-musicas__quadrado:not([hidden])").length : 0;
       vazio.hidden = n > 0;
+      if (!n) remover.textContent = tipo || formato.value || instrumento.value ? "Remover filtros" : "Limpar pesquisa";
       return n;
     };
     // Para quem usa leitor de ecrã: quantas músicas ficaram, depois de parar
@@ -363,7 +365,7 @@
     const anunciar = (n) => {
       clearTimeout(anuncio);
       anuncio = setTimeout(() => {
-        if (resultado) resultado.textContent = n ? `${n} ${n === 1 ? "música" : "músicas"}` : vazio.textContent;
+        if (resultado) resultado.textContent = n ? `${n} ${n === 1 ? "música" : "músicas"}` : vazio.querySelector("p").textContent;
       }, 700);
     };
     const mostrarOrdem = (o) => {
@@ -399,9 +401,15 @@
     };
     tipos.forEach((b) => b.addEventListener("click", () => filtrar(b)));
     [formato, instrumento].forEach((campo) => campo.addEventListener("change", () => anunciar(aplicar())));
-    el.querySelector(".lista-musicas__limpar").addEventListener("click", () => {
-      [...caixas, formato, instrumento].forEach((campo) => { campo.value = ""; });
+    const limpar = (tudo) => {
+      if (tudo) caixas.forEach((c) => { c.value = ""; });
+      formato.value = instrumento.value = "";
       filtrar(tipos[0]);
+    };
+    el.querySelector(".lista-musicas__limpar").addEventListener("click", () => limpar(true));
+    remover.addEventListener("click", () => {
+      limpar(!tipo && !formato.value && !instrumento.value);
+      caixas.find((c) => c.offsetWidth)?.focus();
     });
     el.addEventListener("click", (evento) => {
       const cartao = evento.target.closest("a.lista-musicas__quadrado");
@@ -775,7 +783,27 @@
     };
 
     campo.addEventListener("input", desenhar);
-    campo.addEventListener("focus", desenhar);
+    // O teclado virtual reduz a janela visível sem alterar necessariamente 100dvh.
+    // Ajustar ao focar ou rodar, sem prender a página quando o utilizador desliza.
+    const mostrarSugestoes = () => {
+      if (document.activeElement !== campo || !matchMedia("(max-width: 44.99em)").matches) return;
+      const janela = window.visualViewport;
+      const altura = janela?.height || window.innerHeight;
+      const inicio = janela?.offsetTop || 0;
+      const caixa = campo.closest("label").getBoundingClientRect();
+      const topo = (document.querySelector(".md-header")?.offsetHeight || 0) + 10;
+      window.scrollBy({top: caixa.top - inicio - topo, behavior: "instant"});
+      lista.style.setProperty("--espaco-sugestoes", Math.max(100, altura - topo - caixa.height - 16) + "px");
+    };
+    campo.addEventListener("focus", () => {
+      desenhar();
+      requestAnimationFrame(mostrarSugestoes);
+      window.visualViewport?.addEventListener("resize", mostrarSugestoes);
+    });
+    campo.addEventListener("blur", () => {
+      window.visualViewport?.removeEventListener("resize", mostrarSugestoes);
+      lista.style.removeProperty("--espaco-sugestoes");
+    });
     campo.addEventListener("keydown", (e) => {
       if (lista.hidden) return;
       if (e.key === "ArrowDown") { e.preventDefault(); marcar(activo + 1); }

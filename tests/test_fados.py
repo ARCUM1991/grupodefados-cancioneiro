@@ -68,6 +68,62 @@ def test_repertoire_is_consolidated_by_album_membership():
     assert len({a['href'] for a in view.select('a.lista-musicas__quadrado')}) == 54
     assert 'Cancioneiro 2026' not in html.get_text()
 
+
+def test_titulos_do_cd_na_capa_e_nas_duas_ordenacoes_sem_duplicar_fichas():
+    from types import SimpleNamespace
+    from bs4 import BeautifulSoup
+    from biblioteca import discografia, navegacao
+    from main import define_env
+
+    macros = {}
+    env = SimpleNamespace(conf={"site_url": "https://exemplo.pt/grupo/"},
+                          macro=lambda fn: macros.setdefault(fn.__name__, fn))
+    define_env(env)
+    capa = BeautifulSoup(macros["localizador"](), "html.parser")
+    entradas = json.loads(capa.select_one(".localizador__dados").string)
+    indice = BeautifulSoup(macros["indice_fados"](), "html.parser")
+    vistas = indice.select(".lista-musicas__vista")
+    assert len(vistas) == 2
+    for faixa in discografia.carregar(Path("catalogo/discografia.yaml"))[0].faixas:
+        destino = f"/grupo/musicas/{faixa.slug}/"
+        nome = navegacao.sem_acentos(faixa.titulo)
+        resultados = [e for e in entradas if e["u"] == destino]
+        assert len(resultados) == 1 and nome in resultados[0]["p"]
+        for vista in vistas:
+            cartoes = vista.select(f'a.lista-musicas__quadrado[href="{destino}"]')
+            assert len(cartoes) == 1 and nome in cartoes[0]["data-procura"]
+            assert cartoes[0].select_one(".lista-musicas__nome").text == resultados[0]["t"]
+
+
+def test_discografia_do_grupo_mostra_apenas_dados_das_faixas_presentes():
+    from bs4 import BeautifulSoup
+    from biblioteca import discografia
+
+    albuns = discografia.carregar(Path("catalogo/discografia.yaml"))
+    html = BeautifulSoup(discografia.pagina(albuns), "html.parser")
+    assert html.select_one(".disco__legenda").text == "À direita, a duração."
+    assert not html.select(".disco__cor")
+    assert len(html.select("a.disco__linha .disco__duracao")) == 12
+    assert "1992–1992" not in html.text
+
+
+def test_tecnica_corrige_a_apresentacao_preservando_as_fontes():
+    from bs4 import BeautifulSoup
+
+    cat = catalogo.carregar()
+    originais = [f for f in cat.colecoes["tecnica"].ficheiros if f.titulo.startswith("Técnica/")]
+    html = BeautifulSoup(render.colecao(cat, "tecnica"), "html.parser")
+    videos = [v for v in html.select(".ficheiro--drive") if "Posição da mão direita" in v.summary.text]
+    assert len(videos) == len(originais) == 16
+    for video, fonte in zip(videos, originais):
+        assert video.summary.text == video.iframe["title"]
+        assert not set("¢‚ข") & set(video.summary.text)
+        assert cat.config["drive_ficheiros"][fonte.caminho] in video.iframe["data-drive-src"]
+    assert "António Brojo" in html.text and "Marcha em Fá" in html.text
+    assert "Ré Menor Artur Paredes III" in html.text
+    assert any("Ant¢nio" in f.titulo for f in originais)
+
+
 def test_music_filters_distinguish_instrumentals_from_missing_lyrics():
     from biblioteca import fados_visual, navegacao
     from bs4 import BeautifulSoup

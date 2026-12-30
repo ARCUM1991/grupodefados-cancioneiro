@@ -16,6 +16,6 @@ Os ficheiros «Guitarra.wav» e «Voz.wav» não identificam a música no nome. 
 
 ## Técnica de guitarra portuguesa
 
-Vídeos da pasta «Recursos Guitarra Portuguesa». Os títulos são os da fonte, incluindo grafias antigas.
+Vídeos da pasta «Recursos Guitarra Portuguesa». Os nomes mantêm as grafias da fonte. Na apresentação, corrigiram-se caracteres mal codificados.
 
 {{ colecao('tecnica') }}

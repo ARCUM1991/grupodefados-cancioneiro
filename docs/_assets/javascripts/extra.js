@@ -335,35 +335,29 @@ function marcarEstrutura(cifra) {
     });
 }
 
-// Acordes seguidos muito próximos sobrepõem-se (a letra é proporcional):
-// afasta-se o seguinte o suficiente para caberem lado a lado.
-function afastarAcordes(cifra) {
-    if (!cifra.isConnected || !cifra.classList.contains("cifra")) return;
-    cifra.querySelectorAll(".chord").forEach((c) => (c.style.marginLeft = ""));
-    const limite = cifra.getBoundingClientRect().right;
-    cifra.querySelectorAll("p:not(.cifra-tempos)").forEach((p) => {
-        let fimAnterior = -Infinity;
-        let topoAnterior = null;
-        p.querySelectorAll(".chord:not(.diagram) .inner").forEach((inner) => {
-            inner.style.left = "";
-            let r = inner.getBoundingClientRect();
-            // noutra linha visual (texto que quebrou): recomeça
-            if (topoAnterior !== null && Math.abs(r.top - topoAnterior) > 4) fimAnterior = -Infinity;
-            const folga = fimAnterior + 6 - r.left;
-            if (folga > 0) {
-                const acorde = inner.closest(".chord");
-                acorde.style.marginLeft = folga + "px";
-                r = inner.getBoundingClientRect();
-                if (Math.abs(r.top - topoAnterior) > 4) fimAnterior = -Infinity;
+// A largura de um símbolo absoluto não participa na quebra da linha. Cada
+// acorde e a parte da palavra a que pertence passam a formar uma unidade.
+// O navegador mede o maior dos dois mesmo ao rodar ou mudar de tamanho.
+function agruparAcordes(cifra) {
+    cifra.querySelectorAll("p:not(.cifra-tempos) .chord:not(.diagram)").forEach((acorde) => {
+        const grupo = document.createElement("span");
+        grupo.className = "cifra-silaba";
+        const texto = acorde.nextSibling;
+        acorde.before(grupo);
+        grupo.append(acorde);
+        if (texto?.nodeType === Node.TEXT_NODE) {
+            const parte = texto.data.match(/^\S+/)?.[0];
+            if (parte) {
+                if (parte.length < texto.length) texto.splitText(parte.length);
+                grupo.append(texto);
             }
-            // No fim da linha, alinhar o símbolo pela direita sem sobrepor o anterior.
-            const recuo = Math.min(r.right - limite, r.left - fimAnterior - 6);
-            if (recuo > 0) inner.style.left = -recuo + "px";
-            fimAnterior = r.right - Math.max(0, recuo);
-            topoAnterior = r.top;
-        });
+        }
     });
-    // Com texto ampliado ainda pode ser preciso deslocar a cifra na horizontal.
+}
+
+// Alternativa por teclado para conteúdos excepcionais, como diagramas.
+function verificarLarguraCifra(cifra) {
+    if (!cifra.isConnected || !cifra.classList.contains("cifra")) return;
     if (cifra.scrollWidth > cifra.clientWidth) {
         cifra.tabIndex = 0;
         cifra.setAttribute("role", "region");
@@ -390,6 +384,9 @@ function barraDaCifra(cifra, md) {
     let bloqueio = null;
     let emPalco = false;
     let tamanho = Number(preferencia.ler("tum-cifra-tamanho", "2"));
+    // Só a actuação deste separador partilha o tamanho escolhido em palco.
+    const actuacao = new URLSearchParams(location.search).get("actuacao");
+    const chavePalco = actuacao && "gf-palco-letra:" + actuacao;
 
     const botao = (html, titulo, classe = "") => {
         const b = document.createElement("button");
@@ -503,17 +500,22 @@ function barraDaCifra(cifra, md) {
     const actualizarTamanho = () => {
         tamanho = Math.min(Math.max(tamanho, 0), TAMANHOS_LETRA.length - 1);
         cifra.style.setProperty("--cifra-tamanho", TAMANHOS_LETRA[tamanho] + "rem");
-        requestAnimationFrame(() => afastarAcordes(cifra));
+        requestAnimationFrame(() => verificarLarguraCifra(cifra));
         menor.disabled = tamanho === 0;
         maior.disabled = tamanho === TAMANHOS_LETRA.length - 1;
         if (!emPalco) preferencia.gravar("tum-cifra-tamanho", String(tamanho));
+        else if (chavePalco && !semCifra) {
+            try { sessionStorage.setItem(chavePalco, String(tamanho)); }
+            catch { /* armazenamento indisponível */ }
+        }
     };
     const actualizar = () => {
         const fonte = transporCifra(cifra.dataset.fonte, meiosTons);
         cifra.innerHTML = md.render(fonte);
         marcarEstrutura(cifra);
+        agruparAcordes(cifra);
         aplicarNotacao(cifra);
-        requestAnimationFrame(() => afastarAcordes(cifra));
+        requestAnimationFrame(() => verificarLarguraCifra(cifra));
         const acordes = acordesDaFonte(fonte);
         lista.innerHTML = "";
         acordes.forEach((a) => {
@@ -533,7 +535,13 @@ function barraDaCifra(cifra, md) {
         }
         const distancia = Math.abs(meiosTons);
         const desvio = distancia ? `${distancia} ${distancia === 1 ? "meio tom" : "meios tons"} ${meiosTons > 0 ? "acima" : "abaixo"} do original. ` : "";
-        tom.title = desvio + "Repor tom original";
+        if (!base) {
+            const estimativa = document.createElement("span");
+            estimativa.className = "cifra-barra__estimado";
+            estimativa.textContent = "Est.";
+            tom.append(" ", estimativa);
+        }
+        tom.title = (base ? "" : "Tom estimado. ") + desvio + "Repor tom original";
         tom.setAttribute("aria-label", `${tom.textContent}, ${tom.title}`);
         tom.classList.toggle("cifra-barra__tom--mudado", meiosTons !== 0);
     };
@@ -627,6 +635,12 @@ function barraDaCifra(cifra, md) {
         document.body.setAttribute("data-md-color-scheme", "slate");
         document.body.classList.add("palco");
         tamanho = Math.min(tamanho + 2, TAMANHOS_LETRA.length - 1);
+        if (chavePalco) {
+            try {
+                const anterior = sessionStorage.getItem(chavePalco);
+                if (anterior !== null && Number.isInteger(+anterior)) tamanho = Number(anterior);
+            } catch { /* usar o aumento habitual */ }
+        }
         actualizarTamanho();
         palco.innerHTML = ICONE.sair;
         palco.setAttribute("aria-pressed", "true");
@@ -688,9 +702,9 @@ function barraDaCifra(cifra, md) {
     let espera = 0;
     window.addEventListener("resize", () => {
         clearTimeout(espera);
-        espera = setTimeout(() => cifra.isConnected && afastarAcordes(cifra), 150);
+        espera = setTimeout(() => cifra.isConnected && verificarLarguraCifra(cifra), 150);
     });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => afastarAcordes(cifra));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => verificarLarguraCifra(cifra));
 
     // A lista de acordes, a cifra e a barra ficam num bloco só: a barra é
     // "sticky" dentro dele e só aparece enquanto a cifra está no ecrã (antes,

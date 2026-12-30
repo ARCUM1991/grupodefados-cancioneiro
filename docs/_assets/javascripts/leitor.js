@@ -18,11 +18,18 @@
   const MAX_PIXEIS = 16000000;
   const abertos = []; // {el, doc} de cada PDF aberto, para libertar ao sair da página
   let pdfjs = null;
+  let tentativas = 0;
   const carregarPdfjs = () => {
     if (!pdfjs) {
-      pdfjs = import(window.__leitorBase + "pdf.min.mjs").then((lib) => {
+      // Uma importação falhada pode permanecer na cache de módulos do navegador.
+      const versao = tentativas ? "?tentativa=" + tentativas : "";
+      pdfjs = import(window.__leitorBase + "pdf.min.mjs" + versao).then((lib) => {
         lib.GlobalWorkerOptions.workerSrc = window.__leitorBase + "pdf.worker.min.mjs";
         return lib;
+      }).catch(e => {
+        pdfjs = null;
+        tentativas++;
+        throw e;
       });
     }
     return pdfjs;
@@ -38,19 +45,6 @@
     return b;
   };
 
-  const erro = (el, src) => {
-    el.innerHTML = "";
-    const p = document.createElement("p");
-    p.className = "leitor-pdf__erro";
-    p.textContent = "Não foi possível abrir o ficheiro. ";
-    const a = document.createElement("a");
-    a.href = src;
-    a.textContent = "Descarregar";
-    a.setAttribute("download", "");
-    p.appendChild(a);
-    el.appendChild(p);
-  };
-
   // Corre fn quando el aparece no ecrã (um painel escondido não aparece).
   const quandoSeVe = (el, fn) => {
     if (!("IntersectionObserver" in window)) return fn();
@@ -64,23 +58,42 @@
     obs.observe(el);
   };
 
-  async function iniciar(el) {
-    if (el.dataset.estado) return;
+  async function iniciar(el, repetir = false) {
+    if (el.dataset.estado && !(repetir && el.dataset.estado === "erro")) return;
     el.dataset.estado = "a-carregar";
     const src = el.dataset.src;
-    el.innerHTML = '<p class="leitor-pdf__aviso">A abrir…</p>';
+    el.innerHTML = '<p role="status" class="leitor-pdf__aviso" tabindex="-1">A abrir o PDF…</p>';
+    const aviso = el.firstElementChild;
+    if (repetir) aviso.focus({ preventScroll: true });
 
     let doc;
     try {
       const lib = await carregarPdfjs();
       doc = await lib.getDocument({ url: src }).promise;
-    } catch (e) {
-      console.error("leitor-pdf:", e);
+    } catch {
       el.dataset.estado = "erro";
-      erro(el, src);
+      aviso.className = "leitor-pdf__erro";
+      aviso.textContent = "Não foi possível abrir o PDF. Verifica a ligação e tenta novamente.";
+      const accoes = document.createElement("div");
+      accoes.className = "leitor-recuperar";
+      const tentar = document.createElement("button");
+      tentar.type = "button";
+      tentar.textContent = "Tentar novamente";
+      tentar.addEventListener("click", () => iniciar(el, true), { once: true });
+      const original = document.createElement("a");
+      original.href = src;
+      original.download = "";
+      original.textContent = "Descarregar PDF";
+      accoes.append(tentar, original);
+      el.append(accoes);
+      if (aviso === document.activeElement) tentar.focus({ preventScroll: true });
       return;
     }
 
+    if (!el.isConnected) {
+      doc.destroy();
+      return;
+    }
     abertos.push({ el, doc });
     const estado = { pagina: 1, zoom: 1, ocupado: false, pendente: false };
     const barra = document.createElement("div");
@@ -118,9 +131,11 @@
     original.textContent = "Descarregar PDF";
     expandir.setAttribute("aria-haspopup", "dialog");
 
+    const restaurarFoco = aviso === document.activeElement;
     el.innerHTML = "";
     el.append(barra, area, dialogo);
     el.dataset.estado = "pronto";
+    if (restaurarFoco) expandir.focus({ preventScroll: true });
 
     // Só a camada textual da página actual. Nem todos os originais a têm.
     let paginaTexto = null;

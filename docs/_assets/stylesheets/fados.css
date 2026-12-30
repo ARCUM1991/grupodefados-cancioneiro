@@ -401,3 +401,46 @@ body.palco .cifra-barra__auto { display: flex; }
 .correccao .md-button:disabled { opacity: .6; cursor: default; }
 .correccao [role=status]:not(:empty) { display: block; margin-top: .6rem; }
 @media print { .correccao { display: none; } }
+
+/* A retoma é independente da lista de músicas recentes e do modo palco. */
+.md-typeset .retoma:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  max-width: 32rem;
+  margin-top: .8rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--tum-contorno);
+  border-radius: .65rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+.md-typeset .retoma a {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: .1rem;
+  font-size: .78rem;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.retoma strong { text-decoration: underline; text-underline-offset: .15em; }
+.retoma a span { color: var(--md-default-fg-color); }
+.md-typeset .retoma small { font-size: .68rem; color: var(--md-default-fg-color--light); opacity: 1; }
+.retoma button, .leitor-recuperar :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gf-acento);
+  font-size: .75rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.leitor-recuperar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-block: .6rem; }
+.leitor-recuperar button {
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  padding: .3rem .7rem;
+  text-decoration: none;
+}
+.md-typeset :is(.retoma,.leitor-recuperar) :focus-visible { outline: 2px solid var(--gf-acento); outline-offset: 3px; }

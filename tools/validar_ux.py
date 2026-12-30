@@ -10,11 +10,16 @@ from playwright.sync_api import expect, sync_playwright
 
 from servir_site import Handler
 from ux_leitores import verificar as verificar_leitores
+from ux_mobile import verificar as verificar_mobile
 
 
 @contextmanager
 def servir(site_url):
     prefixo = urlparse(site_url).path.rstrip("/")
+
+    class Servidor(ThreadingHTTPServer):
+        # Cada página pede estilos, scripts e fontes em paralelo, sem cache.
+        request_queue_size = 128
 
     class Local(Handler):
         def log_message(self, *args):
@@ -25,9 +30,13 @@ def servir(site_url):
                 self.send_error(404)
                 return
             self.path = self.path[len(prefixo):]
-            super().do_GET()
+            try:
+                super().do_GET()
+            except (BrokenPipeError, ConnectionResetError):
+                # O navegador pode interromper imagens ao avançar para outra página.
+                pass
 
-    with ThreadingHTTPServer(("127.0.0.1", 0), Local) as servidor:
+    with Servidor(("127.0.0.1", 0), Local) as servidor:
         thread = Thread(target=servidor.serve_forever, daemon=True)
         thread.start()
         try:
@@ -319,6 +328,9 @@ def contraste(p, base):
         medir(barra + " input", barra, "::placeholder")
         medir(barra, "body", propriedade="outlineColor")
         medir(barra, barra, propriedade="borderTopColor")
+        for selector in (".lista-musicas__tipos button[aria-pressed=false]", ".lista-musicas__material",
+                         ".configuracoes__painel select"):
+            medir(selector, "body", propriedade="borderTopColor")
         p.goto(base)
         p.locator(".localizador__texto").fill("fa")
         medir(".localizador__tudo button", ".localizador__resultados")
@@ -369,6 +381,102 @@ def contraste(p, base):
           {k: round(v, 2) for k, v in minimos.items()})
 
 
+def retoma(p, base):
+    p.goto(base + CONCERTO)
+    terceira = p.locator("article ol li a").nth(2)
+    destino = terceira.evaluate("a => a.href")
+    terceira.click()
+    p.locator(".cifra-barra__palco").click()
+    expect(p.locator(".palco-nav b")).to_have_text("3 de 7")
+    p.goto(base)
+    link = p.locator(".retoma a")
+    expect(link).to_contain_text("3 de 7")
+    assert link.evaluate("a => a.href") == destino
+    link.click()
+    expect(p).to_have_url(destino)
+    expect(p.get_by_role("navigation", name="Repertório antes da música").locator("b")).to_have_text("3 de 7")
+    expect(p.locator("body.palco")).to_have_count(0)
+    p.goto(base)
+    p.locator(".retoma button").click()
+    expect(p.locator(".inicio__atalhos a").first).to_be_focused()
+    p.reload()
+    expect(p.locator(".retoma")).to_be_hidden()
+    print("Retoma · posição certa, sem activar o palco, com opção de esquecer")
+
+
+def recuperacao(p, base):
+    pedidos = []
+
+    def falhar_uma_vez(r):
+        pedidos.append(r.request.url)
+        if len(pedidos) == 1:
+            r.fulfill(status=503, body="")
+        else:
+            r.fallback()
+
+    p.goto(base + CONCERTO)
+    padrao = base + "material/musicas/**"
+    p.route(padrao, falhar_uma_vez)
+    for partitura in (False, True):
+        pedidos.clear()
+        if partitura:
+            p.goto(base + "musicas/minho-encantador/partitura/?vel=80")
+            leitor = p.locator(".partitura-interactiva")
+            foco = leitor.locator(".pi__abrir-pistas")
+        else:
+            p.locator("article ol li a").nth(2).click()
+            leitor = p.locator("details.ficheiro--pdf").first
+            if not leitor.evaluate("el => el.open"):
+                leitor.locator("summary").click()
+            leitor.scroll_into_view_if_needed()
+            foco = leitor.locator('button[aria-label="Ecrã inteiro"]')
+        tentar = leitor.get_by_role("button", name="Tentar novamente")
+        expect(tentar).to_be_visible()
+        destino = p.url
+        assert leitor.locator(".leitor-recuperar a[download]").evaluate("a => a.href") == pedidos[0]
+        tentar.press("Enter")
+        if partitura:
+            expect(leitor.locator(".pi__tocar")).to_be_enabled(timeout=15000)
+        else:
+            expect(leitor.locator('.leitor-pdf[data-estado="pronto"]')).to_have_count(1)
+            expect(p.locator(".ordem-actuacao b").first).to_have_text("3 de 7")
+        expect(foco).to_be_focused()
+        expect(p).to_have_url(destino)
+        assert len(pedidos) == 2 and pedidos[0] == pedidos[1], pedidos
+    p.unroute(padrao, falhar_uma_vez)
+    print("Leitores · após falha do PDF e da partitura, um pedido por nova tentativa, posição e foco mantidos")
+
+
+def cor_navegador(p, base):
+    p.goto(base)
+
+    def verificar():
+        expect(p.locator('meta[name="theme-color"]')).to_have_count(1)
+        p.wait_for_function("""() => {
+            const c = document.createElement('canvas').getContext('2d');
+            c.fillStyle = getComputedStyle(document.querySelector('.md-header')).backgroundColor;
+            c.fillRect(0,0,1,1);
+            c.fillStyle = document.querySelector('meta[name="theme-color"]').content;
+            c.fillRect(1,0,1,1);
+            const bytes = c.getImageData(0,0,2,1).data;
+            return bytes.slice(0,4).every((v,i) => v === bytes[i+4]);
+        }""")
+
+    verificar()
+    for modo in ("claro", "escuro"):
+        p.locator(f'label[title="Mudar para modo {modo}"]').click()
+        verificar()
+        p.locator(".paletas summary").click()
+        for opcao in p.locator(".paletas__opcao").all():
+            opcao.click()
+            verificar()
+        p.locator(".paletas summary").click()
+    p.locator(".inicio__atalhos a").first.click()
+    expect(p).to_have_url(base + "musicas/")
+    verificar()
+    print("Cor do navegador · uma única cor correspondente ao cabeçalho nos dois modos e nas cinco paletas")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site-url", default="/", help="Mesmo endereço utilizado na compilação")
@@ -377,7 +485,8 @@ def main():
     with servir(args.site_url) as base, sync_playwright() as pw:
         browser = pw.chromium.launch(channel=args.canal)
         try:
-            for teste in [concerto, teclado, pesquisa, catalogo, correccao, indices, contraste, verificar_leitores]:
+            for teste in [concerto, teclado, pesquisa, catalogo, verificar_mobile, correccao, indices,
+                          contraste, cor_navegador, retoma, recuperacao, verificar_leitores]:
                 p = browser.new_page(viewport={"width": 390, "height": 844}, color_scheme="dark",
                                      locale="pt-PT", reduced_motion="reduce")
                 p.set_default_timeout(10000)

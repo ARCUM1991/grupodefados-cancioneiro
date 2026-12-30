@@ -31,6 +31,32 @@
     });
   }
 
+  const chaveRetoma = "gf-retomar-concerto";
+
+  function retomarConcerto() {
+    const bloco = document.querySelector(".inicio__capa .retoma");
+    if (!bloco) return;
+    bloco.hidden = true;
+    bloco.querySelector("a")?.remove();
+    let guardado;
+    try { guardado = localStorage.getItem(chaveRetoma); } catch { return; }
+    if (!guardado) return;
+    // O endereço vem do catálogo actual, nunca directamente do armazenamento.
+    const modelo = bloco.querySelector("template").content;
+    const link = [...modelo.querySelectorAll("a")].find(a => a.getAttribute("href") === guardado);
+    if (!link) return;
+    bloco.prepend(link.cloneNode(true));
+    bloco.hidden = false;
+    bloco.querySelector("button").onclick = () => {
+      try { localStorage.removeItem(chaveRetoma); } catch { /* armazenamento indisponível */ }
+      bloco.hidden = true;
+      document.querySelector(".inicio__atalhos a")?.focus({ preventScroll: true });
+    };
+  }
+
+  window.addEventListener("pageshow", e => { if (e.persisted) retomarConcerto(); });
+  window.addEventListener("storage", e => { if (e.key === chaveRetoma || e.key === null) retomarConcerto(); });
+
   function navegarRepertorio() {
     const parametros = new URLSearchParams(location.search);
     const modelo = [...document.querySelectorAll('template[data-actuacao]')].find(
@@ -47,10 +73,14 @@
     fim.setAttribute('aria-label', 'Repertório depois da música');
     artigo.querySelector('h1').before(topo);
     vizinhas.replaceWith(fim);
+    // Voltar à posição sem activar automaticamente o palco ou copiar outros parâmetros.
+    const contexto = new URLSearchParams({ actuacao: modelo.dataset.actuacao, ordem: modelo.dataset.ordem });
+    try { localStorage.setItem(chaveRetoma, location.pathname + "?" + contexto); } catch { /* opcional */ }
   }
 
   function iniciar() {
     navegarRepertorio();
+    retomarConcerto();
     document.querySelectorAll(".correccao").forEach(prepararCorreccao);
     // O site é estático e pode não voltar a ser publicado no dia seguinte.
     const data = document.querySelector('.proxima time');
@@ -74,8 +104,27 @@
   else iniciar();
 })();
 
+// A meta do Material também deve acompanhar a paleta e as mudanças de modo em palco.
+function actualizarCorDoNavegador() {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const topo = document.querySelector(".md-header");
+  if (!meta || !topo) return;
+  // color-mix() pode devolver color(srgb …) em vez de rgb(…).
+  const ctx = document.createElement("canvas").getContext("2d");
+  if (!ctx) return;
+  ctx.fillStyle = getComputedStyle(topo).backgroundColor;
+  ctx.fillRect(0, 0, 1, 1);
+  const rgb = ctx.getImageData(0, 0, 1, 1).data.slice(0, 3);
+  meta.content = "#" + Array.from(rgb, n => n.toString(16).padStart(2, "0")).join("");
+}
+window.matchMedia("(max-width: 76.234375em)").addEventListener("change", actualizarCorDoNavegador);
+new MutationObserver(actualizarCorDoNavegador).observe(document.body, {
+  attributes: true, attributeFilter: ["data-md-color-scheme"]
+});
+
 // Selecção editorial de cores, separada do modo claro/escuro.
 document$.subscribe(() => {
+  actualizarCorDoNavegador();
   if (document.querySelector(".paletas")) return;
   const modelo = document.querySelector("#paletas-modelo");
   const cabecalho = document.querySelector(".md-header__inner");
@@ -89,6 +138,7 @@ document$.subscribe(() => {
     opcao.addEventListener("change", () => {
       if (!opcao.checked) return;
       document.documentElement.dataset.paleta = opcao.value;
+      actualizarCorDoNavegador();
       try { localStorage.setItem("gf-paleta", opcao.value); } catch (e) { /* modo privado */ }
     });
   });

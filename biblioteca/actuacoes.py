@@ -106,6 +106,25 @@ def _musica_no_repertorio(evento, i, root, musicas):
     return musica.titulo, f'{url_pagina(root, musica.pagina)}?{contexto}'
 
 
+def retoma(root, musicas):
+    """Só as posições que ainda pertencem ao alinhamento podem ser retomadas."""
+    links = []
+    for evento in alinhamentos():
+        entradas = evento['repertorio']
+        for i, entrada in enumerate(entradas):
+            titulo, destino = _musica_no_repertorio(evento, i, root, musicas)
+            opcional = ' (opcional)' if entrada.get('opcional') else ''
+            links.append(
+                f'<a href="{escape(destino)}"><strong>Retomar concerto</strong>'
+                f'<span>{i + 1} de {len(entradas)} · {escape(titulo)}{opcional}</span><small>{escape(evento["titulo"])}</small></a>'
+            )
+    if not links:
+        return ''
+    return ('<div class="retoma" data-search-exclude hidden>'
+            f'<template>{"".join(links)}</template>'
+            '<button type="button" aria-label="Esquecer posição do concerto">Esquecer</button></div>')
+
+
 def repertorio(evento, root, musicas):
     linhas = []
     for i, entrada in enumerate(evento['repertorio']):

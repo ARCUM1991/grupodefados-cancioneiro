@@ -11,6 +11,7 @@ hide: [navigation, toc]
 {{ proxima_actuacao() }}
 <p>As músicas, as cifras e as guias do grupo, num só sítio.</p>
 {{ localizador() }}
+{{ retomar_concerto() }}
 <nav class="inicio__atalhos" aria-label="Atalhos"><a href="musicas/">Músicas</a><a href="actuacoes/">Actuações</a><a href="instrumentos/">Guias e instrumentos</a></nav>
 <button type="button" class="inicio__pausa" aria-pressed="false" aria-label="Parar as animações da capa" title="Parar as animações"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="inicio__pausa-parar" d="M7 5h4v14H7zm6 0h4v14h-4z"/><path class="inicio__pausa-tocar" d="M8 5.14v14l11-7z"/></svg></button>
 </div>

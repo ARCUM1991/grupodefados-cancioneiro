@@ -86,3 +86,34 @@ html:has(.leitor-pdf__dialogo[open]) { overflow: hidden; }
   align-self: end;
   padding: .5rem;
 }
+
+/* O cabeçalho fixo do palco já inclui o regresso e a mudança de música. */
+body.palco .md-typeset nav.ordem-actuacao:not(.palco-nav) { display: none; }
+.cifra-barra button.cifra-barra__tom:has(.cifra-barra__estimado) {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  line-height: 1.1;
+}
+.cifra-barra__estimado { grid-column: 1 / -1; font-size: .6rem; }
+
+/* Cada grupo ocupa a largura do acorde ou da sílaba, a que for maior. */
+.md-typeset .chords.cifra { overflow-wrap: anywhere; }
+.cifra-silaba {
+  display: inline-block;
+  width: max-content;
+  max-width: 100%;
+}
+.md-typeset .chords .cifra-silaba > .chord {
+  display: block;
+  height: 1.18em;
+  line-height: 1.15;
+  padding-right: .25em;
+}
+.md-typeset .chords .cifra-silaba > .chord .inner {
+  position: relative;
+  bottom: auto;
+  display: inline-block;
+}
+/* Mesmo sem letra, alinhar o símbolo com os acordes adjacentes. */
+.cifra-silaba::after { content: "\200b"; }

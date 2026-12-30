@@ -25,6 +25,8 @@ Pesquisa por título ou autor, mesmo sem acentos. 34 músicas têm letra e acord
 
 Em **Músicas**, filtra por formato ou instrumento. «Tom estimado» indica uma sugestão baseada na cifra que o ensaiador ainda deve confirmar.
 
+Quando abres uma música pelo alinhamento, o navegador guarda neste dispositivo a última posição do concerto. Na capa, escolhe **Retomar concerto** para voltar a essa música ou **Esquecer** para apagar a posição. O modo palco só é activado se o pedires.
+
 Na actuação, abre **Preparar concerto sem rede** quando estiver disponível. Descarrega o ZIP, extrai a pasta e abre o ficheiro `index.html`. Confirma em modo de voo que consegues consultar os documentos. Instalar o atalho no telemóvel não guarda o repertório. Os leitores do site e os conteúdos da Drive precisam de Internet.
 
 ## Base do projecto

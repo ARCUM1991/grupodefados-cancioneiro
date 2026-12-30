@@ -132,11 +132,12 @@ def _vista(entradas: list[Entrada], ordem: str) -> str:
 
 def _caixa(onde: str) -> str:
     atalho = '<kbd aria-hidden="true">/</kbd>' if onde == "faixa" else ""
+    exemplo = "Procurar música, sem acentos" if onde == "faixa" else "Procurar música"
     return (
         f'<label class="lista-musicas__procura lista-musicas__procura--{onde}">'
         '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" '
         'stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
-        '<input type="search" placeholder="Procurar música, sem acentos" aria-label="Procurar uma música" '
+        f'<input type="search" placeholder="{exemplo}" aria-label="Procurar uma música" '
         f'autocomplete="off">{atalho}</label>'
     )
 

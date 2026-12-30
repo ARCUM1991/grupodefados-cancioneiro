@@ -15,6 +15,79 @@ def _barra_visivel(page):
     }"""), f"Comandos fora do ecrã em {page.url}, {page.viewport_size}"
 
 
+def _largura_cifra(page):
+    assert page.evaluate("""() => {
+        const c = document.querySelector('.chords.cifra-pronta');
+        const rect = c.getBoundingClientRect();
+        return c.scrollWidth <= c.clientWidth && [...c.querySelectorAll('.chord .inner')].every(e => {
+            const r = e.getBoundingClientRect();
+            return r.width > 0 && r.left >= rect.left - 1 && r.right <= rect.right + 1;
+        });
+    }"""), f"Símbolo fora da cifra em {page.url}, {page.viewport_size}"
+
+
+def verificar_palco_concerto(page, base_url):
+    """Verificar a área de leitura entre as barras e a passagem da preferência de letra."""
+    viewport = page.viewport_size
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(base_url + "actuacoes/2027/2027-01-08-reitoria-da-universidade-do-minho/")
+    page.locator("article ol li a").nth(1).click()
+    palco = page.locator(".cifra-barra__palco")
+
+    def tamanho():
+        return page.locator(".chords").evaluate("c => getComputedStyle(c).fontSize")
+
+    palco.wait_for()
+    normal = tamanho()
+    palco.click()
+    for _ in range(2):
+        page.locator(".cifra-barra__a-maior").click()
+    ampliado = tamanho()
+    assert ampliado != normal
+    topo = page.locator(".palco-nav")
+    percurso = (2, 3, 2, 3, 4, 5, 6, 7)
+    for i, posicao in enumerate(percurso):
+        topo.locator("b").filter(has_text=f"{posicao} de 7").wait_for()
+        assert tamanho() == ampliado
+        if i == 1:
+            page.reload()
+            topo.wait_for()
+            assert tamanho() == ampliado
+        tom = page.locator(".cifra-barra__tom")
+        estimado = posicao in (3, 7)
+        assert tom.locator(".cifra-barra__estimado").is_visible() == estimado
+        assert ("Tom estimado" in tom.get_attribute("aria-label")) == estimado
+        page.set_viewport_size({"width": 568, "height": 320})
+        page.evaluate("document.fonts.ready")
+        page.evaluate("window.scrollTo({top: document.documentElement.scrollHeight, behavior:'instant'})")
+        _barra_visivel(page)
+        _largura_cifra(page)
+        assert page.evaluate("""() => {
+            const topo = document.querySelector('.palco-nav').getBoundingClientRect().bottom;
+            const fundo = document.querySelector('.cifra-barra').getBoundingClientRect().top;
+            const c = document.querySelector('.chords');
+            const r = new Range();
+            const texto = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+            let ultima;
+            while (texto.nextNode()) {
+                if (!texto.currentNode.textContent.trim()) continue;
+                r.selectNodeContents(texto.currentNode);
+                for (const rect of r.getClientRects()) {
+                    if (!ultima || rect.bottom > ultima.bottom) ultima = rect;
+                }
+            }
+            return ultima && ultima.top >= topo && ultima.bottom <= fundo;
+        }"""), f"Fim da cifra fora da área de leitura na posição {posicao}"
+        page.set_viewport_size({"width": 390, "height": 844})
+        if posicao < 7:
+            sentido = "prev" if percurso[i + 1] < posicao else "next"
+            topo.locator(f'[rel="{sentido}"]').click()
+    page.keyboard.press("Escape")
+    assert tamanho() == normal
+    page.set_viewport_size(viewport)
+    print("Palco · última linha nas seis cifras, tons estimados e tamanho ao mudar, voltar e recarregar")
+
+
 def verificar(page, base_url):
     """Exercitar cada cifra e os estados de falha sem tocar áudio ou usar serviços externos."""
     viewport = page.viewport_size
@@ -24,26 +97,25 @@ def verificar(page, base_url):
     assert cifras, "Nenhuma cifra para testar"
     palco = page.locator(".cifra-barra__palco")
     for cifra in cifras:
-        page.goto(f"{base_url}musicas/{cifra.parent.name}/", wait_until="domcontentloaded")
+        page.goto(f"{base_url}musicas/{cifra.parent.name}/")
         palco.click()
         _barra_visivel(page)
+        page.evaluate("document.fonts.ready")
+        for ampliar in (False, True):
+            if ampliar:
+                page.evaluate("""() => {
+                    const maior = document.querySelector('.cifra-barra__a-maior');
+                    maior.click();
+                    maior.click();
+                }""")
+            for largura, altura in [(320, 568), (390, 844)]:
+                page.set_viewport_size({"width": largura, "height": altura})
+                _largura_cifra(page)
+        page.set_viewport_size({"width": 375, "height": 720})
         page.keyboard.press("Escape")
         assert palco.get_attribute("aria-pressed") == "false"
-
-    # Os símbolos no fim da linha devem caber ou permitir deslocação por teclado.
-    page.set_viewport_size({"width": 320, "height": 640})
-    page.goto(base_url + "musicas/samaritana/")
-    for em_palco in (False, True):
-        if em_palco:
-            palco.click()
-        page.evaluate("() => document.fonts.ready")
-        page.wait_for_function("""() => {
-            const cifra = document.querySelector('.chords.cifra-pronta');
-            return cifra && (cifra.scrollWidth <= cifra.clientWidth ||
-                (cifra.tabIndex === 0 && cifra.getAttribute('aria-label')));
-        }""")
-    page.keyboard.press("Escape")
     page.set_viewport_size(viewport)
+    verificar_palco_concerto(page, base_url)
 
     url = base_url + "musicas/a-meia-noite-ao-luar/"
     page.goto(url, wait_until="domcontentloaded")

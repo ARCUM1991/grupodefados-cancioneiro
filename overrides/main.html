@@ -16,7 +16,7 @@
   <script>document.documentElement.dataset.ordemMusicas="az";try{if(localStorage.getItem("tum-musicas-ordem")==="tom")document.documentElement.dataset.ordemMusicas="tom"}catch(e){}</script>
   <script>try{var p=localStorage.getItem("gf-paleta");if(["serenata","grafite","bosque","vinho","atlantico"].includes(p))document.documentElement.dataset.paleta=p}catch(e){}</script>
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
-  <meta name="theme-color" content="#ffffff">
+  {# O Material já cria e actualiza theme-color ao mudar de modo. #}
   <link rel="apple-touch-icon" href="{{ '_assets/images/grupo-de-fados.jpg' | url }}">
   <meta name="apple-mobile-web-app-title" content="Cancioneiro">
 {% endblock %}

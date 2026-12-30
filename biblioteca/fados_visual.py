@@ -37,7 +37,7 @@ def indice(cat, root):
         album = album_por_musica.get(m.slug)
         marca_agua = (f'<img class="lista-musicas__marca-agua sem-lightbox" src="{root}/_assets/images/{escape(album.capa, quote=True)}" alt="" aria-hidden="true" loading="lazy" decoding="async">') if album and album.capa else ''
         etiqueta = '<span class="lista-musicas__tipo">CD: Serenata</span>' if tipo == 'cd' else ''
-        procura = navegacao.sem_acentos(' '.join([m.titulo, *m.nomes_alternativos, *m.ficha.values()]))
+        procura = discografia.chave_procura(m, albuns)
         return (f'<a class="lista-musicas__quadrado" data-tipo="{tipo}" data-genero="{'instrumental' if m.instrumental else 'fado'}" '
                 f'data-formatos="{" ".join(formatos[m.slug])}" data-instrumentos="{escape(" ".join(instrumentos[m.slug]))}" '
                 f'data-procura="{escape(procura, quote=True)}" href="{root}/musicas/{m.slug}/">'
@@ -77,7 +77,7 @@ def indice(cat, root):
         f'{formatos_html}</select></label>'
         '<label>Instrumento<select class="lista-musicas__instrumento"><option value="">Todos os instrumentos</option>'
         f'{opcoes(cat.instrumentos, instrumentos)}</select></label>'
-        '<button type="button" class="lista-musicas__limpar">Limpar filtros</button></div></details>'
+        '<button type="button" class="lista-musicas__limpar">Limpar tudo</button></div></details>'
     )
     letras = sorted({navegacao.sem_acentos(m.titulo)[0].upper() for m in musicas})
     az = ''.join(seccao(letra,[m for m in musicas if navegacao.sem_acentos(m.titulo).startswith(letra.lower())],f' id="letra-{letra.lower()}"') for letra in letras)
@@ -96,7 +96,8 @@ def indice(cat, root):
             '<p class="lista-musicas__descricao" aria-live="polite"></p><p class="lista-musicas__resultado md-visually-hidden" role="status"></p>'+
             '<div class="lista-musicas__vista" data-ordem="tom">'+tom+'</div>'+
             '<div class="lista-musicas__vista" data-ordem="az">'+az+'</div>'+
-            '<p class="lista-musicas__vazio" hidden>Nenhuma música encontrada. Experimenta outro título ou limpa os filtros.</p></div>')
+            '<div class="lista-musicas__vazio" hidden><p>Nenhuma música encontrada.</p>'
+            '<button type="button" class="lista-musicas__remover">Remover filtros</button></div></div>')
 
 
 def montra(cat, root):

@@ -388,7 +388,37 @@
 
   const lista = (texto) => (texto || "").split(",").map((s) => s.trim()).filter(Boolean);
 
-  async function montar(raiz) {
+  // Obter os dois recursos antes de instalar os comandos. Uma nova tentativa
+  // usa a mesma página, com os parâmetros de estudo e a ligação ao original.
+  async function abrirPartitura(raiz, repetir = false) {
+    const estado = el("p", { class: "pi__estado", role: "status", tabindex: "-1", texto: "A carregar a partitura…" });
+    raiz.replaceChildren(estado);
+    if (repetir) estado.focus({ preventScroll: true });
+    function falhou() {
+      if (!raiz.isConnected || raiz.querySelector(".leitor-recuperar")) return;
+      const restaurar = raiz.contains(document.activeElement);
+      raiz.replaceChildren(estado);
+      estado.textContent = "Não foi possível abrir a partitura. Verifica a ligação e tenta novamente.";
+      const tentar = el("button", { type: "button", texto: "Tentar novamente" });
+      tentar.addEventListener("click", () => abrirPartitura(raiz, true), { once: true });
+      const original = el("a", { href: raiz.dataset.ficheiro, download: true, texto: "Descarregar partitura" });
+      raiz.append(el("div", { class: "leitor-recuperar" }, tentar, original));
+      if (restaurar) tentar.focus({ preventScroll: true });
+    }
+    let AT, dados;
+    try {
+      [AT, dados] = await Promise.all([alphaTabPronto(), buscarPartitura(raiz.dataset.ficheiro)]);
+    } catch {
+      falhou();
+      return;
+    }
+    if (!raiz.isConnected) return;
+    const restaurar = estado === document.activeElement;
+    montar(raiz, AT, dados, falhou);
+    if (restaurar) raiz.querySelector(".pi__abrir-pistas")?.focus({ preventScroll: true });
+  }
+
+  function montar(raiz, AT, dados, falhou) {
     const params = new URLSearchParams(location.search);
     const url = raiz.dataset.ficheiro;
     const pagina = raiz.closest(".partitura-pagina");
@@ -436,7 +466,6 @@
       );
     let pistas = [];
     let api = null;
-    let AT = null;
     let bpm = 0; // andamento escrito na partitura
     let tomOriginal = null; // { armacao, menor } da partitura, para dizer o tom
     let aTocar = false;
@@ -1090,15 +1119,6 @@
     arrumar();
 
     // ---------------------------------------------------------------- alphaTab
-    // a partitura vem ao mesmo tempo que o leitor
-    const aPartitura = buscarPartitura(url).catch((e) => e);
-    try {
-      AT = await alphaTabPronto();
-    } catch (e) {
-      estado.textContent = `Não deu: ${e.message}. Tenta outra vez mais tarde.`;
-      return;
-    }
-    if (!raiz.isConnected) return; // a pessoa já saiu da página
     estado.textContent = "A carregar a partitura…";
     api = new AT.AlphaTabApi(alvo, {
       core: { fontDirectory: `${BASE}font/`, scriptFile: `${BASE}alphaTab.min.js`, tracks: [0] },
@@ -1143,9 +1163,18 @@
       },
     };
     instancias.push(instancia);
-    api.error.on((e) => {
-      estado.textContent = `Não foi possível abrir a partitura (${(e && e.message) || e}).`;
-    });
+    function erroDeLeitura() {
+      if (api.score) {
+        estado.textContent = "Não foi possível concluir a operação no leitor.";
+        return;
+      }
+      if (!instancias.includes(instancia)) return;
+      if (st.foco) focar(false);
+      accoes.remove();
+      desmontar(instancia);
+      falhou();
+    }
+    api.error.on(erroDeLeitura);
 
     api.scoreLoaded.on((score) => {
       pistas = agrupar(score);
@@ -1290,13 +1319,7 @@
     });
 
     // Com tudo à escuta, a partitura entra (já corrigida, se for do Sibelius).
-    const dados = await aPartitura;
-    if (!raiz.isConnected) return;
-    if (dados instanceof Error) {
-      estado.textContent = `Não foi possível ir buscar a partitura (${dados.message}). Tenta outra vez mais tarde.`;
-      return;
-    }
-    api.load(dados);
+    try { api.load(dados); } catch { erroDeLeitura(); }
   }
 
   // ------------------------------------------------------------------- teclado
@@ -1331,23 +1354,21 @@
   });
 
   // Ao mudar de página (navegação instantânea), o leitor da página anterior pára.
+  function desmontar(instancia) {
+    instancias.splice(instancias.indexOf(instancia), 1);
+    instancia.limpar();
+    try { instancia.api.destroy(); } catch { /* já estava desligado */ }
+  }
+
   function preparar() {
-    for (let i = instancias.length - 1; i >= 0; i--) {
-      if (!instancias[i].raiz.isConnected) {
-        try {
-          instancias[i].limpar();
-          instancias[i].api.destroy();
-        } catch (e) {
-          /* já estava desligado */
-        }
-        instancias.splice(i, 1);
-      }
+    for (const instancia of [...instancias]) {
+      if (!instancia.raiz.isConnected) desmontar(instancia);
     }
     if (!actual()) document.body.classList.remove("pi-foco");
     if (!BASE) return;
     document.querySelectorAll(".partitura-interactiva:not([data-ligado])").forEach((raiz) => {
       raiz.dataset.ligado = "1";
-      montar(raiz);
+      abrirPartitura(raiz);
     });
   }
 

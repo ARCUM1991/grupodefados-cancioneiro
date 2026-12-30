@@ -18,7 +18,7 @@ from pathlib import Path
 
 import yaml
 
-from .catalogo import CLASSIFICACOES
+from .catalogo import CLASSIFICACOES, Musica
 from .navegacao import sem_acentos
 from .render import CLASSIFICACAO_NOME
 
@@ -129,8 +129,9 @@ def _indice(albuns: list[Album], raiz: str) -> str:
 
 def _faixa(n: int, f: Faixa, raiz: str, info: dict[str, tuple[str, str]]) -> str:
     tipo, tom = info.get(f.slug, ("", "")) if f.slug else ("", "")
+    cor = '<span class="disco__cor" aria-hidden="true"></span>' if tipo else ""
     corpo = (
-        f'<span class="disco__n">{n}</span><span class="disco__cor" aria-hidden="true"></span>'
+        f'<span class="disco__n">{n}</span>{cor}'
         f'<span class="disco__faixa">{escape(f.titulo)}</span>'
         + (f'<span class="disco__tom">{escape(tom)}</span>' if tom else "")
         + (f'<span class="disco__bpm">{escape(f.bpm)} <small>bpm</small></span>' if f.bpm else "")
@@ -177,12 +178,26 @@ def _legenda(albuns: list[Album], info: dict[str, tuple[str, str]]) -> str:
     if not faixas:
         return ""
     tipos = {(info.get(f.slug, ("", ""))[0] if f.slug else "") or "sem" for f in faixas}
-    nomes = [(k, CLASSIFICACAO_NOME.get(k, k)) for k in CLASSIFICACOES if k in tipos] + ([("sem", SEM_TIPO)] if "sem" in tipos else [])
-    direita = "o tom e os BPM da gravação" if any(f.bpm for f in faixas) else "o tom"
+    nomes = [(k, CLASSIFICACAO_NOME.get(k, k)) for k in CLASSIFICACOES if k in tipos]
+    if nomes and "sem" in tipos:
+        nomes.append(("sem", SEM_TIPO))
+    dados = []
+    if any(f.slug and info.get(f.slug, ("", ""))[1] for f in faixas):
+        dados.append("o tom")
+    if any(f.bpm for f in faixas):
+        dados.append("os BPM da gravação")
+    if any(f.duracao for f in faixas):
+        dados.append("a duração")
+    if not nomes and not dados:
+        return ""
+    direita = ", ".join(dados)
+    if len(dados) > 1:
+        direita = ", ".join(dados[:-1]) + " e " + dados[-1]
     return (
         '<p class="disco__legenda">'
         + "".join(f'<span data-tipo="{k}"><span class="disco__cor" aria-hidden="true"></span>{escape(n)}</span>' for k, n in nomes)
-        + f"<span>À direita, {direita}.</span></p>"
+        + (f"<span>À direita, {direita}.</span>" if direita else "")
+        + "</p>"
     )
 
 
@@ -190,12 +205,15 @@ def pagina(albuns: list[Album], raiz: str = "", info: dict[str, tuple[str, str]]
     """A página inteira. ``info``: por slug de música com página, o tipo e o tom."""
     info = info or {}
     lancados = [a for a in albuns if not a.em_producao]
-    anos = sorted(a.ano for a in lancados)
+    anos = sorted({a.ano for a in lancados})
     numeros = (
         f"<div><dt>Álbuns</dt><dd>{len(lancados)}</dd></div>"
         f"<div><dt>Faixas</dt><dd>{sum(len(a.faixas) for a in lancados)}</dd></div>"
-        + (f"<div><dt>Anos</dt><dd>{anos[0]}–{anos[-1]}</dd></div>" if anos else "")
     )
+    if len(anos) == 1:
+        numeros += f"<div><dt>Ano</dt><dd>{anos[0]}</dd></div>"
+    elif anos:
+        numeros += f"<div><dt>Anos</dt><dd>{anos[0]}–{anos[-1]}</dd></div>"
     return (
         '\n<div class="disco">'
         '<div class="disco__banda"><div class="disco__cabeca">'
@@ -213,6 +231,13 @@ def pagina(albuns: list[Album], raiz: str = "", info: dict[str, tuple[str, str]]
 def gravacoes(albuns: list[Album], slug: str) -> list[tuple[Album, Faixa]]:
     """Onde a música foi gravada, do álbum mais recente para o mais antigo."""
     return [(a, f) for a in albuns if not a.em_producao for f in a.faixas if f.slug == slug]
+
+
+def chave_procura(musica: Musica, albuns: list[Album]) -> str:
+    """Um único resultado por ficha, mesmo quando o CD usa outro título."""
+    titulos = [musica.titulo, *musica.nomes_alternativos]
+    titulos.extend(faixa.titulo for _, faixa in gravacoes(albuns, musica.slug))
+    return sem_acentos(" ".join([*dict.fromkeys(titulos), *musica.ficha.values()]))
 
 
 def seccao(albuns: list[Album], slug: str, raiz: str = "", nomes: tuple[str, ...] | list[str] = ()) -> str:

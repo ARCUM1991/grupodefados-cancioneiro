@@ -160,6 +160,23 @@ input,
 }
 @media screen and (max-width: 59.984375em) {
   .md-header .cabecalho-pesquisa { display: block; }
+  /* A caixa de pesquisa aberta ocupa a largura do cabeçalho. */
+  #__search:checked ~ .md-header :is(.configuracoes, .paletas) { display: none; }
+  /* Ao voltar a subir, o botão do tema taparia o centro da procura fixa. */
+  body:has(.lista-musicas__barra--presa) .md-top { display: none; }
+}
+@media screen and (max-width: 23em) {
+  .md-header .md-header__button { margin-inline: 0; }
+  .md-header .md-header__title { margin-inline: .25rem; font-size: .83rem; }
+}
+@media screen and (max-width: 32em) {
+  /* Na capa, conservar o nome curto ao deslizar para a pesquisa. */
+  body:has(.inicio__capa) .md-header__title--active .md-header__topic:first-child {
+    transform: none;
+    opacity: 1;
+    z-index: 0;
+  }
+  body:has(.inicio__capa) .md-header__topic + .md-header__topic { display: none; }
 }
 .md-header .md-header__button:focus-visible,
 .md-option:focus-visible + label,
@@ -952,7 +969,7 @@ html:has(.inicio__capa) body {
   max-width: 11ch;
   margin: 2.4rem 0 0.25em;
   color: rgb(var(--ct));
-  font-size: clamp(2.9rem, 12.5cqw, 7.4rem);
+  font-size: clamp(min(2.9rem, 16vw), 12.5cqw, 7.4rem);
   line-height: 0.88;
   letter-spacing: -0.055em;
 }
@@ -1231,10 +1248,16 @@ html:has(.inicio__capa) body {
 }
 /* No telemóvel manter os atalhos acessíveis sem os tapar com sugestões. */
 @media (max-width: 44.99em) {
+  .inicio__capa .localizador__caixa { min-height: 2.6rem; }
+  .md-typeset .localizador__texto { padding-block: .45rem; }
   .md-typeset .localizador__resultados {
     position: static;
     margin-top: .4rem;
-    max-height: 50dvh;
+    max-height: min(max(50dvh, 7rem), var(--espaco-sugestoes, 100dvh));
+  }
+  .md-typeset .localizador__resultados :is(a, button)[role=option] {
+    min-height: 2.2rem;
+    padding: .4rem .5rem;
   }
 }
 .md-typeset .localizador__resultados a,
@@ -4361,7 +4384,7 @@ figure.cartaz img {
   flex: 1 1 100%;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr 1.15fr .7fr;
   gap: 0.7rem;
 }
 .md-typeset .lista-musicas__numeros div {
@@ -4371,7 +4394,7 @@ figure.cartaz img {
 .md-typeset .lista-musicas__numeros dt {
   font-size: 0.525rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .md-typeset .lista-musicas__numeros dd {
@@ -4457,7 +4480,8 @@ figure.cartaz img {
 }
 .md-typeset .lista-musicas__ordens {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   padding: 3px;
   border-radius: 12px;
   background: var(--tum-fundo-suave);
@@ -4488,12 +4512,21 @@ figure.cartaz img {
 
 /* Os tipos: cada um com a cor que tem na estante */
 .md-typeset .lista-musicas__tipos {
-  margin: 0 -0.8rem;
-  padding: 0.7rem 0.8rem 0.1rem;
+  padding: 0.7rem 0 0.1rem;
   display: flex;
+  flex-wrap: wrap;
   gap: 0.35rem;
-  overflow-x: auto;
-  scrollbar-width: none;
+}
+@media screen and (max-width: 32em) {
+  .md-typeset .lista-musicas__tipos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .md-typeset .lista-musicas__tipos button[data-tipo] {
+    justify-content: center;
+    white-space: normal;
+    padding: .2rem .35rem;
+  }
 }
 .md-typeset .lista-musicas__tipos button {
   flex: none;
@@ -4502,7 +4535,7 @@ figure.cartaz img {
   gap: 0.35rem;
   min-height: 2.2rem;
   padding: 0 0.7rem;
-  border: 1px solid var(--tum-linha);
+  border: 1px solid var(--tum-contorno);
   border-radius: 99rem;
   background: var(--md-default-bg-color);
   color: var(--md-default-fg-color);
@@ -4782,18 +4815,6 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
     margin: 0;
     padding: 1.8rem 1.6rem 1.6rem;
     border-radius: 1rem;
-  }
-  /* a barra presa continua 0,8rem mais larga de cada lado, como no telemóvel:
-     sem essa folga a ordenação ficava encostada à borda e à sombra da barra */
-  .md-typeset .lista-musicas__tipos {
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 0;
-    padding-right: 0;
-  }
-  .md-typeset .lista-musicas__tipos {
-    flex-wrap: wrap;
-    overflow: visible;
   }
   .md-typeset .lista-musicas__grelha {
     grid-template-columns: repeat(auto-fill, minmax(8.8rem, 1fr));
@@ -5881,7 +5902,7 @@ html[data-ordem-musicas="az"] .lista-musicas__vista[data-ordem="az"] {
   width: 100%;
   min-height: 2.2rem;
   padding: 0.35rem 0.6rem;
-  border: 1px solid var(--tum-linha);
+  border: 1px solid var(--tum-contorno);
   border-radius: 0.4rem;
   background: var(--md-default-bg-color);
   color: var(--md-default-fg-color);

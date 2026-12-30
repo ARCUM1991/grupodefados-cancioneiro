@@ -1,7 +1,7 @@
 /* Filtros opcionais. A lista mantém a procura e a ordenação sempre à vista. */
 .md-typeset details.lista-musicas__material {
   margin: .35rem 0 .6rem;
-  border: 1px solid var(--tum-linha) !important;
+  border: 1px solid var(--tum-contorno) !important;
   box-shadow: none;
   background: transparent;
   font-size: .73rem;
@@ -31,7 +31,8 @@
   max-width: 19rem;
   font-weight: 500;
 }
-.lista-musicas__material :is(select, button) {
+.lista-musicas__material :is(select, button),
+.lista-musicas__remover {
   min-height: 2.2rem;
   border-radius: .45rem;
   border: 1px solid var(--md-default-fg-color--light);
@@ -47,12 +48,14 @@
   width: 100%;
   font-size: max(.8rem, 16px);
 }
-.lista-musicas__material button {
+.lista-musicas__material button,
+.lista-musicas__remover {
   color: var(--gf-acento);
   border-color: var(--gf-acento);
 }
-.lista-musicas__material :is(button, select):hover { background: var(--tum-fundo-suave); }
-.md-typeset :is(.lista-musicas__material, .indice-material) :focus-visible {
+.lista-musicas__material :is(button, select):hover,
+.lista-musicas__remover:hover { background: var(--tum-fundo-suave); }
+.md-typeset :is(.lista-musicas__material, .lista-musicas__vazio, .indice-material) :focus-visible {
   outline: 2px solid var(--gf-acento);
   outline-offset: 2px;
 }
@@ -70,6 +73,35 @@
     overflow-wrap: anywhere;
   }
   .md-typeset .lista-musicas__nome { padding-top: .55rem; }
+}
+/* Em paisagem, mostrar o primeiro título logo após escolher uma letra. */
+@media screen and (min-width: 28em) and (max-width: 59.99em) and (max-height: 34em) {
+  .md-typeset .lista-musicas__barra {
+    flex-direction: row;
+    align-items: center;
+    padding-block: .35rem;
+  }
+  .md-typeset .lista-musicas__procura--barra { min-width: 0; flex: 1; }
+  .md-typeset .lista-musicas__ordens { width: 7rem; }
+  .md-typeset .lista-musicas__vista[data-ordem="az"] > .lista-musicas__seccao {
+    scroll-margin-top: 6rem;
+  }
+  .md-typeset .lista-musicas__grelha { grid-template-columns: 1fr; }
+  .md-typeset .lista-musicas__quadrado {
+    min-height: 0;
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .1rem .7rem;
+    padding: .45rem .6rem;
+  }
+  .md-typeset .lista-musicas__nome {
+    order: -1;
+    flex-basis: 100%;
+    padding: 0;
+  }
+  .md-typeset .lista-musicas__tipo { padding: 0; }
+  .md-typeset .lista-musicas__marca-agua { display: none; }
 }
 .md-typeset details.instrumento > :is(ul.indice-material, .instrumento__guardar) { margin-inline: .3rem; }
 .md-typeset ul.indice-material {

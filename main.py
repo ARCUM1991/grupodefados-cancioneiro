@@ -58,6 +58,9 @@ def define_env(env):
     def indice_actuacoes():
         return actuacoes.indice(root)
     @env.macro
+    def retomar_concerto():
+        return actuacoes.retoma(root, cat.musicas)
+    @env.macro
     def proxima_actuacao():
         return actuacoes.proxima(root, datetime.now(ZoneInfo('Europe/Lisbon')).date())
     @env.macro
@@ -72,14 +75,15 @@ def define_env(env):
         return fados_visual.montra(cat, root)
     @env.macro
     def localizador():
+        albuns = discografia.carregar(Path('catalogo/discografia.yaml'))
         entradas = [{'t':m.titulo,'u':f'{root}/musicas/{m.slug}/','g':'Música',
-                     'p':navegacao.sem_acentos(' '.join([m.titulo,*m.ficha.values()]))} for m in cat.musicas.values()]
+                     'p':discografia.chave_procura(m, albuns)} for m in cat.musicas.values()]
         entradas += [{'t':t,'u':root+'/'+u,'g':'Secção','p':navegacao.sem_acentos(t)} for t,u in [
             ('Músicas','musicas/'),('Guias e instrumentos','instrumentos/'),('Actuações','actuacoes/'),
             ('Discografia','discografia/'),('Sobre','sobre/')]]
         entradas += [{'t':e['titulo'],'u':actuacoes.url(e,root),'g':'Actuação','data':e['data'],
                       'p':navegacao.sem_acentos(' '.join([e['titulo'],e.get('local',''),e['data']]))} for e in actuacoes.carregar()]
-        return navegacao.localizador(entradas).replace("música ou festival", "música ou actuação").replace("uma música ou um festival", "uma música ou uma actuação")
+        return navegacao.localizador(entradas)
 
 
 def on_post_page_macros(env):

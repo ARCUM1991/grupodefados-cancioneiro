@@ -103,6 +103,15 @@ def test_legenda_so_com_os_tipos_que_aparecem(albuns):
     assert "BPM" not in sem.split('<p class="disco__legenda">')[1].split("</p>")[0]
 
 
+def test_sem_dados_nao_ha_legenda_nem_intervalo_repetido():
+    albuns = [d.Album(nome, 1992, "", [d.Faixa("Faixa", "")]) for nome in ("Disco A", "Disco B")]
+    html = d.pagina(albuns)
+    assert "disco__legenda" not in html and "disco__cor" not in html
+    assert "<dt>Ano</dt><dd>1992</dd>" in html and "1992–1992" not in html
+    albuns[0].faixas[0].bpm = "120"
+    assert "À direita, os BPM da gravação." in d.pagina(albuns)
+
+
 def test_album_em_producao(albuns):
     html = d.pagina(albuns, "/r", INFO)
     sec = html.split('<section class="disco__album disco__album--producao" id="por-sair">')[1].split("</section>")[0]
