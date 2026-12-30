@@ -28,7 +28,16 @@ function prepararPalcoRepertorio() {
         barraDaCifra(aviso, null);
     }
     const botao = artigo.querySelector(".cifra-barra__palco");
-    if (new URL(location.href).searchParams.get("palco") === "1" && !palcoActual) botao?.click();
+    if (new URL(location.href).searchParams.get("palco") === "1" && !palcoActual) {
+        botao?.click();
+        // A navegação instantânea remove a ligação focada. Anunciar a nova
+        // posição, sem deixar o foco numa ligação que o pedal possa activar.
+        const topo = artigo.querySelector(".palco-nav");
+        if (topo && document.activeElement === document.body) {
+            topo.tabIndex = -1;
+            topo.focus({ preventScroll: true });
+        }
+    }
 }
 
 function activarNavegacaoPalco(cifra) {
@@ -42,10 +51,10 @@ function activarNavegacaoPalco(cifra) {
 
     const topo = nav.cloneNode(true);
     topo.classList.add("palco-nav");
-    topo.setAttribute("aria-label", "Músicas do repertório");
     const titulo = artigo.querySelector("h1").textContent.replace("¶", "").trim();
     const centro = topo.querySelector(".ordem-actuacao__lista");
     centro.querySelector("span").textContent = titulo;
+    topo.setAttribute("aria-label", `Modo palco, ${titulo}, ${centro.querySelector("b").textContent}`);
     // O nome acessível inclui o título e a posição exactamente como se lêem.
     const accao = document.createElement("span");
     accao.className = "md-visually-hidden";

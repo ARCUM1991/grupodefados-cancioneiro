@@ -130,7 +130,7 @@ def repertorio(evento, root, musicas):
     for i, entrada in enumerate(evento['repertorio']):
         titulo, destino = _musica_no_repertorio(evento, i, root, musicas)
         nota = ' *(opcional)*' if entrada.get('opcional') else ''
-        linhas.append(f'{i + 1}. [{titulo}]({destino}){nota}')
+        linhas.append(f'{i + 1}. [{titulo}{nota}]({destino})')
     return '## Repertório\n\n' + '\n'.join(linhas) + '\n\n'
 
 

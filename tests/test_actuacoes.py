@@ -57,7 +57,7 @@ def test_reitoria_setlist_links_to_songs_in_performance_order():
     links = [f'/preview/musicas/{song}/?actuacao={slug}&ordem={i}'
              for i, (_, song) in enumerate(songs, 1)]
     assert [line for line in page.splitlines() if '/musicas/' in line] == [
-        f'{i + 1}. [{title}]({links[i]})' + (' *(opcional)*' if i == 5 else '')
+        f'{i + 1}. [{title}{" *(opcional)*" if i == 5 else ""}]({links[i]})'
         for i, (title, _) in enumerate(songs)
     ]
     musicas = catalogo.carregar('catalogo').musicas

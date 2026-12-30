@@ -591,8 +591,10 @@
     // em ecrã inteiro o título (e o botão que lá está) fica para trás ao deslizar
     const sairFoco = botao("pb--icone pi__sair-foco", { icone: "focoSair", rotulo: "Sair do ecrã inteiro" });
     const barras = el("div", { class: "pi__barras" }, abrir, sairFoco, secEstudar, secVista);
-    const alvo = el("div", { class: "pi__at" });
-    const folha = el("div", { class: "pi__folha" }, alvo);
+    // Os caracteres da fonte musical nos SVG não têm leitura isolada.
+    // A descrição acompanha as pistas visíveis, sem ocultar os controlos.
+    const alvo = el("div", { class: "pi__at", "aria-hidden": "true" });
+    const folha = el("div", { class: "pi__folha", role: "img", "aria-label": "Partitura" }, alvo);
     const corpo = el("div", { class: "pi__corpo" }, painel, folha);
 
     // Barra de transporte
@@ -797,23 +799,25 @@
 
     const aplicarVista = comApi(() => {
       const mostrar = [];
-      pistas
-        .filter((p) => st.ver.has(p.slug))
-        .forEach((p) => {
-          const tab = p.tab;
-          if (!tab) return mostrar.push(p.track);
-          if (tab === p.track) {
-            // a mesma pista tem pauta e tablatura
-            tab.staves.forEach((s) => {
-              if (!s.isStringed) return;
-              s.showStandardNotation = st.modo !== "tab";
-              s.showTablature = st.modo !== "partitura";
-            });
-            return mostrar.push(p.track);
-          }
-          if (st.modo !== "tab") mostrar.push(p.track);
-          if (st.modo !== "partitura") mostrar.push(tab);
-        });
+      const visiveis = pistas.filter((p) => st.ver.has(p.slug));
+      const titulo = raiz.dataset.titulo || document.title;
+      const duracao = compassos === 1 ? "1 compasso" : `${compassos} compassos`;
+      folha.setAttribute("aria-label", `Partitura de ${titulo}, ${duracao}. ${visiveis.map(p => p.nome).join(", ")}.`);
+      visiveis.forEach((p) => {
+        const tab = p.tab;
+        if (!tab) return mostrar.push(p.track);
+        if (tab === p.track) {
+          // a mesma pista tem pauta e tablatura
+          tab.staves.forEach((s) => {
+            if (!s.isStringed) return;
+            s.showStandardNotation = st.modo !== "tab";
+            s.showTablature = st.modo !== "partitura";
+          });
+          return mostrar.push(p.track);
+        }
+        if (st.modo !== "tab") mostrar.push(p.track);
+        if (st.modo !== "partitura") mostrar.push(tab);
+      });
       if (!mostrar.length) return;
       estado.textContent = "A desenhar…";
       api.renderTracks(mostrar.sort((a, b) => a.index - b.index));
@@ -1216,7 +1220,14 @@
       if (st.trecho) realcarTrecho(trechoPorAplicar && api.isReadyForPlayback);
     });
     api.soundFontLoad.on((e) => {
-      if (e.total) estado.textContent = `A carregar os sons… ${Math.round((e.loaded / e.total) * 100)}%`;
+      if (!e.total || api.isReadyForPlayback) return;
+      // A percentagem muda muitas vezes por segundo. Anunciar só a operação.
+      let progresso = estado.querySelector("span");
+      if (!progresso) {
+        progresso = el("span", { "aria-hidden": "true" });
+        estado.replaceChildren("A carregar os sons… ", progresso);
+      }
+      progresso.textContent = `${Math.round((e.loaded / e.total) * 100)}%`;
     });
     // O sintetizador esquece a transposição de cada canal quando recebe a música
     // (ou volta ao início): repõe-se ao ficar pronto, depois de cada desenho e ao

@@ -1,5 +1,6 @@
 """Verificações de interface sobre o site compilado. Não contacta serviços externos."""
 import argparse
+import re
 from contextlib import contextmanager
 from http.server import ThreadingHTTPServer
 from threading import Thread
@@ -59,6 +60,9 @@ def concerto(p, base):
         p.goto(base + CONCERTO)
     lista = p.locator("article ol li a")
     expect(lista).to_have_count(7)
+    expect(lista.nth(5)).to_have_accessible_name("O Meu Desejo (opcional)")
+    expect(p.get_by_role("heading", name="Repertório", exact=True)).to_have_count(1)
+    expect(p.get_by_role("link", name="Ligação permanente para Repertório", exact=True)).to_have_count(1)
     urls = lista.evaluate_all("as => as.map(a => a.href)")
     lista.first.click()
     for i, url in enumerate(urls, 1):
@@ -100,6 +104,9 @@ def concerto(p, base):
             p.reload()
         expect(topo.locator("b")).to_have_text(f"{i} de 7" + (" (opcional)" if i == 6 else ""))
         expect(p.get_by_role("heading", level=1)).to_have_count(1)
+        if i > 1:
+            expect(topo).to_be_focused()
+            expect(topo).to_have_accessible_name(re.compile(f"Modo palco, .+, {i} de 7"))
         expect(p.locator(".cifra-barra__palco")).to_have_attribute("aria-pressed", "true")
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if i < 7:
@@ -151,6 +158,9 @@ def teclado(p, base):
 
     p.goto(base + "musicas/minho-encantador/partitura/")
     expect(p.locator(".pi__tocar")).to_be_enabled(timeout=15000)
+    folha = p.get_by_role("img", name="Partitura de Minho Encantador")
+    expect(folha).to_have_accessible_name(re.compile(r"Minho Encantador, [0-9]+ compassos.*Nylon Guitar"))
+    expect(folha.locator(".pi__at")).to_have_attribute("aria-hidden", "true")
     for parte in ("pistas", "estudar", "vista"):
         botao = p.locator(".pi__abrir-" + parte)
         botao.press("Enter")
@@ -161,6 +171,15 @@ def teclado(p, base):
         p.keyboard.press("Escape")
         expect(botao).to_be_focused()
         expect(botao).to_have_attribute("aria-expanded", "false")
+    p.set_viewport_size({"width": 1324, "height": 940})
+    p.goto(base)
+    campo.focus()
+    campo.press("Tab")
+    expect(p.locator(".md-tabs__link").first).to_be_focused()
+    expect(p.locator("#__search")).not_to_be_checked()
+    campo.focus()
+    campo.press("Shift+Tab")
+    expect(p.get_by_role("button", name="Mudar para modo claro")).to_be_focused()
     print("Teclado · salto, menu, pesquisa e painéis da partitura")
 
 
@@ -315,7 +334,12 @@ def contraste(p, base):
     for modo in ("dark", "light"):
         p.goto(base + CONCERTO)
         if modo == "light":
-            p.locator('label[title="Mudar para modo claro"]').click()
+            botao = p.get_by_role("button", name="Mudar para modo claro")
+            botao.focus()
+            p.keyboard.press("Space")
+            expect(p.get_by_role("button", name="Mudar para modo escuro")).to_be_focused()
+            expect(p.locator('[data-md-component="palette"] [role="status"]')).to_have_text("Modo claro activado.")
+        expect(p.get_by_role("radio", name="Mudar para modo")).to_have_count(0)
         expect(p.locator("body")).to_have_attribute("data-md-color-scheme", "slate" if modo == "dark" else "default")
         medir(".actuacao__data", "body")
         p.goto(base + "actuacoes/")
@@ -464,7 +488,7 @@ def cor_navegador(p, base):
 
     verificar()
     for modo in ("claro", "escuro"):
-        p.locator(f'label[title="Mudar para modo {modo}"]').click()
+        p.get_by_role("button", name=f"Mudar para modo {modo}").click()
         verificar()
         p.locator(".paletas summary").click()
         for opcao in p.locator(".paletas__opcao").all():

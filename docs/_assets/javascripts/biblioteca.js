@@ -598,8 +598,55 @@
     });
   }
 
+  // O Material dá a cada rádio o nome da acção inversa. Manter a gestão
+  // da preferência pelo tema e expor só a acção que está visível.
+  function botaoDeModo() {
+    const paleta = document.querySelector('[data-md-component="palette"]');
+    if (!paleta || paleta.querySelector("button")) return;
+    const etiquetas = [...paleta.querySelectorAll("label[for]")];
+    if (etiquetas.length !== 2) return;
+    const botao = document.createElement("button");
+    botao.type = "button";
+    const aviso = document.createElement("span");
+    aviso.className = "md-visually-hidden";
+    aviso.setAttribute("role", "status");
+    const actualizar = () => {
+      const etiqueta = etiquetas.find(e => !e.hidden);
+      if (!etiqueta) return;
+      botao.className = etiqueta.className;
+      botao.title = etiqueta.title;
+      botao.setAttribute("aria-label", etiqueta.title);
+      botao.replaceChildren(etiqueta.querySelector("svg").cloneNode(true));
+      botao.onclick = () => {
+        etiqueta.control.click();
+        aviso.textContent = etiqueta.control.dataset.mdColorScheme === "slate"
+          ? "Modo escuro activado." : "Modo claro activado.";
+      };
+    };
+    const observador = new MutationObserver(actualizar);
+    for (const etiqueta of etiquetas) {
+      etiqueta.control.hidden = true;
+      etiqueta.style.display = "none";
+      observador.observe(etiqueta, { attributes: true, attributeFilter: ["hidden"] });
+    }
+    actualizar();
+    paleta.append(botao, aviso);
+  }
+
   function acessibilidade() {
     menuMovel();
+    botaoDeModo();
+    // Nos rotores de títulos e de ligações, separar o título do símbolo ¶.
+    document.querySelectorAll("article a.headerlink").forEach(link => {
+      const titulo = link.parentElement;
+      const copia = titulo.cloneNode(true);
+      copia.querySelector(".headerlink").remove();
+      const texto = copia.textContent.trim();
+      if (!texto) return;
+      if (!titulo.hasAttribute("aria-label")) titulo.setAttribute("aria-label", texto);
+      link.title = "Ligação permanente para " + texto;
+      link.setAttribute("aria-label", link.title);
+    });
     const procurar = botaoCabecalho("__search", "Procurar no cancioneiro", "cabecalho-pesquisa");
     const pesquisa = document.querySelector('.md-search[role="dialog"]');
     if (pesquisa) pesquisa.setAttribute("aria-label", "Pesquisa");
@@ -635,16 +682,25 @@
         // Ao premir Shift sozinho, o tema devolve o foco ao campo antes de Tab.
         if (e.key === "Shift" && caixa.checked) e.stopPropagation();
         // O tema fecha a pesquisa com Tab. Deixar percorrer os resultados
-        // com Tab e Shift+Tab, mantendo a saída normal nos dois extremos.
+        // com Tab e Shift+Tab, incluindo a saída nos dois extremos.
         if (e.key === "Tab" && caixa.checked) {
           const alvos = [campo, ...resultados.querySelectorAll("a[href], summary")].filter(a => a.offsetWidth);
           const indice = alvos.indexOf(document.activeElement);
+          if (indice < 0) return;
           const seguinte = alvos[indice + (e.shiftKey ? -1 : 1)];
-          if (indice >= 0 && seguinte) {
-            e.preventDefault();
-            e.stopPropagation();
+          e.preventDefault();
+          e.stopPropagation();
+          if (seguinte) {
             seguinte.focus();
+            return;
           }
+          // Ao fechar a pesquisa o Safari perde a posição de Tab e volta
+          // ao primeiro controlo do cabeçalho. Sair pelo extremo escolhido.
+          caixa.click();
+          const anterior = procurar.offsetWidth ? procurar : document.querySelector('[data-md-component="palette"] button');
+          const proximo = [...document.querySelectorAll(".md-tabs__link")].find(a => a.offsetWidth);
+          const destino = (e.shiftKey ? anterior : proximo) || document.querySelector("#conteudo-principal");
+          destino?.focus();
         }
         if (e.key === "Escape" && procurar.offsetWidth) {
           requestAnimationFrame(() => procurar.focus({ preventScroll: true }));
